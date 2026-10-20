@@ -25,6 +25,7 @@ class _RecommendScreenState extends State<RecommendScreen> {
   final Set<Cuisine> _cuisines = {};
   Profile _profile = const Profile();
   bool _profileOpen = false;
+  bool _surprise = false;
 
   @override
   void initState() {
@@ -69,7 +70,7 @@ class _RecommendScreenState extends State<RecommendScreen> {
     });
     try {
       final (lat, lng) = await _position();
-      final items = await widget.repository.recommend(lat: lat, lng: lng, cuisines: _cuisines, kind: _kind);
+      final items = await widget.repository.recommend(lat: lat, lng: lng, cuisines: _cuisines, kind: _kind, surprise: _surprise);
       if (!mounted) return;
       setState(() => _items = items);
     } catch (e) {
@@ -103,6 +104,29 @@ class _RecommendScreenState extends State<RecommendScreen> {
                 style: theme.textTheme.bodySmall),
             const SizedBox(height: 12),
             if (_profileOpen) _profileCard(theme),
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton.icon(
+                onPressed: () {
+                  setState(() => _surprise = true);
+                  _run();
+                },
+                icon: const Icon(Icons.casino_outlined),
+                label: const Padding(padding: EdgeInsets.symmetric(vertical: 10), child: Text('뭐 먹을지 모르겠어요 🎲')),
+              ),
+            ),
+            if (_surprise)
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton(
+                  onPressed: () {
+                    setState(() => _surprise = false);
+                    _run();
+                  },
+                  child: const Text('점수 순으로'),
+                ),
+              ),
+            const SizedBox(height: 8),
             _filters(),
             const SizedBox(height: 8),
             if (_error != null) Text(_error!, style: TextStyle(color: theme.colorScheme.error)),
@@ -210,6 +234,15 @@ class _RecommendScreenState extends State<RecommendScreen> {
                   ),
                   const SizedBox(width: 8),
                   Expanded(child: Text(s.name, style: theme.textTheme.titleMedium, overflow: TextOverflow.ellipsis)),
+                  if (s.isAd)
+                    Padding(
+                      padding: const EdgeInsets.only(right: 6),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                        decoration: BoxDecoration(border: Border.all(color: theme.colorScheme.outline), borderRadius: BorderRadius.circular(4)),
+                        child: Text('광고', style: TextStyle(fontSize: 11, color: theme.colorScheme.onSurfaceVariant)),
+                      ),
+                    ),
                   CertBadge(s),
                 ],
               ),

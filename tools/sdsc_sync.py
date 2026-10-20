@@ -12,7 +12,7 @@
 키: ~/OneDrive/APIs/_KEYS.env 의 FTC_DATA_GO_KR_KEY(활용신청한 계정) · HONBAP_ADMIN_KEY(관리 RPC).
 맥에서 OneDrive 파일을 읽을 때는 `~/bin/od-run python3 tools/sdsc_sync.py …` 로.
 """
-import datetime, json, os, re, sys, time, urllib.parse, urllib.request
+import datetime, gzip, json, os, re, sys, time, urllib.parse, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'data', 'sdsc')
@@ -64,6 +64,16 @@ def today():
     return datetime.date.today().isoformat()
 
 
+def load_json(path):
+    """수거본 JSON(.json 또는 .json.gz — 디스크 절약으로 gzip 보관)."""
+    if os.path.exists(path):
+        return json.load(open(path, encoding='utf-8'))
+    if os.path.exists(path + '.gz'):
+        with gzip.open(path + '.gz', 'rt', encoding='utf-8') as f:
+            return json.load(f)
+    return None
+
+
 def latest_dir():
     ds = sorted(d for d in os.listdir(DATA) if re.fullmatch(r'\d{4}-\d{2}-\d{2}', d)) if os.path.isdir(DATA) else []
     if not ds:
@@ -100,10 +110,10 @@ def plan(verbose=True):
     """수거본 → 등록 행. 같은 bizesId 는 한 번만."""
     d = latest_dir(); picked = {}; brand_n = {}
     for code, (cname, cuisine) in CODES.items():
-        p = os.path.join(d, code + '.json')
-        if not os.path.exists(p):
+        rows_ = load_json(os.path.join(d, code + '.json'))
+        if rows_ is None:
             continue
-        for it in json.load(open(p, encoding='utf-8')):
+        for it in rows_:
             name = (it.get('bizesNm') or '').strip()
             if not name or not it.get('lat') or not it.get('lon'):
                 continue

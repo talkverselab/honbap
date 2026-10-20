@@ -10,7 +10,7 @@
 """
 import collections, json, os, re, sys, time, urllib.parse, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from sdsc_sync import DATA, keys, latest_dir, rpc  # noqa: E402
+from sdsc_sync import DATA, keys, latest_dir, load_json, rpc  # noqa: E402
 
 K = keys()
 CENTERS = os.path.join(DATA, '..', 'centers.json')
@@ -60,7 +60,7 @@ def centers():
     sgg = collections.defaultdict(lambda: [0.0, 0.0, 0]); dong = collections.defaultdict(lambda: [0.0, 0.0, 0])
     d = latest_dir()
     for f in os.listdir(d):
-        for it in json.load(open(os.path.join(d, f), encoding='utf-8')):
+        for it in load_json(os.path.join(d, f.replace('.gz', ''))) or []:
             try:
                 la, lo = float(it['lat']), float(it['lon'])
             except Exception:

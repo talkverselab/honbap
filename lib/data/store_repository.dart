@@ -16,8 +16,17 @@ abstract class StoreRepository {
   /// 신고. 같은 사유의 누적 건수를 돌려준다.
   Future<int> report(Store store, ReportReason reason, {String? note});
 
-  /// AI 추천(서버 규칙 점수). 3km 안, 점수 순.
-  Future<List<Recommendation>> recommend({required double lat, required double lng, Set<Cuisine> cuisines = const {}, StoreKind? kind});
+  /// AI 추천(서버 규칙 점수). 3km 안, 광고 → 점수 순. [surprise] = "뭐 먹지?" 모드(상위 중 무작위 섞음).
+  Future<List<Recommendation>> recommend({required double lat, required double lng, Set<Cuisine> cuisines = const {}, StoreKind? kind, bool surprise = false});
+
+  /// 반경 안 가장 가까운 가게(방문 감지).
+  Future<NearStore?> nearest(double lat, double lng, int meters);
+
+  /// 방문 기록(GPS 자동 또는 수동). [removed] 면 해제.
+  Future<void> visit(String storeId, {bool removed = false, String source = 'gps'});
+
+  /// 광고 신청.
+  Future<int> requestAd({String? storeId, required String storeName, required String plan, required int months, required String contact, required String note});
 
   /// 성별·나이대(선택) 저장.
   Future<void> setProfile(Profile profile);
@@ -65,7 +74,16 @@ class SampleStoreRepository implements StoreRepository {
   Future<int> report(Store store, ReportReason reason, {String? note}) async => 1;
 
   @override
-  Future<List<Recommendation>> recommend({required double lat, required double lng, Set<Cuisine> cuisines = const {}, StoreKind? kind}) async {
+  Future<NearStore?> nearest(double lat, double lng, int meters) async => null;
+
+  @override
+  Future<void> visit(String storeId, {bool removed = false, String source = 'gps'}) async {}
+
+  @override
+  Future<int> requestAd({String? storeId, required String storeName, required String plan, required int months, required String contact, required String note}) async => 1;
+
+  @override
+  Future<List<Recommendation>> recommend({required double lat, required double lng, Set<Cuisine> cuisines = const {}, StoreKind? kind, bool surprise = false}) async {
     final list = await fetchStores();
     return [
       for (final s in list)

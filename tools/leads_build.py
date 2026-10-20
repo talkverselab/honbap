@@ -9,7 +9,7 @@
 """
 import collections, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from sdsc_sync import latest_dir, rpc, plan as sdsc_plan  # noqa: E402
+from sdsc_sync import latest_dir, load_json, rpc, plan as sdsc_plan  # noqa: E402
 
 # 업종 가중(1인 손님이 자연스러운 정도). 0 = 대상 아님
 WEIGHT = {
@@ -28,9 +28,9 @@ NAME_BONUS = [(re.compile(r'국밥|돼지국밥|순대국|설렁탕|곰탕|해�
 def load(sido=None):
     d = latest_dir(); rows = []
     for code in WEIGHT:
-        p = os.path.join(d, code + '.json')
-        if os.path.exists(p):
-            for it in json.load(open(p, encoding='utf-8')):
+        rows_ = load_json(os.path.join(d, code + '.json'))
+        if rows_ is not None:
+            for it in rows_:
                 if sido and not (it.get('ctprvnNm') or '').startswith(sido[:2]):
                     continue
                 it['_code'] = code; rows.append(it)

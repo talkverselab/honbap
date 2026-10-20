@@ -8,6 +8,7 @@ import 'data/supabase_store_repository.dart';
 import 'screens/home_screen.dart';
 import 'screens/my_screen.dart';
 import 'screens/recommend_screen.dart';
+import 'services/visit_tracker.dart';
 import 'theme.dart';
 
 /// 네이버 클라우드 콘솔(Maps > Application)의 Client ID.
@@ -65,8 +66,32 @@ class _Shell extends StatefulWidget {
   State<_Shell> createState() => _ShellState();
 }
 
-class _ShellState extends State<_Shell> {
+class _ShellState extends State<_Shell> with WidgetsBindingObserver {
   int _tab = 0;
+  late final VisitTracker _tracker = VisitTracker(widget.repository);
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _tracker.onVisit = (id, name) {
+      if (mounted) VisitTracker.askRating(context, widget.repository, id, name);
+    };
+    _tracker.start();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _tracker.start();
+    if (state == AppLifecycleState.paused) _tracker.stop();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _tracker.stop();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {

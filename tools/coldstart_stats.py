@@ -6,7 +6,7 @@
 import collections, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from leads_build import WEIGHT, NAME_BONUS  # noqa: E402
-from sdsc_sync import latest_dir  # noqa: E402
+from sdsc_sync import latest_dir, load_json  # noqa: E402
 
 # 대학가(캠퍼스가 있는 행정동). 지수 = 그 동 + 이름이 같은 접두 동(예: 대연3동 ↔ 대연1·4·5·6동 합산 아님, 그 동만)
 UNIV = [
@@ -35,10 +35,10 @@ def main():
     for code, (cname, w0) in WEIGHT.items():
         if w0 <= 0:
             continue
-        p = os.path.join(d, code + '.json')
-        if not os.path.exists(p):
+        rows_ = load_json(os.path.join(d, code + '.json'))
+        if rows_ is None:
             continue
-        for it in json.load(open(p, encoding='utf-8')):
+        for it in rows_:
             s = it.get('ctprvnNm') or ''; g = it.get('signguNm') or ''; a = it.get('adongNm') or ''
             name = (it.get('bizesNm') or '').strip()
             w = w0

@@ -80,7 +80,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final markers = <NMarker>{};
     for (final s in _visible) {
       // 제휴(인증·제휴 브랜드)만 작은 고양이 마크. 공공데이터로 예측한 가게는 아무 표시 없는 기본 핀.
-      final partner = s.tier != StoreTier.franchise;
+      final partner = s.tier == StoreTier.certified || s.tier == StoreTier.brandPartner;
       final marker = NMarker(
         id: s.id,
         position: NLatLng(s.lat, s.lng),

@@ -55,7 +55,29 @@ class SupabaseStoreRepository implements StoreRepository {
   }
 
   @override
-  Future<List<Recommendation>> recommend({required double lat, required double lng, Set<Cuisine> cuisines = const {}, StoreKind? kind}) async {
+  Future<NearStore?> nearest(double lat, double lng, int meters) async {
+    final rows = await _client.rpc('honbap_nearest', params: {'p_lat': lat, 'p_lng': lng, 'p_m': meters, 'p_limit': 1}) as List;
+    if (rows.isEmpty) return null;
+    final r = rows.first as Map<String, dynamic>;
+    if ((r['m'] as int) > meters) return null;
+    return NearStore(id: r['id'] as String, name: r['name'] as String, meters: r['m'] as int);
+  }
+
+  @override
+  Future<void> visit(String storeId, {bool removed = false, String source = 'gps'}) =>
+      _client.rpc('honbap_visit', params: {'p_device': Device.id, 'p_store': storeId, 'p_source': source, 'p_removed': removed});
+
+  @override
+  Future<int> requestAd({String? storeId, required String storeName, required String plan, required int months, required String contact, required String note}) async {
+    final id = await _client.rpc('honbap_request_ad', params: {
+      'p_device': Device.id, 'p_store': storeId, 'p_store_name': storeName, 'p_plan': plan, 'p_months': months,
+      'p_contact': contact, 'p_note': note,
+    });
+    return id as int;
+  }
+
+  @override
+  Future<List<Recommendation>> recommend({required double lat, required double lng, Set<Cuisine> cuisines = const {}, StoreKind? kind, bool surprise = false}) async {
     final rows = await _client.rpc('honbap_recommend', params: {
       'p_device': Device.id,
       'p_lat': lat,
@@ -63,6 +85,7 @@ class SupabaseStoreRepository implements StoreRepository {
       'p_cuisines': cuisines.isEmpty ? null : [for (final c in cuisines) c.db],
       'p_kind': kind?.name,
       'p_limit': 15,
+      'p_surprise': surprise,
     }) as List;
     return [
       for (final r in rows.cast<Map<String, dynamic>>())
@@ -158,8 +181,10 @@ class SupabaseStoreRepository implements StoreRepository {
       tier: switch (r['tier']) {
         'brand_partner' => StoreTier.brandPartner,
         'franchise' => StoreTier.franchise,
+        'candidate' => StoreTier.candidate,
         _ => StoreTier.certified,
       },
+      isAd: (r['is_ad'] as bool?) ?? false,
       kind: StoreKind.fromDb((r['kind'] ?? 'honbap') as String),
       cuisines: {
         for (final c in (r['cuisines'] as List? ?? const [])) ?Cuisine.fromDb(c as String),

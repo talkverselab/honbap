@@ -11,11 +11,12 @@ class CertBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final auto = store.tier == StoreTier.franchise;
+    final auto = store.tier == StoreTier.franchise || store.tier == StoreTier.candidate;
     final text = switch (store.tier) {
       StoreTier.certified => '${store.kind.label} 인증',
       StoreTier.brandPartner => '제휴 브랜드 · ${store.kind.label}',
       StoreTier.franchise => '${store.kind.label} OK',
+      StoreTier.candidate => '${store.kind.label} 후보',
     };
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
@@ -74,10 +75,12 @@ class PrincipleList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (store.tier == StoreTier.franchise) {
+    if (store.tier == StoreTier.franchise || store.tier == StoreTier.candidate) {
       return Padding(
         padding: const EdgeInsets.symmetric(vertical: 6),
-        child: Text('인증 전 가게예요. 1인 손님이 흔한 곳이라 함께 보여 드려요.',
+        child: Text(store.tier == StoreTier.candidate
+                ? '인증 전 가게예요. "혼밥·혼술"로 검색되는 곳이라 후보로 보여 드려요. 아니면 아래에서 알려 주세요.'
+                : '인증 전 가게예요. 1인 손님이 흔한 곳이라 함께 보여 드려요.',
             style: Theme.of(context).textTheme.bodySmall),
       );
     }

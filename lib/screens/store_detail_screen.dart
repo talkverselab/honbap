@@ -7,6 +7,7 @@ import '../models/store.dart';
 import '../util/directions.dart';
 import '../widgets/principle_tags.dart';
 import '../widgets/rating_view.dart';
+import '../widgets/scene_image.dart';
 
 class StoreDetailScreen extends StatefulWidget {
   const StoreDetailScreen({super.key, required this.store, required this.repository});
@@ -85,6 +86,8 @@ class _StoreDetailScreenState extends State<StoreDetailScreen> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          SceneImage(s),
+          const SizedBox(height: 14),
           Row(children: [CertBadge(s), const SizedBox(width: 8), Text(s.category)]),
           const SizedBox(height: 6),
           CuisineTags(s.cuisines, drinks: s.drinks),

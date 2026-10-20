@@ -10,7 +10,10 @@ enum StoreTier {
 
   /// 인증 없이도 혼밥이 당연한 전국 프랜차이즈(맥도날드·버거킹…) 와 이름에 "이자카야" 가 붙은 곳.
   /// 공공데이터로 자동 등록.
-  franchise('혼밥 OK');
+  franchise('혼밥 OK'),
+
+  /// 네이버·카카오 "혼밥·혼술" 키워드 검색에서 온 후보. 표시 없음.
+  candidate('혼밥 후보');
 
   const StoreTier(this.label);
   final String label;
@@ -134,6 +137,7 @@ class Store {
     this.soloNote,
     this.naverPlaceId,
     this.ratings = const RatingSummary({}),
+    this.isAd = false,
   });
 
   final String id;
@@ -158,6 +162,9 @@ class Store {
   final String? naverPlaceId;
   final RatingSummary ratings;
 
+  /// 광고 기간 중(상위 노출). 결과에 "광고" 표시.
+  final bool isAd;
+
   Store copyWith({RatingSummary? ratings}) => Store(
         id: id,
         name: name,
@@ -174,5 +181,14 @@ class Store {
         soloNote: soloNote,
         naverPlaceId: naverPlaceId,
         ratings: ratings ?? this.ratings,
+        isAd: isAd,
       );
+}
+
+/// 방문 감지용 근처 가게.
+class NearStore {
+  const NearStore({required this.id, required this.name, required this.meters});
+  final String id;
+  final String name;
+  final int meters;
 }

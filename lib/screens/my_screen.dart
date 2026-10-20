@@ -5,6 +5,8 @@ import '../models/rating.dart';
 import '../models/recommendation.dart';
 import '../models/store.dart';
 import '../widgets/principle_tags.dart';
+import 'ad_request_screen.dart';
+import 'register_screen.dart';
 import 'store_detail_screen.dart';
 
 /// 내 혼밥 기록장 — 포인트·배지·내가 평가한 가게(내 단골 지도).
@@ -85,6 +87,28 @@ class _MyScreenState extends State<MyScreen> {
               Text('다시 안 갈 곳', style: theme.textTheme.titleMedium),
               for (final s in others) _tile(s),
             ],
+            const SizedBox(height: 28),
+            Text('사장님이세요?', style: theme.textTheme.titleMedium),
+            const SizedBox(height: 6),
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton.icon(
+                    onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => RegisterScreen(repository: widget.repository))),
+                    icon: const Icon(Icons.storefront_outlined, size: 18),
+                    label: const Text('우리 가게 등록'),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: OutlinedButton.icon(
+                    onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => AdRequestScreen(repository: widget.repository))),
+                    icon: const Icon(Icons.campaign_outlined, size: 18),
+                    label: const Text('광고 신청'),
+                  ),
+                ),
+              ],
+            ),
           ],
         ),
       ),
