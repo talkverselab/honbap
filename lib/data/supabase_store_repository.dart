@@ -25,6 +25,14 @@ class SupabaseStoreRepository implements StoreRepository {
   }
 
   @override
+  Future<List<Store>> searchStores(String query) async {
+    final q = query.trim().replaceAll('%', '');
+    if (q.isEmpty) return [];
+    final rows = await _client.from('honbap_store_summary').select().ilike('name', '%$q%').order('rank_score', ascending: false).limit(50);
+    return [for (final r in rows) storeFromRow(r)];
+  }
+
+  @override
   Future<Store> rate(Store store, ThumbRating thumb, {ThumbRating? previous}) async {
     final r = await _client.rpc('honbap_rate', params: {
       'p_store': store.id,

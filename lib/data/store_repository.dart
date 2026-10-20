@@ -8,6 +8,9 @@ import '../models/store.dart';
 abstract class StoreRepository {
   /// [bounds] 가 있으면 그 범위 안 가게만(지도 화면). 순위 보정 점수 순.
   Future<List<Store>> fetchStores({Bounds? bounds});
+
+  /// 이름으로 찾기(범위 무시, 최대 50건).
+  Future<List<Store>> searchStores(String query);
   Future<Store> rate(Store store, ThumbRating thumb, {ThumbRating? previous});
 
   /// 이 기기가 준 평가 (가게 id → 평가).
@@ -75,6 +78,10 @@ class SampleStoreRepository implements StoreRepository {
     _mine[store.id] = thumb;
     return updated;
   }
+
+  @override
+  Future<List<Store>> searchStores(String query) async =>
+      _stores.values.where((s) => s.name.contains(query) || s.category.contains(query)).toList();
 
   @override
   Future<Map<String, ThumbRating>> myRatings() async => Map.of(_mine);

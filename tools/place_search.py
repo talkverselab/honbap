@@ -104,10 +104,21 @@ def brands():
 FOOD = re.compile(r'^(음식점|카페|술집)')
 
 
+def push_rows(rows):
+    """500건씩 upsert. 한 묶음이 실패해도 다음 묶음은 계속(원인은 로그로)."""
+    n = 0
+    for i in range(0, len(rows), 500):
+        try:
+            n += rpc('upsert_keywords', rows[i:i + 500]).get('upserted', 0)
+        except SystemExit as e:
+            print('  upsert 실패', e, flush=True)
+    return n
+
+
 def keywords(use_naver=False, naver_only=False):
-    c = centers(); rows = []; calls = 0
+    c = centers(); calls = 0; total = 0
     for kw in KEYWORDS:
-        seen = set()
+        rows = []; seen = set()
         for ctr in ([] if naver_only else c['sigungu']):
             for page in (1, 2, 3):
                 d = kakao(kw, ctr['lng'], ctr['lat'], 20000, page); calls += 1
@@ -125,9 +136,14 @@ def keywords(use_naver=False, naver_only=False):
             print('kakao', kw, len(seen), '| 호출', calls, flush=True)
         if use_naver or naver_only:
             nseen = set()
-            for ctr in c['dong']:
+            for di, ctr in enumerate(c['dong']):
+                if di % 500 == 0:
+                    print(f'  naver {kw} {di}/{len(c["dong"])} 동', flush=True)
                 q = f"{kw} {ctr['dong']}"
-                d = naver_local(q); calls += 1
+                try:
+                    d = naver_local(q); calls += 1
+                except SystemExit as e:
+                    print('  naver 오류', e, flush=True); time.sleep(10); continue
                 for it in d.get('items', []):
                     name = re.sub(r'</?b>', '', it['title'])
                     key = (name, it.get('roadAddress'))
@@ -140,10 +156,9 @@ def keywords(use_naver=False, naver_only=False):
                                      sido=ctr['sido'], sigungu=ctr['sigungu'], dong=ctr['dong']))
                 time.sleep(0.05)
             print('naver', kw, len(nseen), flush=True)
-    n = 0
-    for i in range(0, len(rows), 500):
-        n += rpc('upsert_keywords', rows[i:i + 500]).get('upserted', 0)
-    print('upsert', n, '| 호출', calls)
+        total += push_rows(rows)
+        print('  upsert 누계', total, '| 호출', calls, flush=True)
+    print('완료 upsert', total, '| 호출', calls)
 
 
 if __name__ == '__main__':

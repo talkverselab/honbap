@@ -37,6 +37,20 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Bounds? _bounds;
   bool _loading = false;
+  final _search = TextEditingController();
+  List<Store>? _searchResult;
+
+  Future<void> _doSearch(String q) async {
+    if (q.trim().isEmpty) {
+      setState(() => _searchResult = null);
+      _drawMarkers();
+      return;
+    }
+    final r = await widget.repository.searchStores(q);
+    if (!mounted) return;
+    setState(() => _searchResult = r);
+    _drawMarkers();
+  }
 
   Future<void> _load() async {
     if (_loading) return;
@@ -65,7 +79,7 @@ class _HomeScreenState extends State<HomeScreen> {
     _load();
   }
 
-  List<Store> get _visible => _stores.where((s) {
+  List<Store> get _visible => (_searchResult ?? _stores).where((s) {
         if (_wantHonbap && !s.kind.hasHonbap) return false;
         if (_wantHonsul && !s.kind.hasHonsul) return false;
         if (_cuisines.isNotEmpty && !s.cuisines.any(_cuisines.contains)) return false;
@@ -126,6 +140,29 @@ class _HomeScreenState extends State<HomeScreen> {
       body: Column(
         children: [
           SizedBox(height: 280, child: _mapArea()),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+            child: TextField(
+              controller: _search,
+              textInputAction: TextInputAction.search,
+              onSubmitted: _doSearch,
+              decoration: InputDecoration(
+                hintText: '가게 이름으로 찾기',
+                prefixIcon: const Icon(Icons.search),
+                suffixIcon: _searchResult == null
+                    ? null
+                    : IconButton(
+                        icon: const Icon(Icons.close),
+                        onPressed: () {
+                          _search.clear();
+                          _doSearch('');
+                        },
+                      ),
+                isDense: true,
+                border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+              ),
+            ),
+          ),
           _filterBar(),
           Expanded(
             child: visible.isEmpty
