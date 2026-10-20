@@ -7,6 +7,13 @@ import datetime, html, json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 d = json.load(open(os.path.join(ROOT, 'design', 'coldstart.json'), encoding='utf-8'))
+_bp = os.path.join(ROOT, 'design', 'coldstart_blog.json')
+BLOG = json.load(open(_bp, encoding='utf-8')) if os.path.exists(_bp) else {}
+
+
+def blog(sgg, dong):
+    v = BLOG.get(f'{sgg}|{dong}')
+    return (num(v['honbap']), num(v['honsul'])) if v else ('-', '-')
 out = sys.argv[1]
 os.makedirs(os.path.dirname(out), exist_ok=True)
 E = html.escape
@@ -58,21 +65,21 @@ sec.append(f"""
 """)
 
 sec.append('<h2>2. 부산 행정동 Top 25</h2><p class="note">가중 = 업종 가중치 합(국밥 1.0, 백반 0.9, 분식·면·돈가스 0.85~0.9, 중식 0.7 … 치킨 0.4, 피자 0.3; 이름에 국밥·혼밥 등이 있으면 가산). 원수 = 가게 수.</p>' +
-           table(['순위', '구', '행정동', '가중', '원수', '많은 업종', '상권 성격'],
+           table(['순위', '구', '행정동', '가중', '원수', '블로그 혼밥', '블로그 혼술', '많은 업종', '상권 성격'],
                  [[i + 1, E(x['sigungu']), f"<b>{E(x['dong'])}</b>" if x['dong'] in ('장전2동', '대연3동', '하단2동') else E(x['dong']), num(x['weighted']), num(x['raw']),
-                   E(' · '.join(x['top_cats'])), E(BUSAN_NOTE.get(x['dong'], ''))] for i, x in enumerate(d['busan_dong'])]))
+                   *blog(x['sigungu'], x['dong']), E(' · '.join(x['top_cats'])), E(BUSAN_NOTE.get(x['dong'], ''))] for i, x in enumerate(d['busan_dong'])]))
 
 sec.append('<h2>3. 대학가 지수 — 캠퍼스가 있는 행정동의 1인 친화 업종</h2><p class="note">캠퍼스 정문이 속한 행정동 하나만 센 값. 실제 상권이 옆 동에 걸친 곳(서울대 대학동↔신림동, 경북대 대현동↔산격동)은 낮게 나온다.</p>' +
-           table(['순위', '대학', '지역', '행정동', '가중', '원수', '시군구 전국순위'],
-                 [[i + 1, E(x['univ']), E(short(x['sido']) + ' ' + x['sigungu']), E(x['dong']), num(x['weighted']), num(x['raw']), x['sgg_rank'] or '-'] for i, x in enumerate(d['univ'])]))
+           table(['순위', '대학', '지역', '행정동', '가중', '원수', '블로그 혼밥', '블로그 혼술', '시군구 전국순위'],
+                 [[i + 1, E(x['univ']), E(short(x['sido']) + ' ' + x['sigungu']), E(x['dong']), num(x['weighted']), num(x['raw']), *blog(x['sigungu'], x['dong']), x['sgg_rank'] or '-'] for i, x in enumerate(d['univ'])]))
 
 sec.append('<h2>4. 전국 시군구 Top 40</h2>' +
            table(['순위', '시도', '시군구', '가중', '원수', '많은 업종'],
                  [[x['rank'], E(short(x['sido'])), E(x['sigungu']), num(x['weighted']), num(x['raw']), E(' · '.join(x['top_cats']))] for x in d['sigungu']]))
 
 sec.append('<h2>5. 전국 행정동 Top 30</h2>' +
-           table(['순위', '시도', '시군구', '행정동', '가중', '원수'],
-                 [[i + 1, E(short(x['sido'])), E(x['sigungu']), E(x['dong']), num(x['weighted']), num(x['raw'])] for i, x in enumerate(d['dong_national'])]))
+           table(['순위', '시도', '시군구', '행정동', '가중', '원수', '블로그 혼밥', '블로그 혼술'],
+                 [[i + 1, E(short(x['sido'])), E(x['sigungu']), E(x['dong']), num(x['weighted']), num(x['raw']), *blog(x['sigungu'], x['dong'])] for i, x in enumerate(d['dong_national'])]))
 
 sec.append('<h2>6. 시도별</h2>' +
            table(['순위', '시도', '가중', '원수'], [[i + 1, E(x['sido']), num(x['weighted']), num(x['raw'])] for i, x in enumerate(d['sido'])]))
@@ -95,7 +102,7 @@ ol.big li{{margin:8px 0}}.box{{background:#fff;border:1px solid var(--line);bord
 </style></head><body><main>
 <h1>혼술혼밥 — 콜드스타트 지역 분석</h1>
 <p class="meta">자료: 소상공인시장진흥공단 상가(상권)정보 API, {today} 수거, 1인 친화 업종 21종 {num(d['total_rows'])}곳. 혼술혼밥 내부 자료(비공개 주소).</p>
-<div class="box"><b>어떻게 셌나</b> — 업종마다 "혼자 가기 자연스러운 정도"를 0~1 가중치로 두고(국/탕/찌개 1.0, 백반 0.9, 돈가스·면 0.9, 분식 0.85, 중국집 0.7, 경양식 0.6, 버거·샌드위치 0.6, 요리주점·생맥주 0.5, 초밥 0.5, 치킨 0.4, 피자 0.3, 카페 0), 상호에 국밥·해장국(+0.3), 혼밥·1인(+0.5), 돈가스·라멘(+0.2)이 들어가면 더했다. 그 합이 "가중", 가게 수가 "원수". 1인 가구 통계·유동 인구는 아직 안 넣었고(다음 단계: 통계청 1인 가구 비율, 지하철 승하차), 이미 지도에 자동 등록된 프랜차이즈·이자카야도 센 값이다.</div>
+<div class="box"><b>어떻게 셌나</b> — 업종마다 "혼자 가기 자연스러운 정도"를 0~1 가중치로 두고(국/탕/찌개 1.0, 백반 0.9, 돈가스·면 0.9, 분식 0.85, 중국집 0.7, 경양식 0.6, 버거·샌드위치 0.6, 요리주점·생맥주 0.5, 초밥 0.5, 치킨 0.4, 피자 0.3, 카페 0), 상호에 국밥·해장국(+0.3), 혼밥·1인(+0.5), 돈가스·라멘(+0.2)이 들어가면 더했다. 그 합이 "가중", 가게 수가 "원수". "블로그 혼밥/혼술" = 네이버 블로그에서 "〈시군구〉 〈동〉 혼밥"·"… 혼술"로 검색된 글 수(관심도 지표, NAVER API Hub). 1인 가구 통계·유동 인구는 아직 안 넣었고(다음 단계: 통계청 1인 가구 비율, 지하철 승하차), 이미 지도에 자동 등록된 프랜차이즈·이자카야도 센 값이다.</div>
 {body}
 <p class="meta" style="margin-top:40px">생성 tools/coldstart_stats.py · coldstart_page.py (honbap)</p>
 </main></body></html>"""
