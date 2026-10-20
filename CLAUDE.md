@@ -3,6 +3,8 @@
 1인 손님이 편하게 갈 수 있는 가게를 네이버 지도에 보여 주는 플루터 앱(안드로이드·iOS). 영어 이름 후보 **Table for One**(상표 확인 전).
 번들 ID / applicationId `com.talkverse.honbap`. Zealot 앱 이름 **"혼술혼밥"**(첫 업로드는 옛 이름 "혼밥혼술"로 올라감).
 빌드·실행은 `--dart-define-from-file=config/dart_defines.json`(네이버 Client ID, 공개 값). 올릴 때마다 `pubspec.yaml` 빌드 번호 +1.
+**릴리스 서명(빌드 12~)**: 키 `~/honbap-keys/honbap-release.jks` + `key.properties`(→ `android/key.properties` 심링크, git 제외) — 잃으면 업데이트 불가, PC 백업 필요. 배포 빌드 = `flutter build apk --release --split-per-abi --dart-define-from-file=config/dart_defines.json` → `app-arm64-v8a-release.apk` 를 Zealot 에. ⚠ split 빌드는 versionCode 가 2000+빌드번호(arm64)로 올라가므로(빌드 13 → 2013) **앞으로도 항상 split-per-abi 로**(통짜 빌드 versionCode 14 는 2013 보다 작아 덮어 설치 불가). 아이콘 `assets/app_icon*.png` + `dart run flutter_launcher_icons`(실행 뒤 `git checkout ios/Runner.xcodeproj/project.pbxproj`).
+git 저장소(로컬만, 원격 없음). 사용자 질문·할 일 모음 **`QUESTIONS.md`**.
 
 ## 가게 세 갈래 (`StoreTier`)
 1. **certified 혼밥 인증** — 가게가 아래 원칙 3가지를 지키겠다고 인증.
@@ -66,7 +68,9 @@
   ⚠ 직영 체인(맥도날드·KFC)은 상가정보에 법인명으로만 있어 거의 안 잡힘 → 브랜드 매장 찾기·카카오 장소검색으로 보완 필요. 수거 원본 `data/sdsc/<날짜>/`(git 제외, 보관은 PC `D:\api_db`).
 - 주간 갱신은 맥미니 launchd 로 걸 예정(미설정).
 - **영업 리스트 `honbap_leads`**(사용자 2026-10-21 "전국 리스트업·우선순위"): 상가정보 1인 친화 업종(국밥·백반·분식·면·돈가스·중국집·치킨…)을 지역 밀도 순위 × 업종 가중으로 priority → `tools/leads_build.py`(plan/push/next/stats). 2026-10-21 부산 30,997건 push, 전국은 백그라운드 push. 관리 RPC 액션 upsert_leads / next_leads(지역·개수) / update_lead(status·interest_tax 기장 문의·note) / lead_stats. 콜드스타트 = 부산(사용자 거주)부터, 첫 지역은 사용자가 직접 영업, 기장 문의가 많으면 계속 직접·아니면 파트타임.
-- 앱: 하단 탭 찾기(지도) / AI 추천(`recommend_screen.dart`, 위치 권한, 성별·나이대 칩 → `honbap_set_profile`).
+- 앱: 첫 실행 온보딩(`onboarding_screen.dart`) → 하단 탭 찾기(지도) / AI 추천(`recommend_screen.dart`, "뭐 먹을지 모르겠어요" = p_surprise, 광고 가게 위 + "광고" 표시) / 내 기록장(`my_screen.dart`, 포인트·배지·단골 지도·사장님 등록·광고 신청). 상세 머리 = 업종·술별 장면(`scene_image.dart`, `assets/scenes/`). 방문 감지 `services/visit_tracker.dart`(앱 열려 있을 때 1분마다, 250m·10분 → `honbap_visit` + 한 번 누르기 창). 광고 신청 `ad_request_screen.dart` → `honbap_ad_requests`(결제 미연동).
+- launchd(맥, `~/bin/od-run` 로 감싸야 OneDrive 키 파일을 읽음 — 안 감싸면 멈춤): `com.talkverse.honbap-register`(5분, 사장님 등록 워커) · `com.talkverse.honbap-sync`(일요일 03:00: 상가정보 재수거 → 폐업 → 카카오 브랜드 → 키워드(카카오+네이버) → 영업 리스트). 로그 `~/logs/honbap/`.
+- 후보 가게: `honbap_admin` 액션 `import_candidates`(place_keywords 혼밥·혼술 → tier candidate, 60m 안 기존 가게 제외), `dedupe_kakao`(카카오 브랜드 중복 draft).
 - 보완 수집: 카카오 장소검색은 앱 "우주페이지"에 카카오맵(Local) 서비스가 꺼져 있어 403 — 사용자가 developers.kakao.com 에서 켜면 `WOOJOO_KAKAO_CLIENT_ID`(REST 키인지 확인) 로 맥도날드·KFC 직영 매장 수집. 맥 Ollama 에 `qwen2.5vl:7b` 받는 중(메뉴판 비전 검증용, PC vLLM 주력).
 
 ## 외부 키(`_KEYS.env`, 2026-10-21 08:10 상태)
