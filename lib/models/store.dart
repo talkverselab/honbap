@@ -138,6 +138,8 @@ class Store {
     this.naverPlaceId,
     this.ratings = const RatingSummary({}),
     this.isAd = false,
+    this.sourceUrl,
+    this.menuPhotos = const [],
   });
 
   final String id;
@@ -165,6 +167,12 @@ class Store {
   /// 광고 기간 중(상위 노출). 결과에 "광고" 표시.
   final bool isAd;
 
+  /// 수집 출처 링크(네이버 플레이스 등). 있으면 "네이버 리뷰 보기" 가 이걸 연다.
+  final String? sourceUrl;
+
+  /// 메뉴판 사진 URL(인증 가게).
+  final List<String> menuPhotos;
+
   Store copyWith({RatingSummary? ratings}) => Store(
         id: id,
         name: name,
@@ -182,6 +190,8 @@ class Store {
         naverPlaceId: naverPlaceId,
         ratings: ratings ?? this.ratings,
         isAd: isAd,
+        sourceUrl: sourceUrl,
+        menuPhotos: menuPhotos,
       );
 }
 
@@ -191,4 +201,23 @@ class NearStore {
   final String id;
   final String name;
   final int meters;
+}
+
+/// 메뉴 한 줄(가게 메뉴 또는 브랜드 공용 메뉴).
+class MenuItem {
+  const MenuItem({required this.name, required this.price, required this.isSoloMain, required this.isSide, required this.source});
+  final String name;
+  final int price;
+  final bool isSoloMain;
+  final bool isSide;
+  final String source; // owner | claude | estimate | sdsc
+  bool get isEstimate => source == 'estimate';
+}
+
+/// 간 곳 한 줄.
+class Visit {
+  const Visit({required this.storeId, required this.date, required this.source});
+  final String storeId;
+  final DateTime date;
+  final String source;
 }

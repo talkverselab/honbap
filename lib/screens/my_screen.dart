@@ -23,6 +23,8 @@ class _MyScreenState extends State<MyScreen> {
   MyStatus? _status;
   Map<String, ThumbRating> _mine = {};
   List<Store> _stores = [];
+  List<Visit> _visits = [];
+  Map<String, Store> _visitStores = {};
 
   @override
   void initState() {
@@ -34,11 +36,16 @@ class _MyScreenState extends State<MyScreen> {
     final status = await widget.repository.myStatus();
     final mine = await widget.repository.myRatings();
     final stores = mine.isEmpty ? <Store>[] : await widget.repository.fetchByIds(mine.keys.toList());
+    final visits = await widget.repository.myVisits();
+    final vids = visits.map((v) => v.storeId).toSet().difference(mine.keys.toSet()).toList();
+    final vstores = vids.isEmpty ? <Store>[] : await widget.repository.fetchByIds(vids);
     if (!mounted) return;
     setState(() {
       _status = status;
       _mine = mine;
       _stores = stores;
+      _visits = visits;
+      _visitStores = {for (final s in [...stores, ...vstores]) s.id: s};
     });
   }
 
@@ -86,6 +93,28 @@ class _MyScreenState extends State<MyScreen> {
               const SizedBox(height: 16),
               Text('다시 안 갈 곳', style: theme.textTheme.titleMedium),
               for (final s in others) _tile(s),
+            ],
+            if (_visits.isNotEmpty) ...[
+              const SizedBox(height: 16),
+              Text('간 곳 (GPS 자동 기록)', style: theme.textTheme.titleMedium),
+              Text('잘못 잡혔으면 ✕ 로 지울 수 있어요. 지운 기록은 통계에서 빠져요.', style: theme.textTheme.bodySmall),
+              for (final v in _visits.take(30))
+                if (_visitStores[v.storeId] case final st?)
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(st.name),
+                    subtitle: Text('${v.date.month}/${v.date.day} · ${v.source == 'gps' ? '자동' : '직접'}'),
+                    trailing: IconButton(
+                      icon: const Icon(Icons.close, size: 18),
+                      onPressed: () async {
+                        await widget.repository.visit(v.storeId, removed: true, source: v.source);
+                        _load();
+                      },
+                    ),
+                    onTap: () => Navigator.of(context).push(MaterialPageRoute(
+                      builder: (_) => StoreDetailScreen(store: st, repository: widget.repository),
+                    )),
+                  ),
             ],
             const SizedBox(height: 28),
             Text('사장님이세요?', style: theme.textTheme.titleMedium),

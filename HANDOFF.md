@@ -1,0 +1,24 @@
+# 혼술혼밥 — 세션 인계 (2026-10-21 밤, Claude 자율 작업)
+
+규칙·구조·결정은 `CLAUDE.md`, 사용자에게 물을 것은 `QUESTIONS.md`. 이 파일은 "지금 어디까지 왔고 다음에 뭘 하면 되는지".
+
+## 지금 상태
+- 앱(안드로이드, Zealot "혼술혼밥"): 온보딩 → 지도(네이버, 제휴만 고양이 마크) / AI 추천("뭐 먹지" 광고 상위) / 내 기록장(포인트·배지·단골 지도·간 곳·사장님 등록·광고 신청). 가게 상세 = 장면 그림·약속 3가지·1인 메뉴(추정 표시)·메뉴판 사진·평가·네이버 리뷰·길찾기 3종·간 곳 기록·신고.
+- 릴리스 키로 서명(빌드 12~, versionCode 2000+n, split-per-abi arm64). 키 `~/honbap-keys/` — PC 백업 아직(PC 꺼짐).
+- DB(Supabase 공용): 가게 5,780 자동(상가정보 4,732 + 카카오 직영 1,596, 중복 548 draft) + 후보(네이버·카카오 키워드, import_candidates 로 추가) · 영업 리스트 495,830 · 키워드 18k+ · 메뉴(브랜드 8종 추정가).
+- 맥 launchd: 등록 워커 5분 / 주간 동기화 일요일 03:00 (`~/bin/od-run` 필수).
+- 콜드스타트 페이지 https://talkverse.uk/honbap/coldstart/
+
+## 다음에 할 일(순서 제안)
+1. 네이버 키워드 수집(`data/place_search_naver.log`) 끝났는지 → `rpc('import_candidates')` 로 후보 올리기(이미 한 번 돌렸으면 결과 수 확인).
+2. PC 켜지면: `~/honbap-keys/` → `D:\OneDrive\app project\honbap\keys\`, APK → `honbap-latest.apk`, `data/sdsc/*.gz` → `D:\api_db\sdsc\`.
+3. QUESTIONS.md 답 받기(캐릭터 이름·아이콘·가입비 N·광고 단가).
+4. 등록 워커에 메뉴판 비전 추출 붙이기(PC vLLM 우선, 맥 Ollama `qwen2.5vl:7b` 폴백) → `honbap_menus` + Claude 대표 메뉴 판단.
+5. iOS: App Store Connect 레코드(사용자) → `tools/ios_release.sh` 복사해 TestFlight.
+6. 백그라운드 방문 감지(항상 허용 권한) — 사용자 결정 뒤.
+7. 로그인(카카오/애플) 붙여 기기 바꿔도 포인트 유지.
+
+## 재개 명령
+- 빌드·올리기: `cd ~/honbap && flutter build apk --release --split-per-abi --dart-define-from-file=config/dart_defines.json && ~/bin/zealot-upload build/app/outputs/flutter-apk/app-arm64-v8a-release.apk "혼술혼밥" -c "…"` (빌드 번호 +1 먼저)
+- DB 현황: `~/bin/od-run python3 -I tools/sdsc_sync.py stats` · 영업 다음 대상: `~/bin/od-run python3 -I tools/leads_build.py next 부산광역시 금정구 장전2동 30`
+- 콜드스타트 페이지 재생성: `python3 tools/coldstart_stats.py > design/coldstart.json && python3 tools/coldstart_page.py ~/talkverse-uk/public/honbap/coldstart/index.html && (cd ~/talkverse-uk && npx wrangler deploy)`

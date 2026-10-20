@@ -55,6 +55,25 @@ class SupabaseStoreRepository implements StoreRepository {
   }
 
   @override
+  Future<List<MenuItem>> menus(String storeId) async {
+    final rows = await _client.rpc('honbap_store_menus', params: {'p_store': storeId}) as List;
+    return [
+      for (final r in rows.cast<Map<String, dynamic>>())
+        MenuItem(name: r['name'] as String, price: (r['price'] as num).toInt(), isSoloMain: r['is_solo_main'] as bool,
+            isSide: r['is_side'] as bool, source: r['source'] as String),
+    ];
+  }
+
+  @override
+  Future<List<Visit>> myVisits() async {
+    final rows = await _client.rpc('honbap_my_visits', params: {'p_device': Device.id}) as List;
+    return [
+      for (final r in rows.cast<Map<String, dynamic>>())
+        Visit(storeId: r['store_id'] as String, date: DateTime.parse(r['visited_on'] as String), source: r['source'] as String),
+    ];
+  }
+
+  @override
   Future<List<RegistrationStatus>> myRegistrations() async {
     final rows = await _client.rpc('honbap_my_registrations', params: {'p_device': Device.id}) as List;
     return [
@@ -197,6 +216,8 @@ class SupabaseStoreRepository implements StoreRepository {
         _ => StoreTier.certified,
       },
       isAd: (r['is_ad'] as bool?) ?? false,
+      sourceUrl: r['source_url'] as String?,
+      menuPhotos: [for (final u in (r['menu_photos'] as List? ?? const [])) u as String],
       kind: StoreKind.fromDb((r['kind'] ?? 'honbap') as String),
       cuisines: {
         for (final c in (r['cuisines'] as List? ?? const [])) ?Cuisine.fromDb(c as String),

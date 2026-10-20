@@ -25,6 +25,12 @@ abstract class StoreRepository {
   /// 방문 기록(GPS 자동 또는 수동). [removed] 면 해제.
   Future<void> visit(String storeId, {bool removed = false, String source = 'gps'});
 
+  /// 가게 메뉴(없으면 브랜드 공용).
+  Future<List<MenuItem>> menus(String storeId);
+
+  /// 내가 간 곳.
+  Future<List<Visit>> myVisits();
+
   /// 내 등록 요청 목록.
   Future<List<RegistrationStatus>> myRegistrations();
 
@@ -75,6 +81,12 @@ class SampleStoreRepository implements StoreRepository {
 
   @override
   Future<int> report(Store store, ReportReason reason, {String? note}) async => 1;
+
+  @override
+  Future<List<MenuItem>> menus(String storeId) async => const [MenuItem(name: '예시 대표 메뉴', price: 9000, isSoloMain: true, isSide: false, source: 'estimate')];
+
+  @override
+  Future<List<Visit>> myVisits() async => [];
 
   @override
   Future<List<RegistrationStatus>> myRegistrations() async => [];
