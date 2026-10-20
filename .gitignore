@@ -1,0 +1,18 @@
+# Flutter
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.iml
+.idea/
+ios/Pods/
+ios/.symlinks/
+ios/Flutter/ephemeral/
+android/.gradle/
+android/local.properties
+# 수거 원본·로그(PC D:\api_db 보관)
+data/sdsc/
+data/*.log
+data/centers.json
+design/grok/run_*.log

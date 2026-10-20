@@ -1,0 +1,52 @@
+import 'dart:io';
+
+import 'package:url_launcher/url_launcher.dart';
+
+import '../models/store.dart';
+
+/// 길찾기는 직접 만들지 않고(Directions API 유료) 지도 앱으로 넘긴다.
+/// 앱이 없으면 웹 또는 스토어로 간다.
+enum NavApp {
+  naver('네이버 지도'),
+  kakao('카카오맵'),
+  tmap('T맵');
+
+  const NavApp(this.label);
+  final String label;
+}
+
+class Directions {
+  static const _appName = 'com.talkverse.honbap';
+
+  /// 앱 URL 스킴. 도착지만 넣고 출발지는 앱이 현재 위치로 잡는다.
+  static Uri app(NavApp a, Store s) {
+    final name = Uri.encodeComponent(s.name);
+    return switch (a) {
+      NavApp.naver => Uri.parse(
+          'nmap://route/public?dlat=${s.lat}&dlng=${s.lng}&dname=$name&appname=$_appName'),
+      NavApp.kakao => Uri.parse('kakaomap://route?ep=${s.lat},${s.lng}&by=PUBLICTRANSIT'),
+      NavApp.tmap => Uri.parse('tmap://route?goalx=${s.lng}&goaly=${s.lat}&goalname=$name'),
+    };
+  }
+
+  /// 앱이 없을 때. 네이버·카카오는 웹 지도, T맵은 웹이 없어 스토어.
+  static Uri fallback(NavApp a, Store s) {
+    final name = Uri.encodeComponent(s.name);
+    return switch (a) {
+      NavApp.naver => Uri.parse('https://map.naver.com/p/search/$name'),
+      NavApp.kakao => Uri.parse('https://map.kakao.com/link/to/$name,${s.lat},${s.lng}'),
+      NavApp.tmap => Platform.isIOS
+          ? Uri.parse('https://apps.apple.com/kr/app/id431589174')
+          : Uri.parse('market://details?id=com.skt.tmap.ku'),
+    };
+  }
+
+  static Future<void> open(NavApp a, Store s) async {
+    try {
+      if (await launchUrl(app(a, s), mode: LaunchMode.externalApplication)) return;
+    } catch (_) {
+      // 앱이 설치돼 있지 않으면 플랫폼에 따라 false 또는 예외 → 아래 폴백.
+    }
+    await launchUrl(fallback(a, s), mode: LaunchMode.externalApplication);
+  }
+}
