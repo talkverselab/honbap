@@ -7,6 +7,7 @@ import 'data/store_repository.dart';
 import 'data/supabase_store_repository.dart';
 import 'screens/home_screen.dart';
 import 'screens/my_screen.dart';
+import 'screens/onboarding_screen.dart';
 import 'screens/recommend_screen.dart';
 import 'services/visit_tracker.dart';
 import 'theme.dart';
@@ -31,6 +32,7 @@ Future<void> main() async {
     );
   }
   await Device.init();
+  final onboard = await OnboardingScreen.needed();
   StoreRepository repository;
   if (useSample) {
     repository = SampleStoreRepository();
@@ -38,20 +40,30 @@ Future<void> main() async {
     await Supabase.initialize(url: supabaseUrl, publishableKey: supabaseAnonKey);
     repository = SupabaseStoreRepository(Supabase.instance.client);
   }
-  runApp(HonbapApp(repository: repository));
+  runApp(HonbapApp(repository: repository, onboard: onboard));
 }
 
-class HonbapApp extends StatelessWidget {
-  const HonbapApp({super.key, required this.repository});
+class HonbapApp extends StatefulWidget {
+  const HonbapApp({super.key, required this.repository, this.onboard = false});
 
   final StoreRepository repository;
+  final bool onboard;
+
+  @override
+  State<HonbapApp> createState() => _HonbapAppState();
+}
+
+class _HonbapAppState extends State<HonbapApp> {
+  late bool _onboard = widget.onboard;
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       title: '혼술혼밥',
       theme: honbapTheme(),
-      home: _Shell(repository: repository, mapEnabled: naverMapClientId.isNotEmpty),
+      home: _onboard
+          ? OnboardingScreen(onDone: () => setState(() => _onboard = false))
+          : _Shell(repository: widget.repository, mapEnabled: naverMapClientId.isNotEmpty),
     );
   }
 }

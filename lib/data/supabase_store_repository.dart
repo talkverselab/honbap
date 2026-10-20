@@ -55,6 +55,18 @@ class SupabaseStoreRepository implements StoreRepository {
   }
 
   @override
+  Future<List<RegistrationStatus>> myRegistrations() async {
+    final rows = await _client.rpc('honbap_my_registrations', params: {'p_device': Device.id}) as List;
+    return [
+      for (final r in rows.cast<Map<String, dynamic>>())
+        RegistrationStatus(
+          id: (r['id'] as num).toInt(), name: r['name'] as String, status: r['status'] as String,
+          rejectReason: r['reject_reason'] as String?, createdAt: DateTime.parse(r['created_at'] as String),
+        ),
+    ];
+  }
+
+  @override
   Future<NearStore?> nearest(double lat, double lng, int meters) async {
     final rows = await _client.rpc('honbap_nearest', params: {'p_lat': lat, 'p_lng': lng, 'p_m': meters, 'p_limit': 1}) as List;
     if (rows.isEmpty) return null;

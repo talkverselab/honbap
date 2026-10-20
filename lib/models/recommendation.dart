@@ -39,3 +39,20 @@ class MyStatus {
   final int visits;
   final String? badge;
 }
+
+/// 사장님 등록 요청 상태.
+class RegistrationStatus {
+  const RegistrationStatus({required this.id, required this.name, required this.status, this.rejectReason, required this.createdAt});
+  final int id;
+  final String name;
+  final String status; // pending reading checking approved rejected error
+  final String? rejectReason;
+  final DateTime createdAt;
+
+  String get label => switch (status) {
+        'approved' => '승인됨 · 지도에 올라갔어요',
+        'rejected' => '반려 · ${rejectReason ?? ''}',
+        'error' => '확인 중(오류 재시도)',
+        _ => '확인 중 · 보통 몇 분 안에 끝나요',
+      };
+}

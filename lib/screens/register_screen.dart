@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../data/store_repository.dart';
+import '../models/recommendation.dart';
 import '../models/store.dart';
 
 /// 사장님 직접 등록. 사업자등록증 사진만 올리면 맥미니 워커가 로컬 VLM 으로 읽고
@@ -30,6 +31,15 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final List<Uint8List> _menus = [];
   bool _busy = false;
   final _picker = ImagePicker();
+  List<RegistrationStatus> _mine = [];
+
+  @override
+  void initState() {
+    super.initState();
+    widget.repository.myRegistrations().then((v) {
+      if (mounted) setState(() => _mine = v);
+    });
+  }
 
   Future<Uint8List?> _pick(ImageSource src) async {
     final x = await _picker.pickImage(source: src, imageQuality: 85, maxWidth: 2000);
@@ -105,6 +115,20 @@ class _RegisterScreenState extends State<RegisterScreen> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          if (_mine.isNotEmpty) ...[
+            Text('내 등록', style: theme.textTheme.titleMedium),
+            for (final r in _mine)
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: Icon(
+                  r.status == 'approved' ? Icons.check_circle : r.status == 'rejected' ? Icons.cancel : Icons.hourglass_top,
+                  color: r.status == 'approved' ? Colors.green : r.status == 'rejected' ? theme.colorScheme.error : theme.colorScheme.outline,
+                ),
+                title: Text(r.name),
+                subtitle: Text(r.label),
+              ),
+            const Divider(height: 24),
+          ],
           Text('혼밥 약속 3가지', style: theme.textTheme.titleMedium),
           const SizedBox(height: 4),
           Text('① 어느 자리든 1인 손님 환영 ② 1인분도 제대로(달라지는 점은 미리 알림) ③ 눈치 주지 않기',

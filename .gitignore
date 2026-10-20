@@ -16,3 +16,4 @@ data/sdsc/
 data/*.log
 data/centers.json
 design/grok/run_*.log
+android/key.properties

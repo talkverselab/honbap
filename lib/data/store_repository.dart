@@ -25,6 +25,9 @@ abstract class StoreRepository {
   /// 방문 기록(GPS 자동 또는 수동). [removed] 면 해제.
   Future<void> visit(String storeId, {bool removed = false, String source = 'gps'});
 
+  /// 내 등록 요청 목록.
+  Future<List<RegistrationStatus>> myRegistrations();
+
   /// 광고 신청.
   Future<int> requestAd({String? storeId, required String storeName, required String plan, required int months, required String contact, required String note});
 
@@ -72,6 +75,9 @@ class SampleStoreRepository implements StoreRepository {
 
   @override
   Future<int> report(Store store, ReportReason reason, {String? note}) async => 1;
+
+  @override
+  Future<List<RegistrationStatus>> myRegistrations() async => [];
 
   @override
   Future<NearStore?> nearest(double lat, double lng, int meters) async => null;
