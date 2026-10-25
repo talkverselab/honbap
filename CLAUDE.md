@@ -51,7 +51,7 @@ git 저장소(로컬만, 원격 없음). 사용자 질문·할 일 모음 **`QUE
 - **광고 상품(사용자 2026-10-21)**: ① 상위 노출 — "뭐 먹을지 모르겠어요" 버튼을 누르면 광고 가게가 위에(광고 표시 필수, 평점·인증 순위와 섞지 않음) ② 할인쿠폰 광고 ③ 인스타 지역 광고 대행. **광고비 결제 화면도 미리 둘 것**(PG = 토스페이먼츠/포트원 중 결정, 사업자 가입 필요 — 미구현). 단가는 메모만(동네 공동 월 3만/단독 월 10만 안).
 - **사장님 직접 등록**(`register_screen.dart` → Storage `honbap-biz`(비공개, anon 업로드만) + RPC `honbap_register` → `honbap_registrations`): 맥미니 워커 `tools/register_worker.py`(미작성)가 pending → 로컬 VLM(맥 Ollama `qwen2.5vl:7b`, PC vLLM 있으면 그쪽)으로 사업자번호·상호·대표자·개업일 판독 → 국세청 상태조회+진위확인(odcloud, `DATA_GO_KR_KEY`) → 일치·계속사업자면 자동 승인(가게 생성 tier certified, biz_no) / 아니면 rejected(사유). **워커는 Storage 비공개 읽기용 서비스 키 필요 → `_KEYS.env` `HONBAP_SUPABASE_SERVICE_KEY`(사용자가 대시보드에서 넣어야 함).** PaddleOCR 은 맥에 미설치(교차검증용, 설치 필요).
 - 영업: "혼술혼밥 앱에 광고해 드린다"로 접근 + 첫날부터 "세무상담·기장도 필요하시면 연락 주세요"(명함 2종). 인스타그램 지역 타기팅 광고 병행 예정.
-- 로고(아이폰 아이콘): 사용자 선택 = 평면 1번 장의 2·4번 방향, 4번은 숟가락·젓가락 추가 + 이마 하트 제거 → `design/grok/out/logo_04_v4_spoon_1.jpg`·`logo_05_v2_spoon_1.jpg`. 최종 선택 대기.
+- **앱 아이콘(2026-10-25 적용)**: 흰 바탕 + 주황 원 + 하얀 고양이(눈 반짝임)·숟가락·젓가락, 하트 없음 = `design/icon/icon_a_1024.png`(Grok `prompts/icon_a_white.txt`, 원을 정원으로 보정). 대안 B(주황 바탕+크림 원)·C(눈 감은 웃음) 도 `design/icon/`, 비교 `compare.png`. 앱 반영 = `assets/app_icon.png`(불투명) + `app_icon_fg.png`(적응형 전경, 안전 영역 64%) + 지도 제휴 마커 `marker_partner.png`.
 - Grok 그림 생성 `tools/grok_imagine.py`(한자 세션과 같은 전용 Chrome 9222, 쿠키로 내려받음).
 
 ## 네이버
