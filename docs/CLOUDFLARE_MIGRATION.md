@@ -178,7 +178,8 @@ leads 관련 액션(upsert_leads·next_leads·update_lead·lead_stats)은 M4 로
 - 무료로도 혼밥 단독은 충분: D1 읽기 하루 500만 행 / 쓰기 10만 행, Worker 요청 하루 10만. 주간 갱신의 가게 upsert(약 6천~1만 행)는 무료 안. 영업 리스트를 D1 에서 뺀 덕분.
 - 이용자가 늘어 Worker 요청이 하루 10만을 넘으면 유료($5) 필요 — 전체 앱 공통 결정에 따름.
 
-## 결정이 필요한 것(사용자·한자 세션)
-1. `place_keywords` 를 `honbap-db` 에 둘지, 공용 DB 로 뺄지(지금 설계 = honbap-db + 공개 읽기 경로).
-2. 커스텀 도메인 이름 `honbap-api.talkverse.uk` · `honbap-files.talkverse.uk` 로 괜찮은지(연결은 사용자가 대시보드에서).
-3. 영업 리스트를 M4 로컬 SQLite 로 두는 것(PC 백업) 괜찮은지.
+## 결정
+- **확정(한자 세션 2026-10-26)**: `place_keywords` 는 `honbap-db` 에 두고 `honbap-api` 에 공개 읽기 `GET /places` — 쓰는 쪽이 혼밥뿐이라 주인은 혼밥. 다른 앱도 쓰기를 하게 되면 그때 공용 DB 로 뺀다.
+- **확정(한자 세션)**: 영업 리스트 = M4 로컬 SQLite.
+- `tts` 버킷 담당은 한자 세션이 사용자에게 올림(혼밥 몫 아님).
+- 사용자 확인 대기: 커스텀 도메인 이름 `honbap-api.talkverse.uk` · `honbap-files.talkverse.uk`(연결은 사용자가 대시보드에서).
