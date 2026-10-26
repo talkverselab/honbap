@@ -1,3 +1,4 @@
 {
-  "NAVER_MAP_CLIENT_ID": "uibop69fom"
+  "NAVER_MAP_CLIENT_ID": "uibop69fom",
+  "HONBAP_API_BASE": "https://honbap-api.talkverse-lab.workers.dev"
 }

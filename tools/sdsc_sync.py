@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""소상공인 상가정보(data.go.kr B553077 sdsc2) → honbap_stores 자동 등록·폐업 감지.
+"""소상공인 상가정보(data.go.kr B553077 sdsc2) → D1 honbap-db stores 자동 등록·폐업 감지.
 
   python3 tools/sdsc_sync.py pull            # 업종별 전체 수거 → data/sdsc/<날짜>/<코드>.json
   python3 tools/sdsc_sync.py plan            # 수거본에서 등록 대상 고르기(미리 보기, DB 안 건드림)
@@ -16,8 +16,6 @@ import datetime, gzip, json, os, re, sys, time, urllib.parse, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'data', 'sdsc')
-SUPABASE = 'https://jqtwqzxozfryjlzulxzl.supabase.co'
-ANON = 'sb_publishable_Cdsd5x-NehefC6aITsBFcw_y-VCXO3Q'  # 공개 키(앱에도 들어감)
 
 # 수거할 업종(소분류 코드). 버거·주점·일식·분식·샌드위치
 CODES = {
@@ -81,11 +79,17 @@ def latest_dir():
     return os.path.join(DATA, ds[-1])
 
 
-def pull():
+def pull(all_codes=False):
+    """all_codes = 영업 리스트용 업종(leads_build.WEIGHT)까지."""
     key = keys()['FTC_DATA_GO_KR_KEY']
     base = 'https://apis.data.go.kr/B553077/api/open/sdsc2/storeListInUpjong'
     out = os.path.join(DATA, today()); os.makedirs(out, exist_ok=True)
-    for code in CODES:
+    codes = list(CODES)
+    if all_codes:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from leads_build import WEIGHT
+        codes += [c for c in WEIGHT if c not in CODES and WEIGHT[c][1] > 0]
+    for code in codes:
         rows, page = [], 1
         while True:
             q = urllib.parse.urlencode(dict(serviceKey=key, type='json', divId='indsSclsCd', key=code, numOfRows=1000, pageNo=page))
@@ -102,7 +106,7 @@ def pull():
                 break
             page += 1; time.sleep(0.3)
         json.dump(rows, open(os.path.join(out, code + '.json'), 'w', encoding='utf-8'), ensure_ascii=False)
-        print(code, CODES[code][0], len(rows), flush=True)
+        print(code, len(rows), flush=True)
     print('저장', out)
 
 
@@ -144,27 +148,24 @@ def plan(verbose=True):
 
 
 def rpc(action, rows):
-    body = json.dumps(dict(p_key=keys()['HONBAP_ADMIN_KEY'], p_action=action, p_rows=rows)).encode()
-    req = urllib.request.Request(SUPABASE + '/rest/v1/rpc/honbap_admin', data=body, method='POST',
-                                 headers={'apikey': ANON, 'Authorization': 'Bearer ' + ANON, 'Content-Type': 'application/json'})
-    try:
-        return json.load(urllib.request.urlopen(req, timeout=120))
-    except urllib.error.HTTPError as e:
-        raise SystemExit('RPC %s %s %s' % (action, e.code, e.read()[:300]))
+    """관리 작업 — 2026-10-26 Supabase → Cloudflare D1 `honbap-db` 로 이관(tools/d1.py)."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import d1
+    return d1.rpc(action, rows)
 
 
 def push():
     rows = plan(verbose=False); n = 0
-    for i in range(0, len(rows), 500):
-        r = rpc('upsert_sdsc', rows[i:i + 500]); n += r.get('upserted', 0)
-        print('upsert', i + len(rows[i:i + 500]), '/', len(rows), flush=True)
+    for i in range(0, len(rows), 5000):
+        r = rpc('upsert_sdsc', rows[i:i + 5000]); n += r.get('upserted', 0)
+        print('upsert', i + len(rows[i:i + 5000]), '/', len(rows), flush=True)
     closed = rpc('close_missing', {'before': today()})
     print('등록/갱신', n, '| 이번에 안 보여 closed:', closed)
 
 
 if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else 'plan'
-    if cmd == 'pull': pull()
+    if cmd == 'pull': pull('--all' in sys.argv)
     elif cmd == 'plan': plan()
     elif cmd == 'push': push()
     elif cmd in ('stats', 'reports'): print(json.dumps(rpc(cmd, []), ensure_ascii=False, indent=1))

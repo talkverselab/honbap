@@ -5,7 +5,7 @@
   ~/bin/od-run python3 -I tools/register_worker.py            # 한 번 돌기(launchd 로 5분마다)
   ~/bin/od-run python3 -I tools/register_worker.py --dry      # 판독·조회만 하고 DB 안 바꿈
 
-키(~/OneDrive/APIs/_KEYS.env): HONBAP_ADMIN_KEY(관리 RPC) · HONBAP_SUPABASE_SERVICE_KEY(비공개 버킷 읽기, 사용자가 대시보드에서 넣음)
+키(~/OneDrive/APIs/_KEYS.env): HONBAP_ADMIN_KEY(Worker 관리 경로 — 비공개 사진 읽기·등록 승인)
  · DATA_GO_KR_KEY(국세청 odcloud) · NAVER_MAP_CLIENT_SECRET(주소→좌표, Client ID 는 config/dart_defines.json)
 VLM: PC vLLM(:8001, Qwen2.5-VL-7B-AWQ) 가 있으면 먼저, 없으면 맥 Ollama qwen2.5vl:7b. 숫자(사업자번호·개업일)는 두 번 읽어 일치할 때만 믿는다.
 규칙: PIPELINE_RULES §7(문서 처리 순서) — 원본 해상도, 품질 저하 금지, 코드 검산(사업자번호 체크섬).
@@ -14,7 +14,8 @@ import base64, datetime, json, os, re, sys, urllib.parse, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from sdsc_sync import SUPABASE, ANON, keys, rpc  # noqa: E402
+from sdsc_sync import keys, rpc  # noqa: E402
+import d1  # noqa: E402
 
 DRY = '--dry' in sys.argv
 K = keys()
@@ -26,22 +27,13 @@ PROMPT = """이 이미지는 대한민국 사업자등록증입니다. 다음 �
 
 
 def storage_get(path):
-    svc = K.get('HONBAP_SUPABASE_SERVICE_KEY')
-    if not svc:
-        raise SystemExit('HONBAP_SUPABASE_SERVICE_KEY 없음 — 비공개 버킷을 읽을 수 없음')
-    req = urllib.request.Request(f'{SUPABASE}/storage/v1/object/honbap-biz/{path}',
-                                 headers={'apikey': svc, 'Authorization': 'Bearer ' + svc})
-    return urllib.request.urlopen(req, timeout=60).read()
+    """비공개 R2 honbap-biz 의 사진(Worker /admin/biz 경유, 2026-10-26 Supabase Storage 대체)."""
+    return d1.admin('biz', method='GET', params='?key=' + urllib.parse.quote(path))
 
 
 def storage_copy_public(src_path, dst_path):
-    """승인된 메뉴판 사진을 공개 버킷 honbap-menus 로 복사해 URL 을 돌려준다."""
-    svc = K['HONBAP_SUPABASE_SERVICE_KEY']
-    data = storage_get(src_path)
-    req = urllib.request.Request(f'{SUPABASE}/storage/v1/object/honbap-menus/{dst_path}', data=data, method='POST',
-                                 headers={'apikey': svc, 'Authorization': 'Bearer ' + svc, 'Content-Type': 'image/jpeg', 'x-upsert': 'true'})
-    urllib.request.urlopen(req, timeout=120).read()
-    return f'{SUPABASE}/storage/v1/object/public/honbap-menus/{dst_path}'
+    """승인된 메뉴판 사진을 공개 R2 honbap-files 로 복사해 URL 을 돌려준다."""
+    return d1.admin('publish_menu', {'src': src_path, 'dst': dst_path})['url']
 
 
 def vlm(image_bytes, prompt):

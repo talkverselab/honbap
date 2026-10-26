@@ -96,8 +96,8 @@ def brands():
         print(brand, len(found) - before, '| 호출', calls, flush=True)
     rows = list(found.values())
     n = 0
-    for i in range(0, len(rows), 500):
-        n += rpc('upsert_sdsc', rows[i:i + 500]).get('upserted', 0)
+    for i in range(0, len(rows), 5000):
+        n += rpc('upsert_sdsc', rows[i:i + 5000]).get('upserted', 0)
     print('upsert', n, '| 카카오 호출', calls)
 
 
@@ -107,9 +107,9 @@ FOOD = re.compile(r'^(음식점|카페|술집)')
 def push_rows(rows):
     """500건씩 upsert. 한 묶음이 실패해도 다음 묶음은 계속(원인은 로그로)."""
     n = 0
-    for i in range(0, len(rows), 500):
+    for i in range(0, len(rows), 5000):
         try:
-            n += rpc('upsert_keywords', rows[i:i + 500]).get('upserted', 0)
+            n += rpc('upsert_keywords', rows[i:i + 5000]).get('upserted', 0)
         except SystemExit as e:
             print('  upsert 실패', e, flush=True)
     return n

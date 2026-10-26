@@ -1,0 +1,19 @@
+name = "honbap-api"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "honbap-db"
+database_id = "d429ee96-9c7f-4b0c-bdee-e5514396895d"
+
+[[r2_buckets]]
+binding = "BIZ"
+bucket_name = "honbap-biz"
+
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "honbap-files"
+
+[vars]
+FILES_BASE = "https://honbap-files.talkverse.uk"

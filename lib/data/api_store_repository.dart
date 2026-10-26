@@ -1,0 +1,243 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
+import 'package:http/http.dart' as http;
+import 'package:http_parser/http_parser.dart';
+
+import '../models/rating.dart';
+import '../models/recommendation.dart';
+import '../models/store.dart';
+import 'device.dart';
+import 'store_repository.dart';
+
+/// 실제 DB = Cloudflare Worker `honbap-api`(D1 `honbap-db`·R2). 2026-10-26 Supabase 에서 이관.
+/// 응답 모양은 예전 Supabase 집계 뷰 `honbap_store_summary` 와 같다.
+class ApiStoreRepository implements StoreRepository {
+  ApiStoreRepository(this.base, {http.Client? client}) : _http = client ?? http.Client();
+
+  final String base;
+  final http.Client _http;
+
+  Uri _u(String path, [Map<String, String>? q]) => Uri.parse('$base$path').replace(queryParameters: q);
+
+  Future<dynamic> _get(String path, [Map<String, String>? q]) async {
+    final r = await _http.get(_u(path, q));
+    if (r.statusCode != 200) throw Exception('${r.statusCode} ${r.body}');
+    return jsonDecode(utf8.decode(r.bodyBytes));
+  }
+
+  Future<dynamic> _post(String path, Map<String, Object?> body) async {
+    final r = await _http.post(_u(path), headers: {'content-type': 'application/json'}, body: jsonEncode(body));
+    if (r.statusCode != 200) throw Exception('${r.statusCode} ${r.body}');
+    return jsonDecode(utf8.decode(r.bodyBytes));
+  }
+
+  List<Store> _stores(dynamic rows) => [for (final r in (rows as List).cast<Map<String, dynamic>>()) storeFromRow(r)];
+
+  @override
+  Future<List<Store>> fetchStores({Bounds? bounds}) async {
+    // 범위가 없으면(지도 없이 실행) 서울시청 주변
+    final b = bounds ?? const Bounds(south: 37.54, north: 37.59, west: 126.95, east: 127.01);
+    return _stores(await _get('/stores', {'bbox': '${b.south},${b.west},${b.north},${b.east}'}));
+  }
+
+  @override
+  Future<List<Store>> searchStores(String query) async {
+    final q = query.trim();
+    if (q.isEmpty) return [];
+    return _stores(await _get('/stores/search', {'q': q}));
+  }
+
+  @override
+  Future<List<Store>> fetchByIds(List<String> ids) async {
+    if (ids.isEmpty) return [];
+    final out = <Store>[];
+    for (var i = 0; i < ids.length; i += 100) {
+      out.addAll(_stores(await _get('/stores', {'ids': ids.sublist(i, (i + 100).clamp(0, ids.length)).join(',')})));
+    }
+    return out;
+  }
+
+  @override
+  Future<Store> rate(Store store, ThumbRating thumb, {ThumbRating? previous}) async =>
+      storeFromRow(await _post('/rate', {'p_store': store.id, 'p_device': Device.id, 'p_score': thumb.score}) as Map<String, dynamic>);
+
+  @override
+  Future<Map<String, ThumbRating>> myRatings() async {
+    final rows = await _get('/me/ratings', {'device': Device.id}) as List;
+    return {
+      for (final r in rows.cast<Map<String, dynamic>>())
+        r['store_id'] as String: ThumbRating.values.firstWhere((t) => t.score == r['score']),
+    };
+  }
+
+  @override
+  Future<int> report(Store store, ReportReason reason, {String? note}) async =>
+      (await _post('/report', {'p_store': store.id, 'p_device': Device.id, 'p_reason': reason.db, 'p_note': note}) as num).toInt();
+
+  @override
+  Future<List<MenuItem>> menus(String storeId) async {
+    final rows = await _get('/stores/$storeId/menus') as List;
+    return [
+      for (final r in rows.cast<Map<String, dynamic>>())
+        MenuItem(name: r['name'] as String, price: (r['price'] as num).toInt(), isSoloMain: r['is_solo_main'] as bool,
+            isSide: r['is_side'] as bool, source: r['source'] as String),
+    ];
+  }
+
+  @override
+  Future<List<Visit>> myVisits() async {
+    final rows = await _get('/me/visits', {'device': Device.id}) as List;
+    return [
+      for (final r in rows.cast<Map<String, dynamic>>())
+        Visit(storeId: r['store_id'] as String, date: DateTime.parse(r['visited_on'] as String), source: r['source'] as String),
+    ];
+  }
+
+  @override
+  Future<List<RegistrationStatus>> myRegistrations() async {
+    final rows = await _get('/me/registrations', {'device': Device.id}) as List;
+    return [
+      for (final r in rows.cast<Map<String, dynamic>>())
+        RegistrationStatus(
+          id: (r['id'] as num).toInt(), name: r['name'] as String, status: r['status'] as String,
+          rejectReason: r['reject_reason'] as String?, createdAt: DateTime.parse('${r['created_at']}Z'.replaceFirst(' ', 'T')),
+        ),
+    ];
+  }
+
+  @override
+  Future<NearStore?> nearest(double lat, double lng, int meters) async {
+    final rows = await _get('/nearest', {'lat': '$lat', 'lng': '$lng', 'm': '$meters', 'limit': '1'}) as List;
+    if (rows.isEmpty) return null;
+    final r = rows.first as Map<String, dynamic>;
+    return NearStore(id: r['id'] as String, name: r['name'] as String, meters: (r['m'] as num).toInt());
+  }
+
+  @override
+  Future<void> visit(String storeId, {bool removed = false, String source = 'gps'}) =>
+      _post('/visit', {'p_device': Device.id, 'p_store': storeId, 'p_source': source, 'p_removed': removed});
+
+  @override
+  Future<int> requestAd({String? storeId, required String storeName, required String plan, required int months, required String contact, required String note}) async =>
+      (await _post('/ads', {
+        'p_device': Device.id, 'p_store': storeId, 'p_store_name': storeName, 'p_plan': plan, 'p_months': months,
+        'p_contact': contact, 'p_note': note,
+      }) as num).toInt();
+
+  @override
+  Future<List<Recommendation>> recommend({required double lat, required double lng, Set<Cuisine> cuisines = const {}, StoreKind? kind, bool surprise = false}) async {
+    final rows = await _get('/recommend', {
+      'device': Device.id,
+      'lat': '$lat',
+      'lng': '$lng',
+      if (cuisines.isNotEmpty) 'cuisines': [for (final c in cuisines) c.db].join(','),
+      if (kind != null) 'kind': kind.name,
+      'limit': '15',
+      'surprise': '$surprise',
+    }) as List;
+    return [
+      for (final r in rows.cast<Map<String, dynamic>>())
+        Recommendation(
+          store: storeFromRow(r),
+          score: (r['score'] as num).toDouble(),
+          reasons: [for (final x in (r['reasons'] as List? ?? const [])) x as String],
+          km: (r['km'] as num).toDouble(),
+          soloPrice: (r['solo_price'] as num?)?.toInt(),
+        ),
+    ];
+  }
+
+  @override
+  Future<void> setProfile(Profile profile) =>
+      _post('/profile', {'p_device': Device.id, 'p_gender': profile.gender ?? '', 'p_age_band': profile.ageBand ?? ''});
+
+  @override
+  Future<MyStatus> myStatus() async {
+    final r = await _get('/me/status', {'device': Device.id}) as Map<String, dynamic>;
+    return MyStatus(
+      points: (r['points'] as num?)?.toInt() ?? 0,
+      ratings: (r['ratings'] as num?)?.toInt() ?? 0,
+      visits: (r['visits'] as num?)?.toInt() ?? 0,
+      badge: r['badge'] as String?,
+    );
+  }
+
+  static String _sharePolicyDb(SharePolicy p) => switch (p) {
+        SharePolicy.busyHours => 'busy_hours',
+        SharePolicy.sometimes => 'sometimes',
+        SharePolicy.never => 'never',
+      };
+
+  @override
+  Future<int> register({
+    required String name, required String phone, required StoreKind kind,
+    required Set<Cuisine> cuisines, required Set<Drink> drinks, required SharePolicy sharePolicy,
+    required String shareNote, required String soloNote, required Uint8List bizDoc, required List<Uint8List> menuPhotos,
+  }) async {
+    // 사진은 Worker 가 받아 비공개 R2 honbap-biz 에 넣는다(앱은 저장 위치를 모름).
+    final req = http.MultipartRequest('POST', _u('/register'))
+      ..fields.addAll({
+        'device': Device.id,
+        'name': name,
+        'phone': phone,
+        'kind': kind.name,
+        'cuisines': [for (final c in cuisines) c.db].join(','),
+        'drinks': [for (final d in drinks) d.name].join(','),
+        'share_policy': _sharePolicyDb(sharePolicy),
+        'share_note': shareNote,
+        'solo_note': soloNote,
+      })
+      ..files.add(http.MultipartFile.fromBytes('biz', bizDoc, filename: 'biz.jpg', contentType: _jpeg))
+      ..files.addAll([
+        for (final (i, m) in menuPhotos.indexed) http.MultipartFile.fromBytes('menu', m, filename: 'menu_$i.jpg', contentType: _jpeg),
+      ]);
+    final r = await http.Response.fromStream(await _http.send(req));
+    if (r.statusCode != 200) throw Exception('${r.statusCode} ${r.body}');
+    return (jsonDecode(r.body) as num).toInt();
+  }
+
+  static final _jpeg = MediaType('image', 'jpeg');
+
+  static Store storeFromRow(Map<String, dynamic> r) {
+    final counts = {
+      ThumbRating.twoDown: (r['n_two_down'] ?? 0) as int,
+      ThumbRating.oneDown: (r['n_one_down'] ?? 0) as int,
+      ThumbRating.oneUp: (r['n_one_up'] ?? 0) as int,
+      ThumbRating.twoUp: (r['n_two_up'] ?? 0) as int,
+    };
+    return Store(
+      id: r['id'] as String,
+      name: r['name'] as String,
+      category: (r['category'] ?? '') as String,
+      address: (r['address'] ?? '') as String,
+      lat: (r['lat'] as num).toDouble(),
+      lng: (r['lng'] as num).toDouble(),
+      tier: switch (r['tier']) {
+        'brand_partner' => StoreTier.brandPartner,
+        'franchise' => StoreTier.franchise,
+        'candidate' => StoreTier.candidate,
+        _ => StoreTier.certified,
+      },
+      isAd: (r['is_ad'] as bool?) ?? false,
+      sourceUrl: r['source_url'] as String?,
+      menuPhotos: [for (final u in (r['menu_photos'] as List? ?? const [])) u as String],
+      kind: StoreKind.fromDb((r['kind'] ?? 'honbap') as String),
+      cuisines: {
+        for (final c in (r['cuisines'] as List? ?? const [])) ?Cuisine.fromDb(c as String),
+      },
+      drinks: {
+        for (final d in (r['drinks'] as List? ?? const [])) ?Drink.fromDb(d as String),
+      },
+      sharePolicy: switch (r['share_policy']) {
+        'busy_hours' => SharePolicy.busyHours,
+        'sometimes' => SharePolicy.sometimes,
+        _ => SharePolicy.never,
+      },
+      shareNote: r['share_note'] as String?,
+      soloNote: r['solo_note'] as String?,
+      naverPlaceId: r['naver_place_id'] as String?,
+      ratings: RatingSummary(counts),
+    );
+  }
+}

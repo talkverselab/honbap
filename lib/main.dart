@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_naver_map/flutter_naver_map.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'data/device.dart';
 import 'data/store_repository.dart';
-import 'data/supabase_store_repository.dart';
+import 'data/api_store_repository.dart';
 import 'screens/home_screen.dart';
 import 'screens/my_screen.dart';
 import 'screens/onboarding_screen.dart';
@@ -16,9 +15,8 @@ import 'theme.dart';
 /// `flutter run --dart-define=NAVER_MAP_CLIENT_ID=...` 로 넣는다. 비어 있으면 지도 대신 목록만 보인다.
 const naverMapClientId = String.fromEnvironment('NAVER_MAP_CLIENT_ID');
 
-/// 공용 Supabase(표 `honbap_*`). 공개 키(anon) — 표는 RLS 로 막혀 있고 뷰·RPC 만 열려 있다.
-const supabaseUrl = 'https://jqtwqzxozfryjlzulxzl.supabase.co';
-const supabaseAnonKey = 'sb_publishable_Cdsd5x-NehefC6aITsBFcw_y-VCXO3Q';
+/// API = Cloudflare Worker `honbap-api`(D1·R2). `config/dart_defines.json` 의 HONBAP_API_BASE.
+const apiBase = String.fromEnvironment('HONBAP_API_BASE', defaultValue: 'https://honbap-api.talkverse-lab.workers.dev');
 
 /// `--dart-define=USE_SAMPLE=true` 면 가상 가게로 실행(화면 확인용).
 const useSample = bool.fromEnvironment('USE_SAMPLE');
@@ -37,8 +35,7 @@ Future<void> main() async {
   if (useSample) {
     repository = SampleStoreRepository();
   } else {
-    await Supabase.initialize(url: supabaseUrl, publishableKey: supabaseAnonKey);
-    repository = SupabaseStoreRepository(Supabase.instance.client);
+    repository = ApiStoreRepository(apiBase);
   }
   runApp(HonbapApp(repository: repository, onboard: onboard));
 }

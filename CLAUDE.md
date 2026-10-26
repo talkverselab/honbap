@@ -60,7 +60,12 @@ git 저장소(로컬만, 원격 없음). 사용자 질문·할 일 모음 **`QUE
   Geocoding(2026-10-21 확인): `GET https://maps.apigw.ntruss.com/map-geocode/v2/geocode?query=주소`, 헤더 `x-ncp-apigw-api-key-id`·`x-ncp-apigw-api-key`. 가게 등록 때 1회만.
 - 리뷰: 공식 API 없음 → 플레이스 링크(`naverPlaceId`). 화면 긁어오기 금지. 길찾기 = 네이버·카카오맵·T맵 앱 링크(`lib/util/directions.dart`).
 
-## 데이터 (Supabase 공용 `jqtwqzxozfryjlzulxzl`, 표 `honbap_*`)
+## 데이터 — **2026-10-26 Supabase → Cloudflare 이관**(사용자 지시, 지침 `~/cloudflare-migration/GUIDE.md`, 상세 `docs/CLOUDFLARE_MIGRATION.md`)
+- **지금 구조**: D1 `honbap-db`(혼밥 전용, id d429ee96-…) · R2 `honbap-biz`(비공개 사업자등록증) · `honbap-files`(공개 메뉴판, 도메인 `honbap-files.talkverse.uk` 사용자 연결 대기) · Worker `honbap-api`(`worker/`, https://honbap-api.talkverse-lab.workers.dev, 앱 `HONBAP_API_BASE`). 앱 = `lib/data/api_store_repository.dart`(supabase_flutter 제거).
+- 도구: `tools/d1.py`(대량 쓰기 = `wrangler d1 execute --file`, 조회, Worker /admin/*) — 옛 `rpc(action, rows)` 이름 그대로 받음. 영업 리스트 = `tools/leads_db.py` → M4 `~/honbap-server/data/leads.db`(SQLite). `place_keywords` 는 honbap-db + 공개 `GET /places`(다른 앱 읽기).
+- Supabase 쪽 이용자 데이터는 0건이라 옮기지 않고 원본(상가정보·카카오·네이버·메뉴 시드)에서 새로 적재. 아래 Supabase 서술은 옛 기록.
+
+### (옛 기록) Supabase 공용 `jqtwqzxozfryjlzulxzl`, 표 `honbap_*`
 - `honbap_stores`(가게, status draft/published/closed/moved, `sdsc_id` 공공데이터 키) · `honbap_ratings`(기기당 가게 1건) · `honbap_reports` · `honbap_store_requests`.
 - 앱은 뷰 `honbap_store_summary`(집계만)와 RPC `honbap_rate`·`honbap_report`·`honbap_my_ratings` 만 쓴다. 표 직접 접근 불가(RLS, 정책 없음).
 - 관리 RPC `honbap_admin(p_key, action, rows)` — 키 해시는 `honbap_private.admin_key`, 키 값은 `_KEYS.env` `HONBAP_ADMIN_KEY`. 액션 upsert_sdsc / close_missing / stats / reports.
