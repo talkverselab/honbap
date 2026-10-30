@@ -17,3 +17,4 @@ bucket_name = "honbap-files"
 
 [vars]
 FILES_BASE = "https://honbap-files.talkverse.uk"
+NAVER_MAP_CLIENT_ID = "uibop69fom"

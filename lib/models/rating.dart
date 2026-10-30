@@ -1,15 +1,24 @@
+import 'package:flutter/widgets.dart';
+
+import '../l10n/l10n.dart';
+
 /// 평점은 4단계만 둔다. 중간(3점)이 없어 좋다/싫다를 꼭 고르게 한다.
 enum ThumbRating {
-  twoDown(1, '👎👎', '안 갈 거야'),
-  oneDown(2, '👎', '배고프고 대안이 없으면 먹을 거야'),
-  oneUp(4, '👍', '단골이 될 거야'),
-  twoUp(5, '👍👍', '친구를 데리고 올 거야. 이런 가게는 계속돼야 해');
+  twoDown(1, '👎👎', '안 갈 거야', "Won't go back", '안 갈 가게', "Won't return"),
+  oneDown(2, '👎', '배고프고 대안이 없으면 먹을 거야', 'Only if hungry and nothing else', '대안 없으면', 'If no option'),
+  oneUp(4, '👍', '단골이 될 거야', "I'd become a regular", '단골 될 가게', 'Regular'),
+  twoUp(5, '👍👍', '친구를 데리고 올 거야. 이런 가게는 계속돼야 해', "I'd bring a friend. Places like this should last", '친구 데려올 가게', 'Bring a friend');
 
-  const ThumbRating(this.score, this.emoji, this.label);
+  const ThumbRating(this.score, this.emoji, this.label, this.labelEn, this.short, this.shortEn);
 
   final int score;
   final String emoji;
   final String label;
+  final String labelEn;
+  final String short;
+  final String shortEn;
+  String lbl(BuildContext c) => c.isEn ? labelEn : label;
+  String shortLbl(BuildContext c) => c.isEn ? shortEn : short;
 }
 
 class RatingSummary {

@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import '../models/owner.dart';
 import '../models/rating.dart';
 import '../models/recommendation.dart';
 import '../models/store.dart';
@@ -9,8 +10,23 @@ abstract class StoreRepository {
   /// [bounds] 가 있으면 그 범위 안 가게만(지도 화면). 순위 보정 점수 순.
   Future<List<Store>> fetchStores({Bounds? bounds});
 
-  /// 이름으로 찾기(범위 무시, 최대 50건).
-  Future<List<Store>> searchStores(String query);
+  /// 가게 이름·분류·메뉴·업종으로 찾기. [near] 가 있으면 그 주변을 우선. 스폰서 먼저.
+  Future<List<Store>> searchStores(String query, {Bounds? near});
+
+  /// 지역·주소·역 이름 → 좌표 후보.
+  Future<List<GeoPlace>> geoSearch(String query);
+
+  /// 화면 언어(서버 문구용). 기본 ko.
+  set lang(String v);
+
+  // ---- 사장님 계정·결제 ----
+  Future<(String token, Owner owner)> signup({required String email, required String password, String? name, String? phone});
+  Future<(String token, Owner owner)> login({required String email, required String password});
+  Future<void> logout();
+  Future<OwnerDashboard> ownerDashboard();
+  Future<List<Product>> products();
+  Future<Order> createOrder({required String productId, String? storeId, int months = 1});
+  Future<Order> order(String id);
   Future<Store> rate(Store store, ThumbRating thumb, {ThumbRating? previous});
 
   /// 이 기기가 준 평가 (가게 id → 평가).
@@ -80,8 +96,43 @@ class SampleStoreRepository implements StoreRepository {
   }
 
   @override
-  Future<List<Store>> searchStores(String query) async =>
+  Future<List<Store>> searchStores(String query, {Bounds? near}) async =>
       _stores.values.where((s) => s.name.contains(query) || s.category.contains(query)).toList();
+
+  @override
+  Future<List<GeoPlace>> geoSearch(String query) async =>
+      query.contains('시청') ? const [GeoPlace(kind: 'station', name: '시청역', sub: '지하철역 · 1호선', lat: 37.5657, lng: 126.9769, zoom: 15)] : [];
+
+  @override
+  set lang(String v) {}
+
+  static const _owner = Owner(id: 'sample', email: 'sample@example.com', name: '예시 사장님');
+
+  @override
+  Future<(String, Owner)> signup({required String email, required String password, String? name, String? phone}) async => ('sample-token', _owner);
+
+  @override
+  Future<(String, Owner)> login({required String email, required String password}) async => ('sample-token', _owner);
+
+  @override
+  Future<void> logout() async {}
+
+  @override
+  Future<OwnerDashboard> ownerDashboard() async =>
+      OwnerDashboard(owner: _owner, stores: [_stores['s1']!], registrations: const [], orders: const []);
+
+  @override
+  Future<List<Product>> products() async => const [
+        Product(id: 'top_local', kind: 'ad', name: '동네 공동 상위 노출', nameEn: 'Neighborhood sponsored slot', description: '', descriptionEn: '', price: 30000, perMonth: true),
+      ];
+
+  @override
+  Future<Order> createOrder({required String productId, String? storeId, int months = 1}) async =>
+      Order(id: 'o1', productId: productId, productName: '예시', productNameEn: 'Sample', amount: 30000 * months, months: months, status: 'pending', createdAt: '');
+
+  @override
+  Future<Order> order(String id) async =>
+      Order(id: id, productId: 'top_local', productName: '예시', productNameEn: 'Sample', amount: 30000, months: 1, status: 'paid', createdAt: '');
 
   @override
   Future<Map<String, ThumbRating>> myRatings() async => Map.of(_mine);

@@ -1,13 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_naver_map/flutter_naver_map.dart';
 
+import 'data/api_store_repository.dart';
+import 'data/app_settings.dart';
+import 'data/auth.dart';
 import 'data/device.dart';
 import 'data/store_repository.dart';
-import 'data/api_store_repository.dart';
+import 'l10n/l10n.dart';
 import 'screens/home_screen.dart';
 import 'screens/my_screen.dart';
 import 'screens/onboarding_screen.dart';
+import 'screens/owner_home_screen.dart';
 import 'screens/recommend_screen.dart';
+import 'screens/role_screen.dart';
 import 'services/visit_tracker.dart';
 import 'theme.dart';
 
@@ -30,6 +35,8 @@ Future<void> main() async {
     );
   }
   await Device.init();
+  await AppSettings.init();
+  await Auth.init();
   final onboard = await OnboardingScreen.needed();
   StoreRepository repository;
   if (useSample) {
@@ -55,21 +62,33 @@ class _HonbapAppState extends State<HonbapApp> {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: '혼술혼밥',
-      theme: honbapTheme(),
-      home: _onboard
-          ? OnboardingScreen(onDone: () => setState(() => _onboard = false))
-          : _Shell(repository: widget.repository, mapEnabled: naverMapClientId.isNotEmpty),
+    return ValueListenableBuilder<Locale?>(
+      valueListenable: AppSettings.locale,
+      builder: (_, locale, _) => ValueListenableBuilder<String?>(
+        valueListenable: AppSettings.role,
+        builder: (_, role, _) => MaterialApp(
+          onGenerateTitle: (c) => AppLocalizations.of(c).appTitle,
+          theme: honbapTheme(),
+          locale: locale,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: _onboard
+              ? OnboardingScreen(onDone: () => setState(() => _onboard = false))
+              : role == null
+                  ? RoleScreen(repository: widget.repository, onDone: () => setState(() {}))
+                  : _Shell(repository: widget.repository, mapEnabled: naverMapClientId.isNotEmpty, owner: role == 'owner'),
+        ),
+      ),
     );
   }
 }
 
 class _Shell extends StatefulWidget {
-  const _Shell({required this.repository, required this.mapEnabled});
+  const _Shell({required this.repository, required this.mapEnabled, required this.owner});
 
   final StoreRepository repository;
   final bool mapEnabled;
+  final bool owner;
 
   @override
   State<_Shell> createState() => _ShellState();
@@ -87,6 +106,7 @@ class _ShellState extends State<_Shell> with WidgetsBindingObserver {
       if (mounted) VisitTracker.askRating(context, widget.repository, id, name);
     };
     _tracker.start();
+    if (widget.owner) _tab = 3;
   }
 
   @override
@@ -104,22 +124,27 @@ class _ShellState extends State<_Shell> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
+    // 서버 문구(추천 이유·배지)도 화면 언어로
+    widget.repository.lang = context.isEn ? 'en' : 'ko';
+    final tabs = [
+      HomeScreen(repository: widget.repository, mapEnabled: widget.mapEnabled),
+      RecommendScreen(repository: widget.repository),
+      MyScreen(repository: widget.repository),
+      if (widget.owner) OwnerHomeScreen(repository: widget.repository),
+    ];
+    final tab = _tab.clamp(0, tabs.length - 1);
     return Scaffold(
-      body: IndexedStack(
-        index: _tab,
-        children: [
-          HomeScreen(repository: widget.repository, mapEnabled: widget.mapEnabled),
-          RecommendScreen(repository: widget.repository),
-          MyScreen(repository: widget.repository),
-        ],
-      ),
+      body: IndexedStack(index: tab, children: tabs),
       bottomNavigationBar: NavigationBar(
-        selectedIndex: _tab,
+        selectedIndex: tab,
         onDestinationSelected: (i) => setState(() => _tab = i),
-        destinations: const [
-          NavigationDestination(icon: Icon(Icons.map_outlined), selectedIcon: Icon(Icons.map), label: '찾기'),
-          NavigationDestination(icon: Icon(Icons.auto_awesome_outlined), selectedIcon: Icon(Icons.auto_awesome), label: 'AI 추천'),
-          NavigationDestination(icon: Icon(Icons.menu_book_outlined), selectedIcon: Icon(Icons.menu_book), label: '내 기록장'),
+        destinations: [
+          NavigationDestination(icon: const Icon(Icons.map_outlined), selectedIcon: const Icon(Icons.map), label: l.tabFind),
+          NavigationDestination(icon: const Icon(Icons.auto_awesome_outlined), selectedIcon: const Icon(Icons.auto_awesome), label: l.tabRecommend),
+          NavigationDestination(icon: const Icon(Icons.menu_book_outlined), selectedIcon: const Icon(Icons.menu_book), label: l.tabMy),
+          if (widget.owner)
+            NavigationDestination(icon: const Icon(Icons.storefront_outlined), selectedIcon: const Icon(Icons.storefront), label: l.tabOwner),
         ],
       ),
     );

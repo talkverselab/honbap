@@ -10,6 +10,14 @@
 7. **직영 체인 보완** — 서브웨이는 카카오에서 "써브웨이" 표기라 0건(상가정보 614건은 있음). 필요하면 질의어 추가.
 8. **콜드스타트 페이지 보강** — 통계청 1인 가구 비율·지하철 승하차를 붙일지(공공데이터 신청 필요).
 
+## 2026-10-30 추가(영어판·로그인·결제·검색)
+9. **토스페이먼츠 실결제 키** — 지금은 토스 문서의 공개 테스트 키(실제 청구 없음, 결제창에 "테스트" 표시). 실제로 받으려면 토스페이먼츠 가맹(사업자 등록 필요) 뒤 `cd worker && npx wrangler secret put TOSS_SECRET_KEY` + `wrangler.toml [vars] TOSS_CLIENT_KEY`(또는 M4 에서 `/admin/set_config`). 포트원 대신 토스를 골랐음(결제창 v2 만으로 끝나서) — 바꾸려면 말해 주세요.
+10. **스폰서 단가** — products 표에 동네 공동 월 30,000 / 단독 월 100,000 으로 넣음(메모 값). 쿠폰·인스타는 "상담 후"(광고 신청 화면). 바꾸려면 `/admin/set_product`.
+11. **가게 등록비** — 사용자 결정(가입비 없음) 그대로 0원. products.registration 가격을 올리면 결제 화면이 자동으로 받지만, 등록 흐름(등록 → 승인)에 결제를 **강제**하진 않음 — 가입비를 받기로 하면 "승인 전 결제" 또는 "리뷰 N건 뒤 결제" 중 어느 쪽인지.
+12. **사장님 로그인 방식** — 이메일+비밀번호(자체). 비밀번호 찾기(이메일 발송)는 없음 — 메일 발송 수단(Resend 등)이 정해지면 붙임. 카카오/네이버 로그인은 사업자 앱 심사·키가 필요해 보류.
+13. **네이버 지오코딩 시크릿** — 주소(번지 포함) 검색을 Worker 에서 하려면 `cd worker && npx wrangler secret put NAVER_MAP_CLIENT_SECRET`(값은 `_KEYS.env`). 없어도 역·동·구 검색은 됨(지명 사전).
+14. **영어 지명** — Seoul·Busan·Gangnam·Haeundae 등 30여 개만 로마자 지원. 더 필요하면 목록을 늘림(또는 영어판에서 한글 입력).
+
 ## 사용자가 직접 해야 하는 것
 - **릴리스 서명 키 백업**: `~/honbap-keys/honbap-release.jks` + `key.properties`(비밀번호) — **이 파일을 잃으면 같은 앱으로 업데이트를 못 낸다.** PC `D:\OneDrive\app project\honbap\keys\` 와 안전한 곳에 복사(PC 가 지금 꺼져 있어 Claude 가 못 함). 빌드 12부터 이 키로 서명 → **폰에 깔린 debug 빌드(11 이하)는 삭제 후 설치**.
 - **App Store Connect 앱 레코드**(iOS TestFlight 전): 이름 혼술혼밥, 번들 ID `com.talkverse.honbap`, SKU honbap + TestFlight 내부 테스트 그룹에 본인 추가. 그 뒤 `tools/ios_release.sh`(인터벌 카메라 것 복사) 로 올린다.

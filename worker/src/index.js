@@ -1,19 +1,35 @@
 // 혼술혼밥 API (Supabase RPC·뷰 대체). D1 `honbap-db`, R2 `honbap-biz`(비공개)·`honbap-files`(공개).
-// 앱 = 기기 ID(로그인 없음) — 표 직접 접근 없이 아래 경로만. 관리 = 헤더 X-Admin-Key(sha256 이 admin_key 와 같아야 함).
-// 대량 적재(가게·키워드·메뉴·폐업)는 M4 도구가 `wrangler d1 execute --file` 로 직접 한다(D1 요청당 쿼리·바인딩 한도 때문).
+// 손님 = 기기 ID(로그인 없음), 사장님 = 이메일 계정(owners·sessions, Authorization: Bearer). 관리 = 헤더 X-Admin-Key(sha256 이 admin_key 와 같아야 함).
+// 대량 적재(가게·키워드·메뉴·폐업·지명)는 M4 도구가 `wrangler d1 execute --file` 로 직접 한다(D1 요청당 쿼리·바인딩 한도 때문).
+// 결제 = 토스페이먼츠(결제창 v2). 키는 env.TOSS_CLIENT_KEY/TOSS_SECRET_KEY(wrangler secret) 또는 D1 config(toss_client_key/toss_secret_key),
+// 둘 다 없으면 토스 문서의 공개 테스트 키(실제 청구 없음, 화면에 "테스트" 표시).
 
 const CUISINES = ['korean', 'chinese', 'japanese', 'western', 'snack', 'meat', 'chicken', 'burger_pizza', 'asian', 'cafe', 'bar'];
 const DRINKS = ['soju', 'beer', 'makgeolli', 'wine', 'whisky', 'sake', 'cocktail'];
 const mask = (list, names) => (names || []).reduce((m, n) => (list.indexOf(n) >= 0 ? m | (1 << list.indexOf(n)) : m), 0);
+// 검색어 → 음식·술 분류(한국어·영어 라벨과 흔한 별칭)
+const CUISINE_WORDS = {
+  korean: ['한식', '한국', 'korean', '국밥', '백반', '찌개', '비빔밥'], chinese: ['중식', '중국', 'chinese', '짜장', '짬뽕', '중화'],
+  japanese: ['일식', '일본', 'japanese', '초밥', '스시', '라멘', '돈가스', '돈까스', '이자카야', 'sushi', 'ramen'],
+  western: ['양식', 'western', '파스타', '스테이크', 'pasta', 'steak'], snack: ['분식', '떡볶이', '김밥', 'snack', 'tteokbokki', 'kimbap'],
+  meat: ['고기', '구이', '삼겹살', '갈비', 'bbq', 'meat', 'barbecue'], chicken: ['치킨', 'chicken', '닭'],
+  burger_pizza: ['버거', '햄버거', '피자', 'burger', 'pizza'], asian: ['아시안', '쌀국수', '태국', '베트남', 'asian', 'pho', 'thai'],
+  cafe: ['카페', '디저트', '커피', 'cafe', 'coffee', 'dessert'], bar: ['술집', '주점', '바', 'bar', 'pub'],
+};
+const DRINK_WORDS = { soju: ['소주', 'soju'], beer: ['맥주', 'beer', '생맥'], makgeolli: ['막걸리', 'makgeolli'], wine: ['와인', 'wine'],
+  whisky: ['양주', '위스키', 'whisky', 'whiskey'], sake: ['사케', 'sake'], cocktail: ['칵테일', 'cocktail'] };
+const wordMask = (dict, list, q) => mask(list, Object.keys(dict).filter((k) => dict[k].some((w) => q.toLowerCase().includes(w))));
 
 const json = (data, status = 200, extra = {}) =>
   new Response(JSON.stringify(data), {
     status,
     headers: { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': '*', ...extra },
   });
+const html = (s, status = 200) => new Response(s, { status, headers: { 'content-type': 'text/html; charset=utf-8' } });
 const err = (msg, status = 400) => json({ error: msg }, status);
 const todayKst = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
 const DEVICE = /^[0-9a-zA-Z_-]{8,64}$/;
+const isEn = (u) => (u.searchParams.get('lang') || '').startsWith('en');
 
 // 뷰 honbap_store_summary 와 같은 모양으로
 function storeOut(r) {
@@ -24,15 +40,18 @@ function storeOut(r) {
     tier: r.tier, kind: r.kind, cuisines: JSON.parse(r.cuisines || '[]'), drinks: JSON.parse(r.drinks || '[]'),
     solo_price: r.solo_price, menu_photos: JSON.parse(r.menu_photos || '[]'), source_url: r.source_url,
     share_policy: r.share_policy, share_note: r.share_note, solo_note: r.solo_note, naver_place_id: r.naver_place_id,
-    brand: r.brand, founding: !!r.founding, joined_at: r.joined_at,
+    brand: r.brand, founding: !!r.founding, joined_at: r.joined_at, owner_id: r.owner_id || null, ad_until: r.ad_until || null,
     is_ad: !!(r.ad_until && r.ad_until >= todayKst()),
     rating_count: n, n_two_down: r.n1, n_one_down: r.n2, n_one_up: r.n4, n_two_up: r.n5,
     avg_score: n ? Math.round((sum / n) * 100) / 100 : null,
     rank_score: Math.round(((sum + 3 * 5) / (n + 5)) * 1000) / 1000,
-    reports_no_solo: r.reports_no_solo,
+    reports_no_solo: r.reports_no_solo, matched_menu: r.matched_menu || null,
   };
 }
 const rankOf = (r) => (r.n1 + 2 * r.n2 + 4 * r.n4 + 5 * r.n5 + 15) / (r.n1 + r.n2 + r.n4 + r.n5 + 5);
+const isAd = (r) => (r.ad_until && r.ad_until >= todayKst() ? 1 : 0);
+// 스폰서(광고 기간) 먼저, 그다음 보정 평점
+const sortStores = (rows) => rows.sort((x, y) => isAd(y) - isAd(x) || rankOf(y) - rankOf(x));
 
 function km(lat1, lng1, lat2, lng2) {
   const R = 6371, d = Math.PI / 180;
@@ -44,18 +63,26 @@ const median = (a) => {
   const s = [...a].sort((x, y) => x - y), m = s.length >> 1;
   return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
 };
-const won = (v) => Math.round(v).toLocaleString('en-US') + '원';
+const won = (v, en) => (en ? '₩' + Math.round(v).toLocaleString('en-US') : Math.round(v).toLocaleString('en-US') + '원');
 const AGE = { '10s': '10대', '20s': '20대', '30s': '30대', '40s': '40대', '50s': '50대', '60s+': '60대 이상' };
+const AGE_EN = { '10s': 'teens', '20s': '20s', '30s': '30s', '40s': '40s', '50s': '50s', '60s+': '60+' };
 
 async function body(req) {
   try { return await req.json(); } catch { return {}; }
 }
+const hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
 async function sha256(s) {
-  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s || ''));
-  return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
+  return hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s || '')));
 }
+const randomHex = (n) => hex(crypto.getRandomValues(new Uint8Array(n)));
+async function pbkdf2(pw, saltHex) {
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveBits']);
+  const salt = new Uint8Array(saltHex.match(/../g).map((h) => parseInt(h, 16)));
+  return hex(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: 100000 }, key, 256));
+}
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
-// ---------- 앱 경로 ----------
+// ---------- 앱 경로(손님) ----------
 const PUBLISHED = `SELECT * FROM stores WHERE status = 'published'`;
 
 async function storesBbox(env, u) {
@@ -71,16 +98,94 @@ async function storesBbox(env, u) {
   const [s, w, n, e] = b;
   if (n - s > 0.5 || e - w > 0.6) return err('bbox too large');
   const { results } = await env.DB.prepare(`${PUBLISHED} AND lat BETWEEN ? AND ? AND lng BETWEEN ? AND ? LIMIT 2000`).bind(s, n, w, e).all();
-  results.sort((x, y) => rankOf(y) - rankOf(x));
-  return json(results.slice(0, 300).map(storeOut));
+  sortStores(results);
+  let out = results.slice(0, 300);
+  // 이 기기가 간 곳·평가한 곳은 300개 밖에 있어도 꼭 넣는다(앱이 "전에 먹은 곳"을 위로 올림)
+  const dev = u.searchParams.get('device');
+  if (dev && DEVICE.test(dev) && results.length > 300) {
+    const have = new Set(out.map((r) => r.id));
+    const { results: mine } = await env.DB.prepare(`SELECT store_id FROM visits WHERE device_id = ? AND removed = 0
+      UNION SELECT store_id FROM ratings WHERE device_id = ?`).bind(dev, dev).all();
+    const ids2 = new Set(mine.map((r) => r.store_id));
+    out = out.concat(results.filter((r) => ids2.has(r.id) && !have.has(r.id)));
+  }
+  return json(out.map(storeOut));
 }
 
+// 가게 이름·분류·메뉴 이름·음식/술 분류로 찾기. bbox 가 있으면 그 주변(±0.15°)만, 없으면 전국.
 async function search(env, u) {
-  const q = (u.searchParams.get('q') || '').trim().replace(/[%_]/g, '');
+  const q = (u.searchParams.get('q') || '').trim().replace(/[%_]/g, '').slice(0, 40);
   if (!q) return json([]);
-  const { results } = await env.DB.prepare(`${PUBLISHED} AND name LIKE ? LIMIT 200`).bind(`%${q}%`).all();
-  results.sort((x, y) => rankOf(y) - rankOf(x));
-  return json(results.slice(0, 50).map(storeOut));
+  const cm = wordMask(CUISINE_WORDS, CUISINES, q), dm = wordMask(DRINK_WORDS, DRINKS, q);
+  const like = `%${q}%`;
+  const binds = [like];   // LEFT JOIN 의 메뉴 이름 LIKE 가 먼저
+  let where = `s.status = 'published' AND (s.name LIKE ? OR s.category LIKE ? OR s.brand LIKE ? OR m.name IS NOT NULL`;
+  binds.push(like, like, like);
+  if (cm) { where += ' OR (s.cuisine_mask & ?) != 0'; binds.push(cm); }
+  if (dm) { where += ' OR (s.drink_mask & ?) != 0'; binds.push(dm); }
+  where += ')';
+  const b = (u.searchParams.get('bbox') || '').split(',').map(Number);
+  const near = b.length === 4 && b.every(isFinite);
+  if (near) { where += ' AND s.lat BETWEEN ? AND ? AND s.lng BETWEEN ? AND ?'; binds.push(b[0] - 0.15, b[2] + 0.15, b[1] - 0.18, b[3] + 0.18); }
+  const sql = `SELECT s.*, min(m.name) AS matched_menu FROM stores s
+    LEFT JOIN menus m ON (m.store_id = s.id OR (m.store_id IS NULL AND m.brand IS NOT NULL AND m.brand = s.brand)) AND m.name LIKE ?
+    WHERE ${where} GROUP BY s.id LIMIT 400`;
+  const { results } = await env.DB.prepare(sql).bind(...binds).all();
+  sortStores(results);
+  if (near) {
+    // 화면 중심에 가까운 순으로 한 번 더(스폰서는 그대로 맨 위)
+    const clat = (b[0] + b[2]) / 2, clng = (b[1] + b[3]) / 2;
+    results.sort((x, y) => isAd(y) - isAd(x) || km(clat, clng, x.lat, x.lng) - km(clat, clng, y.lat, y.lng));
+  }
+  return json(results.slice(0, 80).map(storeOut));
+}
+
+// 영어판 검색어 → 한국어 지명(흔한 로마자 표기만; 나머지는 한글 입력)
+const EN_PLACES = { seoul: '서울', busan: '부산', daegu: '대구', incheon: '인천', gwangju: '광주', daejeon: '대전', ulsan: '울산', jeju: '제주', suwon: '수원',
+  gangnam: '강남', hongdae: '홍대입구', itaewon: '이태원', myeongdong: '명동', insadong: '인사동', sinchon: '신촌', jamsil: '잠실', yeouido: '여의도',
+  haeundae: '해운대', seomyeon: '서면', nampo: '남포', gwangalli: '광안리', 'pusan national university': '부산대', pnu: '부산대', centum: '센텀시티',
+  dongdaemun: '동대문', jongno: '종로', mapo: '마포', seongsu: '성수', yongsan: '용산', 'seoul station': '서울', 'busan station': '부산' };
+
+// 지역·주소·역 이름 → 좌표. 지명 사전(gazetteer) → 가게 주소 평균 → (키가 있으면) 네이버 지오코딩
+async function geoSearch(env, u) {
+  let q = (u.searchParams.get('q') || '').trim().replace(/[%_]/g, '').slice(0, 60);
+  if (!q) return json([]);
+  const en = isEn(u);
+  const out = [];
+  const enKey = q.toLowerCase().replace(/\s*(station|-gu|-dong|-si)$/g, '').trim();
+  if (EN_PLACES[enKey]) q = EN_PLACES[enKey] + (/station$/i.test(q) ? '역' : '');
+  const base = q.replace(/역$/, '').replace(/\s*station$/i, '');
+  const wantStation = /역$/.test(q) || /station$/i.test(q);
+  const { results } = await env.DB.prepare(`SELECT kind, name, alias, sido, sigungu, line, lat, lng FROM gazetteer
+    WHERE name LIKE ? OR alias LIKE ? ORDER BY length(name) LIMIT 60`).bind(`${base}%`, `%${base}%`).all();
+  // 이름이 정확히 같은 것 → (역 이름을 쳤으면 역) → 역 → 동 → 시군구 → 시도. 같은 이름의 동이 전국에 여럿이면 역이 먼저.
+  const pri = { station: 0, dong: 1, sigungu: wantStation ? 3 : 1, sido: 2 };
+  const exact = (r) => (r.name === base || r.name === q || r.alias === q || r.alias === base ? 0 : 1);
+  results.sort((x, y) => exact(x) - exact(y) || (pri[x.kind] ?? 5) - (pri[y.kind] ?? 5) || x.name.length - y.name.length);
+  const seen = new Set();
+  for (const r of results) {
+    const key = `${r.kind}:${r.name}:${r.sigungu}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    const kindLabel = { station: en ? 'Station' : '지하철역', dong: en ? 'Neighborhood' : '동', sigungu: en ? 'District' : '시·군·구', sido: en ? 'Region' : '시·도' }[r.kind] || r.kind;
+    out.push({ kind: r.kind, name: r.kind === 'station' && !/역$/.test(r.name) ? r.name + '역' : r.name,
+      sub: [kindLabel, r.line, r.sido, r.sigungu].filter(Boolean).join(' · '), lat: r.lat, lng: r.lng, zoom: r.kind === 'station' ? 15 : r.kind === 'dong' ? 14 : 12 });
+    if (out.length >= 8) break;
+  }
+  if (!out.length) {
+    const a = await env.DB.prepare(`SELECT avg(lat) AS lat, avg(lng) AS lng, count(*) AS n FROM stores WHERE status = 'published' AND address LIKE ?`).bind(`%${q}%`).first();
+    if (a && a.n >= 3) out.push({ kind: 'area', name: q, sub: en ? `${a.n} stores near this address` : `주소에 "${q}" 가 들어간 가게 ${a.n}곳 주변`, lat: a.lat, lng: a.lng, zoom: a.n > 200 ? 12 : 14 });
+  }
+  if (!out.length && env.NAVER_MAP_CLIENT_SECRET && env.NAVER_MAP_CLIENT_ID && /\d/.test(q)) {
+    try {
+      const r = await fetch('https://maps.apigw.ntruss.com/map-geocode/v2/geocode?query=' + encodeURIComponent(q),
+        { headers: { 'x-ncp-apigw-api-key-id': env.NAVER_MAP_CLIENT_ID, 'x-ncp-apigw-api-key': env.NAVER_MAP_CLIENT_SECRET } });
+      const d = await r.json();
+      for (const a of (d.addresses || []).slice(0, 3))
+        out.push({ kind: 'address', name: a.roadAddress || a.jibunAddress || q, sub: en ? 'Address' : '주소', lat: +a.y, lng: +a.x, zoom: 16 });
+    } catch {}
+  }
+  return json(out);
 }
 
 async function menus(env, id) {
@@ -150,7 +255,10 @@ async function visit(env, b) {
   return json(null);
 }
 
-async function me(env, what, dev) {
+const badgeOf = (n, en) => (n >= 50 ? (en ? 'Solo Master' : '혼밥 고수') : n >= 20 ? (en ? 'Solo Regular' : '혼밥 단골') : n >= 5 ? (en ? 'Solo Starter' : '혼밥 입문') : null);
+
+async function me(env, what, u) {
+  const dev = u.searchParams.get('device');
   if (!DEVICE.test(dev || '')) return err('device');
   if (what === 'ratings') return json((await env.DB.prepare('SELECT store_id, score FROM ratings WHERE device_id = ?').bind(dev).all()).results);
   if (what === 'visits')
@@ -164,8 +272,7 @@ async function me(env, what, dev) {
       env.DB.prepare('SELECT count(*) AS v FROM visits WHERE device_id = ? AND removed = 0').bind(dev),
     ]);
     const n = r.results[0].v;
-    return json({ points: p.results[0].v, ratings: n, visits: v.results[0].v,
-      badge: n >= 50 ? '혼밥 고수' : n >= 20 ? '혼밥 단골' : n >= 5 ? '혼밥 입문' : null });
+    return json({ points: p.results[0].v, ratings: n, visits: v.results[0].v, badge: badgeOf(n, isEn(u)) });
   }
   return err('not found', 404);
 }
@@ -188,9 +295,10 @@ async function nearest(env, u) {
   return json(out.slice(0, +u.searchParams.get('limit') || 5));
 }
 
-// 추천: 소비 패턴 3.0 → 거리 2.5 → 평점 2.0 → 간 곳 ±1 → 비슷한 성별·나이대 1.5, 광고 먼저. (Supabase honbap_recommend 와 같은 식)
+// 추천: 소비 패턴 3.0 → 거리 2.5 → 평점 2.0 → 간 곳 ±1 → 비슷한 성별·나이대 1.5, 스폰서 먼저. (Supabase honbap_recommend 와 같은 식)
 async function recommend(env, u) {
   const dev = u.searchParams.get('device') || '';
+  const en = isEn(u);
   const lat = +u.searchParams.get('lat'), lng = +u.searchParams.get('lng');
   if (!isFinite(lat) || !isFinite(lng)) return err('lat,lng');
   const cuisines = (u.searchParams.get('cuisines') || '').split(',').filter(Boolean);
@@ -216,7 +324,7 @@ async function recommend(env, u) {
   const pool = cand.results.map((s) => ({ s, d: km(lat, lng, s.lat, s.lng) })).filter((x) => x.d <= 3);
   if (!pool.length) return json([]);
   const ids = pool.map((x) => x.s.id);
-  // 간 곳·비슷한 이용자 수는 후보에 대해서만(최대 3000 → 100개씩 나눠 조회)
+  // 간 곳·비슷한 이용자 수는 후보에 대해서만(최대 3000 → 90개씩 나눠 조회)
   const visited = new Set(), sim = {};
   for (let i = 0; i < ids.length; i += 90) {
     const chunk = ids.slice(i, i + 90), ph = chunk.map(() => '?').join(',');
@@ -241,12 +349,19 @@ async function recommend(env, u) {
       1.5 * Math.min(1, Math.log(1 + simN) / Math.log(11)) +
       (surprise ? Math.random() * 2.0 : 0);
     const reasons = [];
-    if (myPrice != null && s.solo_price != null && Math.abs(s.solo_price - myPrice) / myPrice < 0.25) reasons.push(`평소 드시는 가격대(${won(myPrice)})와 비슷해요`);
-    if (d < 0.4) reasons.push(`걸어서 ${Math.max(1, Math.round((d * 1000) / 70))}분`);
+    if (myPrice != null && s.solo_price != null && Math.abs(s.solo_price - myPrice) / myPrice < 0.25)
+      reasons.push(en ? `Around your usual price (${won(myPrice, true)})` : `평소 드시는 가격대(${won(myPrice)})와 비슷해요`);
+    if (d < 0.4) { const min = Math.max(1, Math.round((d * 1000) / 70)); reasons.push(en ? `${min} min walk` : `걸어서 ${min}분`); }
     else if (d < 1.5) reasons.push(`${d.toFixed(1)}km`);
-    if (o.rating_count >= 5 && o.n_two_up / o.rating_count >= 0.5) reasons.push(`친구를 데려올 가게 ${Math.round((100 * o.n_two_up) / o.rating_count)}%`);
-    if (visited.has(s.id)) reasons.push('전에 가셨던 곳');
-    if (simN >= 3) reasons.push(`${AGE[me_.age_band] || ''}${me_.gender === 'f' ? ' 여성' : me_.gender === 'm' ? ' 남성' : ''}이 자주 가요`);
+    if (o.rating_count >= 5 && o.n_two_up / o.rating_count >= 0.5) {
+      const pct = Math.round((100 * o.n_two_up) / o.rating_count);
+      reasons.push(en ? `${pct}% would bring a friend` : `친구를 데려올 가게 ${pct}%`);
+    }
+    if (visited.has(s.id)) reasons.push(en ? 'You have been here' : '전에 가셨던 곳');
+    if (simN >= 3) {
+      const g = me_.gender === 'f' ? (en ? 'women' : ' 여성') : me_.gender === 'm' ? (en ? 'men' : ' 남성') : '';
+      reasons.push(en ? `Popular with ${g} in their ${AGE_EN[me_.age_band] || ''}` : `${AGE[me_.age_band] || ''}${g}이 자주 가요`);
+    }
     return { ...o, km: Math.round(d * 1000) / 1000, score: Math.round(score * 1000) / 1000, reasons };
   });
   out.sort((x, y) => (y.is_ad - x.is_ad) || (y.score - x.score));
@@ -258,6 +373,7 @@ async function register(env, req) {
   if (!f) return err('multipart');
   const dev = f.get('device') || '', name = (f.get('name') || '').trim();
   if (!DEVICE.test(dev) || !name) return err('device·name');
+  const own = await ownerOf(env, req);
   const biz = f.get('biz');
   const okImg = (x) => x && typeof x === 'object' && x.size > 0 && x.size <= 10 * 1024 * 1024 && /^image\/(jpeg|png|webp)$/.test(x.type || 'image/jpeg');
   if (!okImg(biz)) return err('사업자등록증 사진(10MB 이하 jpeg/png/webp)');
@@ -274,18 +390,19 @@ async function register(env, req) {
   const arr = (k, list) => JSON.stringify((f.get(k) || '').split(',').filter((x) => list.includes(x)));
   const kind = ['honbap', 'honsul', 'both'].includes(f.get('kind')) ? f.get('kind') : 'honbap';
   const share = ['never', 'busy_hours', 'sometimes'].includes(f.get('share_policy')) ? f.get('share_policy') : 'never';
-  const r = await env.DB.prepare(`INSERT INTO registrations (device_id, biz_doc_key, menu_photo_keys, name, kind, cuisines, drinks, share_policy, share_note, solo_note, phone)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id`).bind(dev, `${dir}/biz.jpg`, JSON.stringify(menuKeys), name.slice(0, 60), kind,
+  const r = await env.DB.prepare(`INSERT INTO registrations (device_id, owner_id, biz_doc_key, menu_photo_keys, name, kind, cuisines, drinks, share_policy, share_note, solo_note, phone)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id`).bind(dev, own ? own.id : null, `${dir}/biz.jpg`, JSON.stringify(menuKeys), name.slice(0, 60), kind,
     arr('cuisines', CUISINES), arr('drinks', DRINKS), share, (f.get('share_note') || '').slice(0, 200) || null,
     (f.get('solo_note') || '').slice(0, 200) || null, (f.get('phone') || '').slice(0, 40) || null).first();
   return json(r.id);
 }
 
-async function ads(env, b) {
+async function ads(env, req, b) {
   const { p_device: dev, p_store: store, p_store_name: sn, p_plan: plan, p_months: months, p_contact: contact, p_note: note } = b;
   if (!DEVICE.test(dev || '') || !['top_local', 'top_solo', 'coupon', 'insta'].includes(plan)) return err('bad input');
-  const r = await env.DB.prepare(`INSERT INTO ad_requests (device_id, store_id, store_name, plan, months, contact, note) VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING id`)
-    .bind(dev, store || null, (sn || '').slice(0, 60), plan, Math.min(Math.max(+months || 1, 1), 12), (contact || '').slice(0, 80), (note || '').slice(0, 500)).first();
+  const own = await ownerOf(env, req);
+  const r = await env.DB.prepare(`INSERT INTO ad_requests (device_id, owner_id, store_id, store_name, plan, months, contact, note) VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING id`)
+    .bind(dev, own ? own.id : null, store || null, (sn || '').slice(0, 60), plan, Math.min(Math.max(+months || 1, 1), 12), (contact || '').slice(0, 80), (note || '').slice(0, 500)).first();
   return json(r.id);
 }
 
@@ -303,6 +420,168 @@ async function places(env, u) {
   return json((await env.DB.prepare(sql).bind(...args).all()).results, 200, { 'cache-control': 'public, max-age=3600' });
 }
 
+// ---------- 사장님 계정 ----------
+const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,128}\.[a-zA-Z]{2,}$/;
+const ownerOut = (o) => ({ id: o.id, email: o.email, name: o.name, phone: o.phone, created_at: o.created_at });
+
+async function ownerOf(env, req) {
+  const m = (req.headers.get('authorization') || '').match(/^Bearer\s+([0-9a-f]{32,96})$/i);
+  if (!m) return null;
+  return env.DB.prepare(`SELECT o.* FROM sessions s JOIN owners o ON o.id = s.owner_id WHERE s.token = ? AND s.expires_at > datetime('now')`).bind(m[1]).first();
+}
+
+async function newSession(env, ownerId) {
+  const token = randomHex(32);
+  await env.DB.prepare(`INSERT INTO sessions (token, owner_id, expires_at) VALUES (?, ?, datetime('now', '+180 days'))`).bind(token, ownerId).run();
+  return token;
+}
+
+async function signup(env, b) {
+  const email = (b.email || '').trim().toLowerCase(), pw = b.password || '';
+  if (!EMAIL.test(email)) return err('email');
+  if (pw.length < 8) return err('password: 8+ chars');
+  if (await env.DB.prepare('SELECT 1 FROM owners WHERE email = ?').bind(email).first()) return err('email exists', 409);
+  const id = crypto.randomUUID(), salt = randomHex(16);
+  await env.DB.prepare('INSERT INTO owners (id, email, pw_hash, salt, name, phone) VALUES (?, ?, ?, ?, ?, ?)')
+    .bind(id, email, await pbkdf2(pw, salt), salt, (b.name || '').slice(0, 40) || null, (b.phone || '').slice(0, 40) || null).run();
+  const own = await env.DB.prepare('SELECT * FROM owners WHERE id = ?').bind(id).first();
+  return json({ token: await newSession(env, id), owner: ownerOut(own) });
+}
+
+async function login(env, b) {
+  const email = (b.email || '').trim().toLowerCase(), pw = b.password || '';
+  const own = await env.DB.prepare('SELECT * FROM owners WHERE email = ?').bind(email).first();
+  if (!own || (await pbkdf2(pw, own.salt)) !== own.pw_hash) return err('wrong email or password', 401);
+  return json({ token: await newSession(env, own.id), owner: ownerOut(own) });
+}
+
+async function logout(env, req) {
+  const m = (req.headers.get('authorization') || '').match(/^Bearer\s+([0-9a-f]{32,96})$/i);
+  if (m) await env.DB.prepare('DELETE FROM sessions WHERE token = ?').bind(m[1]).run();
+  return json(null);
+}
+
+// 내 가게·등록 요청·주문 한 번에
+async function ownerMe(env, own) {
+  const [stores, regs, orders] = await env.DB.batch([
+    env.DB.prepare(`SELECT * FROM stores WHERE owner_id = ? AND status != 'closed' ORDER BY created_at DESC`).bind(own.id),
+    env.DB.prepare('SELECT id, name, status, reject_reason, store_id, created_at FROM registrations WHERE owner_id = ? ORDER BY created_at DESC LIMIT 50').bind(own.id),
+    env.DB.prepare(`SELECT o.*, p.name AS product_name, p.name_en AS product_name_en, s.name AS store_name FROM orders o
+      JOIN products p ON p.id = o.product_id LEFT JOIN stores s ON s.id = o.store_id WHERE o.owner_id = ? ORDER BY o.created_at DESC LIMIT 50`).bind(own.id),
+  ]);
+  return json({ owner: ownerOut(own), stores: stores.results.map(storeOut), registrations: regs.results, orders: orders.results });
+}
+
+// ---------- 결제(토스페이먼츠) ----------
+const TOSS_TEST_CLIENT = 'test_ck_D5GePWvyJnrK0W0k6q8gLzN97Eoq';   // 토스 문서 공개 테스트 키(실제 청구 없음)
+const TOSS_TEST_SECRET = 'test_sk_zXLkKEypNArWmo50nX3lmeaxYG5R';
+
+async function cfg(env, k) {
+  const r = await env.DB.prepare('SELECT v FROM config WHERE k = ?').bind(k).first();
+  return r ? r.v : null;
+}
+async function tossKeys(env) {
+  const client = env.TOSS_CLIENT_KEY || (await cfg(env, 'toss_client_key')) || TOSS_TEST_CLIENT;
+  const secret = env.TOSS_SECRET_KEY || (await cfg(env, 'toss_secret_key')) || TOSS_TEST_SECRET;
+  return { client, secret, test: client.startsWith('test_') };
+}
+
+async function productsOut(env) {
+  return json((await env.DB.prepare('SELECT * FROM products WHERE active = 1 ORDER BY sort').all()).results);
+}
+
+async function createOrder(env, own, b, u) {
+  const p = await env.DB.prepare('SELECT * FROM products WHERE id = ? AND active = 1').bind(b.product_id || '').first();
+  if (!p) return err('product');
+  const months = p.per_month ? Math.min(Math.max(+b.months || 1, 1), 12) : 1;
+  let storeId = null;
+  if (p.kind === 'ad') {
+    const s = await env.DB.prepare('SELECT id FROM stores WHERE id = ? AND owner_id = ?').bind(b.store_id || '', own.id).first();
+    if (!s) return err('store (not yours)', 403);
+    storeId = s.id;
+  }
+  if (!p.price) return err('price on request — use /ads', 400);
+  const id = crypto.randomUUID();
+  const amount = p.price * months;
+  await env.DB.prepare('INSERT INTO orders (id, owner_id, store_id, product_id, amount, months, pg) VALUES (?, ?, ?, ?, ?, ?, ?)')
+    .bind(id, own.id, storeId, p.id, amount, months, 'toss').run();
+  return json({ id, amount, months, product: p, checkout_url: `${u.origin}/pay/checkout/${id}${isEn(u) ? '?lang=en' : ''}` });
+}
+
+async function orderOut(env, own, id) {
+  const o = await env.DB.prepare(`SELECT o.*, p.name AS product_name, p.name_en AS product_name_en, s.name AS store_name, s.ad_until FROM orders o
+    JOIN products p ON p.id = o.product_id LEFT JOIN stores s ON s.id = o.store_id WHERE o.id = ? AND o.owner_id = ?`).bind(id, own.id).first();
+  return o ? json(o) : err('order', 404);
+}
+
+// 결제 뒤 적용: 광고는 ad_until 을 (지금 남은 기간 끝 또는 오늘)부터 N개월 연장
+async function applyPaid(env, o) {
+  if (o.store_id) {
+    await env.DB.prepare(`UPDATE stores SET ad_until = date(max(coalesce(ad_until, ?), ?), '+' || ? || ' months'), updated_at = datetime('now') WHERE id = ?`)
+      .bind(todayKst(), todayKst(), o.months, o.store_id).run();
+  }
+}
+
+const page = (title, bodyHtml, en) => `<!doctype html><html lang="${en ? 'en' : 'ko'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(title)}</title><style>body{font-family:-apple-system,system-ui,sans-serif;margin:0;background:#FFF7EF;color:#333}main{max-width:480px;margin:0 auto;padding:28px 20px}
+h1{font-size:22px;margin:0 0 6px}p{line-height:1.5}.card{background:#fff;border-radius:14px;padding:18px;box-shadow:0 2px 10px rgba(0,0,0,.06);margin:16px 0}
+.btn{display:block;width:100%;padding:14px;border:0;border-radius:12px;background:#E8833A;color:#fff;font-size:17px;font-weight:600}.muted{color:#777;font-size:13px}
+.tag{display:inline-block;background:#FFE3CC;color:#9A4A0F;border-radius:6px;padding:2px 8px;font-size:12px;margin-bottom:8px}</style></head><body><main>${bodyHtml}</main></body></html>`;
+
+async function checkout(env, u, id) {
+  const en = isEn(u);
+  const o = await env.DB.prepare(`SELECT o.*, p.name AS product_name, p.name_en AS product_name_en, s.name AS store_name, w.email, w.name AS owner_name FROM orders o
+    JOIN products p ON p.id = o.product_id LEFT JOIN stores s ON s.id = o.store_id JOIN owners w ON w.id = o.owner_id WHERE o.id = ?`).bind(id).first();
+  if (!o) return html(page('Not found', '<h1>주문을 찾을 수 없어요</h1>', en), 404);
+  if (o.status === 'paid') return html(page(en ? 'Paid' : '결제 완료', `<h1>${en ? 'Already paid' : '이미 결제된 주문이에요'}</h1><p class="muted">${en ? 'You can close this page and return to the app.' : '이 창을 닫고 앱으로 돌아가세요.'}</p>`, en));
+  const { client, test } = await tossKeys(env);
+  const name = (en ? o.product_name_en : o.product_name) + (o.store_name ? ` · ${o.store_name}` : '') + (o.months > 1 ? ` × ${o.months}${en ? ' mo' : '개월'}` : '');
+  const b = `<span class="tag">${test ? (en ? 'TEST — no real charge' : '테스트 결제 · 실제 청구 없음') : (en ? 'Secure payment' : '안전 결제')}</span>
+<h1>${esc(name)}</h1><p><b>${o.amount.toLocaleString('en-US')}${en ? ' KRW' : '원'}</b></p>
+<div class="card"><p class="muted">${en ? 'Press the button to open the Toss Payments window. After paying, return to the app.' : '아래 버튼을 누르면 토스페이먼츠 결제창이 열려요. 결제가 끝나면 앱으로 돌아가세요.'}</p>
+<button class="btn" id="pay">${en ? 'Pay now' : '결제하기'}</button><p id="msg" class="muted"></p></div>
+<script src="https://js.tosspayments.com/v2/standard"></script>
+<script>
+const o=${JSON.stringify({ id: o.id, amount: o.amount, name, email: o.email, owner: o.owner_name || '', customerKey: o.owner_id.replace(/-/g, '').slice(0, 50) })};
+const tp=TossPayments(${JSON.stringify(client)});const payment=tp.payment({customerKey:o.customerKey});
+document.getElementById('pay').onclick=async()=>{try{await payment.requestPayment({method:'CARD',amount:{currency:'KRW',value:o.amount},orderId:o.id,orderName:o.name.slice(0,100),
+successUrl:location.origin+'/pay/success${en ? '?lang=en' : ''}',failUrl:location.origin+'/pay/fail${en ? '?lang=en' : ''}',customerEmail:o.email,customerName:o.owner||'사장님',
+card:{useEscrow:false,flowMode:'DEFAULT',useCardPoint:false,useAppCardOnly:false}});}catch(e){document.getElementById('msg').textContent=e.message||String(e);}};
+</script>`;
+  return html(page(name, b, en));
+}
+
+async function paySuccess(env, u) {
+  const en = isEn(u);
+  const paymentKey = u.searchParams.get('paymentKey'), orderId = u.searchParams.get('orderId'), amount = +u.searchParams.get('amount');
+  const o = await env.DB.prepare('SELECT * FROM orders WHERE id = ?').bind(orderId || '').first();
+  if (!o) return html(page('Error', '<h1>주문을 찾을 수 없어요</h1>', en), 404);
+  if (o.status === 'paid') return html(page(en ? 'Paid' : '결제 완료', `<h1>✅ ${en ? 'Payment complete' : '결제가 끝났어요'}</h1><p class="muted">${en ? 'Return to the app.' : '앱으로 돌아가세요.'}</p>`, en));
+  if (amount !== o.amount) return html(page('Error', `<h1>${en ? 'Amount mismatch' : '금액이 달라요'}</h1>`, en), 400);
+  const { secret, test } = await tossKeys(env);
+  const r = await fetch('https://api.tosspayments.com/v1/payments/confirm', {
+    method: 'POST', headers: { authorization: 'Basic ' + btoa(secret + ':'), 'content-type': 'application/json' },
+    body: JSON.stringify({ paymentKey, orderId, amount }),
+  });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) {
+    await env.DB.prepare(`UPDATE orders SET status = 'failed', fail_reason = ?, updated_at = datetime('now') WHERE id = ?`).bind((d.message || d.code || 'confirm failed').slice(0, 200), orderId).run();
+    return html(page('Error', `<h1>${en ? 'Payment failed' : '결제에 실패했어요'}</h1><p class="muted">${esc(d.message || d.code || '')}</p>`, en), 400);
+  }
+  await env.DB.prepare(`UPDATE orders SET status = 'paid', payment_key = ?, paid_at = datetime('now'), updated_at = datetime('now') WHERE id = ?`).bind(paymentKey, orderId).run();
+  await applyPaid(env, o);
+  return html(page(en ? 'Paid' : '결제 완료', `<h1>✅ ${en ? 'Payment complete' : '결제가 끝났어요'}</h1>
+<p>${o.amount.toLocaleString('en-US')}${en ? ' KRW' : '원'}${test ? (en ? ' (test, no charge)' : ' (테스트, 실제 청구 없음)') : ''}</p>
+<p class="muted">${en ? 'Your sponsored slot is active. Return to the app.' : '스폰서 노출이 바로 시작돼요. 앱으로 돌아가세요.'}</p>`, en));
+}
+
+async function payFail(env, u) {
+  const en = isEn(u);
+  const id = u.searchParams.get('orderId'), msg = u.searchParams.get('message') || u.searchParams.get('code') || '';
+  if (id) await env.DB.prepare(`UPDATE orders SET status = 'failed', fail_reason = ?, updated_at = datetime('now') WHERE id = ? AND status = 'pending'`).bind(msg.slice(0, 200), id).run();
+  return html(page('Failed', `<h1>${en ? 'Payment cancelled' : '결제가 취소됐어요'}</h1><p class="muted">${esc(msg)}</p><p class="muted">${en ? 'Return to the app to try again.' : '앱으로 돌아가 다시 시도할 수 있어요.'}</p>`, en));
+}
+
 // ---------- 관리 경로(M4 도구) ----------
 async function admin(env, req, action, u) {
   const key = req.headers.get('x-admin-key');
@@ -315,6 +594,9 @@ async function admin(env, req, action, u) {
       ...Object.fromEntries(results.map((r) => [r.k, r.c])),
       with_solo_price: await one('SELECT count(*) AS c FROM stores WHERE solo_price IS NOT NULL'),
       keywords: await one('SELECT count(*) AS c FROM place_keywords'),
+      gazetteer: await one('SELECT count(*) AS c FROM gazetteer'),
+      owners: await one('SELECT count(*) AS c FROM owners'),
+      orders_paid: await one(`SELECT count(*) AS c FROM orders WHERE status = 'paid'`),
       registrations_pending: await one(`SELECT count(*) AS c FROM registrations WHERE status = 'pending'`),
       ratings: await one('SELECT count(*) AS c FROM ratings'),
     });
@@ -335,11 +617,11 @@ async function admin(env, req, action, u) {
       storeId = crypto.randomUUID();
       const cu = JSON.parse(reg.cuisines || '[]'), dr = JSON.parse(reg.drinks || '[]');
       await env.DB.prepare(`INSERT INTO stores (id, name, category, address, lat, lng, tier, kind, cuisines, cuisine_mask, drinks, drink_mask,
-        share_policy, share_note, solo_note, biz_no, founding, joined_at, status, menu_photos)
-        VALUES (?, ?, ?, ?, ?, ?, 'certified', ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?, ?)`).bind(storeId, b.name || reg.name, b.category || null,
+        share_policy, share_note, solo_note, biz_no, founding, joined_at, status, menu_photos, owner_id)
+        VALUES (?, ?, ?, ?, ?, ?, 'certified', ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?, ?, ?)`).bind(storeId, b.name || reg.name, b.category || null,
         b.address || null, b.lat ?? null, b.lng ?? null, reg.kind, reg.cuisines, mask(CUISINES, cu), reg.drinks, mask(DRINKS, dr),
         reg.share_policy, reg.share_note, reg.solo_note, b.biz_no || null, todayKst(), b.lat == null ? 'draft' : 'published',
-        JSON.stringify(b.menu_photos || [])).run();
+        JSON.stringify(b.menu_photos || []), reg.owner_id || null).run();
     }
     await env.DB.prepare(`UPDATE registrations SET status = ?, extracted = coalesce(?, extracted), nts_result = coalesce(?, nts_result),
       reject_reason = ?, store_id = coalesce(?, store_id), updated_at = datetime('now') WHERE id = ?`).bind(b.status,
@@ -360,6 +642,22 @@ async function admin(env, req, action, u) {
     await env.FILES.put(`menus/${b.dst}`, obj.body, { httpMetadata: { contentType: obj.httpMetadata?.contentType || 'image/jpeg' } });
     return json({ url: `${env.FILES_BASE}/menus/${b.dst}` });
   }
+  if (action === 'set_config') {
+    // {k, v} — 토스 키(toss_client_key/toss_secret_key) 등. v 가 빈 문자열이면 삭제
+    const b = await body(req);
+    if (!/^[a-z_]{2,40}$/.test(b.k || '')) return err('k');
+    if (b.v) await env.DB.prepare('INSERT INTO config (k, v) VALUES (?, ?) ON CONFLICT (k) DO UPDATE SET v = excluded.v').bind(b.k, String(b.v)).run();
+    else await env.DB.prepare('DELETE FROM config WHERE k = ?').bind(b.k).run();
+    return json({ k: b.k, set: !!b.v });
+  }
+  if (action === 'set_product') {
+    const b = await body(req);
+    const r = await env.DB.prepare('UPDATE products SET price = coalesce(?, price), active = coalesce(?, active), name = coalesce(?, name), name_en = coalesce(?, name_en) WHERE id = ?')
+      .bind(b.price ?? null, b.active == null ? null : b.active ? 1 : 0, b.name || null, b.name_en || null, b.id).run();
+    return json({ changed: r.meta.changes });
+  }
+  if (action === 'orders')
+    return json((await env.DB.prepare(`SELECT o.*, w.email, s.name AS store_name FROM orders o JOIN owners w ON w.id = o.owner_id LEFT JOIN stores s ON s.id = o.store_id ORDER BY o.created_at DESC LIMIT 200`).all()).results);
   return err('unknown action', 404);
 }
 
@@ -368,20 +666,33 @@ export default {
     const u = new URL(req.url);
     const p = u.pathname.replace(/\/+$/, '') || '/';
     if (req.method === 'OPTIONS')
-      return new Response(null, { headers: { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET,POST', 'access-control-allow-headers': 'content-type' } });
+      return new Response(null, { headers: { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET,POST', 'access-control-allow-headers': 'content-type,authorization' } });
     try {
       if (req.method === 'GET') {
         if (p === '/') return json({ ok: true, service: 'honbap-api' });
         if (p === '/stores') return storesBbox(env, u);
         if (p === '/stores/search') return search(env, u);
+        if (p === '/geo/search') return geoSearch(env, u);
         let m = p.match(/^\/stores\/([0-9a-f-]{8,40})\/menus$/i);
         if (m) return menus(env, m[1]);
         m = p.match(/^\/me\/(ratings|visits|status|registrations)$/);
-        if (m) return me(env, m[1], u.searchParams.get('device'));
+        if (m) return me(env, m[1], u);
         if (p === '/nearest') return nearest(env, u);
         if (p === '/recommend') return recommend(env, u);
         if (p === '/places') return places(env, u);
         if (p === '/admin/biz') return admin(env, req, 'biz', u);
+        if (p === '/pay/products') return productsOut(env);
+        m = p.match(/^\/pay\/checkout\/([0-9a-f-]{36})$/);
+        if (m) return checkout(env, u, m[1]);
+        if (p === '/pay/success') return paySuccess(env, u);
+        if (p === '/pay/fail') return payFail(env, u);
+        if (p === '/auth/me' || p.startsWith('/pay/order/')) {
+          const own = await ownerOf(env, req);
+          if (!own) return err('login required', 401);
+          if (p === '/auth/me') return ownerMe(env, own);
+          m = p.match(/^\/pay\/order\/([0-9a-f-]{36})$/);
+          if (m) return orderOut(env, own, m[1]);
+        }
       }
       if (req.method === 'POST') {
         if (p === '/rate') return rate(env, await body(req));
@@ -389,7 +700,15 @@ export default {
         if (p === '/visit') return visit(env, await body(req));
         if (p === '/profile') return profile(env, await body(req));
         if (p === '/register') return register(env, req);
-        if (p === '/ads') return ads(env, await body(req));
+        if (p === '/ads') return ads(env, req, await body(req));
+        if (p === '/auth/signup') return signup(env, await body(req));
+        if (p === '/auth/login') return login(env, await body(req));
+        if (p === '/auth/logout') return logout(env, req);
+        if (p === '/pay/order') {
+          const own = await ownerOf(env, req);
+          if (!own) return err('login required', 401);
+          return createOrder(env, own, await body(req), u);
+        }
         const m = p.match(/^\/admin\/([a-z_]+)$/);
         if (m) return admin(env, req, m[1], u);
       }

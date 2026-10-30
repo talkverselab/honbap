@@ -1,0 +1,98 @@
+import 'package:flutter/material.dart';
+
+import '../data/api_store_repository.dart';
+import '../data/app_settings.dart';
+import '../data/auth.dart';
+import '../data/store_repository.dart';
+import '../l10n/l10n.dart';
+
+/// 사장님 이메일 로그인·가입. 성공하면 true 를 돌려주고 역할을 owner 로 바꾼다.
+class OwnerLoginScreen extends StatefulWidget {
+  const OwnerLoginScreen({super.key, required this.repository});
+
+  final StoreRepository repository;
+
+  @override
+  State<OwnerLoginScreen> createState() => _OwnerLoginScreenState();
+}
+
+class _OwnerLoginScreenState extends State<OwnerLoginScreen> {
+  bool _signup = false;
+  bool _busy = false;
+  bool _hide = true;
+  final _email = TextEditingController();
+  final _pw = TextEditingController();
+  final _name = TextEditingController();
+  final _phone = TextEditingController();
+
+  Future<void> _submit() async {
+    final l = context.l10n;
+    final email = _email.text.trim(), pw = _pw.text;
+    if (!email.contains('@') || pw.length < 8) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('${l.email} · ${l.password} (${l.passwordHint})')));
+      return;
+    }
+    setState(() => _busy = true);
+    try {
+      final (token, owner) = _signup
+          ? await widget.repository.signup(email: email, password: pw, name: _name.text.trim(), phone: _phone.text.trim())
+          : await widget.repository.login(email: email, password: pw);
+      await Auth.save(token, owner);
+      await AppSettings.setRole('owner');
+      if (mounted) Navigator.pop(context, true);
+    } on ApiException catch (e) {
+      if (!mounted) return;
+      final msg = e.status == 401 ? l.loginFailed : e.status == 409 ? l.emailExists : l.authFailed(e.message);
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
+    } catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.authFailed('$e'))));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final theme = Theme.of(context);
+    return Scaffold(
+      appBar: AppBar(title: Text(_signup ? l.ownerSignupTitle : l.ownerLoginTitle)),
+      body: ListView(
+        padding: const EdgeInsets.all(20),
+        children: [
+          Icon(Icons.storefront, size: 56, color: theme.colorScheme.primary),
+          const SizedBox(height: 16),
+          TextField(
+            controller: _email, keyboardType: TextInputType.emailAddress, autocorrect: false,
+            decoration: InputDecoration(labelText: l.email, border: const OutlineInputBorder()),
+          ),
+          const SizedBox(height: 10),
+          TextField(
+            controller: _pw, obscureText: _hide,
+            decoration: InputDecoration(
+              labelText: l.password, helperText: l.passwordHint, border: const OutlineInputBorder(),
+              suffixIcon: IconButton(icon: Icon(_hide ? Icons.visibility_off : Icons.visibility), onPressed: () => setState(() => _hide = !_hide)),
+            ),
+          ),
+          if (_signup) ...[
+            const SizedBox(height: 10),
+            TextField(controller: _name, decoration: InputDecoration(labelText: l.ownerName, border: const OutlineInputBorder())),
+            const SizedBox(height: 10),
+            TextField(controller: _phone, keyboardType: TextInputType.phone, decoration: InputDecoration(labelText: l.phone, border: const OutlineInputBorder())),
+            const SizedBox(height: 8),
+            Text(l.ownerTerms, style: theme.textTheme.bodySmall),
+          ],
+          const SizedBox(height: 20),
+          FilledButton(
+            onPressed: _busy ? null : _submit,
+            child: Padding(padding: const EdgeInsets.symmetric(vertical: 12), child: Text(_signup ? l.signUp : l.signIn)),
+          ),
+          TextButton(
+            onPressed: () => setState(() => _signup = !_signup),
+            child: Text(_signup ? l.switchToLogin : l.switchToSignup),
+          ),
+        ],
+      ),
+    );
+  }
+}

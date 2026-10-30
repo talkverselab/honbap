@@ -4,9 +4,11 @@ import 'dart:typed_data';
 import 'package:http/http.dart' as http;
 import 'package:http_parser/http_parser.dart';
 
+import '../models/owner.dart';
 import '../models/rating.dart';
 import '../models/recommendation.dart';
 import '../models/store.dart';
+import 'auth.dart';
 import 'device.dart';
 import 'store_repository.dart';
 
@@ -17,19 +19,34 @@ class ApiStoreRepository implements StoreRepository {
 
   final String base;
   final http.Client _http;
+  String _lang = 'ko';
 
-  Uri _u(String path, [Map<String, String>? q]) => Uri.parse('$base$path').replace(queryParameters: q);
+  @override
+  set lang(String v) => _lang = v;
+
+  Uri _u(String path, [Map<String, String>? q]) => Uri.parse('$base$path').replace(queryParameters: {'lang': _lang, ...?q});
+
+  /// 사장님 토큰이 있으면 항상 붙인다(등록·광고 신청에 owner 가 연결됨).
+  Map<String, String> get _auth => Auth.token == null ? const {} : {'authorization': 'Bearer ${Auth.token}'};
 
   Future<dynamic> _get(String path, [Map<String, String>? q]) async {
-    final r = await _http.get(_u(path, q));
-    if (r.statusCode != 200) throw Exception('${r.statusCode} ${r.body}');
+    final r = await _http.get(_u(path, q), headers: _auth);
+    if (r.statusCode != 200) throw ApiException(r.statusCode, _msg(r));
     return jsonDecode(utf8.decode(r.bodyBytes));
   }
 
   Future<dynamic> _post(String path, Map<String, Object?> body) async {
-    final r = await _http.post(_u(path), headers: {'content-type': 'application/json'}, body: jsonEncode(body));
-    if (r.statusCode != 200) throw Exception('${r.statusCode} ${r.body}');
+    final r = await _http.post(_u(path), headers: {'content-type': 'application/json', ..._auth}, body: jsonEncode(body));
+    if (r.statusCode != 200) throw ApiException(r.statusCode, _msg(r));
     return jsonDecode(utf8.decode(r.bodyBytes));
+  }
+
+  static String _msg(http.Response r) {
+    try {
+      return (jsonDecode(utf8.decode(r.bodyBytes)) as Map)['error'] as String? ?? r.body;
+    } catch (_) {
+      return r.body;
+    }
   }
 
   List<Store> _stores(dynamic rows) => [for (final r in (rows as List).cast<Map<String, dynamic>>()) storeFromRow(r)];
@@ -38,15 +55,74 @@ class ApiStoreRepository implements StoreRepository {
   Future<List<Store>> fetchStores({Bounds? bounds}) async {
     // 범위가 없으면(지도 없이 실행) 서울시청 주변
     final b = bounds ?? const Bounds(south: 37.54, north: 37.59, west: 126.95, east: 127.01);
-    return _stores(await _get('/stores', {'bbox': '${b.south},${b.west},${b.north},${b.east}'}));
+    return _stores(await _get('/stores', {'bbox': '${b.south},${b.west},${b.north},${b.east}', 'device': Device.id}));
   }
 
   @override
-  Future<List<Store>> searchStores(String query) async {
+  Future<List<Store>> searchStores(String query, {Bounds? near}) async {
     final q = query.trim();
     if (q.isEmpty) return [];
-    return _stores(await _get('/stores/search', {'q': q}));
+    return _stores(await _get('/stores/search', {
+      'q': q,
+      if (near != null) 'bbox': '${near.south},${near.west},${near.north},${near.east}',
+    }));
   }
+
+  @override
+  Future<List<GeoPlace>> geoSearch(String query) async {
+    final q = query.trim();
+    if (q.isEmpty) return [];
+    final rows = await _get('/geo/search', {'q': q}) as List;
+    return [
+      for (final r in rows.cast<Map<String, dynamic>>())
+        GeoPlace(kind: r['kind'] as String, name: r['name'] as String, sub: (r['sub'] ?? '') as String,
+            lat: (r['lat'] as num).toDouble(), lng: (r['lng'] as num).toDouble(), zoom: ((r['zoom'] ?? 14) as num).toDouble()),
+    ];
+  }
+
+  // ---- 사장님 계정·결제 ----
+  (String, Owner) _session(dynamic j) => ((j as Map)['token'] as String, Owner.fromJson(j['owner'] as Map<String, dynamic>));
+
+  @override
+  Future<(String, Owner)> signup({required String email, required String password, String? name, String? phone}) async =>
+      _session(await _post('/auth/signup', {'email': email, 'password': password, 'name': name, 'phone': phone}));
+
+  @override
+  Future<(String, Owner)> login({required String email, required String password}) async =>
+      _session(await _post('/auth/login', {'email': email, 'password': password}));
+
+  @override
+  Future<void> logout() async {
+    try {
+      await _post('/auth/logout', {});
+    } catch (_) {}
+  }
+
+  @override
+  Future<OwnerDashboard> ownerDashboard() async {
+    final j = await _get('/auth/me') as Map<String, dynamic>;
+    return OwnerDashboard(
+      owner: Owner.fromJson(j['owner'] as Map<String, dynamic>),
+      stores: _stores(j['stores']),
+      registrations: [
+        for (final r in (j['registrations'] as List).cast<Map<String, dynamic>>())
+          RegistrationRow(id: (r['id'] as num).toInt(), name: r['name'] as String, status: r['status'] as String,
+              rejectReason: r['reject_reason'] as String?, createdAt: (r['created_at'] ?? '') as String),
+      ],
+      orders: [for (final o in (j['orders'] as List).cast<Map<String, dynamic>>()) Order.fromJson(o)],
+    );
+  }
+
+  @override
+  Future<List<Product>> products() async =>
+      [for (final p in (await _get('/pay/products') as List).cast<Map<String, dynamic>>()) Product.fromJson(p)];
+
+  @override
+  Future<Order> createOrder({required String productId, String? storeId, int months = 1}) async =>
+      Order.fromJson(await _post('/pay/order', {'product_id': productId, 'store_id': storeId, 'months': months}) as Map<String, dynamic>);
+
+  @override
+  Future<Order> order(String id) async => Order.fromJson(await _get('/pay/order/$id') as Map<String, dynamic>);
 
   @override
   Future<List<Store>> fetchByIds(List<String> ids) async {
@@ -238,6 +314,16 @@ class ApiStoreRepository implements StoreRepository {
       soloNote: r['solo_note'] as String?,
       naverPlaceId: r['naver_place_id'] as String?,
       ratings: RatingSummary(counts),
+      matchedMenu: r['matched_menu'] as String?,
+      adUntil: r['ad_until'] as String?,
     );
   }
+}
+
+class ApiException implements Exception {
+  ApiException(this.status, this.message);
+  final int status;
+  final String message;
+  @override
+  String toString() => message;
 }

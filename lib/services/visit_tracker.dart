@@ -5,6 +5,7 @@ import 'package:geolocator/geolocator.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/store_repository.dart';
+import '../l10n/l10n.dart';
 import '../models/rating.dart';
 
 /// 방문 자동 감지(앱이 열려 있는 동안): 가게 좌표 250m 안에 10분 이상 머물면 "간 곳"으로 기록하고
@@ -79,9 +80,9 @@ class VisitTracker {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('$name 어땠어요?', style: Theme.of(ctx).textTheme.titleMedium),
+              Text(ctx.l10n.howWasIt(name), style: Theme.of(ctx).textTheme.titleMedium),
               const SizedBox(height: 4),
-              Text('한 번만 눌러 주세요. 첫 평가는 100p.', style: Theme.of(ctx).textTheme.bodySmall),
+              Text(ctx.l10n.tapOnce, style: Theme.of(ctx).textTheme.bodySmall),
               const SizedBox(height: 12),
               Row(
                 children: [
@@ -100,7 +101,7 @@ class VisitTracker {
                     ),
                 ],
               ),
-              TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('나중에')),
+              TextButton(onPressed: () => Navigator.pop(ctx), child: Text(ctx.l10n.later)),
             ],
           ),
         ),

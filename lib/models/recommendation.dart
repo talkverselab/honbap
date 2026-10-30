@@ -1,3 +1,4 @@
+import '../l10n/l10n.dart';
 import 'store.dart';
 
 /// 추천 한 줄: 가게 + 점수 + 이유. 점수는 서버 규칙(소비 패턴 → 거리 → 평점 → 간 곳 → 비슷한 이용자).
@@ -27,7 +28,9 @@ class Profile {
   final String? ageBand; // '10s'..'60s+'
 
   static const genders = {'f': '여성', 'm': '남성'};
+  static const gendersEn = {'f': 'Women', 'm': 'Men'};
   static const ageBands = {'10s': '10대', '20s': '20대', '30s': '30대', '40s': '40대', '50s': '50대', '60s+': '60대+'};
+  static const ageBandsEn = {'10s': 'Teens', '20s': '20s', '30s': '30s', '40s': '40s', '50s': '50s', '60s+': '60+'};
 }
 
 /// 내 포인트·배지(서버 `honbap_my_status`).
@@ -49,10 +52,10 @@ class RegistrationStatus {
   final String? rejectReason;
   final DateTime createdAt;
 
-  String get label => switch (status) {
-        'approved' => '승인됨 · 지도에 올라갔어요',
-        'rejected' => '반려 · ${rejectReason ?? ''}',
-        'error' => '확인 중(오류 재시도)',
-        _ => '확인 중 · 보통 몇 분 안에 끝나요',
+  String label(AppLocalizations l) => switch (status) {
+        'approved' => l.regApproved,
+        'rejected' => l.regRejected(rejectReason ?? ''),
+        'error' => l.regError,
+        _ => l.regPending,
       };
 }

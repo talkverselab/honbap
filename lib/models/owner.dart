@@ -1,0 +1,74 @@
+import 'store.dart';
+
+/// 사장님 계정(Worker owners).
+class Owner {
+  const Owner({required this.id, required this.email, this.name, this.phone});
+  final String id;
+  final String email;
+  final String? name;
+  final String? phone;
+
+  factory Owner.fromJson(Map<String, dynamic> j) =>
+      Owner(id: j['id'] as String, email: j['email'] as String, name: j['name'] as String?, phone: j['phone'] as String?);
+}
+
+/// 결제 상품(가게 등록·스폰서 노출…). price 0 = 상담 후(앱에서 광고 신청으로).
+class Product {
+  const Product({required this.id, required this.kind, required this.name, required this.nameEn, required this.description, required this.descriptionEn,
+      required this.price, required this.perMonth});
+  final String id;
+  final String kind; // registration | ad
+  final String name;
+  final String nameEn;
+  final String description;
+  final String descriptionEn;
+  final int price;
+  final bool perMonth;
+
+  factory Product.fromJson(Map<String, dynamic> j) => Product(
+        id: j['id'] as String, kind: j['kind'] as String, name: j['name'] as String, nameEn: j['name_en'] as String,
+        description: (j['description'] ?? '') as String, descriptionEn: (j['description_en'] ?? '') as String,
+        price: (j['price'] as num).toInt(), perMonth: (j['per_month'] ?? 1) != 0);
+}
+
+/// 주문(결제).
+class Order {
+  const Order({required this.id, required this.productId, required this.productName, required this.productNameEn, this.storeName, required this.amount,
+      required this.months, required this.status, this.checkoutUrl, this.failReason, required this.createdAt});
+  final String id;
+  final String productId;
+  final String productName;
+  final String productNameEn;
+  final String? storeName;
+  final int amount;
+  final int months;
+  final String status; // pending | paid | failed
+  final String? checkoutUrl;
+  final String? failReason;
+  final String createdAt;
+
+  factory Order.fromJson(Map<String, dynamic> j) => Order(
+        id: j['id'] as String, productId: (j['product_id'] ?? j['product']?['id'] ?? '') as String,
+        productName: (j['product_name'] ?? j['product']?['name'] ?? '') as String, productNameEn: (j['product_name_en'] ?? j['product']?['name_en'] ?? '') as String,
+        storeName: j['store_name'] as String?, amount: (j['amount'] as num).toInt(), months: ((j['months'] ?? 1) as num).toInt(),
+        status: (j['status'] ?? 'pending') as String, checkoutUrl: j['checkout_url'] as String?, failReason: j['fail_reason'] as String?,
+        createdAt: (j['created_at'] ?? '') as String);
+}
+
+/// 사장님 첫 화면 데이터(/auth/me).
+class OwnerDashboard {
+  const OwnerDashboard({required this.owner, required this.stores, required this.registrations, required this.orders});
+  final Owner owner;
+  final List<Store> stores;
+  final List<RegistrationRow> registrations;
+  final List<Order> orders;
+}
+
+class RegistrationRow {
+  const RegistrationRow({required this.id, required this.name, required this.status, this.rejectReason, required this.createdAt});
+  final int id;
+  final String name;
+  final String status;
+  final String? rejectReason;
+  final String createdAt;
+}

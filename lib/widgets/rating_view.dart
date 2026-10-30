@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/l10n.dart';
 import '../models/rating.dart';
 
 /// "4.4점 · 평가 38" 한 줄.
@@ -12,8 +13,8 @@ class RatingBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final avg = summary.average;
     final text = avg == null
-        ? '아직 평가 없음'
-        : '${avg.toStringAsFixed(1)}점 · 평가 ${summary.total}';
+        ? context.l10n.noRatingsYet
+        : context.l10n.ratingLine(avg.toStringAsFixed(1), summary.total);
     return Text(text, style: Theme.of(context).textTheme.bodyMedium);
   }
 }
@@ -23,13 +24,6 @@ class RatingBreakdown extends StatelessWidget {
   const RatingBreakdown(this.summary, {super.key});
 
   final RatingSummary summary;
-
-  static const _short = {
-    ThumbRating.twoUp: '친구 데려올 가게',
-    ThumbRating.oneUp: '단골 될 가게',
-    ThumbRating.oneDown: '대안 없으면',
-    ThumbRating.twoDown: '안 갈 가게',
-  };
 
   @override
   Widget build(BuildContext context) {
@@ -42,7 +36,7 @@ class RatingBreakdown extends StatelessWidget {
             child: Row(
               children: [
                 SizedBox(width: 36, child: Text(t.emoji)),
-                SizedBox(width: 110, child: Text(_short[t]!)),
+                SizedBox(width: 110, child: Text(t.shortLbl(context), style: const TextStyle(fontSize: 12))),
                 Expanded(
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(4),
@@ -88,11 +82,11 @@ class ThumbPicker extends StatelessWidget {
               child: t == selected
                   ? FilledButton(
                       onPressed: () => onPick(t),
-                      child: _label(t),
+                      child: _label(context, t),
                     )
                   : OutlinedButton(
                       onPressed: () => onPick(t),
-                      child: _label(t),
+                      child: _label(context, t),
                     ),
             ),
           ),
@@ -100,12 +94,12 @@ class ThumbPicker extends StatelessWidget {
     );
   }
 
-  Widget _label(ThumbRating t) => Padding(
+  Widget _label(BuildContext context, ThumbRating t) => Padding(
         padding: const EdgeInsets.symmetric(vertical: 10),
         child: Row(
           children: [
             SizedBox(width: 40, child: Text(t.emoji, style: const TextStyle(fontSize: 18))),
-            Expanded(child: Text(t.label)),
+            Expanded(child: Text(t.lbl(context))),
           ],
         ),
       );

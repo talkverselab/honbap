@@ -36,6 +36,7 @@ def lit(v):
 
 def _wrangler(args, timeout=1800):
     env = dict(os.environ, CLOUDFLARE_ACCOUNT_ID=ACCOUNT)
+    env['PATH'] = '/opt/homebrew/bin:/usr/local/bin:' + env.get('PATH', '')   # launchd·ssh 비대화 셸엔 npx 경로가 없음
     r = subprocess.run(['npx', '--yes', 'wrangler', 'd1', 'execute', DB, '--remote', '-y'] + args,
                        capture_output=True, text=True, timeout=timeout, env=env)
     if r.returncode != 0:

@@ -3,12 +3,13 @@ import 'package:geolocator/geolocator.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/store_repository.dart';
+import '../l10n/l10n.dart';
 import '../models/recommendation.dart';
 import '../models/store.dart';
 import '../widgets/principle_tags.dart';
 import 'store_detail_screen.dart';
 
-/// "AI 추천" — 지금 위치 근처에서 소비 패턴·거리·평점·간 곳·비슷한 이용자를 점수화해 보여 준다.
+/// "AI 추천" — 지금 위치 근처에서 소비 패턴·거리·평점·간 곳·비슷한 이용자를 점수화해 보여 준다. 스폰서는 맨 위(표시).
 class RecommendScreen extends StatefulWidget {
   const RecommendScreen({super.key, required this.repository});
 
@@ -75,20 +76,21 @@ class _RecommendScreenState extends State<RecommendScreen> {
       setState(() => _items = items);
     } catch (e) {
       if (!mounted) return;
-      setState(() => _error = '추천을 불러오지 못했어요: $e');
+      setState(() => _error = context.l10n.recError('$e'));
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
-        title: const Text('AI 추천'),
+        title: Text(l.tabRecommend),
         actions: [
           IconButton(
             icon: const Icon(Icons.person_outline),
-            tooltip: '나와 비슷한 사람의 추천',
+            tooltip: l.similarTooltip,
             onPressed: () => setState(() => _profileOpen = !_profileOpen),
           ),
         ],
@@ -98,10 +100,9 @@ class _RecommendScreenState extends State<RecommendScreen> {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
           children: [
-            Text('오늘은 어디서 혼자 드실래요?', style: theme.textTheme.titleLarge),
+            Text(l.recTitle, style: theme.textTheme.titleLarge),
             const SizedBox(height: 4),
-            Text('지금 위치 3km 안에서 평소 드시는 가격대, 거리, 평가, 다녀오신 곳을 함께 봤어요.',
-                style: theme.textTheme.bodySmall),
+            Text(l.recSub, style: theme.textTheme.bodySmall),
             const SizedBox(height: 12),
             if (_profileOpen) _profileCard(theme),
             SizedBox(
@@ -112,7 +113,7 @@ class _RecommendScreenState extends State<RecommendScreen> {
                   _run();
                 },
                 icon: const Icon(Icons.casino_outlined),
-                label: const Padding(padding: EdgeInsets.symmetric(vertical: 10), child: Text('뭐 먹을지 모르겠어요 🎲')),
+                label: Padding(padding: const EdgeInsets.symmetric(vertical: 10), child: Text(l.surpriseButton)),
               ),
             ),
             if (_surprise)
@@ -123,7 +124,7 @@ class _RecommendScreenState extends State<RecommendScreen> {
                     setState(() => _surprise = false);
                     _run();
                   },
-                  child: const Text('점수 순으로'),
+                  child: Text(l.byScore),
                 ),
               ),
             const SizedBox(height: 8),
@@ -133,7 +134,7 @@ class _RecommendScreenState extends State<RecommendScreen> {
             if (_items == null && _error == null)
               const Padding(padding: EdgeInsets.all(32), child: Center(child: CircularProgressIndicator())),
             if (_items != null && _items!.isEmpty)
-              const Padding(padding: EdgeInsets.all(32), child: Center(child: Text('근처에 아직 등록된 가게가 없어요'))),
+              Padding(padding: const EdgeInsets.all(32), child: Center(child: Text(l.recEmpty))),
             if (_items != null)
               for (final (i, r) in _items!.indexed) _card(theme, i + 1, r),
           ],
@@ -143,6 +144,8 @@ class _RecommendScreenState extends State<RecommendScreen> {
   }
 
   Widget _profileCard(ThemeData theme) {
+    final l = context.l10n;
+    final en = context.isEn;
     Widget chips(Map<String, String> opts, String? sel, void Function(String) on) => Wrap(
           spacing: 6,
           children: [
@@ -157,11 +160,11 @@ class _RecommendScreenState extends State<RecommendScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('나와 비슷한 사람들이 간 곳도 보려면 (선택)', style: theme.textTheme.titleSmall),
+            Text(l.profileTitle, style: theme.textTheme.titleSmall),
             const SizedBox(height: 8),
-            chips(Profile.genders, _profile.gender, (v) => _saveProfile(Profile(gender: v, ageBand: _profile.ageBand))),
+            chips(en ? Profile.gendersEn : Profile.genders, _profile.gender, (v) => _saveProfile(Profile(gender: v, ageBand: _profile.ageBand))),
             const SizedBox(height: 6),
-            chips(Profile.ageBands, _profile.ageBand, (v) => _saveProfile(Profile(gender: _profile.gender, ageBand: v))),
+            chips(en ? Profile.ageBandsEn : Profile.ageBands, _profile.ageBand, (v) => _saveProfile(Profile(gender: _profile.gender, ageBand: v))),
           ],
         ),
       ),
@@ -169,6 +172,7 @@ class _RecommendScreenState extends State<RecommendScreen> {
   }
 
   Widget _filters() {
+    final l = context.l10n;
     return Column(
       children: [
         Row(
@@ -177,7 +181,7 @@ class _RecommendScreenState extends State<RecommendScreen> {
               Padding(
                 padding: const EdgeInsets.only(right: 6),
                 child: ChoiceChip(
-                  label: Text(k?.label ?? '전체'),
+                  label: Text(k?.lbl(context) ?? l.all),
                   selected: _kind == k,
                   onSelected: (_) {
                     setState(() => _kind = k);
@@ -196,7 +200,7 @@ class _RecommendScreenState extends State<RecommendScreen> {
                 Padding(
                   padding: const EdgeInsets.only(right: 6),
                   child: FilterChip(
-                    label: Text(c.label),
+                    label: Text(c.lbl(context)),
                     selected: _cuisines.contains(c),
                     onSelected: (v) {
                       setState(() => v ? _cuisines.add(c) : _cuisines.remove(c));
@@ -212,6 +216,7 @@ class _RecommendScreenState extends State<RecommendScreen> {
   }
 
   Widget _card(ThemeData theme, int rank, Recommendation r) {
+    final l = context.l10n;
     final s = r.store;
     final price = r.soloPrice;
     return Card(
@@ -234,21 +239,13 @@ class _RecommendScreenState extends State<RecommendScreen> {
                   ),
                   const SizedBox(width: 8),
                   Expanded(child: Text(s.name, style: theme.textTheme.titleMedium, overflow: TextOverflow.ellipsis)),
-                  if (s.isAd)
-                    Padding(
-                      padding: const EdgeInsets.only(right: 6),
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                        decoration: BoxDecoration(border: Border.all(color: theme.colorScheme.outline), borderRadius: BorderRadius.circular(4)),
-                        child: Text('광고', style: TextStyle(fontSize: 11, color: theme.colorScheme.onSurfaceVariant)),
-                      ),
-                    ),
+                  if (s.isAd) Padding(padding: const EdgeInsets.only(right: 6), child: SponsorTag(l.sponsored)),
                   CertBadge(s),
                 ],
               ),
               const SizedBox(height: 6),
               Text(
-                '${s.category}${price != null ? ' · 1인 메뉴 약 ${_won(price)}' : ''} · ${r.km < 1 ? '${(r.km * 1000).round()}m' : '${r.km.toStringAsFixed(1)}km'}',
+                '${s.category}${price != null ? ' · ${l.soloMenuPrice(_won(price))}' : ''} · ${r.km < 1 ? '${(r.km * 1000).round()}m' : '${r.km.toStringAsFixed(1)}km'}',
                 style: theme.textTheme.bodySmall,
               ),
               if (r.reasons.isNotEmpty) ...[
@@ -276,13 +273,13 @@ class _RecommendScreenState extends State<RecommendScreen> {
     );
   }
 
-  static String _won(int v) {
+  String _won(int v) {
     final s = v.toString();
     final b = StringBuffer();
     for (var i = 0; i < s.length; i++) {
       if (i > 0 && (s.length - i) % 3 == 0) b.write(',');
       b.write(s[i]);
     }
-    return '$b원';
+    return context.isEn ? '₩$b' : '$b원';
   }
 }

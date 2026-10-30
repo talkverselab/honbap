@@ -4,11 +4,12 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../data/store_repository.dart';
+import '../l10n/l10n.dart';
 import '../models/recommendation.dart';
 import '../models/store.dart';
 
-/// 사장님 직접 등록. 사업자등록증 사진만 올리면 맥미니 워커가 로컬 VLM 으로 읽고
-/// 국세청 상태·진위조회와 맞춰 바로 승인한다(사람 확인 없음).
+/// 사장님 직접 등록. 사업자등록증 사진만 올리면 M4 워커가 애플 비전으로 읽고
+/// 국세청 상태·진위조회와 맞춰 바로 승인한다(사람 확인 없음). 로그인한 사장님이면 가게가 계정에 연결된다.
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key, required this.repository});
 
@@ -64,15 +65,16 @@ class _RegisterScreenState extends State<RegisterScreen> {
         context: context,
         builder: (ctx) => SafeArea(
           child: Column(mainAxisSize: MainAxisSize.min, children: [
-            ListTile(leading: const Icon(Icons.photo_camera), title: const Text('촬영'), onTap: () => Navigator.pop(ctx, ImageSource.camera)),
-            ListTile(leading: const Icon(Icons.photo_library), title: const Text('앨범에서 고르기'), onTap: () => Navigator.pop(ctx, ImageSource.gallery)),
+            ListTile(leading: const Icon(Icons.photo_camera), title: Text(ctx.l10n.takePhoto), onTap: () => Navigator.pop(ctx, ImageSource.camera)),
+            ListTile(leading: const Icon(Icons.photo_library), title: Text(ctx.l10n.fromGallery), onTap: () => Navigator.pop(ctx, ImageSource.gallery)),
           ]),
         ),
       );
 
   Future<void> _submit() async {
+    final l = context.l10n;
     if (_name.text.trim().isEmpty || _bizDoc == null) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('가게 이름과 사업자등록증 사진은 꼭 필요해요')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.needNameAndDoc)));
       return;
     }
     setState(() => _busy = true);
@@ -93,15 +95,15 @@ class _RegisterScreenState extends State<RegisterScreen> {
       await showDialog<void>(
         context: context,
         builder: (ctx) => AlertDialog(
-          title: const Text('접수됐어요'),
-          content: const Text('사업자등록증을 확인해 보통 몇 분 안에 지도에 올라가요. 결과는 이 화면 아래 "내 등록"에서 볼 수 있어요.'),
-          actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('확인'))],
+          title: Text(l.accepted),
+          content: Text(l.acceptedBody),
+          actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: Text(l.confirm))],
         ),
       );
       if (mounted) Navigator.pop(context);
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('접수 실패: $e')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.registerFailed('$e'))));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -109,14 +111,15 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     final theme = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('우리 가게 등록')),
+      appBar: AppBar(title: Text(l.registerTitle)),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           if (_mine.isNotEmpty) ...[
-            Text('내 등록', style: theme.textTheme.titleMedium),
+            Text(l.myRegistrations, style: theme.textTheme.titleMedium),
             for (final r in _mine)
               ListTile(
                 contentPadding: EdgeInsets.zero,
@@ -125,67 +128,63 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   color: r.status == 'approved' ? Colors.green : r.status == 'rejected' ? theme.colorScheme.error : theme.colorScheme.outline,
                 ),
                 title: Text(r.name),
-                subtitle: Text(r.label),
+                subtitle: Text(r.label(l)),
               ),
             const Divider(height: 24),
           ],
-          Text('혼밥 약속 3가지', style: theme.textTheme.titleMedium),
+          Text(l.promise3, style: theme.textTheme.titleMedium),
           const SizedBox(height: 4),
-          Text('① 어느 자리든 1인 손님 환영 ② 1인분도 제대로(달라지는 점은 미리 알림) ③ 눈치 주지 않기',
-              style: theme.textTheme.bodySmall),
+          Text(l.promise3Body, style: theme.textTheme.bodySmall),
           const SizedBox(height: 16),
-          TextField(controller: _name, decoration: const InputDecoration(labelText: '가게 이름', border: OutlineInputBorder())),
+          TextField(controller: _name, decoration: InputDecoration(labelText: l.storeName, border: const OutlineInputBorder())),
           const SizedBox(height: 10),
           TextField(controller: _phone, keyboardType: TextInputType.phone,
-              decoration: const InputDecoration(labelText: '연락처 (선택)', border: OutlineInputBorder())),
+              decoration: InputDecoration(labelText: l.phoneOptional, border: const OutlineInputBorder())),
           const SizedBox(height: 16),
-          Text('종류', style: theme.textTheme.titleSmall),
+          Text(l.kind, style: theme.textTheme.titleSmall),
           Wrap(spacing: 6, children: [
             for (final k in StoreKind.values)
-              ChoiceChip(label: Text(k.label), selected: _kind == k, onSelected: (_) => setState(() => _kind = k)),
+              ChoiceChip(label: Text(k.lbl(context)), selected: _kind == k, onSelected: (_) => setState(() => _kind = k)),
           ]),
           const SizedBox(height: 10),
-          Text('음식 분류 (여러 개 가능)', style: theme.textTheme.titleSmall),
+          Text(l.cuisinesMulti, style: theme.textTheme.titleSmall),
           Wrap(spacing: 6, runSpacing: 4, children: [
             for (final c in Cuisine.values)
-              FilterChip(label: Text(c.label), selected: _cuisines.contains(c),
+              FilterChip(label: Text(c.lbl(context)), selected: _cuisines.contains(c),
                   onSelected: (v) => setState(() => v ? _cuisines.add(c) : _cuisines.remove(c))),
           ]),
           if (_kind != StoreKind.honbap) ...[
             const SizedBox(height: 10),
-            Text('술 (여러 개 가능)', style: theme.textTheme.titleSmall),
+            Text(l.drinksMulti, style: theme.textTheme.titleSmall),
             Wrap(spacing: 6, runSpacing: 4, children: [
               for (final d in Drink.values)
-                FilterChip(label: Text(d.label), selected: _drinks.contains(d),
+                FilterChip(label: Text(d.lbl(context)), selected: _drinks.contains(d),
                     onSelected: (v) => setState(() => v ? _drinks.add(d) : _drinks.remove(d))),
             ]),
           ],
           const SizedBox(height: 16),
-          Text('자리 — 붐빌 때 합석을 부탁드릴 수 있나요?', style: theme.textTheme.titleSmall),
+          Text(l.seatQuestion, style: theme.textTheme.titleSmall),
           Wrap(spacing: 6, runSpacing: 4, children: [
             for (final p in SharePolicy.values)
-              ChoiceChip(label: Text(p.label), selected: _share == p, onSelected: (_) => setState(() => _share = p)),
+              ChoiceChip(label: Text(p.lbl(context)), selected: _share == p, onSelected: (_) => setState(() => _share = p)),
           ]),
           const SizedBox(height: 8),
           if (_share != SharePolicy.never)
             TextField(controller: _shareNote,
-                decoration: const InputDecoration(labelText: '언제·어떤 자리인지 (예: 평일 점심 4인석)', border: OutlineInputBorder())),
+                decoration: InputDecoration(labelText: l.shareNoteHint, border: const OutlineInputBorder())),
           const SizedBox(height: 12),
           TextField(controller: _soloNote,
-              decoration: const InputDecoration(
-                  labelText: '1인 주문 때 달라지는 점 (예: 반찬 4가지 → 3가지). 없으면 비워 두세요',
-                  border: OutlineInputBorder())),
+              decoration: InputDecoration(labelText: l.soloNoteHint, border: const OutlineInputBorder())),
           const SizedBox(height: 20),
-          Text('사업자등록증 사진 (필수)', style: theme.textTheme.titleSmall),
+          Text(l.bizDocRequired, style: theme.textTheme.titleSmall),
           const SizedBox(height: 4),
-          Text('사업자번호·상호·대표자를 읽어 국세청 등록 정보와 맞춰 보고 바로 승인해요. 사진은 확인에만 쓰고 공개하지 않아요.',
-              style: theme.textTheme.bodySmall),
+          Text(l.bizDocNote, style: theme.textTheme.bodySmall),
           const SizedBox(height: 8),
-          _photoTile(_bizDoc, _pickBiz, '사업자등록증 올리기'),
+          _photoTile(_bizDoc, _pickBiz, l.bizDocUpload),
           const SizedBox(height: 16),
-          Text('메뉴판 사진 (선택, 여러 장)', style: theme.textTheme.titleSmall),
+          Text(l.menuPhotosOptional, style: theme.textTheme.titleSmall),
           const SizedBox(height: 4),
-          Text('메뉴와 가격을 읽어 "1인 메뉴" 안내와 추천에 써요.', style: theme.textTheme.bodySmall),
+          Text(l.menuPhotosNote, style: theme.textTheme.bodySmall),
           const SizedBox(height: 8),
           Wrap(spacing: 8, runSpacing: 8, children: [
             for (final (i, m) in _menus.indexed)
@@ -202,11 +201,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
           FilledButton(
             onPressed: _busy ? null : _submit,
             child: Padding(padding: const EdgeInsets.symmetric(vertical: 12),
-                child: Text(_busy ? '올리는 중…' : '등록 요청')),
+                child: Text(_busy ? l.registering : l.submitRegister)),
           ),
           const SizedBox(height: 8),
-          Text('등록은 무료예요. 손님 평가가 일정 수 이상 쌓이면 가입비를 안내드릴 수 있고, 그때는 미리 알려 드려요.',
-              style: theme.textTheme.bodySmall, textAlign: TextAlign.center),
+          Text(l.registerFree, style: theme.textTheme.bodySmall, textAlign: TextAlign.center),
         ],
       ),
     );

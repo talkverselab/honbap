@@ -1,0 +1,214 @@
+import 'package:flutter/material.dart';
+
+import '../data/app_settings.dart';
+import '../data/auth.dart';
+import '../data/store_repository.dart';
+import '../l10n/l10n.dart';
+import '../models/owner.dart';
+import '../models/store.dart';
+import 'ad_request_screen.dart';
+import 'owner_login_screen.dart';
+import 'pay_screen.dart';
+import 'register_screen.dart';
+import 'role_screen.dart';
+
+/// 사장님 첫 화면 — 배달앱의 사장님 앱처럼: 내 가게 · 가게 등록 · 스폰서 결제 · 결제 내역.
+class OwnerHomeScreen extends StatefulWidget {
+  const OwnerHomeScreen({super.key, required this.repository});
+
+  final StoreRepository repository;
+
+  @override
+  State<OwnerHomeScreen> createState() => _OwnerHomeScreenState();
+}
+
+class _OwnerHomeScreenState extends State<OwnerHomeScreen> {
+  OwnerDashboard? _dash;
+  String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    if (!Auth.loggedIn) return;
+    try {
+      final d = await widget.repository.ownerDashboard();
+      if (!mounted) return;
+      setState(() {
+        _dash = d;
+        _error = null;
+      });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _error = '$e');
+    }
+  }
+
+  Future<void> _push(Widget screen) async {
+    await Navigator.of(context).push(MaterialPageRoute(builder: (_) => screen));
+    _load();
+  }
+
+  Future<void> _logout() async {
+    await widget.repository.logout();
+    await Auth.clear();
+    await AppSettings.setRole('customer');
+    if (mounted) setState(() => _dash = null);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final theme = Theme.of(context);
+    if (!Auth.loggedIn) {
+      return Scaffold(
+        appBar: AppBar(title: Text(l.ownerHomeTitle), actions: const [LanguageMenu()]),
+        body: Center(
+          child: FilledButton.icon(
+            onPressed: () async {
+              final ok = await Navigator.of(context).push<bool>(MaterialPageRoute(builder: (_) => OwnerLoginScreen(repository: widget.repository)));
+              if (ok == true) _load();
+            },
+            icon: const Icon(Icons.login),
+            label: Text(l.roleOwner),
+          ),
+        ),
+      );
+    }
+    final d = _dash;
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(l.ownerHomeTitle),
+        actions: [
+          const LanguageMenu(),
+          IconButton(icon: const Icon(Icons.logout), tooltip: l.signOut, onPressed: _logout),
+        ],
+      ),
+      body: RefreshIndicator(
+        onRefresh: _load,
+        child: ListView(
+          padding: const EdgeInsets.all(16),
+          children: [
+            if (Auth.owner.value != null) Text(l.loggedInAs(Auth.owner.value!.email), style: theme.textTheme.bodySmall),
+            const SizedBox(height: 8),
+            Container(
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(color: theme.colorScheme.primaryContainer, borderRadius: BorderRadius.circular(12)),
+              child: Text(l.howItWorks, style: theme.textTheme.bodySmall),
+            ),
+            const SizedBox(height: 16),
+            Row(
+              children: [
+                Expanded(
+                  child: FilledButton.icon(
+                    onPressed: () => _push(RegisterScreen(repository: widget.repository)),
+                    icon: const Icon(Icons.add_business_outlined, size: 18),
+                    label: Text('${l.registerStore} · ${l.free}'),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: FilledButton.tonalIcon(
+                    onPressed: d == null ? null : () => _push(PayScreen(repository: widget.repository, stores: d.stores)),
+                    icon: const Icon(Icons.campaign_outlined, size: 18),
+                    label: Text(l.sponsorBuy),
+                  ),
+                ),
+              ],
+            ),
+            if (_error != null) Padding(padding: const EdgeInsets.only(top: 12), child: Text(_error!, style: TextStyle(color: theme.colorScheme.error))),
+            if (d == null && _error == null) const Padding(padding: EdgeInsets.all(32), child: Center(child: CircularProgressIndicator())),
+            if (d != null) ...[
+              const SizedBox(height: 20),
+              Text(l.myStores, style: theme.textTheme.titleMedium),
+              if (d.stores.isEmpty) Padding(padding: const EdgeInsets.symmetric(vertical: 8), child: Text(l.noStores, style: theme.textTheme.bodySmall)),
+              for (final s in d.stores) _storeCard(s, d),
+              if (d.registrations.isNotEmpty) ...[
+                const SizedBox(height: 16),
+                Text(l.registrationsHeader, style: theme.textTheme.titleMedium),
+                for (final r in d.registrations)
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    leading: Icon(
+                      r.status == 'approved' ? Icons.check_circle : r.status == 'rejected' ? Icons.cancel : Icons.hourglass_top,
+                      color: r.status == 'approved' ? Colors.green : r.status == 'rejected' ? theme.colorScheme.error : theme.colorScheme.outline,
+                    ),
+                    title: Text(r.name),
+                    subtitle: Text(switch (r.status) {
+                      'approved' => l.regApproved,
+                      'rejected' => l.regRejected(r.rejectReason ?? ''),
+                      'error' => l.regError,
+                      _ => l.regPending,
+                    }),
+                  ),
+              ],
+              if (d.orders.isNotEmpty) ...[
+                const SizedBox(height: 16),
+                Text(l.ordersHeader, style: theme.textTheme.titleMedium),
+                for (final o in d.orders)
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text('${context.isEn ? o.productNameEn : o.productName}${o.storeName != null ? ' · ${o.storeName}' : ''}'),
+                    subtitle: Text('${_won(o.amount, context.isEn)} · ${l.monthsN(o.months)} · ${o.createdAt.split(' ').first}'),
+                    trailing: Text(
+                      switch (o.status) { 'paid' => l.orderPaid, 'failed' => l.orderFailed, _ => l.orderPending },
+                      style: TextStyle(color: o.status == 'paid' ? Colors.green : o.status == 'failed' ? theme.colorScheme.error : theme.colorScheme.outline),
+                    ),
+                  ),
+              ],
+              const SizedBox(height: 20),
+              OutlinedButton.icon(
+                onPressed: () => _push(AdRequestScreen(repository: widget.repository, storeId: d.stores.isEmpty ? null : d.stores.first.id, storeName: d.stores.isEmpty ? null : d.stores.first.name)),
+                icon: const Icon(Icons.support_agent_outlined, size: 18),
+                label: Text(l.adInquiry),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _storeCard(Store s, OwnerDashboard d) {
+    final l = context.l10n;
+    final theme = Theme.of(context);
+    return Card(
+      margin: const EdgeInsets.symmetric(vertical: 6),
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(s.name, style: theme.textTheme.titleMedium),
+            Text(s.address, style: theme.textTheme.bodySmall),
+            const SizedBox(height: 6),
+            Row(
+              children: [
+                Icon(s.isAd ? Icons.star : Icons.star_border, size: 18, color: s.isAd ? theme.colorScheme.primary : theme.colorScheme.outline),
+                const SizedBox(width: 4),
+                Expanded(child: Text(s.isAd ? l.sponsoredUntil(s.adUntil ?? '') : l.notSponsored, style: theme.textTheme.bodySmall)),
+                TextButton(
+                  onPressed: () => _push(PayScreen(repository: widget.repository, stores: d.stores, storeId: s.id)),
+                  child: Text(l.sponsorBuy),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  static String _won(int v, bool en) {
+    final s = v.toString();
+    final b = StringBuffer();
+    for (var i = 0; i < s.length; i++) {
+      if (i > 0 && (s.length - i) % 3 == 0) b.write(',');
+      b.write(s[i]);
+    }
+    return en ? '₩$b' : '$b원';
+  }
+}

@@ -2,12 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_naver_map/flutter_naver_map.dart';
 
 import '../data/store_repository.dart';
+import '../l10n/l10n.dart';
 import '../models/store.dart';
 import '../widgets/principle_tags.dart';
 import '../widgets/rating_view.dart';
 import 'register_screen.dart';
+import 'role_screen.dart';
 import 'store_detail_screen.dart';
 
+/// 찾기(지도) — 검색창 하나로 가게·메뉴·업종·지역·주소·역 이름을 모두 찾는다.
+/// 목록 순서: 스폰서(결제한 가게, "스폰서" 표시) → 전에 간 곳·평가한 곳 → 보정 평점.
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key, required this.repository, required this.mapEnabled});
 
@@ -29,27 +33,78 @@ class _HomeScreenState extends State<HomeScreen> {
   final Set<Drink> _drinks = {};
   NaverMapController? _map;
 
+  /// 전에 간 곳·평가한 곳(위로 올림).
+  Set<String> _mine = {};
+
   @override
   void initState() {
     super.initState();
+    _loadMine();
     _load();
+  }
+
+  Future<void> _loadMine() async {
+    try {
+      final v = await widget.repository.myVisits();
+      final r = await widget.repository.myRatings();
+      if (!mounted) return;
+      setState(() => _mine = {...v.map((x) => x.storeId), ...r.keys});
+    } catch (_) {}
   }
 
   Bounds? _bounds;
   bool _loading = false;
   final _search = TextEditingController();
   List<Store>? _searchResult;
+  List<GeoPlace> _places = [];
+  String _query = '';
 
   Future<void> _doSearch(String q) async {
-    if (q.trim().isEmpty) {
-      setState(() => _searchResult = null);
+    q = q.trim();
+    if (q.isEmpty) {
+      setState(() {
+        _searchResult = null;
+        _places = [];
+        _query = '';
+      });
       _drawMarkers();
       return;
     }
-    final r = await widget.repository.searchStores(q);
+    final results = await Future.wait([
+      widget.repository.searchStores(q, near: _bounds),
+      widget.repository.geoSearch(q).catchError((_) => <GeoPlace>[]),
+    ]);
     if (!mounted) return;
-    setState(() => _searchResult = r);
-    _drawMarkers();
+    final stores = results[0] as List<Store>;
+    final places = results[1] as List<GeoPlace>;
+    setState(() {
+      _searchResult = stores;
+      _places = places;
+      _query = q;
+    });
+    // 가게는 없고 장소만 또렷하면 바로 그리로
+    if (stores.isEmpty && places.length == 1) {
+      _goTo(places.first);
+    } else {
+      _drawMarkers();
+    }
+  }
+
+  /// 장소(역·동·주소)로 지도를 옮기고 그 범위 가게를 다시 불러온다.
+  Future<void> _goTo(GeoPlace p) async {
+    setState(() {
+      _searchResult = null;
+      _places = [];
+    });
+    final map = _map;
+    if (map == null) {
+      // 지도 없이 실행 중이면 범위만 바꿔 목록을 갱신
+      final d = 0.01 * (17 - p.zoom).clamp(1, 8);
+      _bounds = Bounds(south: p.lat - d, north: p.lat + d, west: p.lng - d * 1.2, east: p.lng + d * 1.2);
+      _load();
+      return;
+    }
+    await map.updateCamera(NCameraUpdate.scrollAndZoomTo(target: NLatLng(p.lat, p.lng), zoom: p.zoom));
   }
 
   Future<void> _load() async {
@@ -79,13 +134,20 @@ class _HomeScreenState extends State<HomeScreen> {
     _load();
   }
 
-  List<Store> get _visible => (_searchResult ?? _stores).where((s) {
-        if (_wantHonbap && !s.kind.hasHonbap) return false;
-        if (_wantHonsul && !s.kind.hasHonsul) return false;
-        if (_cuisines.isNotEmpty && !s.cuisines.any(_cuisines.contains)) return false;
-        if (_drinks.isNotEmpty && !s.drinks.any(_drinks.contains)) return false;
-        return true;
-      }).toList();
+  List<Store> get _visible {
+    final list = (_searchResult ?? _stores).where((s) {
+      if (_wantHonbap && !s.kind.hasHonbap) return false;
+      if (_wantHonsul && !s.kind.hasHonsul) return false;
+      if (_cuisines.isNotEmpty && !s.cuisines.any(_cuisines.contains)) return false;
+      if (_drinks.isNotEmpty && !s.drinks.any(_drinks.contains)) return false;
+      return true;
+    }).toList();
+    int key(Store s) => (s.isAd ? 2 : 0) + (_mine.contains(s.id) ? 1 : 0);
+    // 서버 순서(스폰서 → 평점/거리)를 유지하면서 전에 간 곳만 끌어올린다
+    final idx = {for (final (i, s) in list.indexed) s.id: i};
+    list.sort((a, b) => key(b) - key(a) != 0 ? key(b) - key(a) : idx[a.id]! - idx[b.id]!);
+    return list;
+  }
 
   Future<void> _drawMarkers() async {
     final map = _map;
@@ -98,10 +160,10 @@ class _HomeScreenState extends State<HomeScreen> {
       final marker = NMarker(
         id: s.id,
         position: NLatLng(s.lat, s.lng),
-        caption: NOverlayCaption(text: s.name, textSize: partner ? 12 : 10),
+        caption: NOverlayCaption(text: s.isAd ? '★ ${s.name}' : s.name, textSize: partner || s.isAd ? 12 : 10),
         icon: partner ? const NOverlayImage.fromAssetImage('assets/marker_partner.png') : null,
         size: partner ? const Size(22, 22) : const Size(18, 24),
-        iconTintColor: partner ? Colors.transparent : const Color(0xFF9E9E9E),
+        iconTintColor: partner ? Colors.transparent : s.isAd ? const Color(0xFFE8833A) : const Color(0xFF9E9E9E),
       );
       marker.setOnTapListener((_) => _open(s));
       markers.add(marker);
@@ -113,6 +175,7 @@ class _HomeScreenState extends State<HomeScreen> {
     await Navigator.of(context).push(MaterialPageRoute(
       builder: (_) => StoreDetailScreen(store: store, repository: widget.repository),
     ));
+    _loadMine();
     _load();
   }
 
@@ -123,23 +186,26 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
+    final theme = Theme.of(context);
     final visible = _visible;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('혼술혼밥'),
+        title: Text(l.appTitle),
         actions: [
+          const LanguageMenu(),
           TextButton.icon(
             onPressed: () => Navigator.of(context).push(MaterialPageRoute(
               builder: (_) => RegisterScreen(repository: widget.repository),
             )),
             icon: const Icon(Icons.storefront_outlined, size: 18),
-            label: const Text('우리 가게 등록'),
+            label: Text(l.registerMyStore),
           ),
         ],
       ),
       body: Column(
         children: [
-          SizedBox(height: 280, child: _mapArea()),
+          SizedBox(height: 260, child: _mapArea()),
           Padding(
             padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
             child: TextField(
@@ -147,7 +213,7 @@ class _HomeScreenState extends State<HomeScreen> {
               textInputAction: TextInputAction.search,
               onSubmitted: _doSearch,
               decoration: InputDecoration(
-                hintText: '가게 이름으로 찾기',
+                hintText: l.searchHint,
                 prefixIcon: const Icon(Icons.search),
                 suffixIcon: _searchResult == null
                     ? null
@@ -165,37 +231,76 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           _filterBar(),
           Expanded(
-            child: visible.isEmpty
-                ? const Center(child: Text('조건에 맞는 가게가 아직 없어요'))
-                : ListView.separated(
-                    itemCount: visible.length,
-                    separatorBuilder: (_, _) => const Divider(height: 1),
-                    itemBuilder: (_, i) {
-                      final s = visible[i];
-                      return ListTile(
-                        title: Row(
-                          children: [
-                            Flexible(child: Text(s.name, overflow: TextOverflow.ellipsis)),
-                            const SizedBox(width: 8),
-                            CertBadge(s),
-                          ],
-                        ),
-                        subtitle: Text(
-                          '${s.category} · ${s.cuisines.map((c) => c.label).join(', ')}\n${s.address}',
-                        ),
-                        isThreeLine: true,
-                        trailing: RatingBadge(s.ratings),
-                        onTap: () => _open(s),
-                      );
-                    },
+            child: ListView(
+              children: [
+                if (_places.isNotEmpty) ...[
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
+                    child: Text(l.placesHeader, style: theme.textTheme.labelLarge?.copyWith(color: theme.colorScheme.primary)),
                   ),
+                  for (final p in _places)
+                    ListTile(
+                      dense: true,
+                      leading: Icon(switch (p.kind) {
+                        'station' => Icons.subway_outlined,
+                        'address' => Icons.signpost_outlined,
+                        _ => Icons.location_city_outlined,
+                      }),
+                      title: Text(p.name),
+                      subtitle: Text(p.sub),
+                      trailing: const Icon(Icons.north_east, size: 16),
+                      onTap: () => _goTo(p),
+                    ),
+                  if (visible.isNotEmpty)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                      child: Text(l.storesHeader, style: theme.textTheme.labelLarge?.copyWith(color: theme.colorScheme.primary)),
+                    ),
+                ],
+                if (visible.isEmpty)
+                  Padding(
+                    padding: const EdgeInsets.all(32),
+                    child: Center(child: Text(_query.isNotEmpty && _places.isEmpty ? l.searchNothing(_query) : l.noStoresYet)),
+                  ),
+                for (final (i, s) in visible.indexed) ...[
+                  if (i > 0) const Divider(height: 1),
+                  _tile(s),
+                ],
+              ],
+            ),
           ),
         ],
       ),
     );
   }
 
+  Widget _tile(Store s) {
+    final l = context.l10n;
+    final theme = Theme.of(context);
+    final mine = _mine.contains(s.id);
+    return ListTile(
+      title: Row(
+        children: [
+          Flexible(child: Text(s.name, overflow: TextOverflow.ellipsis)),
+          const SizedBox(width: 8),
+          if (s.isAd) ...[SponsorTag(l.sponsored), const SizedBox(width: 6)],
+          CertBadge(s),
+        ],
+      ),
+      subtitle: Text(
+        '${s.category} · ${s.cuisines.map((c) => c.lbl(context)).join(', ')}'
+        '${s.matchedMenu != null ? ' · ${l.menuMatch(s.matchedMenu!)}' : ''}'
+        '${mine ? ' · ✓ ${l.visitedBefore}' : ''}\n${s.address}',
+        style: mine ? theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.primary) : null,
+      ),
+      isThreeLine: true,
+      trailing: RatingBadge(s.ratings),
+      onTap: () => _open(s),
+    );
+  }
+
   Widget _filterBar() {
+    final l = context.l10n;
     return Padding(
       padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
       child: Column(
@@ -204,13 +309,13 @@ class _HomeScreenState extends State<HomeScreen> {
           Row(
             children: [
               FilterChip(
-                label: const Text('혼밥'),
+                label: Text(l.filterHonbap),
                 selected: _wantHonbap,
                 onSelected: (v) => _refilter(() => _wantHonbap = v),
               ),
               const SizedBox(width: 8),
               FilterChip(
-                label: const Text('혼술'),
+                label: Text(l.filterHonsul),
                 selected: _wantHonsul,
                 onSelected: (v) => _refilter(() => _wantHonsul = v),
               ),
@@ -223,7 +328,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     _cuisines.clear();
                     _drinks.clear();
                   }),
-                  child: const Text('초기화'),
+                  child: Text(l.reset),
                 ),
             ],
           ),
@@ -236,7 +341,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   Padding(
                     padding: const EdgeInsets.only(right: 6),
                     child: FilterChip(
-                      label: Text(c.label),
+                      label: Text(c.lbl(context)),
                       selected: _cuisines.contains(c),
                       onSelected: (v) => _refilter(() => v ? _cuisines.add(c) : _cuisines.remove(c)),
                     ),
@@ -254,7 +359,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     Padding(
                       padding: const EdgeInsets.only(right: 6),
                       child: FilterChip(
-                        label: Text(d.label),
+                        label: Text(d.lbl(context)),
                         selected: _drinks.contains(d),
                         onSelected: (v) => _refilter(() => v ? _drinks.add(d) : _drinks.remove(d)),
                       ),
@@ -275,11 +380,7 @@ class _HomeScreenState extends State<HomeScreen> {
         color: Theme.of(context).colorScheme.surfaceContainerHighest,
         alignment: Alignment.center,
         padding: const EdgeInsets.all(24),
-        child: const Text(
-          '네이버 지도 Client ID 를 넣으면 여기에 지도가 보여요.\n'
-          '(--dart-define-from-file=config/dart_defines.json)',
-          textAlign: TextAlign.center,
-        ),
+        child: Text(context.l10n.mapNeedsKey, textAlign: TextAlign.center),
       );
     }
     return NaverMap(
