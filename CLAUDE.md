@@ -19,7 +19,7 @@ git 저장소(로컬만, 원격 없음). 사용자 질문·할 일 모음 **`QUE
 ## 가게 세 갈래 (`StoreTier`)
 1. **certified 혼밥 인증** — 가게가 아래 원칙 3가지를 지키겠다고 인증.
 2. **brandPartner 제휴 브랜드** — 백종원 브랜드 같은 프랜차이즈. 본사 마케팅팀에 메일로 브랜드 단위 등록.
-3. **franchise 혼밥 OK** — 인증 없이 자동 표시: ① 맥도날드·버거킹처럼 1인 식사가 당연한 전국 프랜차이즈 ② 상호에 "이자카야"가 붙은 곳(일단 전부 혼술).
+3. **franchise 혼밥 OK** — 인증 없이 자동 표시: ① 맥도날드·버거킹처럼 1인 식사가 당연한 전국 프랜차이즈 ② 상호에 "이자카야"가 붙은 곳(일단 전부 혼술) ③ **국밥·해장국집**(사용자 2026-10-31 "99% 혼밥 됨"): 상호에 국밥·순대국·해장국·설렁탕·곰탕·육개장·추어탕·갈비탕·뼈다귀가 붙은 한식 업종(`sdsc_sync.GUKBAP`·`GUKBAP_CODES`, 감자탕·해물탕 제외) → kind honbap, cuisines korean. 2026-10-31 23,131곳 등록. 영업 리스트에서는 빼지 않음(인증 유도 대상).
 
 가게 모으는 길(영업): 프랜차이즈 = 공공데이터 자동 / 제휴 브랜드 = 본사 메일 / 국밥집·1인이 잘 찾는 알려진 동네 음식점 = 메일이 없어 텔레마케팅·방문으로 인증 유도 / 그 밖 = 가게가 직접 신청.
 등록비(사용자 2026-10-21 최종): **가입비 없음.** 그 가게의 **리뷰(평가)가 N건 이상 쌓이면 가입비** 전환(N 미정) — 미리 고지. 평점 높은 곳만 받는 방식은 안 함. 가격 책정은 메모만 하고 천천히.
@@ -80,7 +80,7 @@ git 저장소(로컬만, 원격 없음). 사용자 질문·할 일 모음 **`QUE
 - 앱은 뷰 `honbap_store_summary`(집계만)와 RPC `honbap_rate`·`honbap_report`·`honbap_my_ratings` 만 쓴다. 표 직접 접근 불가(RLS, 정책 없음).
 - 관리 RPC `honbap_admin(p_key, action, rows)` — 키 해시는 `honbap_private.admin_key`, 키 값은 `_KEYS.env` `HONBAP_ADMIN_KEY`. 액션 upsert_sdsc / close_missing / stats / reports.
 - **자동 등록·폐업 감지** `tools/sdsc_sync.py`(`~/bin/od-run python3 -I tools/sdsc_sync.py pull|plan|push|stats|reports`): 소상공인 상가정보 API(B553077, 키 `FTC_DATA_GO_KR_KEY` — 활용신청한 계정) 업종 9개 수거 → 브랜드 정규식·"이자카야" 매칭 → upsert, 이번에 안 보인 가게 closed. 2026-10-21 첫 등록 4,732곳(맘스터치 1,471·롯데리아 1,100·서브웨이 614·프랭크버거 504·버거킹 407·이자카야 369·노브랜드버거 259·맥도날드 8).
-  ⚠ 직영 체인(맥도날드·KFC)은 상가정보에 법인명으로만 있어 거의 안 잡힘 → 브랜드 매장 찾기·카카오 장소검색으로 보완 필요. 수거 원본 `data/sdsc/<날짜>/`(git 제외, 보관은 PC `D:\api_db`).
+  ⚠ 직영 체인(맥도날드·KFC)은 상가정보에 법인명으로만 있어 거의 안 잡힘 → 브랜드 매장 찾기·카카오 장소검색으로 보완 필요. 수거 원본 `data/sdsc/<날짜>/`(git 제외, 보관은 PC `D:\api_db\honbap\sdsc\`(2026-10-31 tgz) — M6 는 `data/sdsc_raw_20261021_20261026.tgz` 로 압축, 원본 폴더는 M4 `~/honbap-server/data/sdsc/` 에 있음).
 - 주간 갱신은 맥미니 launchd 로 걸 예정(미설정).
 - **영업 리스트 `honbap_leads`**(사용자 2026-10-21 "전국 리스트업·우선순위"): 상가정보 1인 친화 업종(국밥·백반·분식·면·돈가스·중국집·치킨…)을 지역 밀도 순위 × 업종 가중으로 priority → `tools/leads_build.py`(plan/push/next/stats). 2026-10-21 부산 30,997건 push, 전국은 백그라운드 push. 관리 RPC 액션 upsert_leads / next_leads(지역·개수) / update_lead(status·interest_tax 기장 문의·note) / lead_stats. 콜드스타트 = 부산(사용자 거주)부터, 첫 지역은 사용자가 직접 영업, 기장 문의가 많으면 계속 직접·아니면 파트타임.
 - 앱: 첫 실행 온보딩(`onboarding_screen.dart`) → 하단 탭 찾기(지도) / AI 추천(`recommend_screen.dart`, "뭐 먹을지 모르겠어요" = p_surprise, 광고 가게 위 + "광고" 표시) / 내 기록장(`my_screen.dart`, 포인트·배지·단골 지도·사장님 등록·광고 신청). 상세 머리 = 업종·술별 장면(`scene_image.dart`, `assets/scenes/`). 방문 감지 `services/visit_tracker.dart`(앱 열려 있을 때 1분마다, 250m·10분 → `honbap_visit` + 한 번 누르기 창). 광고 신청 `ad_request_screen.dart` → `honbap_ad_requests`(결제 미연동).

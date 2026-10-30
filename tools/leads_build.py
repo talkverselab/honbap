@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """영업 리스트(honbap_leads) 만들기. 상가정보 수거본(data/sdsc/<날짜>/*.json)에서 1인 친화 업종을 뽑아
-지역 밀도 순위 × 업종 가중으로 priority 를 매긴다. 자동 등록된 프랜차이즈·이자카야는 제외(이미 앱에 있음).
+지역 밀도 순위 × 업종 가중으로 priority 를 매긴다. 자동 등록된 프랜차이즈·이자카야는 제외(이미 앱에 있음). 국밥·해장국집은 자동 '혼밥 OK' 지만 리스트에 남김(2026-10-31).
 
   ~/bin/od-run python3 -I tools/leads_build.py plan [시도]     # 집계만
   ~/bin/od-run python3 -I tools/leads_build.py push [시도]     # DB upsert (시도 지정하면 그 지역만)
@@ -39,7 +39,8 @@ def load(sido=None):
 
 def build(sido=None, verbose=True):
     rows = load(sido)
-    auto = {r['sdsc_id'] for r in sdsc_plan(verbose=False)}  # 자동 등록분 제외
+    # 자동 등록분(브랜드·이자카야) 제외. 국밥·해장국(auto=gukbap)은 앱에 '혼밥 OK' 로 보이지만 인증 유도 대상이라 남긴다.
+    auto = {r['sdsc_id'] for r in sdsc_plan(verbose=False) if r.get('auto') != 'gukbap'}
     # 지역 밀도: 시군구별 대상 업종 가게 수 → 순위(전국 기준)
     allrows = load(None) if sido else rows
     sgg = collections.Counter((r.get('ctprvnNm'), r.get('signguNm')) for r in allrows if WEIGHT[r['_code']][1] > 0)

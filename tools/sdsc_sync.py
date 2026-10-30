@@ -9,6 +9,8 @@
 
 규칙(사용자 2026-10-21): ① 맥도날드·버거킹처럼 1인 식사가 당연한 전국 프랜차이즈 → tier franchise, kind honbap
 ② 상호에 '이자카야' 가 붙은 곳 → 일단 전부 혼술(kind honsul). 인증 없이 바로 표시.
+③ (2026-10-31) 상호에 국밥·순대국·해장국·설렁탕·곰탕·육개장·추어탕·갈비탕이 붙은 한식집 → 혼밥 OK(99% 1인 가능).
+   한식 업종(GUKBAP_CODES, `pull --all` 수거분)에서만 고른다. 영업 리스트(leads_build)에서는 빼지 않는다(인증 유도 대상).
 키: ~/OneDrive/APIs/_KEYS.env 의 FTC_DATA_GO_KR_KEY(활용신청한 계정) · HONBAP_ADMIN_KEY(관리 RPC).
 맥에서 OneDrive 파일을 읽을 때는 `~/bin/od-run python3 tools/sdsc_sync.py …` 로.
 """
@@ -48,6 +50,12 @@ BRANDS = [
 # 브랜드 이름이 들어가도 매장이 아닌 것(건물·사무실·다른 가게)
 NOT_STORE = re.compile(r'빌딩|타워|본사|사무실|물류|공장|치킨$')
 IZAKAYA = re.compile(r'이자카야|이자까야|이지카야|居酒屋')
+# ③ 국밥·해장국류: 상호로 판단. 감자탕·해물탕은 나눠 먹는 전골이 많아 제외(뼈해장국은 포함).
+GUKBAP = re.compile(r'국밥|순대국|순댓국|해장국|설렁탕|곰탕|육개장|추어탕|갈비탕|뼈다귀')
+GUKBAP_CODES = {
+    'I20102': ('국/탕/찌개류', 'korean'), 'I20101': ('백반/한정식', 'korean'),
+    'I20105': ('국수/칼국수', 'korean'), 'I20199': ('기타 한식', 'korean'), 'I20106': ('냉면/밀면', 'korean'),
+}
 
 
 def keys():
@@ -113,7 +121,7 @@ def pull(all_codes=False):
 def plan(verbose=True):
     """수거본 → 등록 행. 같은 bizesId 는 한 번만."""
     d = latest_dir(); picked = {}; brand_n = {}
-    for code, (cname, cuisine) in CODES.items():
+    for code, (cname, cuisine) in {**CODES, **GUKBAP_CODES}.items():
         rows_ = load_json(os.path.join(d, code + '.json'))
         if rows_ is None:
             continue
@@ -128,6 +136,8 @@ def plan(verbose=True):
                         row = dict(kind='honbap', brand=brand, cuisines=cuisines); break
             if row is None and IZAKAYA.search(name):
                 row = dict(kind='honsul', brand=None, cuisines=sorted({cuisine, 'bar', 'japanese'}))
+            if row is None and code in GUKBAP_CODES and GUKBAP.search(name):
+                row = dict(kind='honbap', brand=None, cuisines=['korean'], auto='gukbap')
             if row is None:
                 continue
             sid = str(it.get('bizesId'))
@@ -139,7 +149,7 @@ def plan(verbose=True):
                 category=it.get('indsSclsNm') or cname,
                 address=it.get('rdnmAdr') or it.get('lnoAdr') or '',
                 lat=float(it['lat']), lng=float(it['lon']), tier='franchise', **row)
-            k = row['brand'] or '이자카야'; brand_n[k] = brand_n.get(k, 0) + 1
+            k = row['brand'] or ('국밥·해장국' if row.get('auto') == 'gukbap' else '이자카야'); brand_n[k] = brand_n.get(k, 0) + 1
     if verbose:
         for k, n in sorted(brand_n.items(), key=lambda x: -x[1]):
             print(f'{k:12s} {n:6d}')
