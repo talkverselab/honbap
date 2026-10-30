@@ -154,6 +154,20 @@ def dedupe_kakao():
     return {'hidden': before - after}
 
 
+def dedupe_candidates():
+    """후보 가게(tier candidate)가 같은 이름으로 60m 안의 자동 등록 가게(franchise 등)와 겹치면 draft 로 숨기고,
+    그 가게의 source_url(네이버/카카오 플레이스)을 넘겨 준다. 자동 등록 규칙이 늘어날 때(2026-10-31 국밥) 생기는 중복 정리."""
+    cond = ("tier = 'candidate' AND status = 'published' AND EXISTS (SELECT 1 FROM stores f WHERE f.tier != 'candidate' "
+            "AND f.status = 'published' AND f.name = stores.name AND abs(f.lat - stores.lat) < 0.0006 AND abs(f.lng - stores.lng) < 0.0007)")
+    before = query(f"SELECT count(*) AS c FROM stores WHERE {cond}")[0]['c']
+    execute(["UPDATE stores SET source_url = (SELECT c.source_url FROM stores c WHERE c.tier = 'candidate' AND c.status = 'published' "
+             "AND c.name = stores.name AND abs(c.lat - stores.lat) < 0.0006 AND abs(c.lng - stores.lng) < 0.0007 AND c.source_url IS NOT NULL LIMIT 1) "
+             "WHERE tier != 'candidate' AND status = 'published' AND source_url IS NULL AND EXISTS (SELECT 1 FROM stores c WHERE c.tier = 'candidate' "
+             "AND c.status = 'published' AND c.name = stores.name AND abs(c.lat - stores.lat) < 0.0006 AND abs(c.lng - stores.lng) < 0.0007)",
+             f"UPDATE stores SET status = 'draft', updated_at = datetime('now') WHERE {cond}"])
+    return {'hidden': before}
+
+
 def import_candidates():
     """키워드(혼밥·혼술) 장소 → 후보 가게(tier candidate). 60m 안에 이름이 겹치는 기존 가게가 있으면 건너뜀."""
     import re
@@ -211,6 +225,8 @@ def rpc(action, rows):
         return upsert_keywords(rows)
     if action == 'dedupe_kakao':
         return dedupe_kakao()
+    if action == 'dedupe_candidates':
+        return dedupe_candidates()
     if action == 'import_candidates':
         return import_candidates()
     if action in ('stats', 'reports', 'pending_registrations'):
@@ -224,7 +240,7 @@ def rpc(action, rows):
 
 
 if __name__ == '__main__':
-    # python3 -I tools/d1.py stats | dedupe_kakao | import_candidates | query "<SQL>"
+    # python3 -I tools/d1.py stats | dedupe_kakao | dedupe_candidates | import_candidates | query "<SQL>"
     cmd = sys.argv[1] if len(sys.argv) > 1 else 'stats'
     if cmd == 'query':
         print(json.dumps(query(sys.argv[2]), ensure_ascii=False, indent=1))
