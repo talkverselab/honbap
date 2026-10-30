@@ -688,4 +688,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String badgeCandidate(String kind) {
     return '$kind candidate';
   }
+
+  @override
+  String get myLocation => 'My location';
+
+  @override
+  String get locationDenied =>
+      'Location permission is off, so we can\'t find where you are. Allow it in Settings.';
+
+  @override
+  String get locationOff =>
+      'Location services are turned off. Turn them on in Settings.';
+
+  @override
+  String get locationFailed =>
+      'Couldn\'t get your location. Try again in a moment.';
+
+  @override
+  String get openSettings => 'Open Settings';
 }

@@ -1303,6 +1303,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{kind} candidate'**
   String badgeCandidate(String kind);
+
+  /// No description provided for @myLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'My location'**
+  String get myLocation;
+
+  /// No description provided for @locationDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Location permission is off, so we can\'t find where you are. Allow it in Settings.'**
+  String get locationDenied;
+
+  /// No description provided for @locationOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Location services are turned off. Turn them on in Settings.'**
+  String get locationOff;
+
+  /// No description provided for @locationFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t get your location. Try again in a moment.'**
+  String get locationFailed;
+
+  /// No description provided for @openSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Settings'**
+  String get openSettings;
 }
 
 class _AppLocalizationsDelegate

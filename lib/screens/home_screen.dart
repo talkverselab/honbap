@@ -4,6 +4,7 @@ import 'package:flutter_naver_map/flutter_naver_map.dart';
 import '../data/store_repository.dart';
 import '../l10n/l10n.dart';
 import '../models/store.dart';
+import '../services/location.dart';
 import '../widgets/principle_tags.dart';
 import '../widgets/rating_view.dart';
 import 'register_screen.dart';
@@ -36,11 +37,56 @@ class _HomeScreenState extends State<HomeScreen> {
   /// 전에 간 곳·평가한 곳(위로 올림).
   Set<String> _mine = {};
 
+  /// 지도 첫 화면. 저장된 마지막 위치가 있으면 그곳, 없으면 서울시청. 그 뒤 GPS 가 잡히면 그리로 옮긴다.
+  (double, double)? _start;
+  bool _startReady = false;
+  bool _movedToGps = false;
+
   @override
   void initState() {
     super.initState();
     _loadMine();
-    _load();
+    LocationService.cached().then((v) {
+      if (!mounted) return;
+      setState(() {
+        _start = v;
+        _startReady = true;
+      });
+      if (!widget.mapEnabled) _load();
+    });
+    _goToGps();
+  }
+
+  /// 앱을 열 때 한 번: 현재 위치로 지도 이동(권한은 온보딩에서 물었음, 여기선 다시 묻지 않음).
+  Future<void> _goToGps() async {
+    final pos = await LocationService.current();
+    if (!mounted || pos == null || _movedToGps) return;
+    _movedToGps = true;
+    final map = _map;
+    if (map != null) {
+      await map.updateCamera(NCameraUpdate.scrollAndZoomTo(target: NLatLng(pos.$1, pos.$2), zoom: 15));
+      try {
+        map.setLocationTrackingMode(NLocationTrackingMode.noFollow);
+      } catch (_) {}
+    } else {
+      _start = pos;
+      if (!widget.mapEnabled) {
+        _bounds = Bounds(south: pos.$1 - 0.02, north: pos.$1 + 0.02, west: pos.$2 - 0.025, east: pos.$2 + 0.025);
+        _load();
+      }
+    }
+  }
+
+  /// 내 위치 버튼: 권한·위치 서비스를 확인(안내 포함)하고 현재 위치로 간다.
+  Future<void> _onMyLocation() async {
+    final pos = await LocationService.locate(context);
+    if (pos == null || !mounted) return;
+    final map = _map;
+    if (map == null) return;
+    await map.updateCamera(NCameraUpdate.scrollAndZoomTo(target: NLatLng(pos.$1, pos.$2), zoom: 16));
+    try {
+      map.setLocationTrackingMode(NLocationTrackingMode.follow);
+    } catch (_) {}
   }
 
   Future<void> _loadMine() async {
@@ -374,8 +420,11 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Widget _mapArea() {
     if (!widget.mapEnabled) {
-      // 지도 없이도 목록은 보이게 서울시청 주변을 기본 범위로
-      _bounds ??= const Bounds(south: 37.54, north: 37.59, west: 126.95, east: 127.01);
+      // 지도 없이도 목록은 보이게 마지막 위치(없으면 서울시청) 주변을 기본 범위로
+      final s = _start;
+      _bounds ??= s == null
+          ? const Bounds(south: 37.54, north: 37.59, west: 126.95, east: 127.01)
+          : Bounds(south: s.$1 - 0.02, north: s.$1 + 0.02, west: s.$2 - 0.025, east: s.$2 + 0.025);
       return Container(
         color: Theme.of(context).colorScheme.surfaceContainerHighest,
         alignment: Alignment.center,
@@ -383,15 +432,40 @@ class _HomeScreenState extends State<HomeScreen> {
         child: Text(context.l10n.mapNeedsKey, textAlign: TextAlign.center),
       );
     }
-    return NaverMap(
-      options: const NaverMapViewOptions(
-        initialCameraPosition: NCameraPosition(target: NLatLng(37.5666, 126.979), zoom: 15),
-      ),
-      onMapReady: (controller) {
-        _map = controller;
-        _onCameraIdle();
-      },
-      onCameraIdle: _onCameraIdle,
+    if (!_startReady) return const SizedBox.shrink();
+    final s = _start;
+    return Stack(
+      children: [
+        NaverMap(
+          options: NaverMapViewOptions(
+            initialCameraPosition: NCameraPosition(target: NLatLng(s?.$1 ?? 37.5666, s?.$2 ?? 126.979), zoom: 15),
+          ),
+          onMapReady: (controller) {
+            _map = controller;
+            _onCameraIdle();
+            if (_movedToGps) {
+              // 지도가 늦게 준비됐으면 이미 찾은 위치로
+              _movedToGps = false;
+              _goToGps();
+            } else if (s != null) {
+              try {
+                controller.setLocationTrackingMode(NLocationTrackingMode.noFollow);
+              } catch (_) {}
+            }
+          },
+          onCameraIdle: _onCameraIdle,
+        ),
+        Positioned(
+          right: 10,
+          bottom: 10,
+          child: FloatingActionButton.small(
+            heroTag: 'my_location',
+            tooltip: context.l10n.myLocation,
+            onPressed: _onMyLocation,
+            child: const Icon(Icons.my_location),
+          ),
+        ),
+      ],
     );
   }
 }

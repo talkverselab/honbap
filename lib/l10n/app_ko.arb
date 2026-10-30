@@ -13,7 +13,6 @@
   "confirm": "확인",
   "close": "닫기",
   "retry": "다시 시도",
-
   "onboardTitle": "혼자 가도 편한 가게만",
   "onboardSub": "혼술혼밥에 뜨는 가게는 이 세 가지를 약속했어요.",
   "principleSeatTitle": "어느 자리든",
@@ -24,13 +23,11 @@
   "principleRespectBody": "재촉하거나 자리를 옮기라고 하지 않아요.",
   "onboardLocation": "위치 권한을 허용하면 근처 가게를 추천하고, 가게에 10분 넘게 머물면 \"간 곳\"으로 자동 기록해요. 기록은 내 기록장에서 언제든 지울 수 있어요.",
   "start": "시작하기",
-
   "roleTitle": "어떻게 쓰실 건가요?",
   "roleCustomer": "손님으로 시작",
   "roleCustomerBody": "가입 없이 바로. 평가·기록은 이 기기에 저장돼요.",
   "roleOwner": "사장님 로그인·가입",
   "roleOwnerBody": "사업자등록증으로 가게를 등록하고 스폰서 노출을 결제해요.",
-
   "ownerLoginTitle": "사장님 로그인",
   "ownerSignupTitle": "사장님 가입",
   "email": "이메일",
@@ -46,7 +43,6 @@
   "emailExists": "이미 가입된 이메일이에요",
   "authFailed": "로그인하지 못했어요: {error}",
   "ownerTerms": "가입하면 사업자 정보를 국세청에 조회하는 데 동의한 것으로 봐요.",
-
   "ownerHomeTitle": "사장님",
   "howItWorks": "배달앱처럼: 가게 등록(무료) → 몇 분 안에 승인 → 스폰서 상품 결제 → 검색·AI 추천 맨 위에 \"스폰서\"로 노출.",
   "myStores": "내 가게",
@@ -64,7 +60,6 @@
   "signOut": "로그아웃",
   "adInquiry": "쿠폰·인스타 광고 상담",
   "loggedInAs": "{email} 로 로그인",
-
   "payTitle": "스폰서 노출 결제",
   "chooseStore": "어느 가게?",
   "chooseProduct": "상품",
@@ -81,7 +76,6 @@
   "payTestNote": "지금은 테스트 결제 모드예요(실제 청구 없음).",
   "priceOnRequest": "상담 후",
   "sponsorExplain": "스폰서 가게는 검색·AI 추천에서 먼저 보이고 항상 \"스폰서\"로 표시돼요. 손님 평가 순위와는 섞지 않아요.",
-
   "searchHint": "가게·메뉴·지역·역 이름으로 찾기",
   "placesHeader": "장소",
   "storesHeader": "가게",
@@ -95,7 +89,6 @@
   "visitedBefore": "전에 간 곳",
   "menuMatch": "메뉴: {menu}",
   "mapNeedsKey": "네이버 지도 Client ID 를 넣으면 여기에 지도가 보여요.\n(--dart-define-from-file=config/dart_defines.json)",
-
   "promise": "혼밥 약속",
   "soloMenu": "1인 메뉴",
   "approx": "약 ",
@@ -127,7 +120,6 @@
   "howWasIt": "{name} 어땠어요?",
   "tapOnce": "한 번만 눌러 주세요. 첫 평가는 100p.",
   "later": "나중에",
-
   "recTitle": "오늘은 어디서 혼자 드실래요?",
   "recSub": "지금 위치 3km 안에서 평소 드시는 가격대, 거리, 평가, 다녀오신 곳을 함께 봤어요.",
   "surpriseButton": "뭐 먹을지 모르겠어요 🎲",
@@ -138,7 +130,6 @@
   "profileTitle": "나와 비슷한 사람들이 간 곳도 보려면 (선택)",
   "similarTooltip": "나와 비슷한 사람의 추천",
   "soloMenuPrice": "1인 메뉴 약 {price}",
-
   "myTitle": "내 혼밥 기록장",
   "points": "포인트",
   "ratings": "평가",
@@ -156,7 +147,6 @@
   "areYouOwner": "사장님이세요?",
   "ownerArea": "사장님 페이지",
   "adRequest": "광고 신청",
-
   "registerTitle": "우리 가게 등록",
   "myRegistrations": "내 등록",
   "promise3": "혼밥 약속 3가지",
@@ -187,7 +177,6 @@
   "regRejected": "반려 · {reason}",
   "regError": "확인 중(오류 재시도)",
   "regPending": "확인 중 · 보통 몇 분 안에 끝나요",
-
   "adTitle": "광고 신청",
   "adWhich": "어떤 광고를 원하세요?",
   "adPlanTopLocal": "동네 공동 상위 노출",
@@ -208,9 +197,13 @@
   "adAcceptedBody": "하루 안에 연락드려 단가와 시작일을 정하고, 결제는 그때 안내드립니다.",
   "adNeedNameContact": "가게 이름과 연락처를 적어 주세요",
   "adFailed": "신청 실패: {error}",
-
   "badgeCertified": "{kind} 인증",
   "badgePartner": "제휴 브랜드 · {kind}",
   "badgeOk": "{kind} OK",
-  "badgeCandidate": "{kind} 후보"
+  "badgeCandidate": "{kind} 후보",
+  "myLocation": "내 위치",
+  "locationDenied": "위치 권한이 꺼져 있어 현재 위치를 쓸 수 없어요. 설정에서 허용해 주세요.",
+  "locationOff": "위치 서비스가 꺼져 있어요. 설정에서 켜 주세요.",
+  "locationFailed": "현재 위치를 못 찾았어요. 잠시 후 다시 눌러 주세요.",
+  "openSettings": "설정 열기"
 }

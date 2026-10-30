@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:geolocator/geolocator.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/store_repository.dart';
 import '../l10n/l10n.dart';
+import '../services/location.dart';
 import '../models/recommendation.dart';
 import '../models/store.dart';
 import '../widgets/principle_tags.dart';
@@ -49,20 +49,8 @@ class _RecommendScreenState extends State<RecommendScreen> {
     _run();
   }
 
-  /// 위치 권한이 없거나 꺼져 있으면 서울시청 기준으로라도 보여 준다.
-  Future<(double, double)> _position() async {
-    try {
-      var perm = await Geolocator.checkPermission();
-      if (perm == LocationPermission.denied) perm = await Geolocator.requestPermission();
-      if (perm == LocationPermission.denied || perm == LocationPermission.deniedForever) return (37.5666, 126.979);
-      final pos = await Geolocator.getCurrentPosition(
-        locationSettings: const LocationSettings(accuracy: LocationAccuracy.medium, timeLimit: Duration(seconds: 8)),
-      );
-      return (pos.latitude, pos.longitude);
-    } catch (_) {
-      return (37.5666, 126.979);
-    }
-  }
+  /// 현재 위치(못 잡으면 마지막 위치). 권한이 없거나 꺼져 있으면 서울시청 기준으로라도 보여 준다.
+  Future<(double, double)> _position() async => await LocationService.current(ask: true) ?? (37.5666, 126.979);
 
   Future<void> _run() async {
     setState(() {

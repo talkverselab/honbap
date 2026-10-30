@@ -668,4 +668,19 @@ class AppLocalizationsKo extends AppLocalizations {
   String badgeCandidate(String kind) {
     return '$kind 후보';
   }
+
+  @override
+  String get myLocation => '내 위치';
+
+  @override
+  String get locationDenied => '위치 권한이 꺼져 있어 현재 위치를 쓸 수 없어요. 설정에서 허용해 주세요.';
+
+  @override
+  String get locationOff => '위치 서비스가 꺼져 있어요. 설정에서 켜 주세요.';
+
+  @override
+  String get locationFailed => '현재 위치를 못 찾았어요. 잠시 후 다시 눌러 주세요.';
+
+  @override
+  String get openSettings => '설정 열기';
 }

@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/store_repository.dart';
 import '../l10n/l10n.dart';
+import 'location.dart';
 import '../models/rating.dart';
 
 /// 방문 자동 감지(앱이 열려 있는 동안): 가게 좌표 250m 안에 10분 이상 머물면 "간 곳"으로 기록하고
@@ -35,10 +36,11 @@ class VisitTracker {
 
   Future<void> _tick() async {
     try {
-      final perm = await Geolocator.checkPermission();
+      final perm = await LocationService.permission();
       if (perm == LocationPermission.denied || perm == LocationPermission.deniedForever) return;
+      // 방문 감지는 실제 현재 위치만(저장본으로 '간 곳'을 만들면 안 됨)
       final pos = await Geolocator.getCurrentPosition(
-        locationSettings: const LocationSettings(accuracy: LocationAccuracy.high, timeLimit: Duration(seconds: 10)),
+        locationSettings: const LocationSettings(accuracy: LocationAccuracy.high, timeLimit: Duration(seconds: 15)),
       );
       final near = await repository.nearest(pos.latitude, pos.longitude, radiusM);
       if (near == null) {
