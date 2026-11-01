@@ -111,7 +111,7 @@ flutter:
 
 flutter_launcher_icons:
   android: true
-  ios: true
+  ios: false  # iOS 아이콘은 tools/ios_icon.py(다크·틴티드 포함)가 만든다 — 이 도구가 덮어쓰지 않게
   image_path: "assets/app_icon.png"
   adaptive_icon_background: "#FFFFFF"
   adaptive_icon_foreground: "assets/app_icon_fg.png"

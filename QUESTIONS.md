@@ -20,8 +20,8 @@
 
 ## 사용자가 직접 해야 하는 것
 - **릴리스 서명 키 백업**: `~/honbap-keys/honbap-release.jks` + `key.properties`(비밀번호) — **이 파일을 잃으면 같은 앱으로 업데이트를 못 낸다.** PC `D:\OneDrive\app project\honbap\keys\` 와 안전한 곳에 복사(PC 가 지금 꺼져 있어 Claude 가 못 함). 빌드 12부터 이 키로 서명 → **폰에 깔린 debug 빌드(11 이하)는 삭제 후 설치**.
-- **App Store Connect 앱 레코드**(iOS TestFlight 전): 이름 혼술혼밥, 번들 ID `com.talkverse.honbap`, SKU honbap + TestFlight 내부 테스트 그룹에 본인 추가. 그 뒤 `tools/ios_release.sh`(인터벌 카메라 것 복사) 로 올린다.
-- **네이버 Maps 앱 환경**: iOS Bundle ID 도 `com.talkverse.honbap` 으로 등록돼 있는지 콘솔에서 확인(iOS 빌드 때 지도 인증).
+- **App Store Connect 앱 레코드**(iOS TestFlight 전, **2026-11-02 그 밖은 다 준비됨** — 시뮬레이터 정상·서명 export 성공·번들 ID 포털 등록·IPA PC 백업): 나의 앱 → + → 이름 혼술혼밥, 한국어, 번들 ID `com.talkverse.honbap`, SKU honbap + TestFlight 내부 테스트 그룹에 본인 추가. 만들었다고 알려 주면 `bash tools/ios_release.sh` 로 올린다(빌드 번호 +1).
+- ~~네이버 Maps iOS Bundle ID 확인~~ (2026-11-02 시뮬레이터에서 지도 타일이 정상으로 떠 인증 통과 확인).
 - **PC 켜기**: 수거 원본(`data/sdsc`, gzip 87MB)·APK·키 백업을 `D:\` 로 옮겨야 한다. 맥 디스크 여유 ~6GB.
 - **구글 플레이 콘솔 계정**(출시 때): 개발자 등록($25) — 출시 전 결정.
 - **블로그 수집용 네이버 API Hub "블로그"**: Application `solotable` 에 블로그가 체크돼 있는지(동네 관심도 지표용).
