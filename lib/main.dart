@@ -130,7 +130,7 @@ class _ShellState extends State<_Shell> with WidgetsBindingObserver {
     final tabs = [
       HomeScreen(repository: widget.repository, mapEnabled: widget.mapEnabled),
       RecommendScreen(repository: widget.repository),
-      MyScreen(repository: widget.repository),
+      MyScreen(repository: widget.repository, onFind: () => setState(() => _tab = 0)),
       if (widget.owner) OwnerHomeScreen(repository: widget.repository),
     ];
     final tab = _tab.clamp(0, tabs.length - 1);

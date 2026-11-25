@@ -8,6 +8,7 @@ import '../models/recommendation.dart';
 import '../models/store.dart';
 import '../widgets/principle_tags.dart';
 import 'store_detail_screen.dart';
+import '../widgets/illust.dart';
 
 /// "AI 추천" — 지금 위치 근처에서 소비 패턴·거리·평점·간 곳·비슷한 이용자를 점수화해 보여 준다. 스폰서는 맨 위(표시).
 class RecommendScreen extends StatefulWidget {
@@ -88,6 +89,8 @@ class _RecommendScreenState extends State<RecommendScreen> {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
           children: [
+            const Illust(6, wide: true, radius: 16),
+            const SizedBox(height: 12),
             Text(l.recTitle, style: theme.textTheme.titleLarge),
             const SizedBox(height: 4),
             Text(l.recSub, style: theme.textTheme.bodySmall),
@@ -120,9 +123,11 @@ class _RecommendScreenState extends State<RecommendScreen> {
             const SizedBox(height: 8),
             if (_error != null) Text(_error!, style: TextStyle(color: theme.colorScheme.error)),
             if (_items == null && _error == null)
-              const Padding(padding: EdgeInsets.all(32), child: Center(child: CircularProgressIndicator())),
-            if (_items != null && _items!.isEmpty)
-              Padding(padding: const EdgeInsets.all(32), child: Center(child: Text(l.recEmpty))),
+              const Padding(
+                padding: EdgeInsets.all(20),
+                child: Column(children: [Illust(10, height: 110, radius: 55), SizedBox(height: 12), SizedBox(width: 120, child: LinearProgressIndicator())]),
+              ),
+            if (_items != null && _items!.isEmpty) EmptyState(illust: 3, text: l.recEmpty, hint: l.noStoresHint),
             if (_items != null)
               for (final (i, r) in _items!.indexed) _card(theme, i + 1, r),
           ],

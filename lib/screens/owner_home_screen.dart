@@ -11,6 +11,7 @@ import 'owner_login_screen.dart';
 import 'pay_screen.dart';
 import 'register_screen.dart';
 import 'role_screen.dart';
+import '../widgets/illust.dart';
 
 /// 사장님 첫 화면 — 배달앱의 사장님 앱처럼: 내 가게 · 가게 등록 · 스폰서 결제 · 결제 내역.
 class OwnerHomeScreen extends StatefulWidget {
@@ -97,7 +98,13 @@ class _OwnerHomeScreenState extends State<OwnerHomeScreen> {
             Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(color: theme.colorScheme.primaryContainer, borderRadius: BorderRadius.circular(12)),
-              child: Text(l.howItWorks, style: theme.textTheme.bodySmall),
+              child: Row(
+                children: [
+                  const Illust(9, height: 64, radius: 32),
+                  const SizedBox(width: 12),
+                  Expanded(child: Text(l.howItWorks, style: theme.textTheme.bodySmall)),
+                ],
+              ),
             ),
             const SizedBox(height: 16),
             Row(

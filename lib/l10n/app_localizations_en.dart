@@ -706,4 +706,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get openSettings => 'Open Settings';
+
+  @override
+  String get findNearby => 'Find places nearby';
+
+  @override
+  String get noStoresHint => 'Try moving the map or using fewer filters.';
 }

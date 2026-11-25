@@ -10,6 +10,7 @@ import '../widgets/rating_view.dart';
 import 'register_screen.dart';
 import 'role_screen.dart';
 import 'store_detail_screen.dart';
+import '../widgets/illust.dart';
 
 /// 찾기(지도) — 검색창 하나로 가게·메뉴·업종·지역·주소·역 이름을 모두 찾는다.
 /// 목록 순서: 스폰서(결제한 가게, "스폰서" 표시) → 전에 간 곳·평가한 곳 → 보정 평점.
@@ -304,9 +305,13 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                 ],
                 if (visible.isEmpty)
-                  Padding(
-                    padding: const EdgeInsets.all(32),
-                    child: Center(child: Text(_query.isNotEmpty && _places.isEmpty ? l.searchNothing(_query) : l.noStoresYet)),
+                  EmptyState(
+                    illust: 3,
+                    text: _query.isNotEmpty && _places.isEmpty ? l.searchNothing(_query) : l.noStoresYet,
+                    hint: l.noStoresHint,
+                    actionLabel: l.myLocation,
+                    actionIcon: Icons.my_location,
+                    onAction: _onMyLocation,
                   ),
                 for (final (i, s) in visible.indexed) ...[
                   if (i > 0) const Divider(height: 1),

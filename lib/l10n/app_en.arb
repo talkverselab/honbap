@@ -365,5 +365,7 @@
   "locationDenied": "Location permission is off, so we can't find where you are. Allow it in Settings.",
   "locationOff": "Location services are turned off. Turn them on in Settings.",
   "locationFailed": "Couldn't get your location. Try again in a moment.",
-  "openSettings": "Open Settings"
+  "openSettings": "Open Settings",
+  "findNearby": "Find places nearby",
+  "noStoresHint": "Try moving the map or using fewer filters."
 }

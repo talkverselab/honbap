@@ -1333,6 +1333,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open Settings'**
   String get openSettings;
+
+  /// No description provided for @findNearby.
+  ///
+  /// In en, this message translates to:
+  /// **'Find places nearby'**
+  String get findNearby;
+
+  /// No description provided for @noStoresHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Try moving the map or using fewer filters.'**
+  String get noStoresHint;
 }
 
 class _AppLocalizationsDelegate

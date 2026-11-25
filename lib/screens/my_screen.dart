@@ -11,10 +11,14 @@ import 'ad_request_screen.dart';
 import 'owner_login_screen.dart';
 import 'role_screen.dart';
 import 'store_detail_screen.dart';
+import '../widgets/illust.dart';
 
 /// 내 혼밥 기록장 — 포인트·배지·내가 평가한 가게(내 단골 지도) + 언어 + 사장님 입구.
 class MyScreen extends StatefulWidget {
-  const MyScreen({super.key, required this.repository});
+  const MyScreen({super.key, required this.repository, this.onFind});
+
+  /// 빈 단골 지도에서 '근처 가게 찾기' → 찾기 탭으로.
+  final VoidCallback? onFind;
 
   final StoreRepository repository;
 
@@ -76,6 +80,8 @@ class _MyScreenState extends State<MyScreen> {
                 padding: const EdgeInsets.all(16),
                 child: Row(
                   children: [
+                    const Illust(7, height: 64, radius: 32),
+                    const SizedBox(width: 8),
                     _stat(theme, l.points, st == null ? '-' : '${st.points}p'),
                     _stat(theme, l.ratings, st == null ? '-' : '${st.ratings}'),
                     _stat(theme, l.visits, st == null ? '-' : '${st.visits}'),
@@ -89,9 +95,13 @@ class _MyScreenState extends State<MyScreen> {
             const SizedBox(height: 20),
             Text(l.favorites, style: theme.textTheme.titleMedium),
             if (favorites.isEmpty)
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 12),
-                child: Text(l.favoritesEmpty, style: theme.textTheme.bodySmall),
+              EmptyState(
+                illust: 8,
+                text: l.favoritesEmpty,
+                hint: l.tapOnce,
+                actionLabel: widget.onFind == null ? null : l.findNearby,
+                actionIcon: Icons.map_outlined,
+                onAction: widget.onFind,
               ),
             for (final s in favorites) _tile(s),
             if (others.isNotEmpty) ...[

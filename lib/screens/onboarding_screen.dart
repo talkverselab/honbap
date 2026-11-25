@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../l10n/l10n.dart';
 import 'role_screen.dart';
+import '../widgets/illust.dart';
 
 /// 첫 실행 안내: 캐릭터 + 혼밥 약속 3가지 + 위치 권한 설명. 한 번만 보여 준다. 다음은 손님/사장님 고르기.
 class OnboardingScreen extends StatelessWidget {
@@ -40,10 +41,7 @@ class OnboardingScreen extends StatelessWidget {
               Expanded(
                 child: ListView(
                   children: [
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(20),
-                      child: Image.asset('assets/character/waving.jpg', height: 240, fit: BoxFit.cover, alignment: const Alignment(0, -0.4)),
-                    ),
+                    const Illust(1, wide: true),
                     const SizedBox(height: 20),
                     Text(l.onboardTitle, style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700)),
                     const SizedBox(height: 6),

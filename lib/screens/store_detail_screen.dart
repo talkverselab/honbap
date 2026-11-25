@@ -9,6 +9,7 @@ import '../util/directions.dart';
 import '../widgets/principle_tags.dart';
 import '../widgets/rating_view.dart';
 import '../widgets/scene_image.dart';
+import '../widgets/illust.dart';
 
 class StoreDetailScreen extends StatefulWidget {
   const StoreDetailScreen({super.key, required this.store, required this.repository});
@@ -197,7 +198,20 @@ class _StoreDetailScreenState extends State<StoreDetailScreen> {
             ],
           ),
           const Divider(height: 32),
-          Text(_mine == null ? l.didYouVisit : l.myRating, style: theme.textTheme.titleMedium),
+          Row(
+            children: [
+              if (_mine == null) ...[const Illust(5, height: 56, radius: 28), const SizedBox(width: 12)],
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(_mine == null ? l.didYouVisit : l.myRating, style: theme.textTheme.titleMedium),
+                    if (_mine == null) Text(l.tapOnce, style: theme.textTheme.bodySmall),
+                  ],
+                ),
+              ),
+            ],
+          ),
           const SizedBox(height: 8),
           ThumbPicker(selected: _mine, onPick: _rate),
           const SizedBox(height: 12),

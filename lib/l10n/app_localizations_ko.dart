@@ -683,4 +683,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get openSettings => '설정 열기';
+
+  @override
+  String get findNearby => '근처 가게 찾기';
+
+  @override
+  String get noStoresHint => '지도를 옮기거나 필터를 줄여 보세요.';
 }

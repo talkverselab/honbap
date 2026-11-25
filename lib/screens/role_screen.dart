@@ -4,6 +4,7 @@ import '../data/app_settings.dart';
 import '../data/store_repository.dart';
 import '../l10n/l10n.dart';
 import 'owner_login_screen.dart';
+import '../widgets/illust.dart';
 
 /// 온보딩 다음 화면: 손님 / 사장님 고르기 + 언어. 사장님은 로그인·가입으로 이어진다.
 class RoleScreen extends StatelessWidget {
@@ -35,10 +36,7 @@ class RoleScreen extends StatelessWidget {
             children: [
               Align(alignment: Alignment.centerRight, child: LanguageMenu()),
               const Spacer(),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(20),
-                child: Image.asset('assets/character/face_happy.jpg', height: 180, fit: BoxFit.cover, alignment: const Alignment(0, -0.3)),
-              ),
+              const Illust(2, wide: true),
               const SizedBox(height: 20),
               Text(l.roleTitle, style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700), textAlign: TextAlign.center),
               const SizedBox(height: 24),
