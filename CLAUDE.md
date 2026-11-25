@@ -65,6 +65,7 @@ git 저장소(로컬만, 원격 없음). 사용자 질문·할 일 모음 **`QUE
 - 영업: "혼술혼밥 앱에 광고해 드린다"로 접근 + 첫날부터 "세무상담·기장도 필요하시면 연락 주세요"(명함 2종). 인스타그램 지역 타기팅 광고 병행 예정.
 - **앱 아이콘(2026-10-25 적용)**: 흰 바탕 + 주황 원 + 하얀 고양이(눈 반짝임)·숟가락·젓가락, 하트 없음 = `design/icon/icon_a_1024.png`(Grok `prompts/icon_a_white.txt`, 원을 정원으로 보정). 대안 B(주황 바탕+크림 원)·C(눈 감은 웃음) 도 `design/icon/`, 비교 `compare.png`. 앱 반영 = `assets/app_icon.png`(불투명) + `app_icon_fg.png`(적응형 전경, 안전 영역 64%) + 지도 제휴 마커 `marker_partner.png`.
 - Grok 그림 생성 `tools/grok_imagine.py`(한자 세션과 같은 전용 Chrome 9222, 쿠키로 내려받음).
+  **Grok 공용 규칙(2026-11-09 공지 `~/logs/rc/RELAY_grok_20261109.md`)**: ① 한자 세션은 더 이상 다른 세션 요청을 대신 처리하지 않음 — 혼밥이 직접 처리. 9222 는 한자 크롬이므로 쓰기 전에 자기 크롬을 따로 켜고 M4 의 `ssh macmini4 /usr/bin/python3 ~/talkverse-uk/tools/grok_cookie_sync.py 9231 <자기 포트>` 로 쿠키 동기화(그 뒤 `BASE` 포트를 바꿔 실행). uk 세션의 방은 건드리지 말 것. ② 모델은 '전문가'(M4 `~/talkverse-uk/tools/grok_mode.py <포트>` 또는 화면의 모델 단추). ③ 답은 3분까지만 기다리고 넘으면 생성 중지(`--wait` 는 180 이하, 참고 vi `tools/grok_stop.py`). ④ 프롬프트는 최소로: 규칙은 방의 첫 메시지에 한 번만, 그 뒤엔 한 줄씩. 처음 통과한 그림을 기준으로 맞춤. 회화·감정 열 공지는 언어앱 몫이라 혼밥과 무관.
 
 ## 네이버
 - 지도: `flutter_naver_map`, NCP Maps(신규 인증, Application `honbap`, Dynamic Map + Geocoding). Client ID `config/dart_defines.json`.
