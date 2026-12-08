@@ -2,6 +2,10 @@
 
 규칙·구조·결정은 `CLAUDE.md`, 사용자에게 물을 것은 `QUESTIONS.md`. 이 파일은 "지금 어디까지 왔고 다음에 뭘 하면 되는지".
 
+## 서버 이전 M4 → M6 (2026-12-08)
+- 끝난 것: M4 `~/honbap-server/data` 전체(142개 파일, 3,627,052,065 bytes)를 PC `E:\honbap\data` 로 복사, 폴더별 파일 수·바이트 일치 확인. M6 `~/honbap/data` 에 작업본(최근 수거본·leads.db·centers.json), `bin/vision-ocr` 빌드, M6 에서 `sdsc_sync.py stats`·`leads_build.py stats`·`register_worker.py`·`archive_to_pc.py --keep` 실행 확인.
+- **남은 것**: ① M6 launchd 등록(세션 권한으로 막힘 — 사용자가 `cp ~/honbap/tools/launchd/*.plist ~/Library/LaunchAgents/ && for n in register sync; do launchctl bootstrap gui/501 ~/Library/LaunchAgents/com.talkverse.honbap-$n.plist; done`) ② 그 뒤 M4 쪽 launchd 두 개 내림 + `~/honbap-server` 삭제(M4 세션 몫, 통보함) ③ 다음 일요일 03:00 뒤 `~/logs/honbap/sync.log` 로 M6 첫 동기화·PC 보관 확인.
+
 ## 최신 (2026-12-03 세션 닫음)
 - 마지막 배포 = **빌드 23**(versionCode 2023, Zealot https://apps.talkverse.uk/oLd9Y/709, PC `D:\OneDrive\app project\honbap\honbap-latest.apk` 크기 확인). 화면 톤 3안 쿨 오프화이트, 앱 안 그림 = 큰 자리 입체·작은 자리 평면 섞어 씀(임시), 빈 화면에 안내·버튼.
 - 다음 할 일:

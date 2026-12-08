@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>Label</key><string>com.talkverse.honbap-sync</string>
+  <key>ProgramArguments</key><array>
+    <string>/bin/sh</string><string>-c</string>
+    <string>cd /Users/talkverse/honbap &amp;&amp; /opt/homebrew/bin/python3 -I tools/sdsc_sync.py pull --all &amp;&amp; /opt/homebrew/bin/python3 -I tools/sdsc_sync.py push &amp;&amp; /opt/homebrew/bin/python3 -I tools/place_search.py brands &amp;&amp; /opt/homebrew/bin/python3 -I tools/d1.py dedupe_kakao &amp;&amp; /opt/homebrew/bin/python3 -I tools/place_search.py keywords --naver &amp;&amp; /opt/homebrew/bin/python3 -I tools/d1.py import_candidates &amp;&amp; /opt/homebrew/bin/python3 -I tools/d1.py dedupe_candidates &amp;&amp; /opt/homebrew/bin/python3 -I tools/leads_build.py push; /opt/homebrew/bin/python3 -I tools/archive_to_pc.py</string>
+  </array>
+  <key>StartCalendarInterval</key><dict><key>Weekday</key><integer>0</integer><key>Hour</key><integer>3</integer><key>Minute</key><integer>0</integer></dict>
+  <key>EnvironmentVariables</key><dict><key>TZ</key><string>Asia/Seoul</string><key>PATH</key><string>/opt/homebrew/bin:/usr/bin:/bin</string></dict>
+  <key>StandardOutPath</key><string>/Users/talkverse/logs/honbap/sync.log</string>
+  <key>StandardErrorPath</key><string>/Users/talkverse/logs/honbap/sync.log</string>
+</dict></plist>

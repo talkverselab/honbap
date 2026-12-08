@@ -11,7 +11,7 @@
 ② 상호에 '이자카야' 가 붙은 곳 → 일단 전부 혼술(kind honsul). 인증 없이 바로 표시.
 ③ (2026-10-31) 상호에 국밥·순대국·해장국·설렁탕·곰탕·육개장·추어탕·갈비탕이 붙은 한식집 → 혼밥 OK(99% 1인 가능).
    한식 업종(GUKBAP_CODES, `pull --all` 수거분)에서만 고른다. 영업 리스트(leads_build)에서는 빼지 않는다(인증 유도 대상).
-키: ~/OneDrive/APIs/_KEYS.env 의 FTC_DATA_GO_KR_KEY(활용신청한 계정) · HONBAP_ADMIN_KEY(관리 RPC).
+키: Doppler keys/prd 의 FTC_DATA_GO_KR_KEY(활용신청한 계정) · HONBAP_ADMIN_KEY(관리 RPC).
 맥에서 OneDrive 파일을 읽을 때는 `~/bin/od-run python3 tools/sdsc_sync.py …` 로.
 """
 import datetime, gzip, json, os, re, sys, time, urllib.parse, urllib.request
@@ -58,12 +58,19 @@ GUKBAP_CODES = {
 }
 
 
+def _doppler_all():
+    """Doppler keys/prd 전체(dict). 2026-11-11 OneDrive APIs _KEYS.env 폐지. 값은 출력하지 않음. 실패하면 {}."""
+    import json, shutil, subprocess
+    exe = shutil.which('doppler') or '/opt/homebrew/bin/doppler'
+    try:
+        r = subprocess.run([exe, 'secrets', 'download', '-p', 'keys', '-c', 'prd', '--no-file', '--format', 'json', '--no-check-version'], capture_output=True, text=True, timeout=60)
+        return json.loads(r.stdout) if r.returncode == 0 and r.stdout.strip() else {}
+    except Exception:
+        return {}
+
+
 def keys():
-    k = {}
-    for line in open(os.path.expanduser('~/OneDrive/APIs/_KEYS.env'), encoding='utf-8'):
-        if '=' in line and not line.startswith('#'):
-            a, b = line.strip().split('=', 1); k[a.strip()] = b.strip()
-    return k
+    return _doppler_all()
 
 
 def today():
