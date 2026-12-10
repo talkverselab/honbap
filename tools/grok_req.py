@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""(혼밥 사본 2026-11-25: ~/Hanja/tools 에서 복사 + --text(글 답만 저장)·여러 장 그림 저장 추가. 혼밥 크롬 = M4 9251, M6 터널 9351.)
+"""(혼밥 사본 2026-11-25: ~/Hanja/tools 에서 복사 + --text(글 답만 저장)·여러 장 그림 저장 추가. 혼밥 크롬 = M6 9251(2026-12-10~, M4 반납으로 이전), 첨부는 로컬 경로.)
 Grok 요청 한 건: 새 챗(또는 기존 챗) → 첨부 → 프롬프트 전송 → 응답 대기 → 생성 그림·글 저장.
 2026-11-09 다시 만듦(예전 scratchpad 판이 세션 재시작으로 사라짐 — 이제 ~/Hanja/tools 에 둔다).
 
@@ -57,13 +57,16 @@ def main():
         a.remove('--text')
     req, out, atts = a[0], a[1], a[2:]
     wait = int(opt.get('--wait', 180))  # 사용자 지시 2026-11-10: 3분
-    # 첨부 → M4 /tmp/grok_att
+    # 첨부: 크롬이 같은 기계(M6, 2026-12-10~)면 로컬 경로 그대로, GROK_ATT_HOST 가 있으면 그 기계 /tmp/grok_att 로 복사
     remote = []
-    if atts:
-        subprocess.run(['ssh', 'macmini4', 'mkdir -p /tmp/grok_att'], check=True)
+    host = os.environ.get('GROK_ATT_HOST')
+    if atts and host:
+        subprocess.run(['ssh', host, 'mkdir -p /tmp/grok_att'], check=True)
         for p in atts:
-            subprocess.run(['scp', '-q', p, 'macmini4:/tmp/grok_att/'], check=True)
+            subprocess.run(['scp', '-q', p, host + ':/tmp/grok_att/'], check=True)
             remote.append('/tmp/grok_att/' + os.path.basename(p))
+    elif atts:
+        remote = [os.path.abspath(p) for p in atts]
     url = 'https://grok.com/c/' + opt['--chat'] if '--chat' in opt else 'https://grok.com/'
     t = new_tab(url)
     try:
