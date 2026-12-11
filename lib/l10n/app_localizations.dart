@@ -101,8 +101,14 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In en, this message translates to:
-  /// **'Table for One'**
+  /// **'Honbap: Table for One'**
   String get appTitle;
+
+  /// No description provided for @appShortName.
+  ///
+  /// In en, this message translates to:
+  /// **'Honbap'**
+  String get appShortName;
 
   /// No description provided for @tabFind.
   ///

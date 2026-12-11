@@ -1,6 +1,7 @@
 {
   "@@locale": "en",
-  "appTitle": "Table for One",
+  "appTitle": "Honbap: Table for One",
+  "appShortName": "Honbap",
   "tabFind": "Find",
   "tabRecommend": "AI Picks",
   "tabMy": "My Log",

@@ -238,7 +238,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final visible = _visible;
     return Scaffold(
       appBar: AppBar(
-        title: Text(l.appTitle),
+        title: Text(l.appShortName),
         actions: [
           const LanguageMenu(),
           TextButton.icon(

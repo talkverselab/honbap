@@ -1,6 +1,7 @@
 {
   "@@locale": "ko",
   "appTitle": "혼술혼밥",
+  "appShortName": "혼술혼밥",
   "tabFind": "찾기",
   "tabRecommend": "AI 추천",
   "tabMy": "내 기록장",

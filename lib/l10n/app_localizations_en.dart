@@ -10,7 +10,10 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'Table for One';
+  String get appTitle => 'Honbap: Table for One';
+
+  @override
+  String get appShortName => 'Honbap';
 
   @override
   String get tabFind => 'Find';

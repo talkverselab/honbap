@@ -13,6 +13,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get appTitle => '혼술혼밥';
 
   @override
+  String get appShortName => '혼술혼밥';
+
+  @override
   String get tabFind => '찾기';
 
   @override
