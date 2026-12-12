@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 /// 앱 기본 테마 — 2026-11-25 사용자 선택 「3안 쿨 오프화이트」(Grok 추천 3안 중, 비교 `design/theme/palette_compare.png`).
 /// 베이지·아이보리 톤이 촌스럽다는 의견으로 교체: 살짝 푸른 회색 바탕 + 흰 카드 + 진회색 글자, 강조는 로고 주황 그대로.
 abstract final class HonbapColors {
-  static const apricot = Color(0xFFE8833A); // 로고 주황(강조)
-  static const apricotSoft = Color(0xFFFDEBDD); // 주황 옅은 배경(태그·선택 칩)
+  static const apricot = Color(0xFFF4801C); // 앱 아이콘 주황(강조, 2026-12-12 빌드 27 — 아이콘 원의 색과 똑같이)
+  static const apricotSoft = Color(0xFFFFE8D2); // 주황 옅은 배경(태그·선택 칩)
   static const bg = Color(0xFFF5F6F8); // 화면 바탕
   static const card = Color(0xFFFFFFFF); // 카드·시트
   static const ink = Color(0xFF1F2937); // 글자
@@ -20,7 +20,7 @@ ThemeData honbapTheme() {
     primary: HonbapColors.apricot,
     onPrimary: Colors.white,
     primaryContainer: HonbapColors.apricotSoft,
-    onPrimaryContainer: Color(0xFF7A3A0C),
+    onPrimaryContainer: Color(0xFF7A3600),
     secondary: Color(0xFF4B5563),
     onSecondary: Colors.white,
     secondaryContainer: HonbapColors.fill,

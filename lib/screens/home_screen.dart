@@ -3,6 +3,7 @@ import 'package:flutter_naver_map/flutter_naver_map.dart';
 
 import '../data/store_repository.dart';
 import '../l10n/l10n.dart';
+import '../theme.dart';
 import '../util/layout.dart';
 import '../models/store.dart';
 import '../services/location.dart';
@@ -250,7 +251,7 @@ class _HomeScreenState extends State<HomeScreen> {
         iconTintColor: partner
             ? Colors.transparent
             : s.isAd
-            ? const Color(0xFFE8833A)
+            ? HonbapColors.apricot
             : const Color(0xFF9E9E9E),
       );
       marker.setOnTapListener((_) => _open(s));
@@ -570,7 +571,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                   colors: [
-                    Color(0x24E8833A),
+                    Color(0x24F4801C),
                     Color(0x0AFFFFFF),
                     Color(0x245B4FCF),
                   ],
