@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../data/store_repository.dart';
 import '../l10n/l10n.dart';
+import '../widgets/illust.dart';
 import '../models/owner.dart';
 import '../models/store.dart';
 import 'ad_request_screen.dart';
@@ -110,6 +111,8 @@ class _PayScreenState extends State<PayScreen> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          const Center(child: Illust(14, height: 130, radius: 65)),
+          const SizedBox(height: 12),
           Text(l.sponsorExplain, style: theme.textTheme.bodySmall),
           const SizedBox(height: 16),
           Text(l.chooseStore, style: theme.textTheme.titleSmall),

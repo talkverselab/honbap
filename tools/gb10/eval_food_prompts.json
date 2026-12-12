@@ -1,0 +1,122 @@
+[
+ {
+  "id": "f01",
+  "name": "김치찌개",
+  "prompt": "a dish of 김치찌개 (한국 food), seen slightly from above, no cat. painterly 2D illustration with rough visible brush strokes, angular faceted color planes, warm orange rim light and cool blue-violet shadows, sketchy ink outlines, plain white background."
+ },
+ {
+  "id": "f02",
+  "name": "비빔밥",
+  "prompt": "a dish of 비빔밥 (한국 food), seen slightly from above, no cat. painterly 2D illustration with rough visible brush strokes, angular faceted color planes, warm orange rim light and cool blue-violet shadows, sketchy ink outlines, plain white background."
+ },
+ {
+  "id": "f03",
+  "name": "돈가스",
+  "prompt": "a dish of 돈가스 (일본 food), seen slightly from above, no cat. painterly 2D illustration with rough visible brush strokes, angular faceted color planes, warm orange rim light and cool blue-violet shadows, sketchy ink outlines, plain white background."
+ },
+ {
+  "id": "f04",
+  "name": "짜장면",
+  "prompt": "a dish of 짜장면 (중국 food), seen slightly from above, no cat. painterly 2D illustration with rough visible brush strokes, angular faceted color planes, warm orange rim light and cool blue-violet shadows, sketchy ink outlines, plain white background."
+ },
+ {
+  "id": "f05",
+  "name": "떡볶이",
+  "prompt": "a dish of 떡볶이 (한국 food), seen slightly from above, no cat. painterly 2D illustration with rough visible brush strokes, angular faceted color planes, warm orange rim light and cool blue-violet shadows, sketchy ink outlines, plain white background."
+ },
+ {
+  "id": "f06",
+  "name": "제육볶음 백반",
+  "prompt": "a dish of 제육볶음 백반 (한국 food), seen slightly from above, no cat. painterly 2D illustration with rough visible brush strokes, angular faceted color planes, warm orange rim light and cool blue-violet shadows, sketchy ink outlines, plain white background."
+ },
+ {
+  "id": "f07",
+  "name": "삼겹살 구이",
+  "prompt": "a dish of 삼겹살 구이 (한국 food), seen slightly from above, no cat. painterly 2D illustration with rough visible brush strokes, angular faceted color planes, warm orange rim light and cool blue-violet shadows, sketchy ink outlines, plain white background."
+ },
+ {
+  "id": "f08",
+  "name": "후라이드 치킨",
+  "prompt": "a dish of 후라이드 치킨 (한국 food), seen slightly from above, no cat. painterly 2D illustration with rough visible brush strokes, angular faceted color planes, warm orange rim light and cool blue-violet shadows, sketchy ink outlines, plain white background."
+ },
+ {
+  "id": "f09",
+  "name": "라면",
+  "prompt": "a dish of 라면 (한국 food), seen slightly from above, no cat. painterly 2D illustration with rough visible brush strokes, angular faceted color planes, warm orange rim light and cool blue-violet shadows, sketchy ink outlines, plain white background."
+ },
+ {
+  "id": "f10",
+  "name": "모둠 초밥",
+  "prompt": "a dish of 모둠 초밥 (일본 food), seen slightly from above, no cat. painterly 2D illustration with rough visible brush strokes, angular faceted color planes, warm orange rim light and cool blue-violet shadows, sketchy ink outlines, plain white background."
+ },
+ {
+  "id": "f11",
+  "name": "치즈버거와 감자튀김",
+  "prompt": "a dish of 치즈버거와 감자튀김 (미국 food), seen slightly from above, no cat. painterly 2D illustration with rough visible brush strokes, angular faceted color planes, warm orange rim light and cool blue-violet shadows, sketchy ink outlines, plain white background."
+ },
+ {
+  "id": "f12",
+  "name": "페퍼로니 피자 한 조각",
+  "prompt": "a dish of 페퍼로니 피자 한 조각 (미국 food), seen slightly from above, no cat. painterly 2D illustration with rough visible brush strokes, angular faceted color planes, warm orange rim light and cool blue-violet shadows, sketchy ink outlines, plain white background."
+ },
+ {
+  "id": "f13",
+  "name": "토마토 파스타",
+  "prompt": "a dish of 토마토 파스타 (이탈리아 food), seen slightly from above, no cat. painterly 2D illustration with rough visible brush strokes, angular faceted color planes, warm orange rim light and cool blue-violet shadows, sketchy ink outlines, plain white background."
+ },
+ {
+  "id": "f14",
+  "name": "쌀국수(퍼)",
+  "prompt": "a dish of 쌀국수(퍼) (베트남 food), seen slightly from above, no cat. painterly 2D illustration with rough visible brush strokes, angular faceted color planes, warm orange rim light and cool blue-violet shadows, sketchy ink outlines, plain white background."
+ },
+ {
+  "id": "f15",
+  "name": "순대국",
+  "prompt": "a dish of 순대국 (한국 food), seen slightly from above, no cat. painterly 2D illustration with rough visible brush strokes, angular faceted color planes, warm orange rim light and cool blue-violet shadows, sketchy ink outlines, plain white background."
+ },
+ {
+  "id": "f16",
+  "name": "물냉면",
+  "prompt": "a dish of 물냉면 (한국 food), seen slightly from above, no cat. painterly 2D illustration with rough visible brush strokes, angular faceted color planes, warm orange rim light and cool blue-violet shadows, sketchy ink outlines, plain white background."
+ },
+ {
+  "id": "f17",
+  "name": "김밥 한 줄",
+  "prompt": "a dish of 김밥 한 줄 (한국 food), seen slightly from above, no cat. painterly 2D illustration with rough visible brush strokes, angular faceted color planes, warm orange rim light and cool blue-violet shadows, sketchy ink outlines, plain white background."
+ },
+ {
+  "id": "f18",
+  "name": "우동",
+  "prompt": "a dish of 우동 (일본 food), seen slightly from above, no cat. painterly 2D illustration with rough visible brush strokes, angular faceted color planes, warm orange rim light and cool blue-violet shadows, sketchy ink outlines, plain white background."
+ },
+ {
+  "id": "f19",
+  "name": "카레라이스",
+  "prompt": "a dish of 카레라이스 (일본 food), seen slightly from above, no cat. painterly 2D illustration with rough visible brush strokes, angular faceted color planes, warm orange rim light and cool blue-violet shadows, sketchy ink outlines, plain white background."
+ },
+ {
+  "id": "f20",
+  "name": "타코",
+  "prompt": "a dish of 타코 (멕시코 food), seen slightly from above, no cat. painterly 2D illustration with rough visible brush strokes, angular faceted color planes, warm orange rim light and cool blue-violet shadows, sketchy ink outlines, plain white background."
+ },
+ {
+  "id": "f21",
+  "name": "생맥주 한 잔과 마른안주",
+  "prompt": "a dish of 생맥주 한 잔과 마른안주 (한국 food), seen slightly from above, no cat. painterly 2D illustration with rough visible brush strokes, angular faceted color planes, warm orange rim light and cool blue-violet shadows, sketchy ink outlines, plain white background."
+ },
+ {
+  "id": "f22",
+  "name": "소주 한 병과 어묵탕",
+  "prompt": "a dish of 소주 한 병과 어묵탕 (한국 food), seen slightly from above, no cat. painterly 2D illustration with rough visible brush strokes, angular faceted color planes, warm orange rim light and cool blue-violet shadows, sketchy ink outlines, plain white background."
+ },
+ {
+  "id": "f23",
+  "name": "아이스 아메리카노와 크루아상",
+  "prompt": "a dish of 아이스 아메리카노와 크루아상 (프랑스 food), seen slightly from above, no cat. painterly 2D illustration with rough visible brush strokes, angular faceted color planes, warm orange rim light and cool blue-violet shadows, sketchy ink outlines, plain white background."
+ },
+ {
+  "id": "f24",
+  "name": "팥빙수",
+  "prompt": "a dish of 팥빙수 (한국 food), seen slightly from above, no cat. painterly 2D illustration with rough visible brush strokes, angular faceted color planes, warm orange rim light and cool blue-violet shadows, sketchy ink outlines, plain white background."
+ }
+]

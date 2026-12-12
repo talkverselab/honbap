@@ -5,6 +5,7 @@ import 'package:image_picker/image_picker.dart';
 
 import '../data/store_repository.dart';
 import '../l10n/l10n.dart';
+import '../widgets/illust.dart';
 import '../models/recommendation.dart';
 import '../models/store.dart';
 
@@ -118,6 +119,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          const Illust(13, wide: true, radius: 16),
+          const SizedBox(height: 16),
           if (_mine.isNotEmpty) ...[
             Text(l.myRegistrations, style: theme.textTheme.titleMedium),
             for (final r in _mine)

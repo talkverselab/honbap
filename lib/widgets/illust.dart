@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-/// Grok 고양이 그림(`assets/illust/NN.jpg`). 큰 자리는 입체(원본 `design/grok/uxui/d3_NN.jpg`, 흰 바탕),
-/// 작은 자리는 로고 스타일 평면(원본 `ill_NN.jpg`, 주황 원).
-/// 입체: 01 온보딩 · 02 역할 · 03 위치/빈 목록 · 06 AI 추천 · 08 단골 지도 · 10 로딩. 평면: 05 평가 유도 · 07 기록장 · 09 사장님.
+/// 고양이 그림(`assets/illust/NN.jpg`) — 2026-12-12 빌드 25 부터 전부 새 2D 화풍(스타일 I, 원본 `design/grok/ux/uNN.jpg`).
+/// 01 온보딩(u01) · 02 역할(u02) · 03 빈 목록(u03) · 05 평가 유도(u05) · 06 AI 추천(u06) · 07 기록장(u07) · 08 단골 지도(u08)
+/// · 09 사장님 탭(u09) · 10 로딩(u10) · 11 검색 결과 없음(u12) · 12 사장님 로그인(u29) · 13 가게 등록(u18) · 14 스폰서 결제(u20).
 class Illust extends StatelessWidget {
   const Illust(this.n, {super.key, this.height, this.wide = false, this.radius = 20});
 

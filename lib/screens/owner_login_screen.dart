@@ -5,6 +5,7 @@ import '../data/app_settings.dart';
 import '../data/auth.dart';
 import '../data/store_repository.dart';
 import '../l10n/l10n.dart';
+import '../widgets/illust.dart';
 
 /// 사장님 이메일 로그인·가입. 성공하면 true 를 돌려주고 역할을 owner 로 바꾼다.
 class OwnerLoginScreen extends StatefulWidget {
@@ -60,7 +61,7 @@ class _OwnerLoginScreenState extends State<OwnerLoginScreen> {
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
-          Icon(Icons.storefront, size: 56, color: theme.colorScheme.primary),
+          const Center(child: Illust(12, height: 150, radius: 75)),
           const SizedBox(height: 16),
           TextField(
             controller: _email, keyboardType: TextInputType.emailAddress, autocorrect: false,

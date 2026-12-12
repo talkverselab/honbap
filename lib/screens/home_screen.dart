@@ -306,7 +306,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 ],
                 if (visible.isEmpty)
                   EmptyState(
-                    illust: 3,
+                    illust: _query.isNotEmpty && _places.isEmpty ? 11 : 3,
                     text: _query.isNotEmpty && _places.isEmpty ? l.searchNothing(_query) : l.noStoresYet,
                     hint: l.noStoresHint,
                     actionLabel: l.myLocation,
@@ -444,6 +444,10 @@ class _HomeScreenState extends State<HomeScreen> {
         NaverMap(
           options: NaverMapViewOptions(
             initialCameraPosition: NCameraPosition(target: NLatLng(s?.$1 ?? 37.5666, s?.$2 ?? 126.979), zoom: 15),
+            // 새 화풍에 맞춘 지도 톤(빌드 25 시안): 지도를 밝게 빼고 글자·기호를 조금 줄인다
+            lightness: 0.25,
+            symbolScale: 0.9,
+            indoorEnable: false,
           ),
           onMapReady: (controller) {
             _map = controller;
@@ -459,6 +463,20 @@ class _HomeScreenState extends State<HomeScreen> {
             }
           },
           onCameraIdle: _onCameraIdle,
+        ),
+        // 지도 위에 얇게 덮는 색(주황 빛 → 청보라 그림자). 터치는 지도로 그대로 통과.
+        const Positioned.fill(
+          child: IgnorePointer(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [Color(0x24E8833A), Color(0x0AFFFFFF), Color(0x245B4FCF)],
+                ),
+              ),
+            ),
+          ),
         ),
         Positioned(
           right: 10,
