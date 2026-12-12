@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""honbob.talkverse.uk 홈페이지 생성(2026-12-10). /usr/bin/python3 tools/site_build.py → site/public/ , 배포 cd site && npx wrangler deploy
+"""honbob.app(옛 honbob.talkverse.uk 도 같이) 홈페이지 생성(2026-12-10). /usr/bin/python3 tools/site_build.py → site/public/ , 배포 cd site && npx wrangler deploy
 캐릭터 = tools/cast.json + design/grok/cast/<id>_{body,face,pose}.jpg(있는 것만, 없으면 '그리는 중')."""
 import html, json, os
 from PIL import Image
@@ -21,7 +21,7 @@ def put(src, name, w=1100, q=80):
 e = html.escape
 cast = json.load(open(os.path.join(ROOT, 'tools/cast.json'), encoding='utf-8'))
 icon = put(os.path.join(ROOT, 'design/icon/icon_a_1024.png'), 'icon.jpg', 512, 88)
-hero = put(os.path.join(ROOT, 'design/grok/uxui/d3_01.jpg'), 'hero.jpg', 1400)
+hero = put(os.path.join(ROOT, 'design/grok/ux/u01.jpg'), 'hero.jpg', 1400)
 KIND = [('body', '전신', '얼굴은 비워 둔 몸 그림'), ('face', '얼굴', '여러 표정'), ('pose', '포즈', '이 친구의 하루'), ('outfit', '옷', '옷 여섯 벌')]
 
 cards, nav = [], []
@@ -45,10 +45,10 @@ page = f'''<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>혼술혼밥 — 혼자여도 똑같은 손님</title>
 <meta name="description" content="1인 손님이 편하게 갈 수 있는 가게를 지도에서 찾는 앱, 혼술혼밥. 열두 마리 고양이가 안내합니다.">
-<meta property="og:title" content="혼술혼밥 — 혼자여도 똑같은 손님"><meta property="og:image" content="https://honbob.talkverse.uk/{icon}">
+<meta property="og:title" content="혼술혼밥 — 혼자여도 똑같은 손님"><meta property="og:image" content="https://honbob.app/{icon}">
 <link rel="icon" href="{icon}">
 <style>
-:root{{--bg:#F5F6F8;--card:#fff;--ink:#1F2937;--sub:#6B7280;--line:#E5E7EB;--pt:#E8833A;--pt-d:#C9661F}}
+:root{{--bg:#F5F6F8;--card:#fff;--ink:#1F2937;--sub:#6B7280;--line:#E5E7EB;--pt:#F4801C;--pt-d:#C96208}}
 *{{box-sizing:border-box}}html{{scroll-behavior:smooth}}
 body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all}}
 a{{color:inherit}}img{{max-width:100%;display:block}}
@@ -86,7 +86,7 @@ figcaption{{font-size:13px;color:var(--sub);text-align:center;margin-top:6px}}
 footer{{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--sub);font-size:13px}}
 @media(max-width:760px){{.hero .wrap{{grid-template-columns:1fr}}.grid3{{grid-template-columns:1fr}}.thumbs{{grid-template-columns:repeat(2,1fr)}}.figs{{grid-template-columns:1fr}}.top nav{{display:none}}dl{{grid-template-columns:90px 1fr}}}}
 </style></head><body>
-<div class="top"><div class="wrap"><img src="{icon}" alt=""><b>혼술혼밥</b><nav><a href="#about">원칙</a><a href="#app">앱</a><a href="#cast">고양이들</a><a href="#owner">사장님</a></nav></div></div>
+<div class="top"><div class="wrap"><img src="{icon}" alt=""><b>혼술혼밥</b><nav><a href="#about">원칙</a><a href="#app">앱</a><a href="#cast">고양이들</a><a href="#owner">사장님</a><a href="/en/">English</a></nav></div></div>
 
 <div class="hero"><div class="wrap">
 <div><h1>혼자여도<br><em>똑같은 손님</em>이니까.</h1>
@@ -128,3 +128,63 @@ footer{{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--sub);fo
 </body></html>'''
 open(os.path.join(PUB, 'index.html'), 'w', encoding='utf-8').write(page)
 print('index.html', len(page), '자 · 그림', len(os.listdir(IMG)))
+
+
+# ── 영어 페이지(/en/, 2026-12-12 사용자 "영어페이지도 바로 만들어줘") — 한국어 페이지의 문구를 바꿔 끼운다. 캐릭터 영어 설정 = tools/cast_en.json
+EN = json.load(open(os.path.join(ROOT, 'tools/cast_en.json'), encoding='utf-8'))
+KIND_EN = {'전신': 'Body', '얼굴': 'Face', '포즈': 'Poses', '옷': 'Outfits'}
+cards_en, nav_en = [], []
+for c in cast:
+    x = EN[c['id']]
+    figs = []
+    for k, label, alt in KIND:
+        p = f"img/{c['id']}_{k}.jpg"
+        if os.path.exists(os.path.join(PUB, p)):
+            figs.append(f'<figure><a href="/{p}"><img loading="lazy" src="/{p}" alt="{e(x["name"])} {KIND_EN[label]}"></a><figcaption>{KIND_EN[label]}</figcaption></figure>')
+        else:
+            figs.append(f'<figure class="wait"><div>Coming soon</div><figcaption>{KIND_EN[label]}</figcaption></figure>')
+    nav_en.append(f'<a href="#c{c["id"]}">{e(x["name"])}</a>')
+    cards_en.append(f"""<article class="char" id="c{c["id"]}">
+  <header><span class="no">{c["id"]}</span><div><h3>{e(x["name"])}</h3><p class="role">{e(x["role"])}</p></div></header>
+  <blockquote>“{e(x["line"])}”</blockquote>
+  <dl><dt>The cat</dt><dd>{e(x["cat"])}</dd><dt>Eyes</dt><dd>{e(x["eyes"])}</dd><dt>Outfit</dt><dd>{e(x["wear"])}</dd><dt>Eating alone</dt><dd>{e(x["taste"])}</dd></dl>
+  <div class="figs">{"".join(figs)}</div>
+</article>""")
+en = page.replace("".join(cards), "".join(cards_en)).replace("".join(nav), "".join(nav_en))
+PAIRS = [
+ ('<html lang="ko">', '<html lang="en">'),
+ ('<title>혼술혼밥 — 혼자여도 똑같은 손님</title>', '<title>Honbap: Table for One</title>'),
+ ('1인 손님이 편하게 갈 수 있는 가게를 지도에서 찾는 앱, 혼술혼밥. 열두 마리 고양이가 안내합니다.', 'Honbap: Table for One — a map app for finding restaurants and bars in Korea that welcome solo diners. Twelve cats show you around.'),
+ ('content="혼술혼밥 — 혼자여도 똑같은 손님"', 'content="Honbap: Table for One"'),
+ ('<b>혼술혼밥</b>', '<b>Honbap</b>'),
+ ('<a href="#about">원칙</a><a href="#app">앱</a><a href="#cast">고양이들</a><a href="#owner">사장님</a><a href="/en/">English</a>', '<a href="#about">Promises</a><a href="#app">App</a><a href="#cast">The cats</a><a href="#owner">Owners</a><a href="/">한국어</a>'),
+ ('<h1>혼자여도<br><em>똑같은 손님</em>이니까.</h1>', '<h1>A table for one.<br><em>The same welcome</em>.</h1>'),
+ ('혼술혼밥은 1인 손님이 눈치 보지 않고 갈 수 있는 가게를 지도에서 찾아 주는 앱입니다. 한 명도 반기는 가게만 모았습니다.', 'Honbap (혼밥, “eating alone”) is a map app for finding places in Korea where a solo guest can walk in without a second thought. Only places that welcome a party of one.'),
+ ('안드로이드 · iOS <b>출시 준비 중</b>', 'Android · iOS <b>coming soon</b>'),
+ ('alt="혼자 밥 먹는 하얀 고양이"', 'alt="A white cat welcoming a solo guest"'),
+ ('<h2>인증 가게의 약속 세 가지</h2><p class="lead">1인 손님도 똑같은 손님, 다른 점은 미리 알립니다.</p>', '<h2>Three promises from certified places</h2><p class="lead">A solo guest is a guest like any other. Anything that differs is stated up front.</p>'),
+ ('<h3>자리</h3><p>어느 자리든 앉을 수 있습니다. 합석을 부탁할 수 있는 가게는 앱에 미리 적어 둡니다.</p>', '<h3>Seating</h3><p>You can sit at any table. If a place may ask you to share a table, the app says so in advance.</p>'),
+ ('<h3>상차림</h3><p>1인분 주문이 됩니다. 반찬이 줄어드는 것처럼 달라지는 점은 미리 알립니다.</p>', '<h3>The meal</h3><p>You can order a single portion. Any difference, such as fewer side dishes, is stated in advance.</p>'),
+ ('<h3>응대</h3><p>눈치도 재촉도 없습니다. 여럿이 온 손님과 똑같이 대합니다.</p>', '<h3>Service</h3><p>No side-eye and no rushing. You are treated the same as a group.</p>'),
+ ('<h2>앱에서 하는 일</h2><p class="lead">찾고, 추천받고, 기록합니다.</p>', '<h2>What the app does</h2><p class="lead">Find, get a suggestion, keep a record.</p>'),
+ ('<h3>지도에서 찾기</h3><p>혼밥·혼술, 음식과 술 종류로 골라 내 주변 가게를 봅니다. 지역·역 이름, 메뉴 이름으로도 찾습니다.</p>', '<h3>Find on the map</h3><p>Filter by eating or drinking alone and by cuisine or drink, and see places around you. Search by area, station or dish name too.</p>'),
+ ('<h3>뭐 먹을지 모르겠어요</h3><p>거리와 평가, 내가 다닌 가게의 가격대를 보고 오늘 갈 곳을 골라 드립니다.</p>', '<h3>“I can’t decide”</h3><p>The app picks a place for today from distance, ratings and the price range of places you have been to.</p>'),
+ ('<h3>내 혼밥 기록장</h3><p>평가는 네 단계뿐. 👍👍 준 가게는 내 단골 지도에 쌓입니다.</p>', '<h3>My solo-dining log</h3><p>Ratings have just four steps. Places you give 👍👍 are collected on your own map of regulars.</p>'),
+ ('<span>안 갈 거야</span>', '<span>Never again</span>'), ('<span>대안 없으면</span>', '<span>Only if nothing else</span>'),
+ ('<span>단골이 될 거야</span>', '<span>I’ll be a regular</span>'), ('<span>친구를 데려올 거야</span>', '<span>I’ll bring a friend</span>'),
+ ('<h2>혼자 먹는 열두 마리</h2><p class="lead">혼자 먹는 이유도 사람도 가지가지라, 고양이도 열둘입니다. 한 마리마다 전신·얼굴·포즈·옷을 그렸습니다.</p>', '<h2>Twelve cats who eat alone</h2><p class="lead">People eat alone for all sorts of reasons, so there are twelve cats. Each one has a body sheet, faces, poses and outfits.</p>'),
+ ('<h2>사장님께</h2><p class="lead">가게 등록은 무료입니다.</p>', '<h2>For owners</h2><p class="lead">Listing your place is free.</p>'),
+ ('<h3>직접 등록</h3><p>앱에서 사업자등록증 사진을 올리면 확인 뒤 지도에 올라갑니다.</p>', '<h3>Register yourself</h3><p>Upload a photo of your business registration in the app. After it is checked, your place appears on the map.</p>'),
+ ('<h3>혼밥 인증</h3><p>위 세 가지 약속을 지키는 가게에 인증 표시를 붙입니다.</p>', '<h3>Certification</h3><p>Places that keep the three promises above get a certified mark.</p>'),
+ ('<h3>스폰서</h3><p>원하면 위쪽 노출을 살 수 있습니다. 광고는 항상 "스폰서"로 표시하고 손님 평가 순위와 섞지 않습니다.</p>', '<h3>Sponsored</h3><p>You can pay to appear higher. Ads are always marked “Sponsored” and are never mixed into the guest-rating ranking.</p>'),
+ ('혼술혼밥 · Table for One — 그림은 시안이며 바뀔 수 있습니다.', 'Honbap: Table for One — artwork is a draft and may change.'),
+ (f'href="{icon}"', f'href="/{icon}"'), (f'src="{icon}"', f'src="/{icon}"'), (f'src="{hero}"', f'src="/{hero}"'),
+]
+for a, b in PAIRS:
+    assert a in en, a[:40]
+    en = en.replace(a, b)
+import re
+left = sorted(set(re.findall(r'[가-힣]{2,}', en)) - {'한국어', '혼밥'})
+os.makedirs(os.path.join(PUB, 'en'), exist_ok=True)
+open(os.path.join(PUB, 'en/index.html'), 'w', encoding='utf-8').write(en)
+print('en/index.html', len(en), '자 · 남은 한글', left)

@@ -1,0 +1,17 @@
+name = "honbob-site"
+compatibility_date = "2026-10-01"
+
+[assets]
+directory = "./public"
+
+[[routes]]
+pattern = "honbob.talkverse.uk"
+custom_domain = true
+
+[[routes]]
+pattern = "honbob.app"
+custom_domain = true
+
+[[routes]]
+pattern = "www.honbob.app"
+custom_domain = true
