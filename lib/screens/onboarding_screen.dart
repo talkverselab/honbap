@@ -3,6 +3,7 @@ import 'package:geolocator/geolocator.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../l10n/l10n.dart';
+import '../util/layout.dart';
 import 'role_screen.dart';
 import '../widgets/illust.dart';
 
@@ -34,7 +35,7 @@ class OnboardingScreen extends StatelessWidget {
     return Scaffold(
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
+          padding: pagePadding(context, 24, maxWidth: 560),
           child: Column(
             children: [
               const Align(alignment: Alignment.centerRight, child: LanguageMenu()),

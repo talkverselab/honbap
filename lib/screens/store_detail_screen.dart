@@ -3,6 +3,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../data/store_repository.dart';
 import '../l10n/l10n.dart';
+import '../util/layout.dart';
 import '../models/rating.dart';
 import '../models/store.dart';
 import '../util/directions.dart';
@@ -115,7 +116,7 @@ class _StoreDetailScreenState extends State<StoreDetailScreen> {
     return Scaffold(
       appBar: AppBar(title: Text(s.name)),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: pagePadding(context, 16),
         children: [
           SceneImage(s),
           const SizedBox(height: 14),

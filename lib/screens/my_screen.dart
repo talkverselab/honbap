@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../data/app_settings.dart';
 import '../data/store_repository.dart';
 import '../l10n/l10n.dart';
+import '../util/layout.dart';
 import '../models/rating.dart';
 import '../models/recommendation.dart';
 import '../models/store.dart';
@@ -73,7 +74,7 @@ class _MyScreenState extends State<MyScreen> {
       body: RefreshIndicator(
         onRefresh: _load,
         child: ListView(
-          padding: const EdgeInsets.all(16),
+          padding: pagePadding(context, 16, reserved: 80),
           children: [
             Card(
               child: Padding(

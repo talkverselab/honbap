@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/store_repository.dart';
 import '../l10n/l10n.dart';
+import '../util/layout.dart';
 
 /// 광고 상담 신청(단가가 상담 후인 상품 — 쿠폰·인스타, 또는 결제 전 문의): 상품을 고르고 연락처를 남기면 우리가 연락해 진행한다.
 /// 상위 노출은 사장님 페이지에서 바로 결제할 수 있다(PayScreen).
@@ -67,7 +68,7 @@ class _AdRequestScreenState extends State<AdRequestScreen> {
     return Scaffold(
       appBar: AppBar(title: Text(l.adTitle)),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: pagePadding(context, 16),
         children: [
           Text(l.adWhich, style: theme.textTheme.titleMedium),
           const SizedBox(height: 8),

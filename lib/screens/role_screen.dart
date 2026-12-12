@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../data/app_settings.dart';
 import '../data/store_repository.dart';
 import '../l10n/l10n.dart';
+import '../util/layout.dart';
 import 'owner_login_screen.dart';
 import '../widgets/illust.dart';
 
@@ -30,7 +31,7 @@ class RoleScreen extends StatelessWidget {
     return Scaffold(
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
+          padding: pagePadding(context, 24, maxWidth: 560),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [

@@ -4,24 +4,33 @@
 import json, os, time, urllib.parse, urllib.request
 D = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data/foods')
 CLS = [('dish', 'Q746549'), ('beverage', 'Q40050'), ('food', 'Q2095')]
-Q = '''SELECT ?i ?ko ?en ?c (GROUP_CONCAT(DISTINCT ?a; separator="|") AS ?alias) ?site WHERE {
- ?i wdt:P31|wdt:P279 ?c . ?c wdt:P279* wd:%s .
- ?i rdfs:label ?ko . FILTER(LANG(?ko)="ko")
- OPTIONAL { ?i rdfs:label ?en . FILTER(LANG(?en)="en") }
- OPTIONAL { ?i skos:altLabel ?a . FILTER(LANG(?a)="ko") }
- OPTIONAL { ?site schema:about ?i ; schema:isPartOf <https://ko.wikipedia.org/> }
-} GROUP BY ?i ?ko ?en ?c ?site'''
+# 한 번에 묶으면 서버 오류(500)가 나서 이름·별칭을 따로 받는다
+QL = '''SELECT DISTINCT ?i ?ko ?en WHERE { ?i wdt:P31|wdt:P279 ?c . ?c wdt:P279* wd:%s .
+ ?i rdfs:label ?ko . FILTER(LANG(?ko)="ko") OPTIONAL { ?i rdfs:label ?en . FILTER(LANG(?en)="en") } }'''
+QA = '''SELECT DISTINCT ?i ?a WHERE { ?i wdt:P31|wdt:P279 ?c . ?c wdt:P279* wd:%s .
+ ?i skos:altLabel ?a . FILTER(LANG(?a)="ko") }'''
+
+
+def run(q):
+    u = 'https://query.wikidata.org/sparql?format=json&query=' + urllib.parse.quote(q)
+    r = urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'food-name-list/1.0 (research script)'}), timeout=180)
+    return [{k2: v['value'] for k2, v in x.items()} for x in json.load(r)['results']['bindings']]
+
+
 for name, c in CLS:
     f = os.path.join(D, f'wd_{name}.json')
     if os.path.exists(f): continue
     for k in range(4):
-        time.sleep(70)
         try:
-            u = 'https://query.wikidata.org/sparql?format=json&query=' + urllib.parse.quote(Q % c)
-            r = urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'food-name-list/1.0 (research script)'}), timeout=180)
-            b = json.load(r)['results']['bindings']
-            json.dump([{k2: v['value'] for k2, v in x.items()} for x in b], open(f, 'w', encoding='utf-8'), ensure_ascii=False)
-            print(name, len(b), flush=True); break
+            time.sleep(70); L = run(QL % c)
+            time.sleep(70); A = run(QA % c)
+            al = {}
+            for x in A:
+                al.setdefault(x['i'], []).append(x['a'])
+            for x in L:
+                x['alias'] = '|'.join(al.get(x['i'], []))
+            json.dump(L, open(f, 'w', encoding='utf-8'), ensure_ascii=False)
+            print(name, len(L), len(A), flush=True); break
         except Exception as e:
             print(name, 'ERR', str(e)[:150], flush=True)
 print('끝')

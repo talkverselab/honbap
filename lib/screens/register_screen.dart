@@ -5,6 +5,7 @@ import 'package:image_picker/image_picker.dart';
 
 import '../data/store_repository.dart';
 import '../l10n/l10n.dart';
+import '../util/layout.dart';
 import '../widgets/illust.dart';
 import '../models/recommendation.dart';
 import '../models/store.dart';
@@ -117,7 +118,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     return Scaffold(
       appBar: AppBar(title: Text(l.registerTitle)),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: pagePadding(context, 16),
         children: [
           const Illust(13, wide: true, radius: 16),
           const SizedBox(height: 16),

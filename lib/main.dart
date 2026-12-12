@@ -7,6 +7,7 @@ import 'data/auth.dart';
 import 'data/device.dart';
 import 'data/store_repository.dart';
 import 'l10n/l10n.dart';
+import 'util/layout.dart';
 import 'screens/home_screen.dart';
 import 'screens/my_screen.dart';
 import 'screens/onboarding_screen.dart';
@@ -21,7 +22,10 @@ import 'theme.dart';
 const naverMapClientId = String.fromEnvironment('NAVER_MAP_CLIENT_ID');
 
 /// API = Cloudflare Worker `honbap-api`(D1·R2). `config/dart_defines.json` 의 HONBAP_API_BASE.
-const apiBase = String.fromEnvironment('HONBAP_API_BASE', defaultValue: 'https://honbap-api.talkverse-lab.workers.dev');
+const apiBase = String.fromEnvironment(
+  'HONBAP_API_BASE',
+  defaultValue: 'https://honbap-api.talkverse-lab.workers.dev',
+);
 
 /// `--dart-define=USE_SAMPLE=true` 면 가상 가게로 실행(화면 확인용).
 const useSample = bool.fromEnvironment('USE_SAMPLE');
@@ -75,8 +79,15 @@ class _HonbapAppState extends State<HonbapApp> {
           home: _onboard
               ? OnboardingScreen(onDone: () => setState(() => _onboard = false))
               : role == null
-                  ? RoleScreen(repository: widget.repository, onDone: () => setState(() {}))
-                  : _Shell(repository: widget.repository, mapEnabled: naverMapClientId.isNotEmpty, owner: role == 'owner'),
+              ? RoleScreen(
+                  repository: widget.repository,
+                  onDone: () => setState(() {}),
+                )
+              : _Shell(
+                  repository: widget.repository,
+                  mapEnabled: naverMapClientId.isNotEmpty,
+                  owner: role == 'owner',
+                ),
         ),
       ),
     );
@@ -84,7 +95,11 @@ class _HonbapAppState extends State<HonbapApp> {
 }
 
 class _Shell extends StatefulWidget {
-  const _Shell({required this.repository, required this.mapEnabled, required this.owner});
+  const _Shell({
+    required this.repository,
+    required this.mapEnabled,
+    required this.owner,
+  });
 
   final StoreRepository repository;
   final bool mapEnabled;
@@ -130,21 +145,84 @@ class _ShellState extends State<_Shell> with WidgetsBindingObserver {
     final tabs = [
       HomeScreen(repository: widget.repository, mapEnabled: widget.mapEnabled),
       RecommendScreen(repository: widget.repository),
-      MyScreen(repository: widget.repository, onFind: () => setState(() => _tab = 0)),
+      MyScreen(
+        repository: widget.repository,
+        onFind: () => setState(() => _tab = 0),
+      ),
       if (widget.owner) OwnerHomeScreen(repository: widget.repository),
     ];
     final tab = _tab.clamp(0, tabs.length - 1);
+    if (isWide(context)) {
+      // 넓은 화면(태블릿·펼친 폴더블): 아래 탭 대신 왼쪽 레일
+      return Scaffold(
+        body: Row(
+          children: [
+            SafeArea(
+              right: false,
+              child: NavigationRail(
+                selectedIndex: tab,
+                onDestinationSelected: (i) => setState(() => _tab = i),
+                labelType: NavigationRailLabelType.all,
+                destinations: [
+                  NavigationRailDestination(
+                    icon: const Icon(Icons.map_outlined),
+                    selectedIcon: const Icon(Icons.map),
+                    label: Text(l.tabFind),
+                  ),
+                  NavigationRailDestination(
+                    icon: const Icon(Icons.auto_awesome_outlined),
+                    selectedIcon: const Icon(Icons.auto_awesome),
+                    label: Text(l.tabRecommend),
+                  ),
+                  NavigationRailDestination(
+                    icon: const Icon(Icons.menu_book_outlined),
+                    selectedIcon: const Icon(Icons.menu_book),
+                    label: Text(l.tabMy),
+                  ),
+                  if (widget.owner)
+                    NavigationRailDestination(
+                      icon: const Icon(Icons.storefront_outlined),
+                      selectedIcon: const Icon(Icons.storefront),
+                      label: Text(l.tabOwner),
+                    ),
+                ],
+              ),
+            ),
+            const VerticalDivider(width: 1),
+            Expanded(
+              child: IndexedStack(index: tab, children: tabs),
+            ),
+          ],
+        ),
+      );
+    }
     return Scaffold(
       body: IndexedStack(index: tab, children: tabs),
       bottomNavigationBar: NavigationBar(
         selectedIndex: tab,
         onDestinationSelected: (i) => setState(() => _tab = i),
         destinations: [
-          NavigationDestination(icon: const Icon(Icons.map_outlined), selectedIcon: const Icon(Icons.map), label: l.tabFind),
-          NavigationDestination(icon: const Icon(Icons.auto_awesome_outlined), selectedIcon: const Icon(Icons.auto_awesome), label: l.tabRecommend),
-          NavigationDestination(icon: const Icon(Icons.menu_book_outlined), selectedIcon: const Icon(Icons.menu_book), label: l.tabMy),
+          NavigationDestination(
+            icon: const Icon(Icons.map_outlined),
+            selectedIcon: const Icon(Icons.map),
+            label: l.tabFind,
+          ),
+          NavigationDestination(
+            icon: const Icon(Icons.auto_awesome_outlined),
+            selectedIcon: const Icon(Icons.auto_awesome),
+            label: l.tabRecommend,
+          ),
+          NavigationDestination(
+            icon: const Icon(Icons.menu_book_outlined),
+            selectedIcon: const Icon(Icons.menu_book),
+            label: l.tabMy,
+          ),
           if (widget.owner)
-            NavigationDestination(icon: const Icon(Icons.storefront_outlined), selectedIcon: const Icon(Icons.storefront), label: l.tabOwner),
+            NavigationDestination(
+              icon: const Icon(Icons.storefront_outlined),
+              selectedIcon: const Icon(Icons.storefront),
+              label: l.tabOwner,
+            ),
         ],
       ),
     );

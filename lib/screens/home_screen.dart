@@ -3,6 +3,7 @@ import 'package:flutter_naver_map/flutter_naver_map.dart';
 
 import '../data/store_repository.dart';
 import '../l10n/l10n.dart';
+import '../util/layout.dart';
 import '../models/store.dart';
 import '../services/location.dart';
 import '../widgets/principle_tags.dart';
@@ -15,7 +16,11 @@ import '../widgets/illust.dart';
 /// 찾기(지도) — 검색창 하나로 가게·메뉴·업종·지역·주소·역 이름을 모두 찾는다.
 /// 목록 순서: 스폰서(결제한 가게, "스폰서" 표시) → 전에 간 곳·평가한 곳 → 보정 평점.
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key, required this.repository, required this.mapEnabled});
+  const HomeScreen({
+    super.key,
+    required this.repository,
+    required this.mapEnabled,
+  });
 
   final StoreRepository repository;
   final bool mapEnabled;
@@ -65,14 +70,24 @@ class _HomeScreenState extends State<HomeScreen> {
     _movedToGps = true;
     final map = _map;
     if (map != null) {
-      await map.updateCamera(NCameraUpdate.scrollAndZoomTo(target: NLatLng(pos.$1, pos.$2), zoom: 15));
+      await map.updateCamera(
+        NCameraUpdate.scrollAndZoomTo(
+          target: NLatLng(pos.$1, pos.$2),
+          zoom: 15,
+        ),
+      );
       try {
         map.setLocationTrackingMode(NLocationTrackingMode.noFollow);
       } catch (_) {}
     } else {
       _start = pos;
       if (!widget.mapEnabled) {
-        _bounds = Bounds(south: pos.$1 - 0.02, north: pos.$1 + 0.02, west: pos.$2 - 0.025, east: pos.$2 + 0.025);
+        _bounds = Bounds(
+          south: pos.$1 - 0.02,
+          north: pos.$1 + 0.02,
+          west: pos.$2 - 0.025,
+          east: pos.$2 + 0.025,
+        );
         _load();
       }
     }
@@ -84,7 +99,9 @@ class _HomeScreenState extends State<HomeScreen> {
     if (pos == null || !mounted) return;
     final map = _map;
     if (map == null) return;
-    await map.updateCamera(NCameraUpdate.scrollAndZoomTo(target: NLatLng(pos.$1, pos.$2), zoom: 16));
+    await map.updateCamera(
+      NCameraUpdate.scrollAndZoomTo(target: NLatLng(pos.$1, pos.$2), zoom: 16),
+    );
     try {
       map.setLocationTrackingMode(NLocationTrackingMode.follow);
     } catch (_) {}
@@ -147,11 +164,21 @@ class _HomeScreenState extends State<HomeScreen> {
     if (map == null) {
       // 지도 없이 실행 중이면 범위만 바꿔 목록을 갱신
       final d = 0.01 * (17 - p.zoom).clamp(1, 8);
-      _bounds = Bounds(south: p.lat - d, north: p.lat + d, west: p.lng - d * 1.2, east: p.lng + d * 1.2);
+      _bounds = Bounds(
+        south: p.lat - d,
+        north: p.lat + d,
+        west: p.lng - d * 1.2,
+        east: p.lng + d * 1.2,
+      );
       _load();
       return;
     }
-    await map.updateCamera(NCameraUpdate.scrollAndZoomTo(target: NLatLng(p.lat, p.lng), zoom: p.zoom));
+    await map.updateCamera(
+      NCameraUpdate.scrollAndZoomTo(
+        target: NLatLng(p.lat, p.lng),
+        zoom: p.zoom,
+      ),
+    );
   }
 
   Future<void> _load() async {
@@ -185,14 +212,18 @@ class _HomeScreenState extends State<HomeScreen> {
     final list = (_searchResult ?? _stores).where((s) {
       if (_wantHonbap && !s.kind.hasHonbap) return false;
       if (_wantHonsul && !s.kind.hasHonsul) return false;
-      if (_cuisines.isNotEmpty && !s.cuisines.any(_cuisines.contains)) return false;
+      if (_cuisines.isNotEmpty && !s.cuisines.any(_cuisines.contains))
+        return false;
       if (_drinks.isNotEmpty && !s.drinks.any(_drinks.contains)) return false;
       return true;
     }).toList();
     int key(Store s) => (s.isAd ? 2 : 0) + (_mine.contains(s.id) ? 1 : 0);
     // 서버 순서(스폰서 → 평점/거리)를 유지하면서 전에 간 곳만 끌어올린다
     final idx = {for (final (i, s) in list.indexed) s.id: i};
-    list.sort((a, b) => key(b) - key(a) != 0 ? key(b) - key(a) : idx[a.id]! - idx[b.id]!);
+    list.sort(
+      (a, b) =>
+          key(b) - key(a) != 0 ? key(b) - key(a) : idx[a.id]! - idx[b.id]!,
+    );
     return list;
   }
 
@@ -203,14 +234,24 @@ class _HomeScreenState extends State<HomeScreen> {
     final markers = <NMarker>{};
     for (final s in _visible) {
       // 제휴(인증·제휴 브랜드)만 작은 고양이 마크. 공공데이터로 예측한 가게는 아무 표시 없는 기본 핀.
-      final partner = s.tier == StoreTier.certified || s.tier == StoreTier.brandPartner;
+      final partner =
+          s.tier == StoreTier.certified || s.tier == StoreTier.brandPartner;
       final marker = NMarker(
         id: s.id,
         position: NLatLng(s.lat, s.lng),
-        caption: NOverlayCaption(text: s.isAd ? '★ ${s.name}' : s.name, textSize: partner || s.isAd ? 12 : 10),
-        icon: partner ? const NOverlayImage.fromAssetImage('assets/marker_partner.png') : null,
+        caption: NOverlayCaption(
+          text: s.isAd ? '★ ${s.name}' : s.name,
+          textSize: partner || s.isAd ? 12 : 10,
+        ),
+        icon: partner
+            ? const NOverlayImage.fromAssetImage('assets/marker_partner.png')
+            : null,
         size: partner ? const Size(22, 22) : const Size(18, 24),
-        iconTintColor: partner ? Colors.transparent : s.isAd ? const Color(0xFFE8833A) : const Color(0xFF9E9E9E),
+        iconTintColor: partner
+            ? Colors.transparent
+            : s.isAd
+            ? const Color(0xFFE8833A)
+            : const Color(0xFF9E9E9E),
       );
       marker.setOnTapListener((_) => _open(s));
       markers.add(marker);
@@ -219,9 +260,12 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Future<void> _open(Store store) async {
-    await Navigator.of(context).push(MaterialPageRoute(
-      builder: (_) => StoreDetailScreen(store: store, repository: widget.repository),
-    ));
+    await Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) =>
+            StoreDetailScreen(store: store, repository: widget.repository),
+      ),
+    );
     _loadMine();
     _load();
   }
@@ -242,86 +286,118 @@ class _HomeScreenState extends State<HomeScreen> {
         actions: [
           const LanguageMenu(),
           TextButton.icon(
-            onPressed: () => Navigator.of(context).push(MaterialPageRoute(
-              builder: (_) => RegisterScreen(repository: widget.repository),
-            )),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => RegisterScreen(repository: widget.repository),
+              ),
+            ),
             icon: const Icon(Icons.storefront_outlined, size: 18),
             label: Text(l.registerMyStore),
           ),
         ],
       ),
-      body: Column(
-        children: [
-          SizedBox(height: 260, child: _mapArea()),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
-            child: TextField(
-              controller: _search,
-              textInputAction: TextInputAction.search,
-              onSubmitted: _doSearch,
-              decoration: InputDecoration(
-                hintText: l.searchHint,
-                prefixIcon: const Icon(Icons.search),
-                suffixIcon: _searchResult == null
-                    ? null
-                    : IconButton(
-                        icon: const Icon(Icons.close),
-                        onPressed: () {
-                          _search.clear();
-                          _doSearch('');
-                        },
-                      ),
-                isDense: true,
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+      body: _layout([
+        Padding(
+          padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+          child: TextField(
+            controller: _search,
+            textInputAction: TextInputAction.search,
+            onSubmitted: _doSearch,
+            decoration: InputDecoration(
+              hintText: l.searchHint,
+              prefixIcon: const Icon(Icons.search),
+              suffixIcon: _searchResult == null
+                  ? null
+                  : IconButton(
+                      icon: const Icon(Icons.close),
+                      onPressed: () {
+                        _search.clear();
+                        _doSearch('');
+                      },
+                    ),
+              isDense: true,
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12),
               ),
             ),
           ),
-          _filterBar(),
-          Expanded(
-            child: ListView(
-              children: [
-                if (_places.isNotEmpty) ...[
+        ),
+        _filterBar(),
+        Expanded(
+          child: ListView(
+            children: [
+              if (_places.isNotEmpty) ...[
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
+                  child: Text(
+                    l.placesHeader,
+                    style: theme.textTheme.labelLarge?.copyWith(
+                      color: theme.colorScheme.primary,
+                    ),
+                  ),
+                ),
+                for (final p in _places)
+                  ListTile(
+                    dense: true,
+                    leading: Icon(switch (p.kind) {
+                      'station' => Icons.subway_outlined,
+                      'address' => Icons.signpost_outlined,
+                      _ => Icons.location_city_outlined,
+                    }),
+                    title: Text(p.name),
+                    subtitle: Text(p.sub),
+                    trailing: const Icon(Icons.north_east, size: 16),
+                    onTap: () => _goTo(p),
+                  ),
+                if (visible.isNotEmpty)
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
-                    child: Text(l.placesHeader, style: theme.textTheme.labelLarge?.copyWith(color: theme.colorScheme.primary)),
-                  ),
-                  for (final p in _places)
-                    ListTile(
-                      dense: true,
-                      leading: Icon(switch (p.kind) {
-                        'station' => Icons.subway_outlined,
-                        'address' => Icons.signpost_outlined,
-                        _ => Icons.location_city_outlined,
-                      }),
-                      title: Text(p.name),
-                      subtitle: Text(p.sub),
-                      trailing: const Icon(Icons.north_east, size: 16),
-                      onTap: () => _goTo(p),
+                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                    child: Text(
+                      l.storesHeader,
+                      style: theme.textTheme.labelLarge?.copyWith(
+                        color: theme.colorScheme.primary,
+                      ),
                     ),
-                  if (visible.isNotEmpty)
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-                      child: Text(l.storesHeader, style: theme.textTheme.labelLarge?.copyWith(color: theme.colorScheme.primary)),
-                    ),
-                ],
-                if (visible.isEmpty)
-                  EmptyState(
-                    illust: _query.isNotEmpty && _places.isEmpty ? 11 : 3,
-                    text: _query.isNotEmpty && _places.isEmpty ? l.searchNothing(_query) : l.noStoresYet,
-                    hint: l.noStoresHint,
-                    actionLabel: l.myLocation,
-                    actionIcon: Icons.my_location,
-                    onAction: _onMyLocation,
                   ),
-                for (final (i, s) in visible.indexed) ...[
-                  if (i > 0) const Divider(height: 1),
-                  _tile(s),
-                ],
               ],
-            ),
+              if (visible.isEmpty)
+                EmptyState(
+                  illust: _query.isNotEmpty && _places.isEmpty ? 11 : 3,
+                  text: _query.isNotEmpty && _places.isEmpty
+                      ? l.searchNothing(_query)
+                      : l.noStoresYet,
+                  hint: l.noStoresHint,
+                  actionLabel: l.myLocation,
+                  actionIcon: Icons.my_location,
+                  onAction: _onMyLocation,
+                ),
+              for (final (i, s) in visible.indexed) ...[
+                if (i > 0) const Divider(height: 1),
+                _tile(s),
+              ],
+            ],
           ),
+        ),
+      ]),
+    );
+  }
+
+  /// 좁은 화면 = 지도 위·목록 아래, 넓은 화면(태블릿·펼친 폴더블) = 지도 왼쪽·목록 오른쪽(420 폭).
+  Widget _layout(List<Widget> panel) {
+    if (!isWide(context)) {
+      return Column(
+        children: [
+          SizedBox(height: 260, child: _mapArea()),
+          ...panel,
         ],
-      ),
+      );
+    }
+    return Row(
+      children: [
+        Expanded(child: _mapArea()),
+        const VerticalDivider(width: 1),
+        SizedBox(width: 420, child: Column(children: panel)),
+      ],
     );
   }
 
@@ -342,7 +418,11 @@ class _HomeScreenState extends State<HomeScreen> {
         '${s.category} · ${s.cuisines.map((c) => c.lbl(context)).join(', ')}'
         '${s.matchedMenu != null ? ' · ${l.menuMatch(s.matchedMenu!)}' : ''}'
         '${mine ? ' · ✓ ${l.visitedBefore}' : ''}\n${s.address}',
-        style: mine ? theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.primary) : null,
+        style: mine
+            ? theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.primary,
+              )
+            : null,
       ),
       isThreeLine: true,
       trailing: RatingBadge(s.ratings),
@@ -371,7 +451,10 @@ class _HomeScreenState extends State<HomeScreen> {
                 onSelected: (v) => _refilter(() => _wantHonsul = v),
               ),
               const Spacer(),
-              if (_wantHonbap || _wantHonsul || _cuisines.isNotEmpty || _drinks.isNotEmpty)
+              if (_wantHonbap ||
+                  _wantHonsul ||
+                  _cuisines.isNotEmpty ||
+                  _drinks.isNotEmpty)
                 TextButton(
                   onPressed: () => _refilter(() {
                     _wantHonbap = false;
@@ -394,7 +477,9 @@ class _HomeScreenState extends State<HomeScreen> {
                     child: FilterChip(
                       label: Text(c.lbl(context)),
                       selected: _cuisines.contains(c),
-                      onSelected: (v) => _refilter(() => v ? _cuisines.add(c) : _cuisines.remove(c)),
+                      onSelected: (v) => _refilter(
+                        () => v ? _cuisines.add(c) : _cuisines.remove(c),
+                      ),
                     ),
                   ),
               ],
@@ -412,7 +497,9 @@ class _HomeScreenState extends State<HomeScreen> {
                       child: FilterChip(
                         label: Text(d.lbl(context)),
                         selected: _drinks.contains(d),
-                        onSelected: (v) => _refilter(() => v ? _drinks.add(d) : _drinks.remove(d)),
+                        onSelected: (v) => _refilter(
+                          () => v ? _drinks.add(d) : _drinks.remove(d),
+                        ),
                       ),
                     ),
                 ],
@@ -429,7 +516,12 @@ class _HomeScreenState extends State<HomeScreen> {
       final s = _start;
       _bounds ??= s == null
           ? const Bounds(south: 37.54, north: 37.59, west: 126.95, east: 127.01)
-          : Bounds(south: s.$1 - 0.02, north: s.$1 + 0.02, west: s.$2 - 0.025, east: s.$2 + 0.025);
+          : Bounds(
+              south: s.$1 - 0.02,
+              north: s.$1 + 0.02,
+              west: s.$2 - 0.025,
+              east: s.$2 + 0.025,
+            );
       return Container(
         color: Theme.of(context).colorScheme.surfaceContainerHighest,
         alignment: Alignment.center,
@@ -443,7 +535,10 @@ class _HomeScreenState extends State<HomeScreen> {
       children: [
         NaverMap(
           options: NaverMapViewOptions(
-            initialCameraPosition: NCameraPosition(target: NLatLng(s?.$1 ?? 37.5666, s?.$2 ?? 126.979), zoom: 15),
+            initialCameraPosition: NCameraPosition(
+              target: NLatLng(s?.$1 ?? 37.5666, s?.$2 ?? 126.979),
+              zoom: 15,
+            ),
             // 새 화풍에 맞춘 지도 톤(빌드 25 시안): 지도를 밝게 빼고 글자·기호를 조금 줄인다
             lightness: 0.25,
             symbolScale: 0.9,
@@ -458,7 +553,9 @@ class _HomeScreenState extends State<HomeScreen> {
               _goToGps();
             } else if (s != null) {
               try {
-                controller.setLocationTrackingMode(NLocationTrackingMode.noFollow);
+                controller.setLocationTrackingMode(
+                  NLocationTrackingMode.noFollow,
+                );
               } catch (_) {}
             }
           },
@@ -472,7 +569,11 @@ class _HomeScreenState extends State<HomeScreen> {
                 gradient: LinearGradient(
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
-                  colors: [Color(0x24E8833A), Color(0x0AFFFFFF), Color(0x245B4FCF)],
+                  colors: [
+                    Color(0x24E8833A),
+                    Color(0x0AFFFFFF),
+                    Color(0x245B4FCF),
+                  ],
                 ),
               ),
             ),

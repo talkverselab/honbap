@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../data/store_repository.dart';
 import '../l10n/l10n.dart';
+import '../util/layout.dart';
 import '../widgets/illust.dart';
 import '../models/owner.dart';
 import '../models/store.dart';
@@ -109,7 +110,7 @@ class _PayScreenState extends State<PayScreen> {
     return Scaffold(
       appBar: AppBar(title: Text(l.payTitle)),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: pagePadding(context, 16),
         children: [
           const Center(child: Illust(14, height: 130, radius: 65)),
           const SizedBox(height: 12),

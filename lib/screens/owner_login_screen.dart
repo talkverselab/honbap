@@ -5,6 +5,7 @@ import '../data/app_settings.dart';
 import '../data/auth.dart';
 import '../data/store_repository.dart';
 import '../l10n/l10n.dart';
+import '../util/layout.dart';
 import '../widgets/illust.dart';
 
 /// 사장님 이메일 로그인·가입. 성공하면 true 를 돌려주고 역할을 owner 로 바꾼다.
@@ -59,7 +60,7 @@ class _OwnerLoginScreenState extends State<OwnerLoginScreen> {
     return Scaffold(
       appBar: AppBar(title: Text(_signup ? l.ownerSignupTitle : l.ownerLoginTitle)),
       body: ListView(
-        padding: const EdgeInsets.all(20),
+        padding: pagePadding(context, 20),
         children: [
           const Center(child: Illust(12, height: 150, radius: 75)),
           const SizedBox(height: 16),

@@ -4,6 +4,7 @@ import '../data/app_settings.dart';
 import '../data/auth.dart';
 import '../data/store_repository.dart';
 import '../l10n/l10n.dart';
+import '../util/layout.dart';
 import '../models/owner.dart';
 import '../models/store.dart';
 import 'ad_request_screen.dart';
@@ -91,7 +92,7 @@ class _OwnerHomeScreenState extends State<OwnerHomeScreen> {
       body: RefreshIndicator(
         onRefresh: _load,
         child: ListView(
-          padding: const EdgeInsets.all(16),
+          padding: pagePadding(context, 16, reserved: 80),
           children: [
             if (Auth.owner.value != null) Text(l.loggedInAs(Auth.owner.value!.email), style: theme.textTheme.bodySmall),
             const SizedBox(height: 8),

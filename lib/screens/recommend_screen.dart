@@ -3,6 +3,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/store_repository.dart';
 import '../l10n/l10n.dart';
+import '../util/layout.dart';
 import '../services/location.dart';
 import '../models/recommendation.dart';
 import '../models/store.dart';
@@ -87,7 +88,7 @@ class _RecommendScreenState extends State<RecommendScreen> {
       body: RefreshIndicator(
         onRefresh: _run,
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+          padding: pagePadding(context, 16, reserved: 80),
           children: [
             const Illust(6, wide: true, radius: 16),
             const SizedBox(height: 12),
