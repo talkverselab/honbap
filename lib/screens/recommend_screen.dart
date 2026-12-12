@@ -111,7 +111,7 @@ class _RecommendScreenState extends State<RecommendScreen> {
             ),
             if (_surprise)
               Align(
-                alignment: Alignment.centerRight,
+                alignment: AlignmentDirectional.centerEnd,
                 child: TextButton(
                   onPressed: () {
                     setState(() => _surprise = false);
@@ -125,7 +125,7 @@ class _RecommendScreenState extends State<RecommendScreen> {
             const SizedBox(height: 8),
             if (_error != null) ...[
               Text(l.loadFailed, style: TextStyle(color: theme.colorScheme.error)),
-              Align(alignment: Alignment.centerLeft, child: TextButton.icon(onPressed: _run, icon: const Icon(Icons.refresh, size: 18), label: Text(l.retry))),
+              Align(alignment: AlignmentDirectional.centerStart, child: TextButton.icon(onPressed: _run, icon: const Icon(Icons.refresh, size: 18), label: Text(l.retry))),
             ],
             if (_items == null && _error == null)
               const Padding(
@@ -143,7 +143,6 @@ class _RecommendScreenState extends State<RecommendScreen> {
 
   Widget _profileCard(ThemeData theme) {
     final l = context.l10n;
-    final en = context.isEn;
     Widget chips(Map<String, String> opts, String? sel, void Function(String) on) => Wrap(
           spacing: 6,
           children: [
@@ -160,9 +159,9 @@ class _RecommendScreenState extends State<RecommendScreen> {
           children: [
             Text(l.profileTitle, style: theme.textTheme.titleSmall),
             const SizedBox(height: 8),
-            chips(en ? Profile.gendersEn : Profile.genders, _profile.gender, (v) => _saveProfile(Profile(gender: v, ageBand: _profile.ageBand))),
+            chips({'f': l.genderF, 'm': l.genderM}, _profile.gender, (v) => _saveProfile(Profile(gender: v, ageBand: _profile.ageBand))),
             const SizedBox(height: 6),
-            chips(en ? Profile.ageBandsEn : Profile.ageBands, _profile.ageBand, (v) => _saveProfile(Profile(gender: _profile.gender, ageBand: v))),
+            chips({'10s': l.age10s, '20s': l.age20s, '30s': l.age30s, '40s': l.age40s, '50s': l.age50s, '60s+': l.age60s}, _profile.ageBand, (v) => _saveProfile(Profile(gender: _profile.gender, ageBand: v))),
           ],
         ),
       ),
@@ -177,7 +176,7 @@ class _RecommendScreenState extends State<RecommendScreen> {
           children: [
             for (final k in [null, StoreKind.honbap, StoreKind.honsul])
               Padding(
-                padding: const EdgeInsets.only(right: 6),
+                padding: const EdgeInsetsDirectional.only(end: 6),
                 child: ChoiceChip(
                   label: Text(k?.lbl(context) ?? l.all),
                   selected: _kind == k,
@@ -196,7 +195,7 @@ class _RecommendScreenState extends State<RecommendScreen> {
             children: [
               for (final c in Cuisine.values)
                 Padding(
-                  padding: const EdgeInsets.only(right: 6),
+                  padding: const EdgeInsetsDirectional.only(end: 6),
                   child: FilterChip(
                     label: Text(c.lbl(context)),
                     selected: _cuisines.contains(c),
@@ -237,7 +236,7 @@ class _RecommendScreenState extends State<RecommendScreen> {
                   ),
                   const SizedBox(width: 8),
                   Expanded(child: Text(s.name, style: theme.textTheme.titleMedium, overflow: TextOverflow.ellipsis)),
-                  if (s.isAd) Padding(padding: const EdgeInsets.only(right: 6), child: SponsorTag(l.sponsored)),
+                  if (s.isAd) Padding(padding: const EdgeInsetsDirectional.only(end: 6), child: SponsorTag(l.sponsored)),
                   CertBadge(s),
                 ],
               ),

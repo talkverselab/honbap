@@ -5,8 +5,35 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
+import 'app_localizations_ar.dart';
+import 'app_localizations_de.dart';
+import 'app_localizations_el.dart';
 import 'app_localizations_en.dart';
+import 'app_localizations_es.dart';
+import 'app_localizations_fa.dart';
+import 'app_localizations_fil.dart';
+import 'app_localizations_fr.dart';
+import 'app_localizations_hi.dart';
+import 'app_localizations_hu.dart';
+import 'app_localizations_id.dart';
+import 'app_localizations_it.dart';
+import 'app_localizations_ja.dart';
+import 'app_localizations_kk.dart';
+import 'app_localizations_km.dart';
 import 'app_localizations_ko.dart';
+import 'app_localizations_lo.dart';
+import 'app_localizations_mn.dart';
+import 'app_localizations_ms.dart';
+import 'app_localizations_my.dart';
+import 'app_localizations_nl.dart';
+import 'app_localizations_pl.dart';
+import 'app_localizations_pt.dart';
+import 'app_localizations_ru.dart';
+import 'app_localizations_th.dart';
+import 'app_localizations_tr.dart';
+import 'app_localizations_uz.dart';
+import 'app_localizations_vi.dart';
+import 'app_localizations_zh.dart';
 
 // ignore_for_file: type=lint
 
@@ -94,8 +121,37 @@ abstract class AppLocalizations {
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
+    Locale('ar'),
+    Locale('de'),
+    Locale('el'),
     Locale('en'),
+    Locale('es'),
+    Locale('fa'),
+    Locale('fil'),
+    Locale('fr'),
+    Locale('hi'),
+    Locale('hu'),
+    Locale('id'),
+    Locale('it'),
+    Locale('ja'),
+    Locale('kk'),
+    Locale('km'),
     Locale('ko'),
+    Locale('lo'),
+    Locale('mn'),
+    Locale('ms'),
+    Locale('my'),
+    Locale('nl'),
+    Locale('pl'),
+    Locale('pt'),
+    Locale('ru'),
+    Locale('th'),
+    Locale('tr'),
+    Locale('uz'),
+    Locale('vi'),
+    Locale('zh'),
+    Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hans'),
+    Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant'),
   ];
 
   /// No description provided for @appTitle.
@@ -1465,6 +1521,294 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Too many requests. Please try again later.'**
   String get tooMany;
+
+  /// No description provided for @tierCertified.
+  ///
+  /// In en, this message translates to:
+  /// **'Certified'**
+  String get tierCertified;
+
+  /// No description provided for @tierPartner.
+  ///
+  /// In en, this message translates to:
+  /// **'Partner brand'**
+  String get tierPartner;
+
+  /// No description provided for @tierFranchise.
+  ///
+  /// In en, this message translates to:
+  /// **'Solo OK'**
+  String get tierFranchise;
+
+  /// No description provided for @tierCandidate.
+  ///
+  /// In en, this message translates to:
+  /// **'Candidate'**
+  String get tierCandidate;
+
+  /// No description provided for @kindHonbap.
+  ///
+  /// In en, this message translates to:
+  /// **'Solo meal'**
+  String get kindHonbap;
+
+  /// No description provided for @kindHonsul.
+  ///
+  /// In en, this message translates to:
+  /// **'Solo drink'**
+  String get kindHonsul;
+
+  /// No description provided for @kindBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'Meal & drink'**
+  String get kindBoth;
+
+  /// No description provided for @cuisineKorean.
+  ///
+  /// In en, this message translates to:
+  /// **'Korean'**
+  String get cuisineKorean;
+
+  /// No description provided for @cuisineChinese.
+  ///
+  /// In en, this message translates to:
+  /// **'Chinese'**
+  String get cuisineChinese;
+
+  /// No description provided for @cuisineJapanese.
+  ///
+  /// In en, this message translates to:
+  /// **'Japanese'**
+  String get cuisineJapanese;
+
+  /// No description provided for @cuisineWestern.
+  ///
+  /// In en, this message translates to:
+  /// **'Western'**
+  String get cuisineWestern;
+
+  /// No description provided for @cuisineSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'Snacks'**
+  String get cuisineSnack;
+
+  /// No description provided for @cuisineMeat.
+  ///
+  /// In en, this message translates to:
+  /// **'BBQ & grill'**
+  String get cuisineMeat;
+
+  /// No description provided for @cuisineChicken.
+  ///
+  /// In en, this message translates to:
+  /// **'Chicken'**
+  String get cuisineChicken;
+
+  /// No description provided for @cuisineBurgerPizza.
+  ///
+  /// In en, this message translates to:
+  /// **'Burger & pizza'**
+  String get cuisineBurgerPizza;
+
+  /// No description provided for @cuisineAsian.
+  ///
+  /// In en, this message translates to:
+  /// **'Asian'**
+  String get cuisineAsian;
+
+  /// No description provided for @cuisineCafe.
+  ///
+  /// In en, this message translates to:
+  /// **'Cafe & dessert'**
+  String get cuisineCafe;
+
+  /// No description provided for @cuisineBar.
+  ///
+  /// In en, this message translates to:
+  /// **'Bar'**
+  String get cuisineBar;
+
+  /// No description provided for @drinkSoju.
+  ///
+  /// In en, this message translates to:
+  /// **'Soju'**
+  String get drinkSoju;
+
+  /// No description provided for @drinkBeer.
+  ///
+  /// In en, this message translates to:
+  /// **'Beer'**
+  String get drinkBeer;
+
+  /// No description provided for @drinkMakgeolli.
+  ///
+  /// In en, this message translates to:
+  /// **'Makgeolli'**
+  String get drinkMakgeolli;
+
+  /// No description provided for @drinkWine.
+  ///
+  /// In en, this message translates to:
+  /// **'Wine'**
+  String get drinkWine;
+
+  /// No description provided for @drinkWhisky.
+  ///
+  /// In en, this message translates to:
+  /// **'Whisky'**
+  String get drinkWhisky;
+
+  /// No description provided for @drinkSake.
+  ///
+  /// In en, this message translates to:
+  /// **'Sake'**
+  String get drinkSake;
+
+  /// No description provided for @drinkCocktail.
+  ///
+  /// In en, this message translates to:
+  /// **'Cocktail'**
+  String get drinkCocktail;
+
+  /// No description provided for @reportNoSolo.
+  ///
+  /// In en, this message translates to:
+  /// **'Not solo-friendly'**
+  String get reportNoSolo;
+
+  /// No description provided for @reportClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed down'**
+  String get reportClosed;
+
+  /// No description provided for @reportMoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved'**
+  String get reportMoved;
+
+  /// No description provided for @reportOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get reportOther;
+
+  /// No description provided for @shareNever.
+  ///
+  /// In en, this message translates to:
+  /// **'No table sharing'**
+  String get shareNever;
+
+  /// No description provided for @shareBusyHours.
+  ///
+  /// In en, this message translates to:
+  /// **'May share tables at busy hours'**
+  String get shareBusyHours;
+
+  /// No description provided for @shareSometimes.
+  ///
+  /// In en, this message translates to:
+  /// **'May ask to share a table'**
+  String get shareSometimes;
+
+  /// No description provided for @rateTwoDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Won't go back'**
+  String get rateTwoDown;
+
+  /// No description provided for @rateOneDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Only if hungry and nothing else'**
+  String get rateOneDown;
+
+  /// No description provided for @rateOneUp.
+  ///
+  /// In en, this message translates to:
+  /// **'I'd become a regular'**
+  String get rateOneUp;
+
+  /// No description provided for @rateTwoUp.
+  ///
+  /// In en, this message translates to:
+  /// **'I'd bring a friend. Places like this should last'**
+  String get rateTwoUp;
+
+  /// No description provided for @rateTwoDownShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Won't return'**
+  String get rateTwoDownShort;
+
+  /// No description provided for @rateOneDownShort.
+  ///
+  /// In en, this message translates to:
+  /// **'If no option'**
+  String get rateOneDownShort;
+
+  /// No description provided for @rateOneUpShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Regular'**
+  String get rateOneUpShort;
+
+  /// No description provided for @rateTwoUpShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring a friend'**
+  String get rateTwoUpShort;
+
+  /// No description provided for @genderF.
+  ///
+  /// In en, this message translates to:
+  /// **'Women'**
+  String get genderF;
+
+  /// No description provided for @genderM.
+  ///
+  /// In en, this message translates to:
+  /// **'Men'**
+  String get genderM;
+
+  /// No description provided for @age10s.
+  ///
+  /// In en, this message translates to:
+  /// **'Teens'**
+  String get age10s;
+
+  /// No description provided for @age20s.
+  ///
+  /// In en, this message translates to:
+  /// **'20s'**
+  String get age20s;
+
+  /// No description provided for @age30s.
+  ///
+  /// In en, this message translates to:
+  /// **'30s'**
+  String get age30s;
+
+  /// No description provided for @age40s.
+  ///
+  /// In en, this message translates to:
+  /// **'40s'**
+  String get age40s;
+
+  /// No description provided for @age50s.
+  ///
+  /// In en, this message translates to:
+  /// **'50s'**
+  String get age50s;
+
+  /// No description provided for @age60s.
+  ///
+  /// In en, this message translates to:
+  /// **'60+'**
+  String get age60s;
 }
 
 class _AppLocalizationsDelegate
@@ -1478,19 +1822,87 @@ class _AppLocalizationsDelegate
 
   @override
   bool isSupported(Locale locale) =>
-      <String>['en', 'ko'].contains(locale.languageCode);
+      <String>['ar', 'de', 'el', 'en', 'es', 'fa', 'fil', 'fr', 'hi', 'hu', 'id', 'it', 'ja', 'kk', 'km', 'ko', 'lo', 'mn', 'ms', 'my', 'nl', 'pl', 'pt', 'ru', 'th', 'tr', 'uz', 'vi', 'zh'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
 }
 
 AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when language+script codes are specified.
+  switch (locale.languageCode) {
+    case 'zh':
+      {
+        switch (locale.scriptCode) {
+          case 'Hans':
+            return AppLocalizationsZhHans();
+          case 'Hant':
+            return AppLocalizationsZhHant();
+        }
+        break;
+      }
+  }
+
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
+    case 'ar':
+      return AppLocalizationsAr();
+    case 'de':
+      return AppLocalizationsDe();
+    case 'el':
+      return AppLocalizationsEl();
     case 'en':
       return AppLocalizationsEn();
+    case 'es':
+      return AppLocalizationsEs();
+    case 'fa':
+      return AppLocalizationsFa();
+    case 'fil':
+      return AppLocalizationsFil();
+    case 'fr':
+      return AppLocalizationsFr();
+    case 'hi':
+      return AppLocalizationsHi();
+    case 'hu':
+      return AppLocalizationsHu();
+    case 'id':
+      return AppLocalizationsId();
+    case 'it':
+      return AppLocalizationsIt();
+    case 'ja':
+      return AppLocalizationsJa();
+    case 'kk':
+      return AppLocalizationsKk();
+    case 'km':
+      return AppLocalizationsKm();
     case 'ko':
       return AppLocalizationsKo();
+    case 'lo':
+      return AppLocalizationsLo();
+    case 'mn':
+      return AppLocalizationsMn();
+    case 'ms':
+      return AppLocalizationsMs();
+    case 'my':
+      return AppLocalizationsMy();
+    case 'nl':
+      return AppLocalizationsNl();
+    case 'pl':
+      return AppLocalizationsPl();
+    case 'pt':
+      return AppLocalizationsPt();
+    case 'ru':
+      return AppLocalizationsRu();
+    case 'th':
+      return AppLocalizationsTh();
+    case 'tr':
+      return AppLocalizationsTr();
+    case 'uz':
+      return AppLocalizationsUz();
+    case 'vi':
+      return AppLocalizationsVi();
+    case 'zh':
+      return AppLocalizationsZh();
   }
 
   throw FlutterError(

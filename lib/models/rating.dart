@@ -17,8 +17,18 @@ enum ThumbRating {
   final String labelEn;
   final String short;
   final String shortEn;
-  String lbl(BuildContext c) => c.isEn ? labelEn : label;
-  String shortLbl(BuildContext c) => c.isEn ? shortEn : short;
+  String lbl(BuildContext c) => switch (this) {
+        ThumbRating.twoDown => c.l10n.rateTwoDown,
+        ThumbRating.oneDown => c.l10n.rateOneDown,
+        ThumbRating.oneUp => c.l10n.rateOneUp,
+        ThumbRating.twoUp => c.l10n.rateTwoUp,
+      };
+  String shortLbl(BuildContext c) => switch (this) {
+        ThumbRating.twoDown => c.l10n.rateTwoDownShort,
+        ThumbRating.oneDown => c.l10n.rateOneDownShort,
+        ThumbRating.oneUp => c.l10n.rateOneUpShort,
+        ThumbRating.twoUp => c.l10n.rateTwoUpShort,
+      };
 }
 
 class RatingSummary {

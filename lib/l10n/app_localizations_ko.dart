@@ -754,4 +754,148 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get tooMany => '요청이 너무 많아요. 잠시 뒤에 다시 해 주세요.';
+
+  @override
+  String get tierCertified => '혼밥 인증';
+
+  @override
+  String get tierPartner => '제휴 브랜드';
+
+  @override
+  String get tierFranchise => '혼밥 OK';
+
+  @override
+  String get tierCandidate => '혼밥 후보';
+
+  @override
+  String get kindHonbap => '혼밥';
+
+  @override
+  String get kindHonsul => '혼술';
+
+  @override
+  String get kindBoth => '혼술혼밥';
+
+  @override
+  String get cuisineKorean => '한식';
+
+  @override
+  String get cuisineChinese => '중식';
+
+  @override
+  String get cuisineJapanese => '일식';
+
+  @override
+  String get cuisineWestern => '양식';
+
+  @override
+  String get cuisineSnack => '분식';
+
+  @override
+  String get cuisineMeat => '고기·구이';
+
+  @override
+  String get cuisineChicken => '치킨';
+
+  @override
+  String get cuisineBurgerPizza => '버거·피자';
+
+  @override
+  String get cuisineAsian => '아시안';
+
+  @override
+  String get cuisineCafe => '카페·디저트';
+
+  @override
+  String get cuisineBar => '술집';
+
+  @override
+  String get drinkSoju => '소주';
+
+  @override
+  String get drinkBeer => '맥주';
+
+  @override
+  String get drinkMakgeolli => '막걸리';
+
+  @override
+  String get drinkWine => '와인';
+
+  @override
+  String get drinkWhisky => '양주';
+
+  @override
+  String get drinkSake => '사케';
+
+  @override
+  String get drinkCocktail => '칵테일';
+
+  @override
+  String get reportNoSolo => '혼술혼밥 안 됨';
+
+  @override
+  String get reportClosed => '없어진 가게';
+
+  @override
+  String get reportMoved => '옮긴 가게';
+
+  @override
+  String get reportOther => '기타';
+
+  @override
+  String get shareNever => '합석 요청 없음';
+
+  @override
+  String get shareBusyHours => '붐비는 시간에만 합석 요청';
+
+  @override
+  String get shareSometimes => '합석 요청 있을 수 있음';
+
+  @override
+  String get rateTwoDown => '안 갈 거야';
+
+  @override
+  String get rateOneDown => '배고프고 대안이 없으면 먹을 거야';
+
+  @override
+  String get rateOneUp => '단골이 될 거야';
+
+  @override
+  String get rateTwoUp => '친구를 데리고 올 거야. 이런 가게는 계속돼야 해';
+
+  @override
+  String get rateTwoDownShort => '안 갈 가게';
+
+  @override
+  String get rateOneDownShort => '대안 없으면';
+
+  @override
+  String get rateOneUpShort => '단골 될 가게';
+
+  @override
+  String get rateTwoUpShort => '친구 데려올 가게';
+
+  @override
+  String get genderF => '여성';
+
+  @override
+  String get genderM => '남성';
+
+  @override
+  String get age10s => '10대';
+
+  @override
+  String get age20s => '20대';
+
+  @override
+  String get age30s => '30대';
+
+  @override
+  String get age40s => '40대';
+
+  @override
+  String get age50s => '50대';
+
+  @override
+  String get age60s => '60대+';
 }

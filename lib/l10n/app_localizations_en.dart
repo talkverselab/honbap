@@ -778,4 +778,148 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tooMany => 'Too many requests. Please try again later.';
+
+  @override
+  String get tierCertified => 'Certified';
+
+  @override
+  String get tierPartner => 'Partner brand';
+
+  @override
+  String get tierFranchise => 'Solo OK';
+
+  @override
+  String get tierCandidate => 'Candidate';
+
+  @override
+  String get kindHonbap => 'Solo meal';
+
+  @override
+  String get kindHonsul => 'Solo drink';
+
+  @override
+  String get kindBoth => 'Meal & drink';
+
+  @override
+  String get cuisineKorean => 'Korean';
+
+  @override
+  String get cuisineChinese => 'Chinese';
+
+  @override
+  String get cuisineJapanese => 'Japanese';
+
+  @override
+  String get cuisineWestern => 'Western';
+
+  @override
+  String get cuisineSnack => 'Snacks';
+
+  @override
+  String get cuisineMeat => 'BBQ & grill';
+
+  @override
+  String get cuisineChicken => 'Chicken';
+
+  @override
+  String get cuisineBurgerPizza => 'Burger & pizza';
+
+  @override
+  String get cuisineAsian => 'Asian';
+
+  @override
+  String get cuisineCafe => 'Cafe & dessert';
+
+  @override
+  String get cuisineBar => 'Bar';
+
+  @override
+  String get drinkSoju => 'Soju';
+
+  @override
+  String get drinkBeer => 'Beer';
+
+  @override
+  String get drinkMakgeolli => 'Makgeolli';
+
+  @override
+  String get drinkWine => 'Wine';
+
+  @override
+  String get drinkWhisky => 'Whisky';
+
+  @override
+  String get drinkSake => 'Sake';
+
+  @override
+  String get drinkCocktail => 'Cocktail';
+
+  @override
+  String get reportNoSolo => 'Not solo-friendly';
+
+  @override
+  String get reportClosed => 'Closed down';
+
+  @override
+  String get reportMoved => 'Moved';
+
+  @override
+  String get reportOther => 'Other';
+
+  @override
+  String get shareNever => 'No table sharing';
+
+  @override
+  String get shareBusyHours => 'May share tables at busy hours';
+
+  @override
+  String get shareSometimes => 'May ask to share a table';
+
+  @override
+  String get rateTwoDown => 'Won\'t go back';
+
+  @override
+  String get rateOneDown => 'Only if hungry and nothing else';
+
+  @override
+  String get rateOneUp => 'I\'d become a regular';
+
+  @override
+  String get rateTwoUp => 'I\'d bring a friend. Places like this should last';
+
+  @override
+  String get rateTwoDownShort => 'Won\'t return';
+
+  @override
+  String get rateOneDownShort => 'If no option';
+
+  @override
+  String get rateOneUpShort => 'Regular';
+
+  @override
+  String get rateTwoUpShort => 'Bring a friend';
+
+  @override
+  String get genderF => 'Women';
+
+  @override
+  String get genderM => 'Men';
+
+  @override
+  String get age10s => 'Teens';
+
+  @override
+  String get age20s => '20s';
+
+  @override
+  String get age30s => '30s';
+
+  @override
+  String get age40s => '40s';
+
+  @override
+  String get age50s => '50s';
+
+  @override
+  String get age60s => '60+';
 }

@@ -38,7 +38,7 @@ class OnboardingScreen extends StatelessWidget {
           padding: pagePadding(context, 24, maxWidth: 560),
           child: Column(
             children: [
-              const Align(alignment: Alignment.centerRight, child: LanguageMenu()),
+              const Align(alignment: AlignmentDirectional.centerEnd, child: LanguageMenu()),
               Expanded(
                 child: ListView(
                   children: [

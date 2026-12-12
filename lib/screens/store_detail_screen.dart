@@ -149,7 +149,7 @@ class _StoreDetailScreenState extends State<StoreDetailScreen> {
                 padding: const EdgeInsets.symmetric(vertical: 3),
                 child: Row(
                   children: [
-                    if (m.isSoloMain) const Padding(padding: EdgeInsets.only(right: 6), child: Text('👍')),
+                    if (m.isSoloMain) const Padding(padding: EdgeInsetsDirectional.only(end: 6), child: Text('👍')),
                     Expanded(child: Text(m.name)),
                     Text('${m.isEstimate ? l.approx : ''}${_won(m.price)}', style: theme.textTheme.bodyMedium),
                   ],
@@ -166,7 +166,7 @@ class _StoreDetailScreenState extends State<StoreDetailScreen> {
                 children: [
                   for (final u in s.menuPhotos)
                     Padding(
-                      padding: const EdgeInsets.only(right: 8),
+                      padding: const EdgeInsetsDirectional.only(end: 8),
                       child: ClipRRect(borderRadius: BorderRadius.circular(8), child: Image.network(u, width: 160, fit: BoxFit.cover)),
                     ),
                 ],
@@ -196,11 +196,11 @@ class _StoreDetailScreenState extends State<StoreDetailScreen> {
             spacing: 8,
             runSpacing: 4,
             children: [
-              // 영어 화면에서는 기기 기본 지도를 앞에(한국 지도 앱이 없는 사람이 많다)
+              // 한국어가 아닌 화면에서는 기기 기본 지도를 앞에(한국 지도 앱이 없는 사람이 많다)
               for (final a in context.isEn ? [NavApp.system, NavApp.naver, NavApp.kakao, NavApp.tmap] : NavApp.values)
                 FilledButton.tonal(
                   onPressed: () => Directions.open(a, s),
-                  child: Text(context.isEn ? a.labelEn : a.label),
+                  child: Text(a == NavApp.system ? l.navDefault : context.isEn ? a.labelEn : a.label),
                 ),
             ],
           ),

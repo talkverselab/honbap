@@ -35,7 +35,7 @@ class RoleScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Align(alignment: Alignment.centerRight, child: LanguageMenu()),
+              Align(alignment: AlignmentDirectional.centerEnd, child: LanguageMenu()),
               const Spacer(),
               const Illust(2, wide: true),
               const SizedBox(height: 20),
@@ -85,7 +85,7 @@ class RoleScreen extends StatelessWidget {
   }
 }
 
-/// 언어 고르기(기기 설정 / 한국어 / English). 어디서든 쓸 수 있는 작은 메뉴.
+/// 언어 고르기(기기 설정 + 화면 언어 30개, `AppSettings.languages`). 어디서든 쓸 수 있는 작은 메뉴.
 class LanguageMenu extends StatelessWidget {
   const LanguageMenu({super.key});
 
@@ -97,15 +97,14 @@ class LanguageMenu extends StatelessWidget {
       onSelected: (v) => AppSettings.setLocale(v == 'system' ? null : v),
       itemBuilder: (_) => [
         PopupMenuItem(value: 'system', child: Text(l.langSystem)),
-        PopupMenuItem(value: 'ko', child: Text(l.langKo)),
-        PopupMenuItem(value: 'en', child: Text(l.langEn)),
+        for (final e in AppSettings.languages.entries) PopupMenuItem(value: e.key, child: Text(e.value)),
       ],
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
           const Icon(Icons.language, size: 20),
           const SizedBox(width: 4),
-          Text(context.isEn ? 'EN' : '한국어'),
+          Text(AppSettings.languages[AppSettings.codeOf(Localizations.localeOf(context))] ?? l.language),
         ]),
       ),
     );

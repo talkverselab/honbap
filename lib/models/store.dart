@@ -21,7 +21,15 @@ enum StoreTier {
   const StoreTier(this.label, this.labelEn);
   final String label;
   final String labelEn;
-  String lbl(BuildContext c) => c.isEn ? labelEn : label;
+  String lbl(BuildContext c) {
+    final l = c.l10n;
+    return switch (this) {
+      StoreTier.certified => l.tierCertified,
+      StoreTier.brandPartner => l.tierPartner,
+      StoreTier.franchise => l.tierFranchise,
+      StoreTier.candidate => l.tierCandidate,
+    };
+  }
 }
 
 /// 가게가 고르는 종류. 이용자도 이걸로 걸러 찾는다.
@@ -33,7 +41,14 @@ enum StoreKind {
   const StoreKind(this.label, this.labelEn);
   final String label;
   final String labelEn;
-  String lbl(BuildContext c) => c.isEn ? labelEn : label;
+  String lbl(BuildContext c) {
+    final l = c.l10n;
+    return switch (this) {
+      StoreKind.honbap => l.kindHonbap,
+      StoreKind.honsul => l.kindHonsul,
+      StoreKind.both => l.kindBoth,
+    };
+  }
 
   bool get hasHonbap => this != honsul;
   bool get hasHonsul => this != honbap;
@@ -62,11 +77,26 @@ enum Cuisine {
   const Cuisine(this.label, this.labelEn);
   final String label;
   final String labelEn;
-  String lbl(BuildContext c) => c.isEn ? labelEn : label;
+  String lbl(BuildContext c) {
+    final l = c.l10n;
+    return switch (this) {
+      Cuisine.korean => l.cuisineKorean,
+      Cuisine.chinese => l.cuisineChinese,
+      Cuisine.japanese => l.cuisineJapanese,
+      Cuisine.western => l.cuisineWestern,
+      Cuisine.snack => l.cuisineSnack,
+      Cuisine.meat => l.cuisineMeat,
+      Cuisine.chicken => l.cuisineChicken,
+      Cuisine.burgerPizza => l.cuisineBurgerPizza,
+      Cuisine.asian => l.cuisineAsian,
+      Cuisine.cafe => l.cuisineCafe,
+      Cuisine.bar => l.cuisineBar,
+    };
+  }
 
   /// DB 의 text[] 값(snake_case).
   String get db => switch (this) {
-        Cuisine.burgerPizza => 'burger_pizza',
+      Cuisine.burgerPizza => 'burger_pizza',
         _ => name,
       };
 
@@ -91,7 +121,18 @@ enum Drink {
   const Drink(this.label, this.labelEn);
   final String label;
   final String labelEn;
-  String lbl(BuildContext c) => c.isEn ? labelEn : label;
+  String lbl(BuildContext c) {
+    final l = c.l10n;
+    return switch (this) {
+      Drink.soju => l.drinkSoju,
+      Drink.beer => l.drinkBeer,
+      Drink.makgeolli => l.drinkMakgeolli,
+      Drink.wine => l.drinkWine,
+      Drink.whisky => l.drinkWhisky,
+      Drink.sake => l.drinkSake,
+      Drink.cocktail => l.drinkCocktail,
+    };
+  }
 
   static Drink? fromDb(String v) {
     for (final d in Drink.values) {
@@ -111,7 +152,15 @@ enum ReportReason {
   const ReportReason(this.label, this.labelEn);
   final String label;
   final String labelEn;
-  String lbl(BuildContext c) => c.isEn ? labelEn : label;
+  String lbl(BuildContext c) {
+    final l = c.l10n;
+    return switch (this) {
+      ReportReason.noSolo => l.reportNoSolo,
+      ReportReason.closed => l.reportClosed,
+      ReportReason.moved => l.reportMoved,
+      ReportReason.other => l.reportOther,
+    };
+  }
 
   /// DB 값.
   String get db => this == noSolo ? 'no_solo' : name;
@@ -132,7 +181,14 @@ enum SharePolicy {
   const SharePolicy(this.label, this.labelEn);
   final String label;
   final String labelEn;
-  String lbl(BuildContext c) => c.isEn ? labelEn : label;
+  String lbl(BuildContext c) {
+    final l = c.l10n;
+    return switch (this) {
+      SharePolicy.never => l.shareNever,
+      SharePolicy.busyHours => l.shareBusyHours,
+      SharePolicy.sometimes => l.shareSometimes,
+    };
+  }
 }
 
 class Store {

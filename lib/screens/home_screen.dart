@@ -545,7 +545,7 @@ class _HomeScreenState extends State<HomeScreen> {
               children: [
                 for (final c in Cuisine.values)
                   Padding(
-                    padding: const EdgeInsets.only(right: 6),
+                    padding: const EdgeInsetsDirectional.only(end: 6),
                     child: FilterChip(
                       label: Text(c.lbl(context)),
                       selected: _cuisines.contains(c),
@@ -565,7 +565,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 children: [
                   for (final d in Drink.values)
                     Padding(
-                      padding: const EdgeInsets.only(right: 6),
+                      padding: const EdgeInsetsDirectional.only(end: 6),
                       child: FilterChip(
                         label: Text(d.lbl(context)),
                         selected: _drinks.contains(d),
@@ -651,8 +651,8 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
         ),
-        Positioned(
-          right: 10,
+        PositionedDirectional(
+          end: 10,
           bottom: 10,
           child: FloatingActionButton.small(
             heroTag: 'my_location',
