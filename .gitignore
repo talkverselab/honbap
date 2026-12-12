@@ -19,3 +19,10 @@ design/grok/run_*.log
 android/key.properties
 data/leads.db
 bin/
+# 큰 작업 데이터(로라 학습 묶음·음식 이름 수집 — PC/GB10 보관)
+data/foods/
+data/lora_eval/
+data/lora_set/
+data/lora_set_food/
+site/.wrangler/
+worker/.wrangler/

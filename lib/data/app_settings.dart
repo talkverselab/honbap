@@ -6,11 +6,20 @@ class AppSettings {
   static final locale = ValueNotifier<Locale?>(null);
   static final role = ValueNotifier<String?>(null); // 'customer' | 'owner' | null(아직 안 고름)
 
+  /// 스폰서 결제 메뉴. 토스 실결제 키가 들어가기 전에는 숨긴다(스토어 심사에 시험 결제 화면이 보이지 않게).
+  /// 켜려면 빌드에 --dart-define=HONBAP_PAY=true.
+  static const payEnabled = bool.fromEnvironment('HONBAP_PAY');
+
+  /// 화면 캡처용: 기기 설정값 `start_tab`(0~3)이 있으면 그 탭으로 연다. 보통은 없다.
+  static int? startTab;
+
   static Future<void> init() async {
     final p = await SharedPreferences.getInstance();
     final lang = p.getString('lang');
     locale.value = lang == null ? null : Locale(lang);
     role.value = p.getString('role');
+    final t = p.get('start_tab');
+    startTab = t is int ? t : int.tryParse('$t');
   }
 
   static Future<void> setLocale(String? lang) async {

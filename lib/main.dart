@@ -125,6 +125,8 @@ class _ShellState extends State<_Shell> with WidgetsBindingObserver {
     _tracker.start();
     _usage.start();
     if (widget.owner) _tab = 3;
+    final st = AppSettings.startTab;
+    if (st != null && st >= 0 && st <= (widget.owner ? 3 : 2)) _tab = st;
   }
 
   @override

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>혼술혼밥 앞으로 할 일</title>
+<meta name="claude:search" content="혼술혼밥 앱과 홈페이지의 앞으로 할 일 목록. 메뉴판 자동 생성 툴, 홈페이지, iOS 빌드, 리뷰 항목 다채화, 사진 리뷰, GB10 그림 LoRA 학습 여섯 가지 예정 작업과 지금 진행 중인 그림 작업, 사용자가 해야 할 일을 상태 표시와 함께 한 쪽에 정리한 로드맵이다.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 한 단 목록: 번호 붙은 예정 작업 5개가 중심, 아래에 진행 중·사용자 몫 */
+:root{--bg:#F5F6F8;--card:#FFFFFF;--ink:#1F2937;--sub:#667085;--line:#E3E6EB;--pt:#C9661F;--pt-bg:#FDF1E7;--ok:#1F7A4D;--ok-bg:#E6F4EC;--wait:#5B6474;--wait-bg:#ECEEF2;
+--body:"IBM Plex Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#15181D;--card:#1D2128;--ink:#E8EAEE;--sub:#9AA3B2;--line:#2C323C;--pt:#F0A066;--pt-bg:#3A2A1C;--ok:#7BD3A3;--ok-bg:#1B3327;--wait:#B4BCC9;--wait-bg:#2A2F38}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#15181D;--card:#1D2128;--ink:#E8EAEE;--sub:#9AA3B2;--line:#2C323C;--pt:#F0A066;--pt-bg:#3A2A1C;--ok:#7BD3A3;--ok-bg:#1B3327;--wait:#B4BCC9;--wait-bg:#2A2F38}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--body);word-break:keep-all}
+main{max-width:760px;margin:0 auto;padding:40px 20px 64px;display:flex;flex-direction:column;gap:28px}
+h1{font-size:28px;line-height:1.3;margin:0;text-wrap:balance}
+.lead{margin:6px 0 0;color:var(--sub)}
+h2{font-size:15px;font-weight:700;color:var(--sub);margin:0 0 10px;letter-spacing:.02em}
+ol,ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:grid;grid-template-columns:36px 1fr;gap:4px 14px}
+.n{grid-row:1/span 3;width:36px;height:36px;border-radius:10px;background:var(--pt-bg);color:var(--pt);font-weight:700;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.head{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.head h3{margin:0;font-size:18px}
+.chip{font-size:12px;font-weight:500;border-radius:999px;padding:2px 10px;background:var(--wait-bg);color:var(--wait);white-space:nowrap}
+.chip.part{background:var(--pt-bg);color:var(--pt)}.chip.ok{background:var(--ok-bg);color:var(--ok)}
+.item p{margin:0;color:var(--ink)}
+.item .need{color:var(--sub);font-size:14px}
+.plain li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
+.plain b{font-weight:700}.plain span{color:var(--sub);font-size:14px}
+footer{color:var(--sub);font-size:13px}
+</style></head><body><main>
+<header><h1>혼술혼밥 앞으로 할 일</h1><p class="lead">2026-12-10 정리. 아래 1~5번은 지금 만들지 않고, 토큰이 다시 생기는 화요일(12월 15일)에 시작할 예정입니다.</p></header>
+
+<section><h2>예정 작업</h2><ol>
+<li class="item"><span class="n">1</span><div class="head"><h3>메뉴판 자동 생성 툴</h3><span class="chip">화요일 예정</span></div>
+<p>홈페이지 안에 둡니다. 사장님이 메뉴와 가격을 넣으면 고양이 캐릭터와 음식 그림이 들어간 메뉴판을 만들어 줍니다.</p>
+<p class="need">재료: 음식 그림(나라별 특이한 음식 117종은 Grok, 흔한 음식은 로컬 모델), 캐릭터 12마리 시트.</p></li>
+<li class="item"><span class="n">2</span><div class="head"><h3>홈페이지 만들기</h3><span class="chip part">첫 판만 올라감</span></div>
+<p>honbob.talkverse.uk 에 소개·원칙·캐릭터 12마리 자리를 잡은 첫 판이 올라가 있습니다. 본격 제작은 화요일에 합니다.</p>
+<p class="need">남은 것: 캐릭터 그림 채우기, 화면 다듬기, 영어판, 메뉴판 툴 연결.</p></li>
+<li class="item"><span class="n">3</span><div class="head"><h3>iOS 빌드</h3><span class="chip">화요일 예정</span></div>
+<p>빌드·서명·업로드 스크립트는 준비돼 있고 시뮬레이터에서 지도·위치·목록이 동작했습니다.</p>
+<p class="need">먼저 필요한 것: App Store Connect 에 앱 레코드 만들기, TestFlight 내부 테스트 그룹에 본인 추가.</p></li>
+<li class="item"><span class="n">4</span><div class="head"><h3>리뷰 항목 다채화</h3><span class="chip">화요일 예정</span></div>
+<p>지금은 엄지 네 단계 하나뿐입니다. 항목을 늘려 가게를 여러 면에서 평가하게 합니다.</p>
+<p class="need">정할 것: 어떤 항목을 둘지(예: 자리, 상차림, 응대, 맛, 가격), 한 번 누르기의 간편함을 어디까지 지킬지.</p></li>
+<li class="item"><span class="n">5</span><div class="head"><h3>리뷰에 사진 올리기</h3><span class="chip">화요일 예정</span></div>
+<p>사진을 올릴 수 있게 하되 용량을 가장 작게 만드는 쪽으로 빌드합니다. 폰에서 줄이고 압축한 뒤 올립니다.</p>
+<p class="need">정할 것: 리뷰당 장수, 긴 변 크기와 목표 용량, 부적절한 사진 신고 처리.</p></li>
+<li class="item"><span class="n">6</span><div class="head"><h3>GB10 에서 그림 LoRA 학습</h3><span class="chip">나중에</span></div>
+<p>Grok 으로 받은 캐릭터 시트와 음식 그림을 학습 자료로 써서, GB10 에서 이 그림 스타일의 LoRA 를 학습합니다. 그 뒤로는 흔한 음식이나 새 포즈를 로컬 모델로 뽑습니다.</p>
+<p class="need">재료: 캐릭터 12마리 48장, 나라별 음식 117종, 얼굴·눈 시안. 정할 것: 바탕 그림 모델, 그림마다 붙일 설명문.</p></li>
+</ol></section>
+
+<section><h2>지금 진행 중인 그림 작업</h2><ul class="plain">
+<li><b>캐릭터 12마리 시트</b><span>마리당 4장(얼굴 비운 전신, 얼굴, 포즈, 옷 여섯 벌), 모두 48장을 Grok 에 차례로 요청 중</span></li>
+<li><b>나라별 특이한 음식 117종</b><span>9개씩 13장, 39개국, 음식마다 나라 태그. 캐릭터 뒤에 이어서 요청</span></li>
+<li><b>흔한 음식 그림</b><span>로컬 모델로 따로 만들 예정</span></li>
+</ul></section>
+
+<section><h2>사용자가 해 주셔야 하는 것</h2><ul class="plain">
+<li><b>M6 예약 작업 등록</b><span>사장님 등록 확인(5분마다)과 일요일 동기화. 세션 권한으로는 등록이 막혀 있습니다</span></li>
+<li><b>App Store Connect 앱 레코드</b><span>iOS 업로드 전에 필요</span></li>
+<li><b>토스페이먼츠 실제 키</b><span>지금은 테스트 키라 실제 청구가 없습니다</span></li>
+<li><b>캐릭터 이름 확정</b><span>지금 이름은 임시입니다</span></li>
+</ul></section>
+
+<footer>앱 최신 빌드 23 (안드로이드). 가격 책정, 리뷰 건수 기준 가입비는 메모만 해 둔 상태입니다.</footer>
+</main></body></html>

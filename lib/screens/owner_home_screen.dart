@@ -147,14 +147,16 @@ class _OwnerHomeScreenState extends State<OwnerHomeScreen> {
                     label: Text('${l.registerStore} · ${l.free}'),
                   ),
                 ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: FilledButton.tonalIcon(
-                    onPressed: d == null ? null : () => _push(PayScreen(repository: widget.repository, stores: d.stores)),
-                    icon: const Icon(Icons.campaign_outlined, size: 18),
-                    label: Text(l.sponsorBuy),
+                if (AppSettings.payEnabled) ...[
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: FilledButton.tonalIcon(
+                      onPressed: d == null ? null : () => _push(PayScreen(repository: widget.repository, stores: d.stores)),
+                      icon: const Icon(Icons.campaign_outlined, size: 18),
+                      label: Text(l.sponsorBuy),
+                    ),
                   ),
-                ),
+                ],
               ],
             ),
             if (_error != null) Padding(padding: const EdgeInsets.only(top: 12), child: Text(_error!, style: TextStyle(color: theme.colorScheme.error))),
@@ -235,10 +237,11 @@ class _OwnerHomeScreenState extends State<OwnerHomeScreen> {
                 Icon(s.isAd ? Icons.star : Icons.star_border, size: 18, color: s.isAd ? theme.colorScheme.primary : theme.colorScheme.outline),
                 const SizedBox(width: 4),
                 Expanded(child: Text(s.isAd ? l.sponsoredUntil(s.adUntil ?? '') : l.notSponsored, style: theme.textTheme.bodySmall)),
-                TextButton(
-                  onPressed: () => _push(PayScreen(repository: widget.repository, stores: d.stores, storeId: s.id)),
-                  child: Text(l.sponsorBuy),
-                ),
+                if (AppSettings.payEnabled)
+                  TextButton(
+                    onPressed: () => _push(PayScreen(repository: widget.repository, stores: d.stores, storeId: s.id)),
+                    child: Text(l.sponsorBuy),
+                  ),
               ],
             ),
           ],
