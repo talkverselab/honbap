@@ -255,6 +255,21 @@ async function visit(env, b) {
   return json(null);
 }
 
+// 사용 현황: 앱이 1분마다(그리고 뒤로 갈 때) 그동안 머문 초를 보낸다. 국가는 Cloudflare 가 알려 주는 두 글자 코드만 남긴다.
+const countryOf = (req) => { const c = (req.cf && req.cf.country) || ''; return /^[A-Z]{2}$/.test(c) ? c : null; };
+async function usage(env, req, b) {
+  const dev = b.p_device, sec = Math.max(0, Math.min(300, Math.round(+b.p_seconds || 0))), opened = b.p_opened ? 1 : 0;
+  if (!DEVICE.test(dev || '')) return err('bad input');
+  const c = countryOf(req);
+  await env.DB.batch([
+    env.DB.prepare(`INSERT INTO usage_daily (device_id, day, seconds, opens) VALUES (?, ?, ?, ?)
+      ON CONFLICT (device_id, day) DO UPDATE SET seconds = seconds + excluded.seconds, opens = opens + excluded.opens`).bind(dev, todayKst(), sec, opened),
+    env.DB.prepare(`INSERT INTO devices (device_id, first_country, last_country) VALUES (?, ?, ?)
+      ON CONFLICT (device_id) DO UPDATE SET last_country = coalesce(excluded.last_country, last_country), last_seen = datetime('now')`).bind(dev, c, c),
+  ]);
+  return json(null);
+}
+
 const badgeOf = (n, en) => (n >= 50 ? (en ? 'Solo Master' : '혼밥 고수') : n >= 20 ? (en ? 'Solo Regular' : '혼밥 단골') : n >= 5 ? (en ? 'Solo Starter' : '혼밥 입문') : null);
 
 async function me(env, what, u) {
@@ -436,7 +451,7 @@ async function newSession(env, ownerId) {
   return token;
 }
 
-async function signup(env, b) {
+async function signup(env, b, req) {
   const email = (b.email || '').trim().toLowerCase(), pw = b.password || '';
   if (!EMAIL.test(email)) return err('email');
   if (pw.length < 8) return err('password: 8+ chars');
@@ -444,14 +459,18 @@ async function signup(env, b) {
   const id = crypto.randomUUID(), salt = randomHex(16);
   await env.DB.prepare('INSERT INTO owners (id, email, pw_hash, salt, name, phone) VALUES (?, ?, ?, ?, ?, ?)')
     .bind(id, email, await pbkdf2(pw, salt), salt, (b.name || '').slice(0, 40) || null, (b.phone || '').slice(0, 40) || null).run();
+  const c = countryOf(req);
+  if (c) await env.DB.prepare('UPDATE owners SET signup_country = ?, last_country = ? WHERE id = ?').bind(c, c, id).run();
   const own = await env.DB.prepare('SELECT * FROM owners WHERE id = ?').bind(id).first();
   return json({ token: await newSession(env, id), owner: ownerOut(own) });
 }
 
-async function login(env, b) {
+async function login(env, b, req) {
   const email = (b.email || '').trim().toLowerCase(), pw = b.password || '';
   const own = await env.DB.prepare('SELECT * FROM owners WHERE email = ?').bind(email).first();
   if (!own || (await pbkdf2(pw, own.salt)) !== own.pw_hash) return err('wrong email or password', 401);
+  const c = countryOf(req);
+  if (c) await env.DB.prepare('UPDATE owners SET last_country = ? WHERE id = ?').bind(c, own.id).run();
   return json({ token: await newSession(env, own.id), owner: ownerOut(own) });
 }
 
@@ -615,6 +634,24 @@ async function admin(env, req, action, u) {
       ratings: await one('SELECT count(*) AS c FROM ratings'),
     });
   }
+  if (action === 'usage') {  // 어플관리 수집기용 합계(개별 기기 줄은 내보내지 않는다). ?days=30
+    const days = Math.max(1, Math.min(365, +u.searchParams.get('days') || 30));
+    const since = new Date(Date.now() + 9 * 3600e3 - (days - 1) * 86400e3).toISOString().slice(0, 10);
+    const all = async (q, ...a) => (await env.DB.prepare(q).bind(...a).all()).results;
+    const tot = (await all('SELECT count(*) AS devices FROM devices'))[0];
+    const win = (await all('SELECT count(DISTINCT device_id) AS active_devices, coalesce(sum(seconds), 0) AS seconds, coalesce(sum(opens), 0) AS opens, count(*) AS device_days FROM usage_daily WHERE day >= ?', since))[0];
+    return json({
+      app: 'honbap', generated_at: new Date().toISOString(), days, since,
+      devices_total: tot.devices, owners_total: (await all('SELECT count(*) AS c FROM owners'))[0].c,
+      active_devices: win.active_devices, seconds_total: win.seconds, opens_total: win.opens,
+      avg_seconds_per_device_day: win.device_days ? Math.round(win.seconds / win.device_days) : 0,
+      avg_seconds_per_active_device: win.active_devices ? Math.round(win.seconds / win.active_devices) : 0,
+      devices_by_first_country: await all(`SELECT coalesce(first_country, '??') AS country, count(*) AS devices FROM devices GROUP BY 1 ORDER BY 2 DESC`),
+      devices_by_last_country: await all(`SELECT coalesce(last_country, '??') AS country, count(*) AS devices FROM devices GROUP BY 1 ORDER BY 2 DESC`),
+      owners_by_signup_country: await all(`SELECT coalesce(signup_country, '??') AS country, count(*) AS owners FROM owners GROUP BY 1 ORDER BY 2 DESC`),
+      daily: await all('SELECT day, count(*) AS devices, sum(seconds) AS seconds, sum(opens) AS opens FROM usage_daily WHERE day >= ? GROUP BY day ORDER BY day', since),
+    });
+  }
   if (action === 'reports')
     return json((await env.DB.prepare(`SELECT r.store_id, s.name, r.reason, count(*) AS n FROM reports r JOIN stores s ON s.id = r.store_id GROUP BY 1, 2, 3 ORDER BY n DESC`).all()).results);
   if (action === 'pending_registrations') {
@@ -712,11 +749,12 @@ export default {
         if (p === '/rate') return rate(env, await body(req));
         if (p === '/report') return report(env, await body(req));
         if (p === '/visit') return visit(env, await body(req));
+        if (p === '/usage') return usage(env, req, await body(req));
         if (p === '/profile') return profile(env, await body(req));
         if (p === '/register') return register(env, req);
         if (p === '/ads') return ads(env, req, await body(req));
-        if (p === '/auth/signup') return signup(env, await body(req));
-        if (p === '/auth/login') return login(env, await body(req));
+        if (p === '/auth/signup') return signup(env, await body(req), req);
+        if (p === '/auth/login') return login(env, await body(req), req);
         if (p === '/auth/logout') return logout(env, req);
         if (p === '/auth/delete') return deleteAccount(env, req);
         if (p === '/pay/order') {

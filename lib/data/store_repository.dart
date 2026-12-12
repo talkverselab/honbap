@@ -45,6 +45,9 @@ abstract class StoreRepository {
   /// 방문 기록(GPS 자동 또는 수동). [removed] 면 해제.
   Future<void> visit(String storeId, {bool removed = false, String source = 'gps'});
 
+  /// 앱에 머문 시간(초)과 열었는지를 서버에 보낸다(사용 현황 합계용).
+  Future<void> usage(int seconds, {bool opened = false});
+
   /// 가게 메뉴(없으면 브랜드 공용).
   Future<List<MenuItem>> menus(String storeId);
 
@@ -158,6 +161,9 @@ class SampleStoreRepository implements StoreRepository {
 
   @override
   Future<void> visit(String storeId, {bool removed = false, String source = 'gps'}) async {}
+
+  @override
+  Future<void> usage(int seconds, {bool opened = false}) async {}
 
   @override
   Future<int> requestAd({String? storeId, required String storeName, required String plan, required int months, required String contact, required String note}) async => 1;

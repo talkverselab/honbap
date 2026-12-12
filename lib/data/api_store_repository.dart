@@ -196,6 +196,9 @@ class ApiStoreRepository implements StoreRepository {
   }
 
   @override
+  Future<void> usage(int seconds, {bool opened = false}) => _post('/usage', {'p_device': Device.id, 'p_seconds': seconds, 'p_opened': opened});
+
+  @override
   Future<void> visit(String storeId, {bool removed = false, String source = 'gps'}) =>
       _post('/visit', {'p_device': Device.id, 'p_store': storeId, 'p_source': source, 'p_removed': removed});
 

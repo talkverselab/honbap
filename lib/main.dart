@@ -14,6 +14,7 @@ import 'screens/onboarding_screen.dart';
 import 'screens/owner_home_screen.dart';
 import 'screens/recommend_screen.dart';
 import 'screens/role_screen.dart';
+import 'services/usage_tracker.dart';
 import 'services/visit_tracker.dart';
 import 'theme.dart';
 
@@ -112,6 +113,7 @@ class _Shell extends StatefulWidget {
 class _ShellState extends State<_Shell> with WidgetsBindingObserver {
   int _tab = 0;
   late final VisitTracker _tracker = VisitTracker(widget.repository);
+  late final UsageTracker _usage = UsageTracker(widget.repository);
 
   @override
   void initState() {
@@ -121,19 +123,27 @@ class _ShellState extends State<_Shell> with WidgetsBindingObserver {
       if (mounted) VisitTracker.askRating(context, widget.repository, id, name);
     };
     _tracker.start();
+    _usage.start();
     if (widget.owner) _tab = 3;
   }
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) _tracker.start();
-    if (state == AppLifecycleState.paused) _tracker.stop();
+    if (state == AppLifecycleState.resumed) {
+      _tracker.start();
+      _usage.start();
+    }
+    if (state == AppLifecycleState.paused) {
+      _tracker.stop();
+      _usage.stop();
+    }
   }
 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _tracker.stop();
+    _usage.stop();
     super.dispose();
   }
 
