@@ -5,8 +5,8 @@
 import os
 
 PUB = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site', 'public')
-OPERATOR = {'ko': '', 'en': ''}   # 예: {'ko': '○○ (대표 ○○○)', 'en': '…'} — 사용자 확인 뒤 채움
-CONTACT = ''                      # 문의 메일 — 사용자 확인 뒤 채움
+OPERATOR = {'ko': 'TalkverseLab', 'en': 'TalkverseLab'}   # 2026-12-13 사용자 확정
+CONTACT = 'support@honbob.app'   # 2026-12-13 사용자 확정
 DATE = '2026-12-12'
 
 CSS = '''*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:#F5F6F8;color:#1F2937;line-height:1.7}

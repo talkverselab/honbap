@@ -19,7 +19,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get tabFind => '찾기';
 
   @override
-  String get tabRecommend => 'AI 추천';
+  String get tabRecommend => '맞춤 추천';
 
   @override
   String get tabMy => '내 기록장';
@@ -280,7 +280,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get sponsorExplain =>
-      '스폰서 가게는 검색·AI 추천에서 먼저 보이고 항상 \"스폰서\"로 표시돼요. 손님 평가 순위와는 섞지 않아요.';
+      '스폰서 가게는 검색·맞춤 추천에서 먼저 보이고 항상 \"스폰서\"로 표시돼요. 손님 평가 순위와는 섞지 않아요.';
 
   @override
   String get searchHint => '가게·메뉴·지역·역 이름으로 찾기';
@@ -482,8 +482,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get notYet => '아직';
 
   @override
-  String get pointsNote =>
-      '가게마다 첫 평가에 100p, 평가 5·20·50곳에 배지와 보너스. 지금은 시작 단계라 교환처가 적지만, 리뷰로 쌓인 포인트만큼 제휴 가게 쿠폰으로 반드시 보상하겠습니다.';
+  String get pointsNote => '가게마다 첫 평가에 100p, 평가 5·20·50곳에 배지와 보너스.';
 
   @override
   String get favorites => '내 단골 지도 (👍 이상)';
@@ -631,7 +630,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get adPlanTopSolo => '단독 상위 노출';
 
   @override
-  String get adPlanTopSoloDesc => '우리 가게만 검색·AI 추천 맨 위에 \"스폰서\" 표시와 함께.';
+  String get adPlanTopSoloDesc => '우리 가게만 검색·맞춤 추천 맨 위에 \"스폰서\" 표시와 함께.';
 
   @override
   String get adPlanCoupon => '할인쿠폰';

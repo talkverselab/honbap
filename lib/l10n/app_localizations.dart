@@ -119,7 +119,7 @@ abstract class AppLocalizations {
   /// No description provided for @tabRecommend.
   ///
   /// In en, this message translates to:
-  /// **'AI Picks'**
+  /// **'For You'**
   String get tabRecommend;
 
   /// No description provided for @tabMy.
@@ -599,7 +599,7 @@ abstract class AppLocalizations {
   /// No description provided for @sponsorExplain.
   ///
   /// In en, this message translates to:
-  /// **'Sponsored stores appear first in search and AI picks, always marked \"Sponsored\". Diner ratings are never mixed with it.'**
+  /// **'Sponsored stores appear first in search and For You picks, always marked \"Sponsored\". Diner ratings are never mixed with it.'**
   String get sponsorExplain;
 
   /// No description provided for @searchHint.
@@ -965,7 +965,7 @@ abstract class AppLocalizations {
   /// No description provided for @pointsNote.
   ///
   /// In en, this message translates to:
-  /// **'100p for your first rating of each store, badges and bonuses at 5 · 20 · 50 ratings. We\'re just starting so there are few places to redeem, but every point you earn will be rewarded with partner coupons.'**
+  /// **'100p for your first rating of each store, badges and bonuses at 5 · 20 · 50 ratings.'**
   String get pointsNote;
 
   /// No description provided for @favorites.
@@ -1241,7 +1241,7 @@ abstract class AppLocalizations {
   /// No description provided for @adPlanTopSoloDesc.
   ///
   /// In en, this message translates to:
-  /// **'Your store alone at the top of search and AI picks, marked \"Sponsored\".'**
+  /// **'Your store alone at the top of search and For You picks, marked \"Sponsored\".'**
   String get adPlanTopSoloDesc;
 
   /// No description provided for @adPlanCoupon.

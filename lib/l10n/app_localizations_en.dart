@@ -19,7 +19,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tabFind => 'Find';
 
   @override
-  String get tabRecommend => 'AI Picks';
+  String get tabRecommend => 'For You';
 
   @override
   String get tabMy => 'My Log';
@@ -286,7 +286,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sponsorExplain =>
-      'Sponsored stores appear first in search and AI picks, always marked \"Sponsored\". Diner ratings are never mixed with it.';
+      'Sponsored stores appear first in search and For You picks, always marked \"Sponsored\". Diner ratings are never mixed with it.';
 
   @override
   String get searchHint => 'Store, menu, area or station';
@@ -491,7 +491,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pointsNote =>
-      '100p for your first rating of each store, badges and bonuses at 5 · 20 · 50 ratings. We\'re just starting so there are few places to redeem, but every point you earn will be rewarded with partner coupons.';
+      '100p for your first rating of each store, badges and bonuses at 5 · 20 · 50 ratings.';
 
   @override
   String get favorites => 'My regulars (👍 and up)';
@@ -646,7 +646,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adPlanTopSoloDesc =>
-      'Your store alone at the top of search and AI picks, marked \"Sponsored\".';
+      'Your store alone at the top of search and For You picks, marked \"Sponsored\".';
 
   @override
   String get adPlanCoupon => 'Discount coupon';
