@@ -194,7 +194,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
             for (final (i, m) in _menus.indexed)
               Stack(children: [
                 ClipRRect(borderRadius: BorderRadius.circular(8), child: Image.memory(m, width: 90, height: 90, fit: BoxFit.cover)),
-                Positioned(right: 0, top: 0, child: InkWell(onTap: () => setState(() => _menus.removeAt(i)),
+                PositionedDirectional(end: 0, top: 0, child: InkWell(onTap: () => setState(() => _menus.removeAt(i)),
                     child: const CircleAvatar(radius: 11, backgroundColor: Colors.black54, child: Icon(Icons.close, size: 14, color: Colors.white)))),
               ]),
             InkWell(onTap: _pickMenu, child: Container(width: 90, height: 90,

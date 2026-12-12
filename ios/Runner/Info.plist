@@ -6,6 +6,39 @@
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>ko</string>
+		<string>en</string>
+		<string>ja</string>
+		<string>zh-Hant</string>
+		<string>zh-Hans</string>
+		<string>vi</string>
+		<string>th</string>
+		<string>id</string>
+		<string>ms</string>
+		<string>fil</string>
+		<string>my</string>
+		<string>km</string>
+		<string>lo</string>
+		<string>hi</string>
+		<string>uz</string>
+		<string>kk</string>
+		<string>mn</string>
+		<string>es</string>
+		<string>pt</string>
+		<string>de</string>
+		<string>fr</string>
+		<string>it</string>
+		<string>nl</string>
+		<string>ru</string>
+		<string>tr</string>
+		<string>pl</string>
+		<string>hu</string>
+		<string>el</string>
+		<string>ar</string>
+		<string>fa</string>
+	</array>
 	<key>CFBundleDisplayName</key>
 	<string>혼술혼밥</string>
 	<key>CFBundleExecutable</key>

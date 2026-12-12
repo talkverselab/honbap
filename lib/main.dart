@@ -77,6 +77,7 @@ class _HonbapAppState extends State<HonbapApp> {
           locale: locale,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
+          localeResolutionCallback: AppSettings.resolveLocale,
           home: _onboard
               ? OnboardingScreen(onDone: () => setState(() => _onboard = false))
               : role == null
@@ -243,3 +244,4 @@ class _ShellState extends State<_Shell> with WidgetsBindingObserver {
     );
   }
 }
+

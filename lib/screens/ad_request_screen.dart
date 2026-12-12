@@ -89,7 +89,7 @@ class _AdRequestScreenState extends State<AdRequestScreen> {
               const SizedBox(width: 12),
               for (final m in [1, 3, 6])
                 Padding(
-                  padding: const EdgeInsets.only(right: 6),
+                  padding: const EdgeInsetsDirectional.only(end: 6),
                   child: ChoiceChip(label: Text(l.monthsN(m)), selected: _months == m, onSelected: (_) => setState(() => _months = m)),
                 ),
             ],
