@@ -46,7 +46,7 @@ PRIV_KO = '''<p>혼술혼밥(이하 "앱")은 1인 손님이 편하게 갈 수 �
 <h2>1. 다루는 정보</h2>
 <table><tr><th>누구</th><th>정보</th><th>쓰는 곳</th></tr>
 <tr><td>손님(가입 없음)</td><td>앱이 만든 임의의 기기 번호, 내가 준 평가·신고, 방문 기록, 포인트</td><td>내 기록장, 가게 평점 집계, 추천</td></tr>
-<tr><td>모든 이용자</td><td>날짜별 앱 사용 시간과 연 횟수(기기 번호 기준), 접속 국가(두 글자 국가 코드)</td><td>이용 현황 통계. 접속 국가는 서버가 통신 경로에서 국가만 확인해 남기며, IP 주소·도시·좌표는 이 용도로 저장하지 않습니다.</td></tr>
+<tr><td>모든 이용자</td><td>날짜별 앱 사용 시간과 연 횟수(기기 번호 기준), 접속 국가(두 글자 국가 코드)</td><td>이용 현황 통계(합계)에만 쓰고 광고·추적에는 쓰지 않습니다. 사장님 계정으로 로그인한 경우 가입 국가와 최근 접속 국가를 계정과 함께 보관합니다. 접속 국가는 서버가 통신 경로에서 국가만 확인해 남기며, IP 주소·도시·좌표는 이 용도로 저장하지 않습니다.</td></tr>
 <tr><td>손님(선택)</td><td>성별, 나이대</td><td>비슷한 사람이 간 가게 추천. 입력하지 않아도 앱을 쓸 수 있습니다.</td></tr>
 <tr><td>손님</td><td>위치(앱을 쓰는 동안만)</td><td>근처 가게 표시와 추천, 가게에 머문 것을 "간 곳"으로 표시. 위치 자체는 기기 밖에 저장하지 않고, 근처 가게를 찾을 때 좌표를 서버에 보내 결과만 받습니다.</td></tr>
 <tr><td>사장님(가입)</td><td>이메일, 비밀번호(복원할 수 없게 변환해 저장), 이름·전화번호(선택)</td><td>로그인, 가게 관리, 연락</td></tr>
@@ -73,7 +73,7 @@ PRIV_EN = '''<p>Honbap: Table for One (the "app") helps solo diners find places 
 <h2>1. Data we handle</h2>
 <table><tr><th>Who</th><th>Data</th><th>Purpose</th></tr>
 <tr><td>Guests (no sign-up)</td><td>A random device ID created by the app, your ratings and reports, visit history, points</td><td>Your journal, store rating totals, recommendations</td></tr>
-<tr><td>All users</td><td>Daily time spent in the app and number of opens (by device ID), country of access (two-letter country code)</td><td>Usage statistics. The server records only the country seen on the connection; IP address, city and coordinates are not stored for this purpose.</td></tr>
+<tr><td>All users</td><td>Daily time spent in the app and number of opens (by device ID), country of access (two-letter country code)</td><td>Used only for aggregate usage statistics, never for advertising or tracking. For signed-in owner accounts, the sign-up country and latest country of access are kept with the account. The server records only the country seen on the connection; IP address, city and coordinates are not stored for this purpose.</td></tr>
 <tr><td>Guests (optional)</td><td>Gender, age range</td><td>Recommending places people like you visited. The app works without it.</td></tr>
 <tr><td>Guests</td><td>Location (only while using the app)</td><td>Showing and recommending nearby places, and marking a place as visited when you stay there. Your location is not stored off the device; coordinates are sent to our server only to look up nearby places.</td></tr>
 <tr><td>Owners (account)</td><td>Email, password (stored as a one-way hash), name and phone number (optional)</td><td>Sign-in, store management, contact</td></tr>
