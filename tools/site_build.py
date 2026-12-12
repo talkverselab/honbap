@@ -106,7 +106,7 @@ footer{{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--sub);fo
 <div class="grid3">
 <div class="box"><h3>지도에서 찾기</h3><p>혼밥·혼술, 음식과 술 종류로 골라 내 주변 가게를 봅니다. 지역·역 이름, 메뉴 이름으로도 찾습니다.</p></div>
 <div class="box"><h3>뭐 먹을지 모르겠어요</h3><p>거리와 평가, 내가 다닌 가게의 가격대를 보고 오늘 갈 곳을 골라 드립니다.</p></div>
-<div class="box"><h3>내 혼밥 기록장</h3><p>평가는 네 단계뿐. 👍👍 준 가게는 내 단골 지도에 쌓입니다.</p></div>
+<div class="box"><h3>내 혼밥 기록장</h3><p>평가는 네 단계뿐. 👍👍 또는 👍 준 가게는 내 단골 지도에 쌓입니다.</p></div>
 </div>
 <div class="thumbs" style="margin-top:14px">
 <div><b>👎👎</b><span>안 갈 거야</span></div><div><b>👎</b><span>대안 없으면</span></div><div><b>👍</b><span>단골이 될 거야</span></div><div><b>👍👍</b><span>친구를 데려올 거야</span></div>
@@ -194,7 +194,7 @@ PAIRS = [
  ('<h2>앱에서 하는 일</h2><p class="lead">찾고, 추천받고, 기록합니다.</p>', '<h2>What the app does</h2><p class="lead">Find, get a suggestion, keep a record.</p>'),
  ('<h3>지도에서 찾기</h3><p>혼밥·혼술, 음식과 술 종류로 골라 내 주변 가게를 봅니다. 지역·역 이름, 메뉴 이름으로도 찾습니다.</p>', '<h3>Find on the map</h3><p>Filter by eating or drinking alone and by cuisine or drink, and see places around you. Search by area, station or dish name too.</p>'),
  ('<h3>뭐 먹을지 모르겠어요</h3><p>거리와 평가, 내가 다닌 가게의 가격대를 보고 오늘 갈 곳을 골라 드립니다.</p>', '<h3>“I can’t decide”</h3><p>The app picks a place for today from distance, ratings and the price range of places you have been to.</p>'),
- ('<h3>내 혼밥 기록장</h3><p>평가는 네 단계뿐. 👍👍 준 가게는 내 단골 지도에 쌓입니다.</p>', '<h3>My solo-dining log</h3><p>Ratings have just four steps. Places you give 👍👍 are collected on your own map of regulars.</p>'),
+ ('<h3>내 혼밥 기록장</h3><p>평가는 네 단계뿐. 👍👍 또는 👍 준 가게는 내 단골 지도에 쌓입니다.</p>', '<h3>My solo-dining log</h3><p>Ratings have just four steps. Places you give 👍👍 or 👍 are collected on your own map of regulars.</p>'),
  ('<span>안 갈 거야</span>', '<span>Never again</span>'), ('<span>대안 없으면</span>', '<span>Only if nothing else</span>'),
  ('<span>단골이 될 거야</span>', '<span>I’ll be a regular</span>'), ('<span>친구를 데려올 거야</span>', '<span>I’ll bring a friend</span>'),
  ('<h2>혼자 먹는 열두 마리</h2><p class="lead">혼자 먹는 이유도 사람도 가지가지라, 고양이도 열둘입니다. 한 마리마다 전신·얼굴·포즈·옷을 그렸습니다.</p>', '<h2>Twelve cats who eat alone</h2><p class="lead">People eat alone for all sorts of reasons, so there are twelve cats. Each one has a body sheet, faces, poses and outfits.</p>'),
