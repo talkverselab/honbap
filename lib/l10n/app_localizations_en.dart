@@ -196,6 +196,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderFailed => 'Failed';
 
   @override
+  String get deleteAccount => 'Delete account';
+
+  @override
+  String get deleteAccountBody =>
+      'Your email, password, name and phone number are erased immediately and cannot be restored. Your stores stay on the map but are no longer linked to this account. Payment records are kept for the period required by law.';
+
+  @override
+  String get deleteAccountDone => 'Your account has been deleted.';
+
+  @override
+  String get deleteAccountFailed =>
+      'Could not delete the account. Please try again shortly.';
+
+  @override
+  String get privacyPolicy => 'Privacy';
+
+  @override
+  String get termsOfUse => 'Terms';
+
+  @override
+  String get support => 'Support';
+
+  @override
   String get signOut => 'Sign out';
 
   @override

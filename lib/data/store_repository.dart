@@ -23,6 +23,7 @@ abstract class StoreRepository {
   Future<(String token, Owner owner)> signup({required String email, required String password, String? name, String? phone});
   Future<(String token, Owner owner)> login({required String email, required String password});
   Future<void> logout();
+  Future<void> deleteAccount();
   Future<OwnerDashboard> ownerDashboard();
   Future<List<Product>> products();
   Future<Order> createOrder({required String productId, String? storeId, int months = 1});
@@ -116,6 +117,9 @@ class SampleStoreRepository implements StoreRepository {
 
   @override
   Future<void> logout() async {}
+
+  @override
+  Future<void> deleteAccount() async {}
 
   @override
   Future<OwnerDashboard> ownerDashboard() async =>

@@ -124,7 +124,7 @@ footer{{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--sub);fo
 <div class="box"><h3>스폰서</h3><p>원하면 위쪽 노출을 살 수 있습니다. 광고는 항상 "스폰서"로 표시하고 손님 평가 순위와 섞지 않습니다.</p></div>
 </div></div></section>
 
-<footer><div class="wrap">혼술혼밥 · Table for One — 그림은 시안이며 바뀔 수 있습니다.</div></footer>
+<footer><div class="wrap">혼술혼밥 · Table for One — 그림은 시안이며 바뀔 수 있습니다.<br><a href="/privacy/">개인정보 처리방침</a> · <a href="/terms/">이용약관</a> · <a href="/support/">문의</a></div></footer>
 </body></html>'''
 
 
@@ -203,6 +203,7 @@ PAIRS = [
  ('<h3>혼밥 인증</h3><p>위 세 가지 약속을 지키는 가게에 인증 표시를 붙입니다.</p>', '<h3>Certification</h3><p>Places that keep the three promises above get a certified mark.</p>'),
  ('<h3>스폰서</h3><p>원하면 위쪽 노출을 살 수 있습니다. 광고는 항상 "스폰서"로 표시하고 손님 평가 순위와 섞지 않습니다.</p>', '<h3>Sponsored</h3><p>You can pay to appear higher. Ads are always marked “Sponsored” and are never mixed into the guest-rating ranking.</p>'),
  ('혼술혼밥 · Table for One — 그림은 시안이며 바뀔 수 있습니다.', 'Honbap: Table for One — artwork is a draft and may change.'),
+ ('<a href="/privacy/">개인정보 처리방침</a> · <a href="/terms/">이용약관</a> · <a href="/support/">문의</a>', '<a href="/en/privacy/">Privacy</a> · <a href="/en/terms/">Terms</a> · <a href="/en/support/">Support</a>'),
 ]
 for a, b in PAIRS:
     assert a in en, a[:40]

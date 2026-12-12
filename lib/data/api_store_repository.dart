@@ -99,6 +99,11 @@ class ApiStoreRepository implements StoreRepository {
   }
 
   @override
+  Future<void> deleteAccount() async {
+    await _post('/auth/delete', {});
+  }
+
+  @override
   Future<OwnerDashboard> ownerDashboard() async {
     final j = await _get('/auth/me') as Map<String, dynamic>;
     return OwnerDashboard(

@@ -191,6 +191,28 @@ class AppLocalizationsKo extends AppLocalizations {
   String get orderFailed => '실패';
 
   @override
+  String get deleteAccount => '계정 삭제';
+
+  @override
+  String get deleteAccountBody =>
+      '이메일·비밀번호·이름·전화번호가 바로 지워지고 되돌릴 수 없습니다. 등록한 가게는 지도에 남지만 이 계정과의 연결은 끊깁니다. 결제 내역은 법에서 정한 기간 동안 보관됩니다.';
+
+  @override
+  String get deleteAccountDone => '계정을 삭제했습니다.';
+
+  @override
+  String get deleteAccountFailed => '삭제하지 못했습니다. 잠시 뒤 다시 시도해 주세요.';
+
+  @override
+  String get privacyPolicy => '개인정보 처리방침';
+
+  @override
+  String get termsOfUse => '이용약관';
+
+  @override
+  String get support => '문의';
+
+  @override
   String get signOut => '로그아웃';
 
   @override

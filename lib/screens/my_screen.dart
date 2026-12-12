@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../data/app_settings.dart';
 import '../data/store_repository.dart';
@@ -152,6 +153,17 @@ class _MyScreenState extends State<MyScreen> {
                     label: Text(l.adRequest),
                   ),
                 ),
+              ],
+            ),
+            const SizedBox(height: 16),
+            Wrap(
+              alignment: WrapAlignment.center,
+              children: [
+                for (final (label, path) in [(l.privacyPolicy, 'privacy/'), (l.termsOfUse, 'terms/'), (l.support, 'support/')])
+                  TextButton(
+                    onPressed: () => launchUrl(Uri.parse('https://honbob.app/${context.isEn ? 'en/' : ''}$path'), mode: LaunchMode.externalApplication),
+                    child: Text(label, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.outline)),
+                  ),
               ],
             ),
           ],

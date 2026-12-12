@@ -461,6 +461,20 @@ async function logout(env, req) {
   return json(null);
 }
 
+// 계정 삭제(앱스토어 심사 요건): 로그인 정보·이름·전화는 지우고, 가게·신청은 계정과의 연결만 끊는다. 결제 내역은 법정 보관 때문에 남기되 누구 것인지는 알 수 없게 된다.
+async function deleteAccount(env, req) {
+  const own = await ownerOf(env, req);
+  if (!own) return err('login required', 401);
+  await env.DB.batch([
+    env.DB.prepare('DELETE FROM sessions WHERE owner_id = ?').bind(own.id),
+    env.DB.prepare('UPDATE stores SET owner_id = NULL WHERE owner_id = ?').bind(own.id),
+    env.DB.prepare('UPDATE registrations SET owner_id = NULL WHERE owner_id = ?').bind(own.id),
+    env.DB.prepare('UPDATE ad_requests SET owner_id = NULL WHERE owner_id = ?').bind(own.id),
+    env.DB.prepare('DELETE FROM owners WHERE id = ?').bind(own.id),
+  ]);
+  return json({ deleted: true });
+}
+
 // 내 가게·등록 요청·주문 한 번에
 async function ownerMe(env, own) {
   const [stores, regs, orders] = await env.DB.batch([
@@ -704,6 +718,7 @@ export default {
         if (p === '/auth/signup') return signup(env, await body(req));
         if (p === '/auth/login') return login(env, await body(req));
         if (p === '/auth/logout') return logout(env, req);
+        if (p === '/auth/delete') return deleteAccount(env, req);
         if (p === '/pay/order') {
           const own = await ownerOf(env, req);
           if (!own) return err('login required', 401);

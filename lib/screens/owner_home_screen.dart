@@ -61,6 +61,36 @@ class _OwnerHomeScreenState extends State<OwnerHomeScreen> {
     if (mounted) setState(() => _dash = null);
   }
 
+  Future<void> _deleteAccount() async {
+    final l = context.l10n;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: Text(l.deleteAccount),
+        content: Text(l.deleteAccountBody),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(l.cancel)),
+          TextButton(
+            onPressed: () => Navigator.pop(c, true),
+            child: Text(l.deleteAccount, style: TextStyle(color: Theme.of(c).colorScheme.error)),
+          ),
+        ],
+      ),
+    );
+    if (ok != true) return;
+    try {
+      await widget.repository.deleteAccount();
+    } catch (_) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.deleteAccountFailed)));
+      return;
+    }
+    await Auth.clear();
+    await AppSettings.setRole('customer');
+    if (!mounted) return;
+    setState(() => _dash = null);
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.deleteAccountDone)));
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
@@ -174,6 +204,13 @@ class _OwnerHomeScreenState extends State<OwnerHomeScreen> {
                 label: Text(l.adInquiry),
               ),
             ],
+            const SizedBox(height: 28),
+            Center(
+              child: TextButton(
+                onPressed: _deleteAccount,
+                child: Text(l.deleteAccount, style: TextStyle(color: theme.colorScheme.outline, decoration: TextDecoration.underline)),
+              ),
+            ),
           ],
         ),
       ),
