@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Honbap: Table for One</title>
+<meta name="description" content="Honbap: Table for One — a map app for finding restaurants and bars in Korea that welcome solo diners. Twelve cats show you around.">
+<meta property="og:title" content="Honbap: Table for One"><meta property="og:image" content="https://honbob.app/img/icon.jpg">
+<link rel="icon" href="/img/icon.jpg">
+<style>
+:root{--bg:#F5F6F8;--card:#fff;--ink:#1F2937;--sub:#6B7280;--line:#E5E7EB;--pt:#F4801C;--pt-d:#C96208}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all}
+a{color:inherit}img{max-width:100%;display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:5;background:rgba(245,246,248,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:56px}
+.top img{width:32px;height:32px;border-radius:8px}.top b{font-size:17px}
+.top nav{margin-left:auto;display:flex;gap:18px;font-size:14px;color:var(--sub)}.top nav a{text-decoration:none}.top nav a:hover{color:var(--pt-d)}
+.hero{padding:56px 0 40px}.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.25;margin:0 0 14px;letter-spacing:-.02em}.hero h1 em{font-style:normal;color:var(--pt)}
+.hero p{color:var(--sub);font-size:17px;margin:0 0 22px}
+.badge{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;color:var(--sub)}
+.badge b{color:var(--pt-d)}
+.hero img{border-radius:20px;background:#fff;border:1px solid var(--line)}
+section{padding:44px 0}h2{font-size:26px;margin:0 0 6px;letter-spacing:-.01em}.lead{color:var(--sub);margin:0 0 24px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.box .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--pt);color:#fff;font-weight:700;font-size:14px;margin-bottom:10px}
+.box h3{margin:0 0 6px;font-size:17px}.box p{margin:0;color:var(--sub);font-size:15px}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.thumbs div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.thumbs b{display:block;font-size:22px}.thumbs span{font-size:13px;color:var(--sub)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chips a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;text-decoration:none}.chips a:hover{border-color:var(--pt);color:var(--pt-d)}
+.char{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;margin-bottom:18px;scroll-margin-top:72px}
+.char header{display:flex;align-items:center;gap:14px}
+.no{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#FDF1E7;color:var(--pt-d);font-weight:800}
+.char h3{margin:0;font-size:22px}.role{margin:0;color:var(--sub);font-size:14px}
+blockquote{margin:16px 0;padding:12px 16px;background:#FDF1E7;border-radius:12px;font-weight:600}
+dl{display:grid;grid-template-columns:110px 1fr;gap:6px 14px;margin:0 0 18px;font-size:15px}dt{color:var(--sub)}dd{margin:0}
+.figs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+figure{margin:0}figure img,figure.wait div{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;border:1px solid var(--line);background:#fff}
+figure.wait div{display:grid;place-items:center;color:#9CA3AF;font-size:14px;background:repeating-linear-gradient(45deg,#fff,#fff 10px,#FAFAFB 10px,#FAFAFB 20px)}
+figcaption{font-size:13px;color:var(--sub);text-align:center;margin-top:6px}
+footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--sub);font-size:13px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.grid3{grid-template-columns:1fr}.thumbs{grid-template-columns:repeat(2,1fr)}.figs{grid-template-columns:1fr}.top nav{display:none}dl{grid-template-columns:90px 1fr}}
+.faces{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}.faces img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;border:1px solid var(--line);background:#fff}@media(max-width:640px){.faces{grid-template-columns:repeat(4,1fr)}}.more{display:inline-block;background:var(--pt);color:#fff;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:999px}
+</style></head><body>
+<div class="top"><div class="wrap"><img src="/img/icon.jpg" alt=""><b>Honbap</b><nav><a href="/en/#about">Promises</a><a href="/en/#app">App</a><a href="/en/cast/">The cats</a><a href="/en/#owner">Owners</a><a href="/cast/">한국어</a></nav></div></div>
+
+<section id="cast"><div class="wrap"><h2>Twelve cats who eat alone</h2><p class="lead">People eat alone for all sorts of reasons, so there are twelve cats. Each one has a body sheet, faces, poses and outfits.</p>
+<div class="chips"><a href="#c01">Bamsaem</a><a href="#c02">Saerom</a><a href="#c03">Luna</a><a href="#c04">Jay</a><a href="#c05">Bori</a><a href="#c06">Code</a><a href="#c07">Gomtaeng</a><a href="#c08">Granny Baekseol</a><a href="#c09">Milo</a><a href="#c10">Professor Kkachil</a><a href="#c11">Geundol</a><a href="#c12">Hayang</a></div>
+<article class="char" id="c01">
+  <header><span class="no">01</span><div><h3>Bamsaem</h3><p class="role">Exam student</p></div></header>
+  <blockquote>“Fifteen minutes to eat, ten more hours to study.”</blockquote>
+  <dl><dt>The cat</dt><dd>Slim tuxedo cat (black coat, white chest and paws, neatly groomed)</dd><dt>Eyes</dt><dd>Sleepy narrow eyes with dark circles</dd><dt>Outfit</dt><dd>Clean grey hoodie, headphones around the neck</dd><dt>Eating alone</dt><dd>Cup rice and gukbap, eaten fast. Cheap and quiet wins.</dd></dl>
+  <div class="figs"><figure><a href="/img/01_body.jpg"><img loading="lazy" src="/img/01_body.jpg" alt="Bamsaem Body"></a><figcaption>Body</figcaption></figure><figure><a href="/img/01_face.jpg"><img loading="lazy" src="/img/01_face.jpg" alt="Bamsaem Face"></a><figcaption>Face</figcaption></figure><figure><a href="/img/01_pose.jpg"><img loading="lazy" src="/img/01_pose.jpg" alt="Bamsaem Poses"></a><figcaption>Poses</figcaption></figure><figure><a href="/img/01_outfit.jpg"><img loading="lazy" src="/img/01_outfit.jpg" alt="Bamsaem Outfits"></a><figcaption>Outfits</figcaption></figure></div>
+</article><article class="char" id="c02">
+  <header><span class="no">02</span><div><h3>Saerom</h3><p class="role">Freshman living alone</p></div></header>
+  <blockquote>“I came alone… is one person okay?”</blockquote>
+  <dl><dt>The cat</dt><dd>Orange tabby kitten (orange stripes, small build)</dd><dt>Eyes</dt><dd>Big round eyes</dd><dt>Outfit</dt><dd>Big backpack, oversized varsity jacket</dd><dt>Eating alone</dt><dd>Snack bars and the campus cafeteria. Walking in alone still makes her a little nervous.</dd></dl>
+  <div class="figs"><figure><a href="/img/02_body.jpg"><img loading="lazy" src="/img/02_body.jpg" alt="Saerom Body"></a><figcaption>Body</figcaption></figure><figure><a href="/img/02_face.jpg"><img loading="lazy" src="/img/02_face.jpg" alt="Saerom Face"></a><figcaption>Face</figcaption></figure><figure><a href="/img/02_pose.jpg"><img loading="lazy" src="/img/02_pose.jpg" alt="Saerom Poses"></a><figcaption>Poses</figcaption></figure><figure><a href="/img/02_outfit.jpg"><img loading="lazy" src="/img/02_outfit.jpg" alt="Saerom Outfits"></a><figcaption>Outfits</figcaption></figure></div>
+</article><article class="char" id="c03">
+  <header><span class="no">03</span><div><h3>Luna</h3><p class="role">Single office worker in her late thirties</p></div></header>
+  <blockquote>“Tonight I&#x27;m buying myself a drink.”</blockquote>
+  <dl><dt>The cat</dt><dd>Russian Blue (short blue-grey coat, slender and elegant)</dd><dt>Eyes</dt><dd>Long, relaxed green eyes</dd><dt>Outfit</dt><dd>Beige trench coat, thin scarf</dd><dt>Eating alone</dt><dd>A glass of wine and pasta after work. Atmosphere and a quiet seat.</dd></dl>
+  <div class="figs"><figure><a href="/img/03_body.jpg"><img loading="lazy" src="/img/03_body.jpg" alt="Luna Body"></a><figcaption>Body</figcaption></figure><figure><a href="/img/03_face.jpg"><img loading="lazy" src="/img/03_face.jpg" alt="Luna Face"></a><figcaption>Face</figcaption></figure><figure><a href="/img/03_pose.jpg"><img loading="lazy" src="/img/03_pose.jpg" alt="Luna Poses"></a><figcaption>Poses</figcaption></figure><figure><a href="/img/03_outfit.jpg"><img loading="lazy" src="/img/03_outfit.jpg" alt="Luna Outfits"></a><figcaption>Outfits</figcaption></figure></div>
+</article><article class="char" id="c04">
+  <header><span class="no">04</span><div><h3>Jay</h3><p class="role">High-flying professional</p></div></header>
+  <blockquote>“Table for one. Your best seat.”</blockquote>
+  <dl><dt>The cat</dt><dd>Siamese (cream body, dark brown face, ears and paws, slim build)</dd><dt>Eyes</dt><dd>Sharp upturned blue eyes</dd><dt>Outfit</dt><dd>Navy suit, wristwatch</dd><dt>Eating alone</dt><dd>Ten minutes for lunch, a solo omakase seat for dinner.</dd></dl>
+  <div class="figs"><figure><a href="/img/04_body.jpg"><img loading="lazy" src="/img/04_body.jpg" alt="Jay Body"></a><figcaption>Body</figcaption></figure><figure><a href="/img/04_face.jpg"><img loading="lazy" src="/img/04_face.jpg" alt="Jay Face"></a><figcaption>Face</figcaption></figure><figure><a href="/img/04_pose.jpg"><img loading="lazy" src="/img/04_pose.jpg" alt="Jay Poses"></a><figcaption>Poses</figcaption></figure><figure><a href="/img/04_outfit.jpg"><img loading="lazy" src="/img/04_outfit.jpg" alt="Jay Outfits"></a><figcaption>Outfits</figcaption></figure></div>
+</article><article class="char" id="c05">
+  <header><span class="no">05</span><div><h3>Bori</h3><p class="role">Job seeker, part-timer</p></div></header>
+  <blockquote>“Six thousand won with free side-dish refills? That&#x27;s a great restaurant.”</blockquote>
+  <dl><dt>The cat</dt><dd>Mackerel tabby (grey-brown stripes, on the thin side, neatly brushed)</dd><dt>Eyes</dt><dd>Gentle eyes that droop at the corners</dd><dt>Outfit</dt><dd>Pressed navy convenience-store vest, white T-shirt, grey trousers, clean white sneakers</dd><dt>Eating alone</dt><dd>Good-value set meals and the convenience store. Loves a place with refills.</dd></dl>
+  <div class="figs"><figure><a href="/img/05_body.jpg"><img loading="lazy" src="/img/05_body.jpg" alt="Bori Body"></a><figcaption>Body</figcaption></figure><figure><a href="/img/05_face.jpg"><img loading="lazy" src="/img/05_face.jpg" alt="Bori Face"></a><figcaption>Face</figcaption></figure><figure><a href="/img/05_pose.jpg"><img loading="lazy" src="/img/05_pose.jpg" alt="Bori Poses"></a><figcaption>Poses</figcaption></figure><figure><a href="/img/05_outfit.jpg"><img loading="lazy" src="/img/05_outfit.jpg" alt="Bori Outfits"></a><figcaption>Outfits</figcaption></figure></div>
+</article><article class="char" id="c06">
+  <header><span class="no">06</span><div><h3>Code</h3><p class="role">Developer on overtime</p></div></header>
+  <blockquote>“Deploy done. Extra noodles, please.”</blockquote>
+  <dl><dt>The cat</dt><dd>British Shorthair (grey coat, round and chubby)</dd><dt>Eyes</dt><dd>Heavy eyelids, round glasses</dd><dt>Outfit</dt><dd>Neat navy sweatshirt, clean white sneakers</dd><dt>Eating alone</dt><dd>Ramen and a beer at 11 p.m. A place that leaves you alone.</dd></dl>
+  <div class="figs"><figure><a href="/img/06_body.jpg"><img loading="lazy" src="/img/06_body.jpg" alt="Code Body"></a><figcaption>Body</figcaption></figure><figure><a href="/img/06_face.jpg"><img loading="lazy" src="/img/06_face.jpg" alt="Code Face"></a><figcaption>Face</figcaption></figure><figure><a href="/img/06_pose.jpg"><img loading="lazy" src="/img/06_pose.jpg" alt="Code Poses"></a><figcaption>Poses</figcaption></figure><figure><a href="/img/06_outfit.jpg"><img loading="lazy" src="/img/06_outfit.jpg" alt="Code Outfits"></a><figcaption>Outfits</figcaption></figure></div>
+</article><article class="char" id="c07">
+  <header><span class="no">07</span><div><h3>Gomtaeng</h3><p class="role">Middle-aged dad living apart from his family</p></div></header>
+  <blockquote>“The usual.”</blockquote>
+  <dl><dt>The cat</dt><dd>Norwegian Forest cat (thick long brown coat, big frame)</dd><dt>Eyes</dt><dd>Small, gruff eyes with heavy brow markings</dd><dt>Outfit</dt><dd>Short khaki jacket, brown trousers, checked scarf</dd><dt>Eating alone</dt><dd>Gukbap with a bottle of soju. A regular spot where the owner knows him.</dd></dl>
+  <div class="figs"><figure><a href="/img/07_body.jpg"><img loading="lazy" src="/img/07_body.jpg" alt="Gomtaeng Body"></a><figcaption>Body</figcaption></figure><figure><a href="/img/07_face.jpg"><img loading="lazy" src="/img/07_face.jpg" alt="Gomtaeng Face"></a><figcaption>Face</figcaption></figure><figure><a href="/img/07_pose.jpg"><img loading="lazy" src="/img/07_pose.jpg" alt="Gomtaeng Poses"></a><figcaption>Poses</figcaption></figure><figure><a href="/img/07_outfit.jpg"><img loading="lazy" src="/img/07_outfit.jpg" alt="Gomtaeng Outfits"></a><figcaption>Outfits</figcaption></figure></div>
+</article><article class="char" id="c08">
+  <header><span class="no">08</span><div><h3>Granny Baekseol</h3><p class="role">Retired elder</p></div></header>
+  <blockquote>“Even eating alone, the table should be set properly.”</blockquote>
+  <dl><dt>The cat</dt><dd>Elderly Turkish Angora (long white coat, small and a little stooped)</dd><dt>Eyes</dt><dd>Gentle drooping eyes, long white whiskers</dd><dt>Outfit</dt><dd>Knitted vest, floral scarf</dd><dt>Eating alone</dt><dd>The same set-meal place for forty years, and loach soup. Somewhere she can eat slowly.</dd></dl>
+  <div class="figs"><figure><a href="/img/08_body.jpg"><img loading="lazy" src="/img/08_body.jpg" alt="Granny Baekseol Body"></a><figcaption>Body</figcaption></figure><figure><a href="/img/08_face.jpg"><img loading="lazy" src="/img/08_face.jpg" alt="Granny Baekseol Face"></a><figcaption>Face</figcaption></figure><figure><a href="/img/08_pose.jpg"><img loading="lazy" src="/img/08_pose.jpg" alt="Granny Baekseol Poses"></a><figcaption>Poses</figcaption></figure><figure><a href="/img/08_outfit.jpg"><img loading="lazy" src="/img/08_outfit.jpg" alt="Granny Baekseol Outfits"></a><figcaption>Outfits</figcaption></figure></div>
+</article><article class="char" id="c09">
+  <header><span class="no">09</span><div><h3>Milo</h3><p class="role">Solo traveler</p></div></header>
+  <blockquote>“This one, please!”</blockquote>
+  <dl><dt>The cat</dt><dd>Bengal (golden coat with dark spots, athletic build)</dd><dt>Eyes</dt><dd>Wide curious pupils, golden eyes</dd><dt>Outfit</dt><dd>Big backpack, hat</dd><dt>Eating alone</dt><dd>Local places where locals eat. An English menu makes his day.</dd></dl>
+  <div class="figs"><figure><a href="/img/09_body.jpg"><img loading="lazy" src="/img/09_body.jpg" alt="Milo Body"></a><figcaption>Body</figcaption></figure><figure><a href="/img/09_face.jpg"><img loading="lazy" src="/img/09_face.jpg" alt="Milo Face"></a><figcaption>Face</figcaption></figure><figure><a href="/img/09_pose.jpg"><img loading="lazy" src="/img/09_pose.jpg" alt="Milo Poses"></a><figcaption>Poses</figcaption></figure><figure><a href="/img/09_outfit.jpg"><img loading="lazy" src="/img/09_outfit.jpg" alt="Milo Outfits"></a><figcaption>Outfits</figcaption></figure></div>
+</article><article class="char" id="c10">
+  <header><span class="no">10</span><div><h3>Professor Kkachil</h3><p class="role">Grumpy gourmet</p></div></header>
+  <blockquote>“Hmm… not bad.”</blockquote>
+  <dl><dt>The cat</dt><dd>Persian (long grey-brown coat, flat nose, stocky)</dd><dt>Eyes</dt><dd>Half-lidded glare, one corner of the mouth turned down</dd><dt>Outfit</dt><dd>Purple scarf</dd><dt>Eating alone</dt><dd>Stingy with praise whatever he eats. If he gives a 👍, the place is truly good.</dd></dl>
+  <div class="figs"><figure><a href="/img/10_body.jpg"><img loading="lazy" src="/img/10_body.jpg" alt="Professor Kkachil Body"></a><figcaption>Body</figcaption></figure><figure><a href="/img/10_face.jpg"><img loading="lazy" src="/img/10_face.jpg" alt="Professor Kkachil Face"></a><figcaption>Face</figcaption></figure><figure><a href="/img/10_pose.jpg"><img loading="lazy" src="/img/10_pose.jpg" alt="Professor Kkachil Poses"></a><figcaption>Poses</figcaption></figure><figure><a href="/img/10_outfit.jpg"><img loading="lazy" src="/img/10_outfit.jpg" alt="Professor Kkachil Outfits"></a><figcaption>Outfits</figcaption></figure></div>
+</article><article class="char" id="c11">
+  <header><span class="no">11</span><div><h3>Geundol</h3><p class="role">Gym regular</p></div></header>
+  <blockquote>“Two portions. Yes, just me.”</blockquote>
+  <dl><dt>The cat</dt><dd>Maine Coon (long brown tabby coat, very large, broad shoulders)</dd><dt>Eyes</dt><dd>Bright, determined eyes</dd><dt>Outfit</dt><dd>Sleeveless training top, wristband</dd><dt>Eating alone</dt><dd>Two portions of meat, alone. Nothing is sadder than a minimum-order-for-two sign.</dd></dl>
+  <div class="figs"><figure><a href="/img/11_body.jpg"><img loading="lazy" src="/img/11_body.jpg" alt="Geundol Body"></a><figcaption>Body</figcaption></figure><figure><a href="/img/11_face.jpg"><img loading="lazy" src="/img/11_face.jpg" alt="Geundol Face"></a><figcaption>Face</figcaption></figure><figure><a href="/img/11_pose.jpg"><img loading="lazy" src="/img/11_pose.jpg" alt="Geundol Poses"></a><figcaption>Poses</figcaption></figure><figure><a href="/img/11_outfit.jpg"><img loading="lazy" src="/img/11_outfit.jpg" alt="Geundol Outfits"></a><figcaption>Outfits</figcaption></figure></div>
+</article><article class="char" id="c12">
+  <header><span class="no">12</span><div><h3>Hayang</h3><p class="role">Your guide (Honbap mascot)</p></div></header>
+  <blockquote>“Here on your own? You&#x27;re in the right place!”</blockquote>
+  <dl><dt>The cat</dt><dd>White female cat (short white coat, a little chubby, orange inner ears and nose)</dd><dt>Eyes</dt><dd>Big, clear, sparkling eyes</dd><dt>Outfit</dt><dd>Orange apron or orange scarf</dd><dt>Eating alone</dt><dd>Finds the places that welcome a party of one, and shows you the way.</dd></dl>
+  <div class="figs"><figure><a href="/img/12_body.jpg"><img loading="lazy" src="/img/12_body.jpg" alt="Hayang Body"></a><figcaption>Body</figcaption></figure><figure><a href="/img/12_face.jpg"><img loading="lazy" src="/img/12_face.jpg" alt="Hayang Face"></a><figcaption>Face</figcaption></figure><figure><a href="/img/12_pose.jpg"><img loading="lazy" src="/img/12_pose.jpg" alt="Hayang Poses"></a><figcaption>Poses</figcaption></figure><figure><a href="/img/12_outfit.jpg"><img loading="lazy" src="/img/12_outfit.jpg" alt="Hayang Outfits"></a><figcaption>Outfits</figcaption></figure></div>
+</article>
+</div></section>
+
+<footer><div class="wrap">Honbap: Table for One — artwork is a draft and may change.</div></footer>
+</body></html>

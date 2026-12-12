@@ -16,7 +16,7 @@ def put(src, name, w=1100, q=80):
         if im.width > w:
             im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
         im.save(dst, quality=q, optimize=True)
-    return 'img/' + name
+    return '/img/' + name
 
 e = html.escape
 cast = json.load(open(os.path.join(ROOT, 'tools/cast.json'), encoding='utf-8'))
@@ -45,7 +45,7 @@ page = f'''<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>혼술혼밥 — 혼자여도 똑같은 손님</title>
 <meta name="description" content="1인 손님이 편하게 갈 수 있는 가게를 지도에서 찾는 앱, 혼술혼밥. 열두 마리 고양이가 안내합니다.">
-<meta property="og:title" content="혼술혼밥 — 혼자여도 똑같은 손님"><meta property="og:image" content="https://honbob.app/{icon}">
+<meta property="og:title" content="혼술혼밥 — 혼자여도 똑같은 손님"><meta property="og:image" content="https://honbob.app{icon}">
 <link rel="icon" href="{icon}">
 <style>
 :root{{--bg:#F5F6F8;--card:#fff;--ink:#1F2937;--sub:#6B7280;--line:#E5E7EB;--pt:#F4801C;--pt-d:#C96208}}
@@ -86,7 +86,7 @@ figcaption{{font-size:13px;color:var(--sub);text-align:center;margin-top:6px}}
 footer{{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--sub);font-size:13px}}
 @media(max-width:760px){{.hero .wrap{{grid-template-columns:1fr}}.grid3{{grid-template-columns:1fr}}.thumbs{{grid-template-columns:repeat(2,1fr)}}.figs{{grid-template-columns:1fr}}.top nav{{display:none}}dl{{grid-template-columns:90px 1fr}}}}
 </style></head><body>
-<div class="top"><div class="wrap"><img src="{icon}" alt=""><b>혼술혼밥</b><nav><a href="#about">원칙</a><a href="#app">앱</a><a href="#cast">고양이들</a><a href="#owner">사장님</a><a href="/en/">English</a></nav></div></div>
+<div class="top"><div class="wrap"><img src="{icon}" alt=""><b>혼술혼밥</b><nav><a href="/#about">원칙</a><a href="/#app">앱</a><a href="/cast/">고양이들</a><a href="/#owner">사장님</a><a href="/en/">English</a></nav></div></div>
 
 <div class="hero"><div class="wrap">
 <div><h1>혼자여도<br><em>똑같은 손님</em>이니까.</h1>
@@ -126,8 +126,33 @@ footer{{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--sub);fo
 
 <footer><div class="wrap">혼술혼밥 · Table for One — 그림은 시안이며 바뀔 수 있습니다.</div></footer>
 </body></html>'''
-open(os.path.join(PUB, 'index.html'), 'w', encoding='utf-8').write(page)
-print('index.html', len(page), '자 · 그림', len(os.listdir(IMG)))
+
+
+def split(doc, teaser, cast_dir, other_lang):
+    """캐릭터는 다른 페이지로(2026-12-12 사용자 "캐릭터는 다른 페이지로 빼줘"): 첫 화면에는 소개 한 칸과 링크만, 캐릭터 전부는 <cast_dir>/index.html."""
+    a = doc.index('<section id="cast">'); b = doc.index('<section id="owner">')
+    head = doc[:doc.index('<div class="hero">')]; foot = doc[doc.index('<footer>'):]
+    home = doc[:a] + teaser + doc[b:]
+    cast_page = head + doc[a:b] + foot
+    home = home.replace('href="/en/">English', 'href="/en/">English') if other_lang is None else home
+    if other_lang:  # 캐릭터 페이지의 언어 링크는 상대편 캐릭터 페이지로
+        cast_page = cast_page.replace(other_lang[0], other_lang[1])
+    os.makedirs(os.path.join(PUB, cast_dir), exist_ok=True)
+    open(os.path.join(PUB, cast_dir, 'index.html'), 'w', encoding='utf-8').write(cast_page)
+    return home
+
+
+faces = ''.join(f'<a href="/cast/#c{c["id"]}"><img loading="lazy" src="/img/{c["id"]}_face.jpg" alt="{e(c["name"])}"></a>' for c in cast if os.path.exists(os.path.join(IMG, f'{c["id"]}_face.jpg')))
+TEASER = f'''<section id="cast"><div class="wrap"><h2>혼자 먹는 열두 마리</h2><p class="lead">혼자 먹는 이유도 사람도 가지가지라, 고양이도 열둘입니다.</p>
+<div class="faces">{faces}</div>
+<p style="margin-top:18px"><a class="more" href="/cast/">고양이들 만나러 가기 →</a></p></div></section>
+
+'''
+CSS_MORE = '.faces{{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}}.faces img{{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;border:1px solid var(--line);background:#fff}}@media(max-width:640px){{.faces{{grid-template-columns:repeat(4,1fr)}}}}.more{{display:inline-block;background:var(--pt);color:#fff;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:999px}}\n</style>'.replace('{{', '{').replace('}}', '}')
+page = page.replace('</style>', CSS_MORE, 1)
+home = split(page, TEASER, 'cast', ('href="/en/">English', 'href="/en/cast/">English'))
+open(os.path.join(PUB, 'index.html'), 'w', encoding='utf-8').write(home)
+print('index.html', len(home), '자 · cast/index.html · 그림', len(os.listdir(IMG)))
 
 
 # ── 영어 페이지(/en/, 2026-12-12 사용자 "영어페이지도 바로 만들어줘") — 한국어 페이지의 문구를 바꿔 끼운다. 캐릭터 영어 설정 = tools/cast_en.json
@@ -138,9 +163,9 @@ for c in cast:
     x = EN[c['id']]
     figs = []
     for k, label, alt in KIND:
-        p = f"img/{c['id']}_{k}.jpg"
-        if os.path.exists(os.path.join(PUB, p)):
-            figs.append(f'<figure><a href="/{p}"><img loading="lazy" src="/{p}" alt="{e(x["name"])} {KIND_EN[label]}"></a><figcaption>{KIND_EN[label]}</figcaption></figure>')
+        p = f"/img/{c['id']}_{k}.jpg"
+        if os.path.exists(PUB + p):
+            figs.append(f'<figure><a href="{p}"><img loading="lazy" src="{p}" alt="{e(x["name"])} {KIND_EN[label]}"></a><figcaption>{KIND_EN[label]}</figcaption></figure>')
         else:
             figs.append(f'<figure class="wait"><div>Coming soon</div><figcaption>{KIND_EN[label]}</figcaption></figure>')
     nav_en.append(f'<a href="#c{c["id"]}">{e(x["name"])}</a>')
@@ -157,7 +182,7 @@ PAIRS = [
  ('1인 손님이 편하게 갈 수 있는 가게를 지도에서 찾는 앱, 혼술혼밥. 열두 마리 고양이가 안내합니다.', 'Honbap: Table for One — a map app for finding restaurants and bars in Korea that welcome solo diners. Twelve cats show you around.'),
  ('content="혼술혼밥 — 혼자여도 똑같은 손님"', 'content="Honbap: Table for One"'),
  ('<b>혼술혼밥</b>', '<b>Honbap</b>'),
- ('<a href="#about">원칙</a><a href="#app">앱</a><a href="#cast">고양이들</a><a href="#owner">사장님</a><a href="/en/">English</a>', '<a href="#about">Promises</a><a href="#app">App</a><a href="#cast">The cats</a><a href="#owner">Owners</a><a href="/">한국어</a>'),
+ ('<a href="/#about">원칙</a><a href="/#app">앱</a><a href="/cast/">고양이들</a><a href="/#owner">사장님</a><a href="/en/">English</a>', '<a href="/en/#about">Promises</a><a href="/en/#app">App</a><a href="/en/cast/">The cats</a><a href="/en/#owner">Owners</a><a href="/">한국어</a>'),
  ('<h1>혼자여도<br><em>똑같은 손님</em>이니까.</h1>', '<h1>A table for one.<br><em>The same welcome</em>.</h1>'),
  ('혼술혼밥은 1인 손님이 눈치 보지 않고 갈 수 있는 가게를 지도에서 찾아 주는 앱입니다. 한 명도 반기는 가게만 모았습니다.', 'Honbap (혼밥, “eating alone”) is a map app for finding places in Korea where a solo guest can walk in without a second thought. Only places that welcome a party of one.'),
  ('안드로이드 · iOS <b>출시 준비 중</b>', 'Android · iOS <b>coming soon</b>'),
@@ -178,7 +203,6 @@ PAIRS = [
  ('<h3>혼밥 인증</h3><p>위 세 가지 약속을 지키는 가게에 인증 표시를 붙입니다.</p>', '<h3>Certification</h3><p>Places that keep the three promises above get a certified mark.</p>'),
  ('<h3>스폰서</h3><p>원하면 위쪽 노출을 살 수 있습니다. 광고는 항상 "스폰서"로 표시하고 손님 평가 순위와 섞지 않습니다.</p>', '<h3>Sponsored</h3><p>You can pay to appear higher. Ads are always marked “Sponsored” and are never mixed into the guest-rating ranking.</p>'),
  ('혼술혼밥 · Table for One — 그림은 시안이며 바뀔 수 있습니다.', 'Honbap: Table for One — artwork is a draft and may change.'),
- (f'href="{icon}"', f'href="/{icon}"'), (f'src="{icon}"', f'src="/{icon}"'), (f'src="{hero}"', f'src="/{hero}"'),
 ]
 for a, b in PAIRS:
     assert a in en, a[:40]
@@ -186,5 +210,10 @@ for a, b in PAIRS:
 import re
 left = sorted(set(re.findall(r'[가-힣]{2,}', en)) - {'한국어', '혼밥'})
 os.makedirs(os.path.join(PUB, 'en'), exist_ok=True)
+TEASER_EN = TEASER.replace('/cast/', '/en/cast/').replace('혼자 먹는 열두 마리', 'Twelve cats who eat alone').replace('혼자 먹는 이유도 사람도 가지가지라, 고양이도 열둘입니다.', 'People eat alone for all sorts of reasons, so there are twelve cats.').replace('고양이들 만나러 가기 →', 'Meet the cats →')
+for c in cast:
+    TEASER_EN = TEASER_EN.replace(f'alt="{e(c["name"])}"', f'alt="{e(EN[c["id"]]["name"])}"')
+en = split(en, TEASER_EN, 'en/cast', ('<a href="/">한국어</a>', '<a href="/cast/">한국어</a>'))
+left = sorted(set(re.findall(r'[가-힣]{2,}', en)) - {'한국어', '혼밥'})
 open(os.path.join(PUB, 'en/index.html'), 'w', encoding='utf-8').write(en)
 print('en/index.html', len(en), '자 · 남은 한글', left)
