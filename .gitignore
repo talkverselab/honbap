@@ -26,3 +26,4 @@ data/lora_set/
 data/lora_set_food/
 site/.wrangler/
 worker/.wrangler/
+docs/screenshots/
