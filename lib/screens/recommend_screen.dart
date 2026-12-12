@@ -90,7 +90,8 @@ class _RecommendScreenState extends State<RecommendScreen> {
         child: ListView(
           padding: pagePadding(context, 16, reserved: 80),
           children: [
-            const Illust(6, wide: true, radius: 16),
+            // 큰 화면에서는 그림이 결과를 아래로 밀지 않게 작게
+            if (isWide(context)) const Center(child: Illust(6, height: 120, radius: 16)) else const Illust(6, wide: true, radius: 16),
             const SizedBox(height: 12),
             Text(l.recTitle, style: theme.textTheme.titleLarge),
             const SizedBox(height: 4),
@@ -122,7 +123,10 @@ class _RecommendScreenState extends State<RecommendScreen> {
             const SizedBox(height: 8),
             _filters(),
             const SizedBox(height: 8),
-            if (_error != null) Text(_error!, style: TextStyle(color: theme.colorScheme.error)),
+            if (_error != null) ...[
+              Text(l.loadFailed, style: TextStyle(color: theme.colorScheme.error)),
+              Align(alignment: Alignment.centerLeft, child: TextButton.icon(onPressed: _run, icon: const Icon(Icons.refresh, size: 18), label: Text(l.retry))),
+            ],
             if (_items == null && _error == null)
               const Padding(
                 padding: EdgeInsets.all(20),

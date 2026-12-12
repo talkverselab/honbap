@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 /// 베이지·아이보리 톤이 촌스럽다는 의견으로 교체: 살짝 푸른 회색 바탕 + 흰 카드 + 진회색 글자, 강조는 로고 주황 그대로.
 abstract final class HonbapColors {
   static const apricot = Color(0xFFF4801C); // 앱 아이콘 주황(강조, 2026-12-12 빌드 27 — 아이콘 원의 색과 똑같이)
+  static const apricotDeep = Color(0xFFC25E00); // 글자로 쓰는 진한 주황(바탕 위 대비 4.5:1 이상 — 글자 단추·링크)
   static const apricotSoft = Color(0xFFFFE8D2); // 주황 옅은 배경(태그·선택 칩)
   static const bg = Color(0xFFF5F6F8); // 화면 바탕
   static const card = Color(0xFFFFFFFF); // 카드·시트
@@ -83,9 +84,11 @@ ThemeData honbapTheme() {
       style: FilledButton.styleFrom(
         backgroundColor: HonbapColors.apricot,
         foregroundColor: Colors.white,
+        textStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
       ),
     ),
+    textButtonTheme: TextButtonThemeData(style: TextButton.styleFrom(foregroundColor: HonbapColors.apricotDeep)),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
         foregroundColor: HonbapColors.ink,

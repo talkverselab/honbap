@@ -54,10 +54,10 @@ PRIV_KO = '''<p>혼술혼밥(이하 "앱")은 1인 손님이 편하게 갈 수 �
 <tr><td>사장님</td><td>결제 내역(상품, 금액, 날짜)</td><td>스폰서 노출 기간 적용, 정산. 카드 번호 등 결제 수단 정보는 결제 대행사(토스페이먼츠)가 처리하며 앱은 받지 않습니다.</td></tr></table>
 <p>앱은 이름·전화번호부·사진첩·광고 식별자를 읽지 않고, 광고 추적을 하지 않습니다.</p>
 <h2>2. 보관 기간</h2>
-<ul><li>손님 기록: 앱을 지우면 기기 번호가 사라져 더 이상 누구의 기록인지 연결되지 않습니다. 서버에 남은 평가는 집계에만 쓰입니다. 삭제를 원하면 문의해 주세요.</li>
-<li>사장님 계정: 앱의 "사장님" 탭 맨 아래 "계정 삭제"를 누르면 이메일·비밀번호·이름·전화번호가 바로 지워집니다. 등록한 가게는 지도에 남지만 계정과의 연결은 끊깁니다.</li>
+<ul><li>손님 기록: 앱의 "내 기록장" 맨 아래 "내 기록 모두 삭제"를 누르면 평가·방문 기록·포인트·성별과 나이대가 서버에서 바로 지워집니다. 방문 기록은 하나씩 ✕ 로도 지울 수 있습니다. 앱만 지우면 기기 번호가 사라져 기록이 누구 것인지 연결되지 않지만 서버에는 남으므로, 지우려면 앱을 지우기 전에 위 단추를 눌러 주세요.</li>
+<li>사장님 계정: 앱의 "사장님" 탭 맨 아래 "계정 삭제"를 누르면 이메일·비밀번호·이름·전화번호, 등록 신청(사업자등록증·메뉴판 사진 포함), 광고 신청 내용이 바로 지워집니다. 승인돼 지도에 올라간 가게는 남지만 계정과의 연결은 끊깁니다.</li>
 <li>결제 내역: 전자상거래법에 따라 5년간 보관합니다.</li>
-<li>사업자등록증 사진: 확인이 끝난 뒤에도 분쟁 대응을 위해 보관하며, 요청하면 삭제합니다.</li></ul>
+<li>사업자등록증 사진: 비공개로 보관해 확인에만 쓰고, 계정을 삭제하면 함께 지워집니다.</li><li>요청 수 제한: 부정 사용을 막으려고 접속 주소를 알아볼 수 없게 바꾼 값(해시)과 요청 횟수를 최대 이틀 동안 보관합니다. 주소 자체는 저장하지 않습니다.</li></ul>
 <h2>3. 다른 곳에 맡기거나 보내는 경우</h2>
 <ul><li>Cloudflare: 서버와 저장소 운영(데이터가 국외 서버에 저장될 수 있습니다).</li>
 <li>네이버 클라우드(지도): 지도를 그릴 때 기기가 네이버 지도 서버와 통신합니다.</li>
@@ -81,10 +81,10 @@ PRIV_EN = '''<p>Honbap: Table for One (the "app") helps solo diners find places 
 <tr><td>Owners</td><td>Payment records (product, amount, date)</td><td>Applying sponsored placement and accounting. Card details are handled by the payment processor (Toss Payments) and never reach the app.</td></tr></table>
 <p>The app does not read your contacts, photo library or advertising identifier, and does not track you for advertising.</p>
 <h2>2. Retention</h2>
-<ul><li>Guest records: deleting the app removes the device ID, so remaining ratings can no longer be linked to you and are used only in totals. Contact us if you want them erased.</li>
-<li>Owner accounts: tap "Delete account" at the bottom of the Owner tab. Your email, password, name and phone number are erased immediately. Your stores stay on the map but are no longer linked to the account.</li>
+<ul><li>Guest records: tap "Delete all my records" at the bottom of My Log to erase your ratings, visits, points, gender and age band from our server immediately. Single visits can also be removed with ✕. Deleting the app alone removes the device ID, so the records can no longer be linked to you, but they stay on the server — use the button before uninstalling if you want them erased.</li>
+<li>Owner accounts: tap "Delete account" at the bottom of the Owner tab. Your email, password, name, phone number, registration requests (including business certificate and menu photos) and ad requests are erased immediately. Approved stores stay on the map but are no longer linked to the account.</li>
 <li>Payment records: kept for five years as required by Korean e-commerce law.</li>
-<li>Business certificate photos: kept after verification for dispute handling and deleted on request.</li></ul>
+<li>Business certificate photos: stored privately, used only for verification, and deleted together with your account.</li><li>Rate limiting: to prevent abuse we keep an irreversible hash of the connecting address and a request count for up to two days. The address itself is not stored.</li></ul>
 <h2>3. Processors and recipients</h2>
 <ul><li>Cloudflare: servers and storage (data may be stored outside Korea).</li>
 <li>NAVER Cloud (maps): your device talks to NAVER map servers to draw the map.</li>

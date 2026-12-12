@@ -42,7 +42,8 @@ class OnboardingScreen extends StatelessWidget {
               Expanded(
                 child: ListView(
                   children: [
-                    const Illust(1, wide: true),
+                    // 가로로 넓은 화면에서는 그림이 화면을 다 차지하지 않게 높이를 묶는다
+                    Center(child: ConstrainedBox(constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.3), child: const Illust(1, wide: true))),
                     const SizedBox(height: 20),
                     Text(l.onboardTitle, style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700)),
                     const SizedBox(height: 6),
@@ -51,14 +52,15 @@ class OnboardingScreen extends StatelessWidget {
                     _row(theme, Icons.event_seat, l.principleSeatTitle, l.principleSeatBody),
                     _row(theme, Icons.rice_bowl, l.principleMealTitle, l.principleMealBody),
                     _row(theme, Icons.sentiment_satisfied, l.principleRespectTitle, l.principleRespectBody),
-                    const SizedBox(height: 16),
-                    Container(
-                      padding: const EdgeInsets.all(12),
-                      decoration: BoxDecoration(color: theme.colorScheme.primaryContainer, borderRadius: BorderRadius.circular(12)),
-                      child: Text(l.onboardLocation, style: theme.textTheme.bodySmall),
-                    ),
                   ],
                 ),
+              ),
+              const SizedBox(height: 8),
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(color: theme.colorScheme.primaryContainer, borderRadius: BorderRadius.circular(12)),
+                child: Text(l.onboardLocation, style: theme.textTheme.bodySmall),
               ),
               const SizedBox(height: 12),
               SizedBox(

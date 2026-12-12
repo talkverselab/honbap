@@ -9,7 +9,6 @@ import '../models/rating.dart';
 import '../models/recommendation.dart';
 import '../models/store.dart';
 import '../widgets/principle_tags.dart';
-import 'ad_request_screen.dart';
 import 'owner_login_screen.dart';
 import 'role_screen.dart';
 import 'store_detail_screen.dart';
@@ -34,6 +33,7 @@ class _MyScreenState extends State<MyScreen> {
   List<Store> _stores = [];
   List<Visit> _visits = [];
   Map<String, Store> _visitStores = {};
+  bool _failed = false;
 
   @override
   void initState() {
@@ -42,6 +42,39 @@ class _MyScreenState extends State<MyScreen> {
   }
 
   Future<void> _load() async {
+    try {
+      await _fetch();
+      if (mounted && _failed) setState(() => _failed = false);
+    } catch (_) {
+      if (mounted) setState(() => _failed = true);
+    }
+  }
+
+  Future<void> _deleteMine() async {
+    final l = context.l10n;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: Text(l.deleteMyData),
+        content: Text(l.deleteMyDataBody),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(l.cancel)),
+          TextButton(onPressed: () => Navigator.pop(c, true), child: Text(l.deleteMyData, style: TextStyle(color: Theme.of(c).colorScheme.error))),
+        ],
+      ),
+    );
+    if (ok != true) return;
+    try {
+      await widget.repository.deleteMyData();
+    } catch (_) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.loadFailed)));
+      return;
+    }
+    await _load();
+    if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.deleteMyDataDone)));
+  }
+
+  Future<void> _fetch() async {
     final status = await widget.repository.myStatus();
     final mine = await widget.repository.myRatings();
     final stores = mine.isEmpty ? <Store>[] : await widget.repository.fetchByIds(mine.keys.toList());
@@ -77,6 +110,14 @@ class _MyScreenState extends State<MyScreen> {
         child: ListView(
           padding: pagePadding(context, 16, reserved: 80),
           children: [
+            if (_failed)
+              Card(
+                child: ListTile(
+                  leading: const Icon(Icons.wifi_off),
+                  title: Text(l.loadFailed),
+                  trailing: TextButton(onPressed: _load, child: Text(l.retry)),
+                ),
+              ),
             Card(
               child: Padding(
                 padding: const EdgeInsets.all(16),
@@ -87,7 +128,7 @@ class _MyScreenState extends State<MyScreen> {
                     _stat(theme, l.points, st == null ? '-' : '${st.points}p'),
                     _stat(theme, l.ratings, st == null ? '-' : '${st.ratings}'),
                     _stat(theme, l.visits, st == null ? '-' : '${st.visits}'),
-                    _stat(theme, l.badge, st?.badge ?? l.notYet),
+                    _stat(theme, l.badge, st?.badge ?? '–'),
                   ],
                 ),
               ),
@@ -136,33 +177,26 @@ class _MyScreenState extends State<MyScreen> {
             const SizedBox(height: 28),
             Text(l.areYouOwner, style: theme.textTheme.titleMedium),
             const SizedBox(height: 6),
-            Row(
-              children: [
-                Expanded(
-                  child: OutlinedButton.icon(
-                    onPressed: _ownerLogin,
-                    icon: const Icon(Icons.storefront_outlined, size: 18),
-                    label: Text(l.ownerArea),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: OutlinedButton.icon(
-                    onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => AdRequestScreen(repository: widget.repository))),
-                    icon: const Icon(Icons.campaign_outlined, size: 18),
-                    label: Text(l.adRequest),
-                  ),
-                ),
-              ],
+            // 사장님 입구는 여기 한 곳(가게 등록·광고 문의는 로그인 뒤 사장님 탭에서)
+            OutlinedButton.icon(
+              onPressed: _ownerLogin,
+              icon: const Icon(Icons.storefront_outlined, size: 18),
+              label: Text(l.ownerSignIn),
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 20),
+            Center(
+              child: TextButton(
+                onPressed: _deleteMine,
+                child: Text(l.deleteMyData, style: TextStyle(color: theme.colorScheme.error, decoration: TextDecoration.underline)),
+              ),
+            ),
             Wrap(
               alignment: WrapAlignment.center,
               children: [
                 for (final (label, path) in [(l.privacyPolicy, 'privacy/'), (l.termsOfUse, 'terms/'), (l.support, 'support/')])
                   TextButton(
                     onPressed: () => launchUrl(Uri.parse('https://honbob.app/${context.isEn ? 'en/' : ''}$path'), mode: LaunchMode.externalApplication),
-                    child: Text(label, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.outline)),
+                    child: Text(label, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant, decoration: TextDecoration.underline)),
                   ),
               ],
             ),

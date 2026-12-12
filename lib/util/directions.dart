@@ -7,12 +7,16 @@ import '../models/store.dart';
 /// 길찾기는 직접 만들지 않고(Directions API 유료) 지도 앱으로 넘긴다.
 /// 앱이 없으면 웹 또는 스토어로 간다.
 enum NavApp {
-  naver('네이버 지도'),
-  kakao('카카오맵'),
-  tmap('T맵');
+  naver('네이버 지도', 'Naver Map'),
+  kakao('카카오맵', 'KakaoMap'),
+  tmap('T맵', 'TMAP'),
 
-  const NavApp(this.label);
+  /// 기기 기본 지도(아이폰 = 애플 지도, 안드로이드 = 구글 지도) — 한국 지도 앱이 없는 외국인용.
+  system('기본 지도', 'Maps');
+
+  const NavApp(this.label, this.labelEn);
   final String label;
+  final String labelEn;
 }
 
 class Directions {
@@ -26,6 +30,7 @@ class Directions {
           'nmap://route/public?dlat=${s.lat}&dlng=${s.lng}&dname=$name&appname=$_appName'),
       NavApp.kakao => Uri.parse('kakaomap://route?ep=${s.lat},${s.lng}&by=PUBLICTRANSIT'),
       NavApp.tmap => Uri.parse('tmap://route?goalx=${s.lng}&goaly=${s.lat}&goalname=$name'),
+      NavApp.system => fallback(a, s),
     };
   }
 
@@ -33,11 +38,15 @@ class Directions {
   static Uri fallback(NavApp a, Store s) {
     final name = Uri.encodeComponent(s.name);
     return switch (a) {
-      NavApp.naver => Uri.parse('https://map.naver.com/p/search/$name'),
+      // 이름만으로 찾으면 같은 이름의 다른 가게가 나올 수 있어 좌표를 함께 넘긴다
+      NavApp.naver => Uri.parse('https://map.naver.com/p/search/$name?c=${s.lng},${s.lat},17,0,0,0,dh'),
       NavApp.kakao => Uri.parse('https://map.kakao.com/link/to/$name,${s.lat},${s.lng}'),
       NavApp.tmap => Platform.isIOS
           ? Uri.parse('https://apps.apple.com/kr/app/id431589174')
           : Uri.parse('market://details?id=com.skt.tmap.ku'),
+      NavApp.system => Platform.isIOS
+          ? Uri.parse('https://maps.apple.com/?daddr=${s.lat},${s.lng}&q=$name')
+          : Uri.parse('https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}'),
     };
   }
 

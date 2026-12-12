@@ -35,11 +35,11 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSCameraUsageDescription</key>
-	<string>사업자등록증과 메뉴판을 촬영하는 데 씁니다.</string>
+	<string>사업자등록증과 메뉴판을 촬영하는 데 씁니다. / Used to photograph your business certificate and menu.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>지금 위치 근처의 혼술혼밥 가게를 추천하고, 가게에 머문 것을 자동으로 기록하는 데 씁니다.</string>
+	<string>지금 위치 근처의 혼술혼밥 가게를 추천하고, 앱을 켜 둔 동안 가게에 머문 것을 기록하는 데 씁니다. / Used to suggest solo-friendly places near you and to log visits while the app is open.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>사업자등록증과 메뉴판 사진을 올리는 데 씁니다.</string>
+	<string>사업자등록증과 메뉴판 사진을 올리는 데 씁니다. / Used to upload photos of your business certificate and menu.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
@@ -70,8 +70,6 @@
 	<key>UISupportedInterfaceOrientations</key>
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>
-		<string>UIInterfaceOrientationLandscapeLeft</string>
-		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
 	<key>UISupportedInterfaceOrientations~ipad</key>
 	<array>

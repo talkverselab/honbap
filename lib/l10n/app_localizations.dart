@@ -191,7 +191,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboardSub.
   ///
   /// In en, this message translates to:
-  /// **'Every store here promised these three things.'**
+  /// **'Certified stores promised these three things. Other stores are candidates that look good for solo diners.'**
   String get onboardSub;
 
   /// No description provided for @principleSeatTitle.
@@ -233,7 +233,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboardLocation.
   ///
   /// In en, this message translates to:
-  /// **'Allow location to get picks nearby. Stay 10+ minutes at a store and it\'s logged as \"visited\" — you can delete any visit in My Log.'**
+  /// **'Allow location to get picks nearby. While the app is open, staying 10+ minutes near a store logs it as \"visited\" — you can delete any visit in My Log.'**
   String get onboardLocation;
 
   /// No description provided for @start.
@@ -257,13 +257,13 @@ abstract class AppLocalizations {
   /// No description provided for @roleCustomerBody.
   ///
   /// In en, this message translates to:
-  /// **'No sign-up. Ratings and visits are kept on this device.'**
+  /// **'No sign-up. Ratings and visits are stored on our server under an anonymous device ID, and you can delete them all in My Log.'**
   String get roleCustomerBody;
 
   /// No description provided for @roleOwner.
   ///
   /// In en, this message translates to:
-  /// **'I\'m a store owner'**
+  /// **'Store owner sign in'**
   String get roleOwner;
 
   /// No description provided for @roleOwnerBody.
@@ -371,7 +371,7 @@ abstract class AppLocalizations {
   /// No description provided for @howItWorks.
   ///
   /// In en, this message translates to:
-  /// **'Like a delivery app: register your store (free) → approved in minutes → buy a sponsored slot → shown at the top of search and AI picks, marked \"Sponsored\".'**
+  /// **'Register your store (free) → your business certificate is checked automatically → once approved it appears on the map as a certified solo-friendly store.'**
   String get howItWorks;
 
   /// No description provided for @myStores.
@@ -455,7 +455,7 @@ abstract class AppLocalizations {
   /// No description provided for @deleteAccountBody.
   ///
   /// In en, this message translates to:
-  /// **'Your email, password, name and phone number are erased immediately and cannot be restored. Your stores stay on the map but are no longer linked to this account. Payment records are kept for the period required by law.'**
+  /// **'Your email, password, name, phone number, registration requests (including business certificate and menu photos) and ad requests are erased immediately and cannot be restored. Approved stores stay on the map but are no longer linked to this account. Payment records are kept for the period required by law.'**
   String get deleteAccountBody;
 
   /// No description provided for @deleteAccountDone.
@@ -701,7 +701,7 @@ abstract class AppLocalizations {
   /// No description provided for @estimateNote.
   ///
   /// In en, this message translates to:
-  /// **'Prices marked \"approx.\" are estimates and may change until the store confirms.'**
+  /// **'Prices marked \"approx.\" are estimates not yet confirmed by the store. Actual prices may differ.'**
   String get estimateNote;
 
   /// No description provided for @ourRatings.
@@ -881,7 +881,7 @@ abstract class AppLocalizations {
   /// No description provided for @surpriseButton.
   ///
   /// In en, this message translates to:
-  /// **'I don\'t know what to eat 🎲'**
+  /// **'Surprise me'**
   String get surpriseButton;
 
   /// No description provided for @byScore.
@@ -995,7 +995,7 @@ abstract class AppLocalizations {
   /// No description provided for @visitsNote.
   ///
   /// In en, this message translates to:
-  /// **'Wrong place? Tap ✕ to remove it. Removed visits are left out of stats.'**
+  /// **'Logged while the app is open, using the nearest store. Wrong place? Tap ✕ — it is deleted from the server too.'**
   String get visitsNote;
 
   /// No description provided for @auto.
@@ -1109,7 +1109,7 @@ abstract class AppLocalizations {
   /// No description provided for @bizDocNote.
   ///
   /// In en, this message translates to:
-  /// **'We read the registration number, name and owner with on-device Apple Vision, match them with the National Tax Service and approve automatically. The photo is used only for this check and never shown.'**
+  /// **'The photo is uploaded and read automatically on our server (registration number, name, owner), then matched with the National Tax Service. It is stored privately, used only for this check, and deleted when you delete your account.'**
   String get bizDocNote;
 
   /// No description provided for @bizDocUpload.
@@ -1343,13 +1343,13 @@ abstract class AppLocalizations {
   /// No description provided for @badgeOk.
   ///
   /// In en, this message translates to:
-  /// **'{kind} OK'**
+  /// **'Solo-friendly'**
   String badgeOk(String kind);
 
   /// No description provided for @badgeCandidate.
   ///
   /// In en, this message translates to:
-  /// **'{kind} candidate'**
+  /// **'Unverified'**
   String badgeCandidate(String kind);
 
   /// No description provided for @myLocation.
@@ -1393,6 +1393,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Try moving the map or using fewer filters.'**
   String get noStoresHint;
+
+  /// No description provided for @deleteMyData.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all my records'**
+  String get deleteMyData;
+
+  /// No description provided for @deleteMyDataBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your ratings, visits, points, gender and age band are erased from our server and cannot be restored.'**
+  String get deleteMyDataBody;
+
+  /// No description provided for @deleteMyDataDone.
+  ///
+  /// In en, this message translates to:
+  /// **'All your records were deleted.'**
+  String get deleteMyDataDone;
+
+  /// No description provided for @loadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load. Check your connection.'**
+  String get loadFailed;
+
+  /// No description provided for @ownerSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner sign in'**
+  String get ownerSignIn;
+
+  /// No description provided for @ownerGate.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to register and manage your store. Registration is free.'**
+  String get ownerGate;
+
+  /// No description provided for @agreeTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree to the Terms of Use and Privacy Policy'**
+  String get agreeTerms;
+
+  /// No description provided for @needAgree.
+  ///
+  /// In en, this message translates to:
+  /// **'Please agree to the Terms and Privacy Policy.'**
+  String get needAgree;
+
+  /// No description provided for @soloMainLegend.
+  ///
+  /// In en, this message translates to:
+  /// **'👍 = a good main dish for one'**
+  String get soloMainLegend;
+
+  /// No description provided for @noRatingsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'No ratings yet. If you\'ve been here, leave the first one.'**
+  String get noRatingsHint;
+
+  /// No description provided for @navDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Maps'**
+  String get navDefault;
+
+  /// No description provided for @tooMany.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many requests. Please try again later.'**
+  String get tooMany;
 }
 
 class _AppLocalizationsDelegate

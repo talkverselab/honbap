@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:honbap/data/store_repository.dart';
+import 'package:honbap/l10n/app_localizations.dart';
 import 'package:honbap/models/rating.dart';
 import 'package:honbap/screens/home_screen.dart';
 import 'package:honbap/screens/store_detail_screen.dart';
@@ -15,7 +16,7 @@ void main() {
     tester.view.devicePixelRatio = 2.0;
     addTearDown(tester.view.reset);
     final repo = SampleStoreRepository();
-    await tester.pumpWidget(MaterialApp(theme: honbapTheme(), home: HomeScreen(repository: repo, mapEnabled: false)));
+    await tester.pumpWidget(MaterialApp(theme: honbapTheme(), locale: const Locale('ko'), localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: HomeScreen(repository: repo, mapEnabled: false)));
     await tester.pumpAndSettle();
     expect(find.text('한그릇 국밥'), findsOneWidget);
     // 혼술 필터 → 혼밥 전용 가게는 사라지고 혼술 가게만 남음
@@ -29,7 +30,7 @@ void main() {
   testWidgets('상세: 평가 4단계와 신고 버튼', (tester) async {
     final repo = SampleStoreRepository();
     final store = (await repo.fetchStores()).firstWhere((s) => s.id == 's3');
-    await tester.pumpWidget(MaterialApp(theme: honbapTheme(), home: StoreDetailScreen(store: store, repository: repo)));
+    await tester.pumpWidget(MaterialApp(theme: honbapTheme(), locale: const Locale('ko'), localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: StoreDetailScreen(store: store, repository: repo)));
     await tester.pumpAndSettle();
     final list = find.byType(Scrollable).first;
     for (final t in ThumbRating.values) {

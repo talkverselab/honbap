@@ -55,4 +55,4 @@ CREATE TABLE place_keywords (id INTEGER PRIMARY KEY, keyword TEXT NOT NULL, sour
 CREATE INDEX place_keywords_geo ON place_keywords(keyword, lat, lng);
 CREATE TABLE admin_key (id INTEGER PRIMARY KEY CHECK (id = 1), sha256 TEXT NOT NULL);   -- 지금 값 그대로 옮김
 
-INSERT OR REPLACE INTO admin_key (id, sha256) VALUES (1, '9926161de6b416fb3d3cc88500ea86e7c7c769ba2f8d2eab59e33254e5a2759c');
+-- 관리자 키 해시는 저장소에 두지 않는다. 넣을 때: INSERT OR REPLACE INTO admin_key (id, sha256) VALUES (1, '<키의 sha256>');

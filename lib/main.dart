@@ -169,7 +169,9 @@ class _ShellState extends State<_Shell> with WidgetsBindingObserver {
       return Scaffold(
         body: Row(
           children: [
-            SafeArea(
+            ColoredBox(
+              color: HonbapColors.card,
+              child: SafeArea(
               right: false,
               child: NavigationRail(
                 selectedIndex: tab,
@@ -198,6 +200,7 @@ class _ShellState extends State<_Shell> with WidgetsBindingObserver {
                       label: Text(l.tabOwner),
                     ),
                 ],
+              ),
               ),
             ),
             const VerticalDivider(width: 1),

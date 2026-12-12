@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_naver_map/flutter_naver_map.dart';
 
+import 'dart:math' as math;
+
+import '../data/app_settings.dart';
+import '../data/auth.dart';
 import '../data/store_repository.dart';
 import '../l10n/l10n.dart';
 import '../theme.dart';
@@ -49,6 +53,10 @@ class _HomeScreenState extends State<HomeScreen> {
   bool _startReady = false;
   bool _movedToGps = false;
 
+  /// 내 위치(잡혔을 때만). 목록의 거리 표시·가까운 순 정렬에 쓴다.
+  (double, double)? _me;
+  bool _failed = false;
+
   @override
   void initState() {
     super.initState();
@@ -69,6 +77,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final pos = await LocationService.current();
     if (!mounted || pos == null || _movedToGps) return;
     _movedToGps = true;
+    setState(() => _me = pos);
     final map = _map;
     if (map != null) {
       await map.updateCamera(
@@ -98,6 +107,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Future<void> _onMyLocation() async {
     final pos = await LocationService.locate(context);
     if (pos == null || !mounted) return;
+    setState(() => _me = pos);
     final map = _map;
     if (map == null) return;
     await map.updateCamera(
@@ -182,17 +192,54 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  /// 불러오는 중에 지도가 또 움직이면 그 요청을 버리지 않고 끝난 뒤 마지막 범위로 한 번 더 불러온다
+  /// (빌드 30 까지는 버려서, 지도는 GPS 위치로 갔는데 목록은 처음 위치로 남는 일이 있었다).
+  bool _again = false;
+
   Future<void> _load() async {
-    if (_loading) return;
+    if (_loading) {
+      _again = true;
+      return;
+    }
     _loading = true;
     try {
-      final stores = await widget.repository.fetchStores(bounds: _bounds);
-      if (!mounted) return;
-      setState(() => _stores = stores);
+      do {
+        _again = false;
+        final stores = await widget.repository.fetchStores(bounds: _bounds);
+        if (!mounted) return;
+        setState(() {
+          _stores = stores;
+          _failed = false;
+        });
+      } while (_again);
       _drawMarkers();
+    } catch (_) {
+      if (mounted) setState(() => _failed = true);
     } finally {
       _loading = false;
     }
+  }
+
+  static double _meters(double lat1, double lng1, double lat2, double lng2) {
+    const r = 6371000.0, d = math.pi / 180;
+    final x = (lng2 - lng1) * d * math.cos((lat1 + lat2) / 2 * d), y = (lat2 - lat1) * d;
+    return math.sqrt(x * x + y * y) * r;
+  }
+
+  /// 거리 기준점: 내 위치가 지금 보는 범위 안이면 내 위치, 아니면 지도 가운데.
+  (double, double)? get _ref {
+    final b = _bounds, me = _me;
+    if (b == null) return me;
+    if (me != null && me.$1 >= b.south && me.$1 <= b.north && me.$2 >= b.west && me.$2 <= b.east) return me;
+    return ((b.south + b.north) / 2, (b.west + b.east) / 2);
+  }
+
+  String? _distLabel(Store s) {
+    final me = _me;
+    if (me == null) return null;
+    final m = _meters(me.$1, me.$2, s.lat, s.lng);
+    if (m > 50000) return null;
+    return m < 1000 ? '${(m / 10).round() * 10}m' : '${(m / 1000).toStringAsFixed(1)}km';
   }
 
   /// 지도를 움직여 멈추면 그 범위의 가게를 다시 불러온다.
@@ -219,12 +266,15 @@ class _HomeScreenState extends State<HomeScreen> {
       return true;
     }).toList();
     int key(Store s) => (s.isAd ? 2 : 0) + (_mine.contains(s.id) ? 1 : 0);
-    // 서버 순서(스폰서 → 평점/거리)를 유지하면서 전에 간 곳만 끌어올린다
+    // 스폰서 → 전에 간 곳 → 가까운 순(검색 결과는 서버 순서 그대로)
     final idx = {for (final (i, s) in list.indexed) s.id: i};
-    list.sort(
-      (a, b) =>
-          key(b) - key(a) != 0 ? key(b) - key(a) : idx[a.id]! - idx[b.id]!,
-    );
+    final ref = _searchResult == null ? _ref : null;
+    final dist = ref == null ? null : {for (final s in list) s.id: _meters(ref.$1, ref.$2, s.lat, s.lng)};
+    list.sort((a, b) {
+      if (key(b) != key(a)) return key(b) - key(a);
+      if (dist != null) return dist[a.id]!.compareTo(dist[b.id]!);
+      return idx[a.id]! - idx[b.id]!;
+    });
     return list;
   }
 
@@ -286,15 +336,17 @@ class _HomeScreenState extends State<HomeScreen> {
         title: Text(l.appShortName),
         actions: [
           const LanguageMenu(),
-          TextButton.icon(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (_) => RegisterScreen(repository: widget.repository),
+          // 가게 등록은 로그인한 사장님에게만(손님 화면에는 두지 않는다)
+          if (AppSettings.role.value == 'owner' && Auth.loggedIn)
+            TextButton.icon(
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => RegisterScreen(repository: widget.repository),
+                ),
               ),
+              icon: const Icon(Icons.storefront_outlined, size: 18),
+              label: Text(l.registerMyStore),
             ),
-            icon: const Icon(Icons.storefront_outlined, size: 18),
-            label: Text(l.registerMyStore),
-          ),
         ],
       ),
       body: _layout([
@@ -326,7 +378,14 @@ class _HomeScreenState extends State<HomeScreen> {
         _filterBar(),
         Expanded(
           child: ListView(
+            padding: EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom + 16),
             children: [
+              if (_failed)
+                ListTile(
+                  leading: const Icon(Icons.wifi_off),
+                  title: Text(l.loadFailed),
+                  trailing: TextButton(onPressed: _load, child: Text(l.retry)),
+                ),
               if (_places.isNotEmpty) ...[
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
@@ -361,7 +420,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                   ),
               ],
-              if (visible.isEmpty)
+              if (visible.isEmpty && !_failed)
                 EmptyState(
                   illust: _query.isNotEmpty && _places.isEmpty ? 11 : 3,
                   text: _query.isNotEmpty && _places.isEmpty
@@ -383,22 +442,26 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  /// 좁은 화면 = 지도 위·목록 아래, 넓은 화면(태블릿·펼친 폴더블) = 지도 왼쪽·목록 오른쪽(420 폭).
+  /// 좁은 화면 = 지도 위·목록 아래, 넓은 화면(태블릿·펼친 폴더블) = 지도 왼쪽·목록 오른쪽.
   Widget _layout(List<Widget> panel) {
     if (!isWide(context)) {
       return Column(
         children: [
-          SizedBox(height: 260, child: _mapArea()),
+          // 폰을 가로로 눕혀도 목록이 보이게 지도 높이를 화면의 42% 로 묶는다
+          SizedBox(height: math.min(260.0, MediaQuery.sizeOf(context).height * 0.42), child: _mapArea()),
           ...panel,
         ],
       );
     }
-    return Row(
-      children: [
-        Expanded(child: _mapArea()),
-        const VerticalDivider(width: 1),
-        SizedBox(width: 420, child: Column(children: panel)),
-      ],
+    // 목록은 폭의 45%(300~420), 나머지는 지도 — 폴드처럼 좁은 넓은 화면에서 지도가 30%대로 줄지 않게
+    return LayoutBuilder(
+      builder: (context, c) => Row(
+        children: [
+          Expanded(child: _mapArea()),
+          const VerticalDivider(width: 1),
+          SizedBox(width: (c.maxWidth * 0.45).clamp(300.0, 420.0), child: Column(children: panel)),
+        ],
+      ),
     );
   }
 
@@ -426,7 +489,15 @@ class _HomeScreenState extends State<HomeScreen> {
             : null,
       ),
       isThreeLine: true,
-      trailing: RatingBadge(s.ratings),
+      // 평가가 없으면 "아직 평가 없음"을 줄마다 되풀이하지 않고 거리만
+      trailing: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          if (_distLabel(s) case final d?) Text(d, style: theme.textTheme.bodySmall),
+          if (s.ratings.total > 0) RatingBadge(s.ratings),
+        ],
+      ),
       onTap: () => _open(s),
     );
   }
@@ -571,9 +642,9 @@ class _HomeScreenState extends State<HomeScreen> {
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                   colors: [
-                    Color(0x24F4801C),
-                    Color(0x0AFFFFFF),
-                    Color(0x245B4FCF),
+                    Color(0x12F4801C),
+                    Color(0x00FFFFFF),
+                    Color(0x125B4FCF),
                   ],
                 ),
               ),

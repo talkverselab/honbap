@@ -80,7 +80,19 @@ async function pbkdf2(pw, saltHex) {
   const salt = new Uint8Array(saltHex.match(/../g).map((h) => parseInt(h, 16)));
   return hex(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: 100000 }, key, 256));
 }
+const inScript = (v) => JSON.stringify(v).replace(/</g, '\\u003c').replace(/\u2028|\u2029/g, '');
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+// 요청 수 제한: 같은 주소(해시)에서 시간 창마다 max 번까지. 기기 번호는 지어낼 수 있어서 주소 기준으로 센다.
+async function limited(env, req, what, max, per = 'day', who = null) {
+  const now = new Date().toISOString();
+  const win = per === 'hour' ? now.slice(0, 13) : now.slice(0, 10);
+  const k = what + ':' + (await sha256((who ?? req.headers.get('cf-connecting-ip') ?? '0') + '|honbap')).slice(0, 24);
+  const r = await env.DB.prepare('INSERT INTO rate_limits (k, win, n) VALUES (?, ?, 1) ON CONFLICT (k, win) DO UPDATE SET n = n + 1 RETURNING n').bind(k, win).first();
+  if (Math.random() < 0.01) await env.DB.prepare('DELETE FROM rate_limits WHERE win < ?').bind(new Date(Date.now() - 2 * 86400e3).toISOString().slice(0, 10)).run();
+  return r.n > max;
+}
+const tooMany = () => err('too many requests', 429);
 
 // ---------- 앱 경로(손님) ----------
 const PUBLISHED = `SELECT * FROM stores WHERE status = 'published'`;
@@ -236,23 +248,31 @@ async function report(env, b) {
   if (!had && reason === 'no_solo') stmts.push(env.DB.prepare('UPDATE stores SET reports_no_solo = reports_no_solo + 1 WHERE id = ?').bind(store));
   await env.DB.batch(stmts);
   const { n } = await env.DB.prepare('SELECT count(DISTINCT device_id) AS n FROM reports WHERE store_id = ? AND reason = ?').bind(store, reason).first();
-  // 자동 등록·후보 가게는 같은 사유 신고 3건이면 숨김(인증 가게는 사람이 본다)
-  if (n >= 3 && ['franchise', 'candidate'].includes(st.tier) && st.status === 'published' && reason !== 'other') {
-    if (reason === 'no_solo') await env.DB.prepare(`UPDATE stores SET status = 'draft', updated_at = datetime('now') WHERE id = ?`).bind(store).run();
-    else await env.DB.prepare(`UPDATE stores SET status = 'closed', closed_at = ?, updated_at = datetime('now') WHERE id = ?`).bind(todayKst(), store).run();
-  }
+  // 신고는 쌓기만 한다. 숨김·폐업 처리는 사람이 /admin/reports 를 보고 한다(기기 번호는 지어낼 수 있어 자동 숨김은 악용됨).
   return json(n);
 }
 
 async function visit(env, b) {
   const { p_device: dev, p_store: store, p_source: source = 'gps', p_removed: removed = false } = b;
   if (!DEVICE.test(dev || '') || !store) return err('bad input');
-  await env.DB.prepare(`INSERT INTO visits (device_id, store_id, visited_on, source, removed) VALUES (?, ?, ?, ?, ?)
-    ON CONFLICT (device_id, store_id, visited_on) DO UPDATE SET removed = excluded.removed, source = excluded.source`)
-    .bind(dev, store, todayKst(), source === 'manual' ? 'manual' : 'gps', removed ? 1 : 0).run();
-  // 해제는 그날 기록만이 아니라 그 가게의 모든 기록에
-  if (removed) await env.DB.prepare('UPDATE visits SET removed = 1 WHERE device_id = ? AND store_id = ?').bind(dev, store).run();
+  // 해제는 그 가게의 내 방문 기록을 전부 지운다(숨김 표시가 아니라 삭제)
+  if (removed) await env.DB.prepare('DELETE FROM visits WHERE device_id = ? AND store_id = ?').bind(dev, store).run();
+  else await env.DB.prepare(`INSERT INTO visits (device_id, store_id, visited_on, source, removed) VALUES (?, ?, ?, ?, 0)
+    ON CONFLICT (device_id, store_id, visited_on) DO UPDATE SET removed = 0, source = excluded.source`)
+    .bind(dev, store, todayKst(), source === 'manual' ? 'manual' : 'gps').run();
   return json(null);
+}
+
+// 손님 기록 모두 삭제: 평가(가게 집계에서도 뺌)·방문·포인트·성별/나이대·신고·사용 현황
+async function deleteMine(env, b) {
+  const dev = b.p_device;
+  if (!DEVICE.test(dev || '')) return err('bad input');
+  const dec = [1, 2, 4, 5].map((n) => `n${n} = max(0, n${n} - (SELECT count(*) FROM ratings r WHERE r.store_id = stores.id AND r.device_id = ?1 AND r.score = ${n}))`).join(', ');
+  await env.DB.batch([
+    env.DB.prepare(`UPDATE stores SET ${dec} WHERE id IN (SELECT store_id FROM ratings WHERE device_id = ?1)`).bind(dev),
+    ...['ratings', 'visits', 'points', 'profiles', 'reports', 'usage_daily', 'devices'].map((t) => env.DB.prepare(`DELETE FROM ${t} WHERE device_id = ?`).bind(dev)),
+  ]);
+  return json({ deleted: true });
 }
 
 // 사용 현황: 앱이 1분마다(그리고 뒤로 갈 때) 그동안 머문 초를 보낸다. 국가는 Cloudflare 가 알려 주는 두 글자 코드만 남긴다.
@@ -336,7 +356,10 @@ async function recommend(env, u) {
   const myPrice = median(mine.results.map((r) => r.solo_price));
   const myScore = Object.fromEntries(myRatings.results.map((r) => [r.store_id, r.score]));
   const me_ = prof.results[0] || {};
-  const pool = cand.results.map((s) => ({ s, d: km(lat, lng, s.lat, s.lng) })).filter((x) => x.d <= 3);
+  const teen = me_.age_band === '10s';   // 10대에게는 혼술 가게·술집을 추천하지 않는다
+  const barBit = mask(CUISINES, ['bar']);
+  const pool = cand.results.map((s) => ({ s, d: km(lat, lng, s.lat, s.lng) })).filter((x) => x.d <= 3)
+    .filter((x) => !teen || (x.s.kind !== 'honsul' && !(x.s.cuisine_mask & barBit)));
   if (!pool.length) return json([]);
   const ids = pool.map((x) => x.s.id);
   // 간 곳·비슷한 이용자 수는 후보에 대해서만(최대 3000 → 90개씩 나눠 조회)
@@ -367,7 +390,10 @@ async function recommend(env, u) {
     if (myPrice != null && s.solo_price != null && Math.abs(s.solo_price - myPrice) / myPrice < 0.25)
       reasons.push(en ? `Around your usual price (${won(myPrice, true)})` : `평소 드시는 가격대(${won(myPrice)})와 비슷해요`);
     if (d < 0.4) { const min = Math.max(1, Math.round((d * 1000) / 70)); reasons.push(en ? `${min} min walk` : `걸어서 ${min}분`); }
-    else if (d < 1.5) reasons.push(`${d.toFixed(1)}km`);
+    else reasons.push(`${d.toFixed(1)}km`);
+    if (s.solo_price != null && !reasons.some((r) => r.includes('₩') || r.includes('원')))
+      reasons.push(en ? `Solo meal about ${won(s.solo_price, true)}` : `1인 대표 메뉴 약 ${won(s.solo_price)}`);
+    if (o.rating_count >= 1 && o.rating_count < 5) reasons.push(en ? `${o.rating_count} rating${o.rating_count > 1 ? 's' : ''}` : `평가 ${o.rating_count}건`);
     if (o.rating_count >= 5 && o.n_two_up / o.rating_count >= 0.5) {
       const pct = Math.round((100 * o.n_two_up) / o.rating_count);
       reasons.push(en ? `${pct}% would bring a friend` : `친구를 데려올 가게 ${pct}%`);
@@ -389,6 +415,7 @@ async function register(env, req) {
   const dev = f.get('device') || '', name = (f.get('name') || '').trim();
   if (!DEVICE.test(dev) || !name) return err('device·name');
   const own = await ownerOf(env, req);
+  if (!own) return err('login required', 401);
   const biz = f.get('biz');
   const okImg = (x) => x && typeof x === 'object' && x.size > 0 && x.size <= 10 * 1024 * 1024 && /^image\/(jpeg|png|webp)$/.test(x.type || 'image/jpeg');
   if (!okImg(biz)) return err('사업자등록증 사진(10MB 이하 jpeg/png/webp)');
@@ -406,7 +433,7 @@ async function register(env, req) {
   const kind = ['honbap', 'honsul', 'both'].includes(f.get('kind')) ? f.get('kind') : 'honbap';
   const share = ['never', 'busy_hours', 'sometimes'].includes(f.get('share_policy')) ? f.get('share_policy') : 'never';
   const r = await env.DB.prepare(`INSERT INTO registrations (device_id, owner_id, biz_doc_key, menu_photo_keys, name, kind, cuisines, drinks, share_policy, share_note, solo_note, phone)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id`).bind(dev, own ? own.id : null, `${dir}/biz.jpg`, JSON.stringify(menuKeys), name.slice(0, 60), kind,
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id`).bind(dev, own.id, `${dir}/biz.jpg`, JSON.stringify(menuKeys), name.slice(0, 60), kind,
     arr('cuisines', CUISINES), arr('drinks', DRINKS), share, (f.get('share_note') || '').slice(0, 200) || null,
     (f.get('solo_note') || '').slice(0, 200) || null, (f.get('phone') || '').slice(0, 40) || null).first();
   return json(r.id);
@@ -416,8 +443,9 @@ async function ads(env, req, b) {
   const { p_device: dev, p_store: store, p_store_name: sn, p_plan: plan, p_months: months, p_contact: contact, p_note: note } = b;
   if (!DEVICE.test(dev || '') || !['top_local', 'top_solo', 'coupon', 'insta'].includes(plan)) return err('bad input');
   const own = await ownerOf(env, req);
+  if (!own) return err('login required', 401);
   const r = await env.DB.prepare(`INSERT INTO ad_requests (device_id, owner_id, store_id, store_name, plan, months, contact, note) VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING id`)
-    .bind(dev, own ? own.id : null, store || null, (sn || '').slice(0, 60), plan, Math.min(Math.max(+months || 1, 1), 12), (contact || '').slice(0, 80), (note || '').slice(0, 500)).first();
+    .bind(dev, own.id, store || null, (sn || '').slice(0, 60), plan, Math.min(Math.max(+months || 1, 1), 12), (contact || '').slice(0, 80), (note || '').slice(0, 500)).first();
   return json(r.id);
 }
 
@@ -480,15 +508,19 @@ async function logout(env, req) {
   return json(null);
 }
 
-// 계정 삭제(앱스토어 심사 요건): 로그인 정보·이름·전화는 지우고, 가게·신청은 계정과의 연결만 끊는다. 결제 내역은 법정 보관 때문에 남기되 누구 것인지는 알 수 없게 된다.
+// 계정 삭제(앱스토어 심사 요건): 로그인 정보·이름·전화, 등록 신청(사업자등록증·메뉴판 사진 원본 포함), 광고 신청(연락처)을 지운다.
+// 승인돼 지도에 올라간 가게는 남기고 계정과의 연결만 끊는다. 결제 내역은 법정 보관 때문에 남기되 누구 것인지는 알 수 없게 된다.
 async function deleteAccount(env, req) {
   const own = await ownerOf(env, req);
   if (!own) return err('login required', 401);
+  const { results } = await env.DB.prepare('SELECT biz_doc_key, menu_photo_keys FROM registrations WHERE owner_id = ?').bind(own.id).all();
+  const keys = results.flatMap((r) => [r.biz_doc_key, ...JSON.parse(r.menu_photo_keys || '[]')]).filter(Boolean);
+  for (let i = 0; i < keys.length; i += 500) await env.BIZ.delete(keys.slice(i, i + 500));
   await env.DB.batch([
     env.DB.prepare('DELETE FROM sessions WHERE owner_id = ?').bind(own.id),
     env.DB.prepare('UPDATE stores SET owner_id = NULL WHERE owner_id = ?').bind(own.id),
-    env.DB.prepare('UPDATE registrations SET owner_id = NULL WHERE owner_id = ?').bind(own.id),
-    env.DB.prepare('UPDATE ad_requests SET owner_id = NULL WHERE owner_id = ?').bind(own.id),
+    env.DB.prepare('DELETE FROM registrations WHERE owner_id = ?').bind(own.id),
+    env.DB.prepare('DELETE FROM ad_requests WHERE owner_id = ?').bind(own.id),
     env.DB.prepare('DELETE FROM owners WHERE id = ?').bind(own.id),
   ]);
   return json({ deleted: true });
@@ -513,17 +545,22 @@ async function cfg(env, k) {
   const r = await env.DB.prepare('SELECT v FROM config WHERE k = ?').bind(k).first();
   return r ? r.v : null;
 }
+// 실제 키(secret 또는 D1 config)가 없으면 결제는 닫혀 있다. 공개 시험 키는 PAY_TEST=1 일 때만(개발용) 쓴다.
 async function tossKeys(env) {
-  const client = env.TOSS_CLIENT_KEY || (await cfg(env, 'toss_client_key')) || TOSS_TEST_CLIENT;
-  const secret = env.TOSS_SECRET_KEY || (await cfg(env, 'toss_secret_key')) || TOSS_TEST_SECRET;
+  let client = env.TOSS_CLIENT_KEY || (await cfg(env, 'toss_client_key'));
+  let secret = env.TOSS_SECRET_KEY || (await cfg(env, 'toss_secret_key'));
+  if ((!client || !secret) && env.PAY_TEST === '1') { client = TOSS_TEST_CLIENT; secret = TOSS_TEST_SECRET; }
+  if (!client || !secret) return null;
   return { client, secret, test: client.startsWith('test_') };
 }
+const payClosed = () => err('payments are not open yet', 503);
 
 async function productsOut(env) {
   return json((await env.DB.prepare('SELECT * FROM products WHERE active = 1 ORDER BY sort').all()).results);
 }
 
 async function createOrder(env, own, b, u) {
+  if (!(await tossKeys(env))) return payClosed();
   const p = await env.DB.prepare('SELECT * FROM products WHERE id = ? AND active = 1').bind(b.product_id || '').first();
   if (!p) return err('product');
   const months = p.per_month ? Math.min(Math.max(+b.months || 1, 1), 12) : 1;
@@ -563,11 +600,13 @@ h1{font-size:22px;margin:0 0 6px}p{line-height:1.5}.card{background:#fff;border-
 
 async function checkout(env, u, id) {
   const en = isEn(u);
-  const o = await env.DB.prepare(`SELECT o.*, p.name AS product_name, p.name_en AS product_name_en, s.name AS store_name, w.email, w.name AS owner_name FROM orders o
-    JOIN products p ON p.id = o.product_id LEFT JOIN stores s ON s.id = o.store_id JOIN owners w ON w.id = o.owner_id WHERE o.id = ?`).bind(id).first();
+  const o = await env.DB.prepare(`SELECT o.*, p.name AS product_name, p.name_en AS product_name_en, s.name AS store_name FROM orders o
+    JOIN products p ON p.id = o.product_id LEFT JOIN stores s ON s.id = o.store_id WHERE o.id = ?`).bind(id).first();
   if (!o) return html(page('Not found', '<h1>주문을 찾을 수 없어요</h1>', en), 404);
   if (o.status === 'paid') return html(page(en ? 'Paid' : '결제 완료', `<h1>${en ? 'Already paid' : '이미 결제된 주문이에요'}</h1><p class="muted">${en ? 'You can close this page and return to the app.' : '이 창을 닫고 앱으로 돌아가세요.'}</p>`, en));
-  const { client, test } = await tossKeys(env);
+  const tk = await tossKeys(env);
+  if (!tk) return html(page('Closed', `<h1>${en ? 'Payments are not open yet' : '결제는 아직 준비 중이에요'}</h1>`, en), 503);
+  const { client, test } = tk;
   const name = (en ? o.product_name_en : o.product_name) + (o.store_name ? ` · ${o.store_name}` : '') + (o.months > 1 ? ` × ${o.months}${en ? ' mo' : '개월'}` : '');
   const b = `<span class="tag">${test ? (en ? 'TEST — no real charge' : '테스트 결제 · 실제 청구 없음') : (en ? 'Secure payment' : '안전 결제')}</span>
 <h1>${esc(name)}</h1><p><b>${o.amount.toLocaleString('en-US')}${en ? ' KRW' : '원'}</b></p>
@@ -575,10 +614,10 @@ async function checkout(env, u, id) {
 <button class="btn" id="pay">${en ? 'Pay now' : '결제하기'}</button><p id="msg" class="muted"></p></div>
 <script src="https://js.tosspayments.com/v2/standard"></script>
 <script>
-const o=${JSON.stringify({ id: o.id, amount: o.amount, name, email: o.email, owner: o.owner_name || '', customerKey: o.owner_id.replace(/-/g, '').slice(0, 50) })};
-const tp=TossPayments(${JSON.stringify(client)});const payment=tp.payment({customerKey:o.customerKey});
+const o=${inScript({ id: o.id, amount: o.amount, name, customerKey: o.owner_id.replace(/-/g, '').slice(0, 50) })};
+const tp=TossPayments(${inScript(client)});const payment=tp.payment({customerKey:o.customerKey});
 document.getElementById('pay').onclick=async()=>{try{await payment.requestPayment({method:'CARD',amount:{currency:'KRW',value:o.amount},orderId:o.id,orderName:o.name.slice(0,100),
-successUrl:location.origin+'/pay/success${en ? '?lang=en' : ''}',failUrl:location.origin+'/pay/fail${en ? '?lang=en' : ''}',customerEmail:o.email,customerName:o.owner||'사장님',
+successUrl:location.origin+'/pay/success${en ? '?lang=en' : ''}',failUrl:location.origin+'/pay/fail${en ? '?lang=en' : ''}',
 card:{useEscrow:false,flowMode:'DEFAULT',useCardPoint:false,useAppCardOnly:false}});}catch(e){document.getElementById('msg').textContent=e.message||String(e);}};
 </script>`;
   return html(page(name, b, en));
@@ -591,7 +630,9 @@ async function paySuccess(env, u) {
   if (!o) return html(page('Error', '<h1>주문을 찾을 수 없어요</h1>', en), 404);
   if (o.status === 'paid') return html(page(en ? 'Paid' : '결제 완료', `<h1>✅ ${en ? 'Payment complete' : '결제가 끝났어요'}</h1><p class="muted">${en ? 'Return to the app.' : '앱으로 돌아가세요.'}</p>`, en));
   if (amount !== o.amount) return html(page('Error', `<h1>${en ? 'Amount mismatch' : '금액이 달라요'}</h1>`, en), 400);
-  const { secret, test } = await tossKeys(env);
+  const tk = await tossKeys(env);
+  if (!tk) return html(page('Closed', `<h1>${en ? 'Payments are not open yet' : '결제는 아직 준비 중이에요'}</h1>`, en), 503);
+  const { secret, test } = tk;
   const r = await fetch('https://api.tosspayments.com/v1/payments/confirm', {
     method: 'POST', headers: { authorization: 'Basic ' + btoa(secret + ':'), 'content-type': 'application/json' },
     body: JSON.stringify({ paymentKey, orderId, amount }),
@@ -746,15 +787,20 @@ export default {
         }
       }
       if (req.method === 'POST') {
-        if (p === '/rate') return rate(env, await body(req));
-        if (p === '/report') return report(env, await body(req));
-        if (p === '/visit') return visit(env, await body(req));
+        if (p === '/rate') return (await limited(env, req, 'rate', 60)) ? tooMany() : rate(env, await body(req));
+        if (p === '/report') return (await limited(env, req, 'report', 10)) ? tooMany() : report(env, await body(req));
+        if (p === '/visit') return (await limited(env, req, 'visit', 200)) ? tooMany() : visit(env, await body(req));
+        if (p === '/me/delete') return (await limited(env, req, 'medel', 10)) ? tooMany() : deleteMine(env, await body(req));
         if (p === '/usage') return usage(env, req, await body(req));
         if (p === '/profile') return profile(env, await body(req));
-        if (p === '/register') return register(env, req);
-        if (p === '/ads') return ads(env, req, await body(req));
-        if (p === '/auth/signup') return signup(env, await body(req), req);
-        if (p === '/auth/login') return login(env, await body(req), req);
+        if (p === '/register') return (await limited(env, req, 'register', 10)) ? tooMany() : register(env, req);
+        if (p === '/ads') return (await limited(env, req, 'ads', 10)) ? tooMany() : ads(env, req, await body(req));
+        if (p === '/auth/signup') return (await limited(env, req, 'signup', 5)) ? tooMany() : signup(env, await body(req), req);
+        if (p === '/auth/login') {
+          const b = await body(req);   // 주소당 시간에 20번, 계정당 시간에 10번까지
+          if ((await limited(env, req, 'login', 20, 'hour')) || (await limited(env, req, 'loginid', 10, 'hour', String(b.email || '').trim().toLowerCase()))) return tooMany();
+          return login(env, b, req);
+        }
         if (p === '/auth/logout') return logout(env, req);
         if (p === '/auth/delete') return deleteAccount(env, req);
         if (p === '/pay/order') {

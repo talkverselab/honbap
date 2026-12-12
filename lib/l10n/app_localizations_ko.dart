@@ -55,7 +55,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get onboardTitle => '혼자 가도 편한 가게만';
 
   @override
-  String get onboardSub => '혼술혼밥에 뜨는 가게는 이 세 가지를 약속했어요.';
+  String get onboardSub =>
+      '인증 가게는 이 세 가지를 약속했어요. 그 밖의 가게는 혼자 가기 좋을 것으로 보이는 후보예요.';
 
   @override
   String get principleSeatTitle => '어느 자리든';
@@ -78,7 +79,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get onboardLocation =>
-      '위치 권한을 허용하면 근처 가게를 추천하고, 가게에 10분 넘게 머물면 \"간 곳\"으로 자동 기록해요. 기록은 내 기록장에서 언제든 지울 수 있어요.';
+      '위치 권한을 허용하면 근처 가게를 추천하고, 앱을 켜 둔 동안 가게 근처에 10분 넘게 머물면 \"간 곳\"으로 자동 기록해요. 기록은 내 기록장에서 언제든 지울 수 있어요.';
 
   @override
   String get start => '시작하기';
@@ -90,7 +91,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get roleCustomer => '손님으로 시작';
 
   @override
-  String get roleCustomerBody => '가입 없이 바로. 평가·기록은 이 기기에 저장돼요.';
+  String get roleCustomerBody =>
+      '가입 없이 바로. 평가·기록은 이름 없이 기기 번호로만 서버에 저장되고, 내 기록장에서 모두 지울 수 있어요.';
 
   @override
   String get roleOwner => '사장님 로그인·가입';
@@ -150,7 +152,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get howItWorks =>
-      '배달앱처럼: 가게 등록(무료) → 몇 분 안에 승인 → 스폰서 상품 결제 → 검색·AI 추천 맨 위에 \"스폰서\"로 노출.';
+      '가게 등록(무료) → 사업자등록증 자동 확인 → 승인되면 지도에 \"혼밥 인증\" 가게로 표시돼요.';
 
   @override
   String get myStores => '내 가게';
@@ -195,7 +197,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get deleteAccountBody =>
-      '이메일·비밀번호·이름·전화번호가 바로 지워지고 되돌릴 수 없습니다. 등록한 가게는 지도에 남지만 이 계정과의 연결은 끊깁니다. 결제 내역은 법에서 정한 기간 동안 보관됩니다.';
+      '이메일·비밀번호·이름·전화번호, 등록 신청(사업자등록증·메뉴판 사진 포함), 광고 신청 내용이 바로 지워지고 되돌릴 수 없습니다. 승인돼 지도에 올라간 가게는 남지만 이 계정과의 연결은 끊깁니다. 결제 내역은 법에서 정한 기간 동안 보관됩니다.';
 
   @override
   String get deleteAccountDone => '계정을 삭제했습니다.';
@@ -334,7 +336,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get approx => '약 ';
 
   @override
-  String get estimateNote => '\"약\"이 붙은 가격은 추정값이에요. 가게 확인 전엔 달라질 수 있어요.';
+  String get estimateNote =>
+      '\"약\"이 붙은 가격은 본사·가게 확인 전의 추정값이에요. 실제 가격과 다를 수 있어요.';
 
   @override
   String get ourRatings => '우리 손님 평가';
@@ -433,7 +436,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get recSub => '지금 위치 3km 안에서 평소 드시는 가격대, 거리, 평가, 다녀오신 곳을 함께 봤어요.';
 
   @override
-  String get surpriseButton => '뭐 먹을지 모르겠어요 🎲';
+  String get surpriseButton => '뭐 먹을지 모르겠어요';
 
   @override
   String get byScore => '점수 순으로';
@@ -495,7 +498,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get visitsHeader => '간 곳 (GPS 자동 기록)';
 
   @override
-  String get visitsNote => '잘못 잡혔으면 ✕ 로 지울 수 있어요. 지운 기록은 통계에서 빠져요.';
+  String get visitsNote =>
+      '앱을 켜 둔 동안 가장 가까운 가게로 잡혀요. 잘못 잡혔으면 ✕ 로 지우세요. 지운 기록은 서버에서도 삭제돼요.';
 
   @override
   String get auto => '자동';
@@ -554,7 +558,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get bizDocNote =>
-      '사업자번호·상호·대표자를 애플 비전으로 읽어 국세청 등록 정보와 맞춰 보고 바로 승인해요. 사진은 확인에만 쓰고 공개하지 않아요.';
+      '사진은 서버로 올라가고, 서버에서 사업자번호·상호·대표자를 자동으로 읽어 국세청 등록 정보와 맞춰 본 뒤 승인해요. 사진은 비공개로 보관해 확인에만 쓰고, 계정을 지우면 함께 지워져요.';
 
   @override
   String get bizDocUpload => '사업자등록증 올리기';
@@ -714,4 +718,41 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get noStoresHint => '지도를 옮기거나 필터를 줄여 보세요.';
+
+  @override
+  String get deleteMyData => '내 기록 모두 삭제';
+
+  @override
+  String get deleteMyDataBody =>
+      '내 평가·방문 기록·포인트·성별과 나이대가 서버에서 모두 지워지고 되돌릴 수 없어요.';
+
+  @override
+  String get deleteMyDataDone => '기록을 모두 지웠어요.';
+
+  @override
+  String get loadFailed => '불러오지 못했어요. 연결을 확인해 주세요.';
+
+  @override
+  String get ownerSignIn => '사장님 로그인·가입';
+
+  @override
+  String get ownerGate => '가게를 등록하고 관리하려면 로그인해 주세요. 등록은 무료예요.';
+
+  @override
+  String get agreeTerms => '이용약관과 개인정보 처리방침에 동의해요';
+
+  @override
+  String get needAgree => '약관과 처리방침에 동의해 주세요.';
+
+  @override
+  String get soloMainLegend => '👍 = 혼자 먹기 좋은 대표 메뉴';
+
+  @override
+  String get noRatingsHint => '아직 평가가 없어요. 다녀오셨다면 첫 평가를 남겨 주세요.';
+
+  @override
+  String get navDefault => '기본 지도';
+
+  @override
+  String get tooMany => '요청이 너무 많아요. 잠시 뒤에 다시 해 주세요.';
 }

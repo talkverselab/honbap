@@ -29,14 +29,17 @@ class ApiStoreRepository implements StoreRepository {
   /// 사장님 토큰이 있으면 항상 붙인다(등록·광고 신청에 owner 가 연결됨).
   Map<String, String> get _auth => Auth.token == null ? const {} : {'authorization': 'Bearer ${Auth.token}'};
 
+  /// 통신이 끊겼을 때 화면이 끝없이 기다리지 않게.
+  static const _timeout = Duration(seconds: 15);
+
   Future<dynamic> _get(String path, [Map<String, String>? q]) async {
-    final r = await _http.get(_u(path, q), headers: _auth);
+    final r = await _http.get(_u(path, q), headers: _auth).timeout(_timeout);
     if (r.statusCode != 200) throw ApiException(r.statusCode, _msg(r));
     return jsonDecode(utf8.decode(r.bodyBytes));
   }
 
   Future<dynamic> _post(String path, Map<String, Object?> body) async {
-    final r = await _http.post(_u(path), headers: {'content-type': 'application/json', ..._auth}, body: jsonEncode(body));
+    final r = await _http.post(_u(path), headers: {'content-type': 'application/json', ..._auth}, body: jsonEncode(body)).timeout(_timeout);
     if (r.statusCode != 200) throw ApiException(r.statusCode, _msg(r));
     return jsonDecode(utf8.decode(r.bodyBytes));
   }
@@ -101,6 +104,11 @@ class ApiStoreRepository implements StoreRepository {
   @override
   Future<void> deleteAccount() async {
     await _post('/auth/delete', {});
+  }
+
+  @override
+  Future<void> deleteMyData() async {
+    await _post('/me/delete', {'p_device': Device.id});
   }
 
   @override

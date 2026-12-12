@@ -99,13 +99,25 @@ class _OwnerHomeScreenState extends State<OwnerHomeScreen> {
       return Scaffold(
         appBar: AppBar(title: Text(l.ownerHomeTitle), actions: const [LanguageMenu()]),
         body: Center(
-          child: FilledButton.icon(
-            onPressed: () async {
-              final ok = await Navigator.of(context).push<bool>(MaterialPageRoute(builder: (_) => OwnerLoginScreen(repository: widget.repository)));
-              if (ok == true) _load();
-            },
-            icon: const Icon(Icons.login),
-            label: Text(l.roleOwner),
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Illust(9, height: 140, radius: 70),
+                const SizedBox(height: 16),
+                Text(l.ownerGate, style: theme.textTheme.bodyMedium, textAlign: TextAlign.center),
+                const SizedBox(height: 16),
+                FilledButton.icon(
+                  onPressed: () async {
+                    final ok = await Navigator.of(context).push<bool>(MaterialPageRoute(builder: (_) => OwnerLoginScreen(repository: widget.repository)));
+                    if (ok == true) _load();
+                  },
+                  icon: const Icon(Icons.login),
+                  label: Text(l.ownerSignIn),
+                ),
+              ],
+            ),
           ),
         ),
       );
@@ -159,7 +171,14 @@ class _OwnerHomeScreenState extends State<OwnerHomeScreen> {
                 ],
               ],
             ),
-            if (_error != null) Padding(padding: const EdgeInsets.only(top: 12), child: Text(_error!, style: TextStyle(color: theme.colorScheme.error))),
+            if (_error != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 12),
+                child: Column(children: [
+                  Text(l.loadFailed, style: TextStyle(color: theme.colorScheme.error)),
+                  TextButton.icon(onPressed: _load, icon: const Icon(Icons.refresh, size: 18), label: Text(l.retry)),
+                ]),
+              ),
             if (d == null && _error == null) const Padding(padding: EdgeInsets.all(32), child: Center(child: CircularProgressIndicator())),
             if (d != null) ...[
               const SizedBox(height: 20),
@@ -210,7 +229,7 @@ class _OwnerHomeScreenState extends State<OwnerHomeScreen> {
             Center(
               child: TextButton(
                 onPressed: _deleteAccount,
-                child: Text(l.deleteAccount, style: TextStyle(color: theme.colorScheme.outline, decoration: TextDecoration.underline)),
+                child: Text(l.deleteAccount, style: TextStyle(color: theme.colorScheme.error, decoration: TextDecoration.underline)),
               ),
             ),
           ],

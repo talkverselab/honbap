@@ -28,6 +28,8 @@ class RatingBreakdown extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    // 평가가 없으면 0% 막대 4개 대신 한 줄 안내
+    if (summary.total == 0) return Align(alignment: Alignment.centerLeft, child: Text(context.l10n.noRatingsHint, style: Theme.of(context).textTheme.bodySmall));
     return Column(
       children: [
         for (final t in ThumbRating.values.reversed)

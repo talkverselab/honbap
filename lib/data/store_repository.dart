@@ -24,6 +24,9 @@ abstract class StoreRepository {
   Future<(String token, Owner owner)> login({required String email, required String password});
   Future<void> logout();
   Future<void> deleteAccount();
+
+  /// 손님 기록(평가·방문·포인트·성별/나이대)을 서버에서 모두 지운다.
+  Future<void> deleteMyData();
   Future<OwnerDashboard> ownerDashboard();
   Future<List<Product>> products();
   Future<Order> createOrder({required String productId, String? storeId, int months = 1});
@@ -123,6 +126,9 @@ class SampleStoreRepository implements StoreRepository {
 
   @override
   Future<void> deleteAccount() async {}
+
+  @override
+  Future<void> deleteMyData() async => _mine.clear();
 
   @override
   Future<OwnerDashboard> ownerDashboard() async =>

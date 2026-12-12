@@ -55,7 +55,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardTitle => 'Only places that welcome solo diners';
 
   @override
-  String get onboardSub => 'Every store here promised these three things.';
+  String get onboardSub =>
+      'Certified stores promised these three things. Other stores are candidates that look good for solo diners.';
 
   @override
   String get principleSeatTitle => 'Any seat';
@@ -79,7 +80,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboardLocation =>
-      'Allow location to get picks nearby. Stay 10+ minutes at a store and it\'s logged as \"visited\" — you can delete any visit in My Log.';
+      'Allow location to get picks nearby. While the app is open, staying 10+ minutes near a store logs it as \"visited\" — you can delete any visit in My Log.';
 
   @override
   String get start => 'Get started';
@@ -92,10 +93,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get roleCustomerBody =>
-      'No sign-up. Ratings and visits are kept on this device.';
+      'No sign-up. Ratings and visits are stored on our server under an anonymous device ID, and you can delete them all in My Log.';
 
   @override
-  String get roleOwner => 'I\'m a store owner';
+  String get roleOwner => 'Store owner sign in';
 
   @override
   String get roleOwnerBody =>
@@ -154,7 +155,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get howItWorks =>
-      'Like a delivery app: register your store (free) → approved in minutes → buy a sponsored slot → shown at the top of search and AI picks, marked \"Sponsored\".';
+      'Register your store (free) → your business certificate is checked automatically → once approved it appears on the map as a certified solo-friendly store.';
 
   @override
   String get myStores => 'My stores';
@@ -200,7 +201,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteAccountBody =>
-      'Your email, password, name and phone number are erased immediately and cannot be restored. Your stores stay on the map but are no longer linked to this account. Payment records are kept for the period required by law.';
+      'Your email, password, name, phone number, registration requests (including business certificate and menu photos) and ad requests are erased immediately and cannot be restored. Approved stores stay on the map but are no longer linked to this account. Payment records are kept for the period required by law.';
 
   @override
   String get deleteAccountDone => 'Your account has been deleted.';
@@ -342,7 +343,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get estimateNote =>
-      'Prices marked \"approx.\" are estimates and may change until the store confirms.';
+      'Prices marked \"approx.\" are estimates not yet confirmed by the store. Actual prices may differ.';
 
   @override
   String get ourRatings => 'Diner ratings';
@@ -443,7 +444,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Within 3 km we weigh your usual price range, distance, ratings and places you\'ve been.';
 
   @override
-  String get surpriseButton => 'I don\'t know what to eat 🎲';
+  String get surpriseButton => 'Surprise me';
 
   @override
   String get byScore => 'By score';
@@ -507,7 +508,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get visitsNote =>
-      'Wrong place? Tap ✕ to remove it. Removed visits are left out of stats.';
+      'Logged while the app is open, using the nearest store. Wrong place? Tap ✕ — it is deleted from the server too.';
 
   @override
   String get auto => 'auto';
@@ -569,7 +570,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bizDocNote =>
-      'We read the registration number, name and owner with on-device Apple Vision, match them with the National Tax Service and approve automatically. The photo is used only for this check and never shown.';
+      'The photo is uploaded and read automatically on our server (registration number, name, owner), then matched with the National Tax Service. It is stored privately, used only for this check, and deleted when you delete your account.';
 
   @override
   String get bizDocUpload => 'Upload business license';
@@ -707,12 +708,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String badgeOk(String kind) {
-    return '$kind OK';
+    return 'Solo-friendly';
   }
 
   @override
   String badgeCandidate(String kind) {
-    return '$kind candidate';
+    return 'Unverified';
   }
 
   @override
@@ -738,4 +739,43 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noStoresHint => 'Try moving the map or using fewer filters.';
+
+  @override
+  String get deleteMyData => 'Delete all my records';
+
+  @override
+  String get deleteMyDataBody =>
+      'Your ratings, visits, points, gender and age band are erased from our server and cannot be restored.';
+
+  @override
+  String get deleteMyDataDone => 'All your records were deleted.';
+
+  @override
+  String get loadFailed => 'Couldn\'t load. Check your connection.';
+
+  @override
+  String get ownerSignIn => 'Owner sign in';
+
+  @override
+  String get ownerGate =>
+      'Sign in to register and manage your store. Registration is free.';
+
+  @override
+  String get agreeTerms => 'I agree to the Terms of Use and Privacy Policy';
+
+  @override
+  String get needAgree => 'Please agree to the Terms and Privacy Policy.';
+
+  @override
+  String get soloMainLegend => '👍 = a good main dish for one';
+
+  @override
+  String get noRatingsHint =>
+      'No ratings yet. If you\'ve been here, leave the first one.';
+
+  @override
+  String get navDefault => 'Maps';
+
+  @override
+  String get tooMany => 'Too many requests. Please try again later.';
 }

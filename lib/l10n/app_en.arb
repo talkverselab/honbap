@@ -15,19 +15,19 @@
   "close": "Close",
   "retry": "Retry",
   "onboardTitle": "Only places that welcome solo diners",
-  "onboardSub": "Every store here promised these three things.",
+  "onboardSub": "Certified stores promised these three things. Other stores are candidates that look good for solo diners.",
   "principleSeatTitle": "Any seat",
   "principleSeatBody": "Solo diners can take a 2- or 4-seat table when it's free. Stores that may ask you to share a table say so up front.",
   "principleMealTitle": "A proper single portion",
   "principleMealBody": "Single portions are welcome. Stores that serve fewer side dishes say so up front.",
   "principleRespectTitle": "No pressure",
   "principleRespectBody": "Nobody rushes you or asks you to move.",
-  "onboardLocation": "Allow location to get picks nearby. Stay 10+ minutes at a store and it's logged as \"visited\" — you can delete any visit in My Log.",
+  "onboardLocation": "Allow location to get picks nearby. While the app is open, staying 10+ minutes near a store logs it as \"visited\" — you can delete any visit in My Log.",
   "start": "Get started",
   "roleTitle": "How will you use the app?",
   "roleCustomer": "I'm a diner",
-  "roleCustomerBody": "No sign-up. Ratings and visits are kept on this device.",
-  "roleOwner": "I'm a store owner",
+  "roleCustomerBody": "No sign-up. Ratings and visits are stored on our server under an anonymous device ID, and you can delete them all in My Log.",
+  "roleOwner": "Store owner sign in",
   "roleOwnerBody": "Register your store with your business license and buy sponsored slots.",
   "ownerLoginTitle": "Owner sign in",
   "ownerSignupTitle": "Owner sign up",
@@ -52,7 +52,7 @@
   },
   "ownerTerms": "By signing up you agree that your business details are checked with the National Tax Service.",
   "ownerHomeTitle": "Owner",
-  "howItWorks": "Like a delivery app: register your store (free) → approved in minutes → buy a sponsored slot → shown at the top of search and AI picks, marked \"Sponsored\".",
+  "howItWorks": "Register your store (free) → your business certificate is checked automatically → once approved it appears on the map as a certified solo-friendly store.",
   "myStores": "My stores",
   "noStores": "No stores yet. Upload a photo of your business license and you're listed within minutes.",
   "registerStore": "Register a store",
@@ -73,7 +73,7 @@
   "orderPending": "Pending",
   "orderFailed": "Failed",
   "deleteAccount": "Delete account",
-  "deleteAccountBody": "Your email, password, name and phone number are erased immediately and cannot be restored. Your stores stay on the map but are no longer linked to this account. Payment records are kept for the period required by law.",
+  "deleteAccountBody": "Your email, password, name, phone number, registration requests (including business certificate and menu photos) and ad requests are erased immediately and cannot be restored. Approved stores stay on the map but are no longer linked to this account. Payment records are kept for the period required by law.",
   "deleteAccountDone": "Your account has been deleted.",
   "deleteAccountFailed": "Could not delete the account. Please try again shortly.",
   "privacyPolicy": "Privacy",
@@ -163,7 +163,7 @@
   "promise": "Solo promise",
   "soloMenu": "Solo menu",
   "approx": "approx. ",
-  "estimateNote": "Prices marked \"approx.\" are estimates and may change until the store confirms.",
+  "estimateNote": "Prices marked \"approx.\" are estimates not yet confirmed by the store. Actual prices may differ.",
   "ourRatings": "Diner ratings",
   "naverReviews": "Naver reviews",
   "directions": "Directions",
@@ -227,7 +227,7 @@
   "later": "Later",
   "recTitle": "Where will you eat alone today?",
   "recSub": "Within 3 km we weigh your usual price range, distance, ratings and places you've been.",
-  "surpriseButton": "I don't know what to eat 🎲",
+  "surpriseButton": "Surprise me",
   "byScore": "By score",
   "all": "All",
   "recError": "Could not load picks: {error}",
@@ -260,7 +260,7 @@
   "favoritesEmpty": "Nothing yet. Give 👍 to a store you visited and it shows up here.",
   "notAgain": "Not again",
   "visitsHeader": "Visited (auto by GPS)",
-  "visitsNote": "Wrong place? Tap ✕ to remove it. Removed visits are left out of stats.",
+  "visitsNote": "Logged while the app is open, using the nearest store. Wrong place? Tap ✕ — it is deleted from the server too.",
   "auto": "auto",
   "manual": "manual",
   "areYouOwner": "Are you a store owner?",
@@ -279,7 +279,7 @@
   "shareNoteHint": "When and which tables (e.g. weekday lunch, 4-seat tables)",
   "soloNoteHint": "What changes for a solo order (e.g. 4 sides → 3). Leave empty if nothing",
   "bizDocRequired": "Business license photo (required)",
-  "bizDocNote": "We read the registration number, name and owner with on-device Apple Vision, match them with the National Tax Service and approve automatically. The photo is used only for this check and never shown.",
+  "bizDocNote": "The photo is uploaded and read automatically on our server (registration number, name, owner), then matched with the National Tax Service. It is stored privately, used only for this check, and deleted when you delete your account.",
   "bizDocUpload": "Upload business license",
   "menuPhotosOptional": "Menu photos (optional, several)",
   "menuPhotosNote": "We read menu names and prices for the \"solo menu\" and picks.",
@@ -353,7 +353,7 @@
       }
     }
   },
-  "badgeOk": "{kind} OK",
+  "badgeOk": "Solo-friendly",
   "@badgeOk": {
     "placeholders": {
       "kind": {
@@ -361,7 +361,7 @@
       }
     }
   },
-  "badgeCandidate": "{kind} candidate",
+  "badgeCandidate": "Unverified",
   "@badgeCandidate": {
     "placeholders": {
       "kind": {
@@ -375,5 +375,17 @@
   "locationFailed": "Couldn't get your location. Try again in a moment.",
   "openSettings": "Open Settings",
   "findNearby": "Find places nearby",
-  "noStoresHint": "Try moving the map or using fewer filters."
+  "noStoresHint": "Try moving the map or using fewer filters.",
+  "deleteMyData": "Delete all my records",
+  "deleteMyDataBody": "Your ratings, visits, points, gender and age band are erased from our server and cannot be restored.",
+  "deleteMyDataDone": "All your records were deleted.",
+  "loadFailed": "Couldn't load. Check your connection.",
+  "ownerSignIn": "Owner sign in",
+  "ownerGate": "Sign in to register and manage your store. Registration is free.",
+  "agreeTerms": "I agree to the Terms of Use and Privacy Policy",
+  "needAgree": "Please agree to the Terms and Privacy Policy.",
+  "soloMainLegend": "👍 = a good main dish for one",
+  "noRatingsHint": "No ratings yet. If you've been here, leave the first one.",
+  "navDefault": "Maps",
+  "tooMany": "Too many requests. Please try again later."
 }

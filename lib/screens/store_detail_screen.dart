@@ -137,6 +137,13 @@ class _StoreDetailScreenState extends State<StoreDetailScreen> {
             const Divider(height: 32),
             Text(l.soloMenu, style: theme.textTheme.titleMedium),
             const SizedBox(height: 4),
+            if (_menus.any((m) => m.isEstimate))
+              Container(
+                margin: const EdgeInsets.only(bottom: 6),
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                decoration: BoxDecoration(color: theme.colorScheme.primaryContainer, borderRadius: BorderRadius.circular(8)),
+                child: Text(l.estimateNote, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onPrimaryContainer)),
+              ),
             for (final m in _menus.where((m) => !m.isSide))
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 3),
@@ -148,7 +155,7 @@ class _StoreDetailScreenState extends State<StoreDetailScreen> {
                   ],
                 ),
               ),
-            if (_menus.any((m) => m.isEstimate)) Text(l.estimateNote, style: theme.textTheme.bodySmall),
+            if (_menus.any((m) => m.isSoloMain && !m.isSide)) Padding(padding: const EdgeInsets.only(top: 4), child: Text(l.soloMainLegend, style: theme.textTheme.bodySmall)),
           ],
           if (s.menuPhotos.isNotEmpty) ...[
             const SizedBox(height: 12),
@@ -171,7 +178,7 @@ class _StoreDetailScreenState extends State<StoreDetailScreen> {
             children: [
               Text(l.ourRatings, style: theme.textTheme.titleMedium),
               const Spacer(),
-              RatingBadge(s.ratings),
+              if (s.ratings.total > 0) RatingBadge(s.ratings),
             ],
           ),
           const SizedBox(height: 8),
@@ -185,17 +192,16 @@ class _StoreDetailScreenState extends State<StoreDetailScreen> {
           const SizedBox(height: 16),
           Text(l.directions, style: theme.textTheme.titleMedium),
           const SizedBox(height: 8),
-          Row(
+          Wrap(
+            spacing: 8,
+            runSpacing: 4,
             children: [
-              for (final a in NavApp.values) ...[
-                Expanded(
-                  child: FilledButton.tonal(
-                    onPressed: () => Directions.open(a, s),
-                    child: Text(a.label),
-                  ),
+              // 영어 화면에서는 기기 기본 지도를 앞에(한국 지도 앱이 없는 사람이 많다)
+              for (final a in context.isEn ? [NavApp.system, NavApp.naver, NavApp.kakao, NavApp.tmap] : NavApp.values)
+                FilledButton.tonal(
+                  onPressed: () => Directions.open(a, s),
+                  child: Text(context.isEn ? a.labelEn : a.label),
                 ),
-                if (a != NavApp.values.last) const SizedBox(width: 8),
-              ],
             ],
           ),
           const Divider(height: 32),
