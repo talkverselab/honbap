@@ -71,7 +71,7 @@
 ## 30. 외국 출시 부제(2026-12-13 사용자 확정)
 이름 "Honbap: Table for One"만으로는 외국인이 무슨 앱인지 모르므로 한국 밖 스토어에는 부제를 붙인다. 처음엔 "Korean food for travelling" 느낌이었으나, 앱이 다루는 것은 음식이 아니라 한국에 있는 가게라서 아래로 확정("너무 좋아 바꾸자").
 - **앱스토어 부제(30자 한도): "Solo dining in Korea"**(20자)
-- **구글 플레이 짧은 설명(80자 한도): "Restaurants in Korea for solo travelers. Find places that welcome a table of one."**(80자)
+- **구글 플레이 짧은 설명(80자 한도): "Restaurants in Korea for solo travelers. Find spots that welcome a table for one."**(80자)
 - "Korean restaurant"는 쓰지 않는다(영어로는 한식당이라는 뜻 — 버거집·이자카야도 있으므로 "restaurants in Korea"). "travelers" 는 설명문과 검색 키워드 칸에 넣는다.
 - 한국 스토어 부제는 따로(예: "혼자여도 똑같은 손님") — 미정.
 - 미정: 홈페이지 외국어판 제목과 앱 영어 `appTitle` 에도 같은 부제를 넣을지.
