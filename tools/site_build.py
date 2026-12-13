@@ -86,7 +86,7 @@ figcaption{{font-size:13px;color:var(--sub);text-align:center;margin-top:6px}}
 footer{{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--sub);font-size:13px}}
 @media(max-width:760px){{.hero .wrap{{grid-template-columns:1fr}}.grid3{{grid-template-columns:1fr}}.thumbs{{grid-template-columns:repeat(2,1fr)}}.figs{{grid-template-columns:1fr}}.top nav{{display:none}}dl{{grid-template-columns:90px 1fr}}}}
 </style></head><body>
-<div class="top"><div class="wrap"><img src="{icon}" alt=""><b>혼술혼밥</b><nav><a href="/#about">원칙</a><a href="/#app">앱</a><a href="/cast/">고양이들</a><a href="/#owner">사장님</a><a href="/en/">English</a></nav></div></div>
+<div class="top"><div class="wrap"><img src="{icon}" alt=""><b>혼술혼밥</b><nav><a href="/#promises">원칙</a><a href="/#app">앱</a><a href="/cast/">고양이들</a><a href="/#owners">사장님</a><a href="/en/">English</a></nav></div></div>
 
 <div class="hero"><div class="wrap">
 <div><h1>혼자여도<br><em>똑같은 손님</em>이니까.</h1>
@@ -182,7 +182,7 @@ PAIRS = [
  ('1인 손님이 편하게 갈 수 있는 가게를 지도에서 찾는 앱, 혼술혼밥. 열두 마리 고양이가 안내합니다.', 'Honbap: Table for One — a map app for finding restaurants and bars in Korea that welcome solo diners. Twelve cats show you around.'),
  ('content="혼술혼밥 — 혼자여도 똑같은 손님"', 'content="Honbap: Table for One"'),
  ('<b>혼술혼밥</b>', '<b>Honbap</b>'),
- ('<a href="/#about">원칙</a><a href="/#app">앱</a><a href="/cast/">고양이들</a><a href="/#owner">사장님</a><a href="/en/">English</a>', '<a href="/en/#about">Promises</a><a href="/en/#app">App</a><a href="/en/cast/">The cats</a><a href="/en/#owner">Owners</a><a href="/">한국어</a>'),
+ ('<a href="/#promises">원칙</a><a href="/#app">앱</a><a href="/cast/">고양이들</a><a href="/#owners">사장님</a><a href="/en/">English</a>', '<a href="/en/#promises">Promises</a><a href="/en/#app">App</a><a href="/en/cast/">The cats</a><a href="/en/#owners">Owners</a><a href="/">한국어</a>'),
  ('<h1>혼자여도<br><em>똑같은 손님</em>이니까.</h1>', '<h1>A table for one.<br><em>The same welcome</em>.</h1>'),
  ('혼술혼밥은 1인 손님이 눈치 보지 않고 갈 수 있는 가게를 지도에서 찾아 주는 앱입니다. 한 명도 반기는 가게만 모았습니다.', 'Honbap (혼밥, “eating alone”) is a map app for finding places in Korea where a solo guest can walk in without a second thought. Only places that welcome a party of one.'),
  ('안드로이드 · iOS <b>출시 준비 중</b>', 'Android · iOS <b>coming soon</b>'),
@@ -218,3 +218,9 @@ en = split(en, TEASER_EN, 'en/cast', ('<a href="/">한국어</a>', '<a href="/ca
 left = sorted(set(re.findall(r'[가-힣]{2,}', en)) - {'한국어', '혼밥'})
 open(os.path.join(PUB, 'en/index.html'), 'w', encoding='utf-8').write(en)
 print('en/index.html', len(en), '자 · 남은 한글', left)
+
+# ── 첫 화면 = 30개 언어 새 디자인(2026-12-13) — 위에서 만든 index.html·en/index.html 을 덮어쓴다. 캐릭터 페이지(/cast/, /en/cast/)는 위 코드 그대로.
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import site_home
+site_home.build(cast, EN)
