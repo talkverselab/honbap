@@ -1,85 +1,184 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Honbap: Table for One</title>
-<meta name="description" content="Honbap: Table for One — a map app for finding restaurants and bars in Korea that welcome solo diners. Twelve cats show you around.">
-<meta property="og:title" content="Honbap: Table for One"><meta property="og:image" content="https://honbob.app/img/icon.jpg">
-<link rel="icon" href="/img/icon.jpg">
+<meta name="description" content="Honbap: Table for One — a map app for finding restaurants and bars in Korea that welcome solo diners. Only places that are happy to seat a party of one.">
+<meta name="theme-color" content="#F4801C">
+<link rel="canonical" href="https://honbob.app/en/"><link rel="alternate" hreflang="ko" href="https://honbob.app/"><link rel="alternate" hreflang="en" href="https://honbob.app/en/"><link rel="alternate" hreflang="ja" href="https://honbob.app/ja/"><link rel="alternate" hreflang="zh-Hant" href="https://honbob.app/zh-hant/"><link rel="alternate" hreflang="zh-Hans" href="https://honbob.app/zh-hans/"><link rel="alternate" hreflang="vi" href="https://honbob.app/vi/"><link rel="alternate" hreflang="th" href="https://honbob.app/th/"><link rel="alternate" hreflang="id" href="https://honbob.app/id/"><link rel="alternate" hreflang="ms" href="https://honbob.app/ms/"><link rel="alternate" hreflang="fil" href="https://honbob.app/fil/"><link rel="alternate" hreflang="my" href="https://honbob.app/my/"><link rel="alternate" hreflang="km" href="https://honbob.app/km/"><link rel="alternate" hreflang="lo" href="https://honbob.app/lo/"><link rel="alternate" hreflang="hi" href="https://honbob.app/hi/"><link rel="alternate" hreflang="uz" href="https://honbob.app/uz/"><link rel="alternate" hreflang="kk" href="https://honbob.app/kk/"><link rel="alternate" hreflang="mn" href="https://honbob.app/mn/"><link rel="alternate" hreflang="es" href="https://honbob.app/es/"><link rel="alternate" hreflang="pt" href="https://honbob.app/pt/"><link rel="alternate" hreflang="de" href="https://honbob.app/de/"><link rel="alternate" hreflang="fr" href="https://honbob.app/fr/"><link rel="alternate" hreflang="it" href="https://honbob.app/it/"><link rel="alternate" hreflang="nl" href="https://honbob.app/nl/"><link rel="alternate" hreflang="ru" href="https://honbob.app/ru/"><link rel="alternate" hreflang="tr" href="https://honbob.app/tr/"><link rel="alternate" hreflang="pl" href="https://honbob.app/pl/"><link rel="alternate" hreflang="hu" href="https://honbob.app/hu/"><link rel="alternate" hreflang="el" href="https://honbob.app/el/"><link rel="alternate" hreflang="ar" href="https://honbob.app/ar/"><link rel="alternate" hreflang="fa" href="https://honbob.app/fa/"><link rel="alternate" hreflang="x-default" href="https://honbob.app/en/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://honbob.app/en/"><meta property="og:title" content="Honbap: Table for One"><meta property="og:description" content="Honbap: Table for One — a map app for finding restaurants and bars in Korea that welcome solo diners. Only places that are happy to seat a party of one."><meta property="og:image" content="https://honbob.app/img/home_hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/icon.jpg"><link rel="apple-touch-icon" href="/img/icon.jpg">
 <style>
-:root{--bg:#F5F6F8;--card:#fff;--ink:#1F2937;--sub:#6B7280;--line:#E5E7EB;--pt:#F4801C;--pt-d:#C96208}
+:root{--bg:#F5F6F8;--card:#fff;--ink:#1F2937;--sub:#5B6472;--line:#E5E7EB;--pt:#F4801C;--pt-d:#C96208;--pt-l:#FDF1E7;--in:#3B3F8F;--in-d:#24275E;--in-l:#ECEDFB;--r:22px;--sh:0 18px 40px -18px rgba(31,41,55,.28)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Pretendard","Apple SD Gothic Neo","Noto Sans","Noto Sans KR","Noto Sans JP","Noto Sans SC","Noto Sans TC","Noto Sans Thai","Noto Sans Myanmar","Noto Sans Khmer","Noto Sans Lao","Noto Sans Devanagari","Noto Sans Arabic",Tahoma,sans-serif}
+:lang(ko){word-break:keep-all}
+:lang(ar),:lang(fa){line-height:1.85}
 a{color:inherit}img{max-width:100%;display:block}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-.top{position:sticky;top:0;z-index:5;background:rgba(245,246,248,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;gap:12px;height:56px}
-.top img{width:32px;height:32px;border-radius:8px}.top b{font-size:17px}
-.top nav{margin-left:auto;display:flex;gap:18px;font-size:14px;color:var(--sub)}.top nav a{text-decoration:none}.top nav a:hover{color:var(--pt-d)}
-.hero{padding:56px 0 40px}.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
-.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.25;margin:0 0 14px;letter-spacing:-.02em}.hero h1 em{font-style:normal;color:var(--pt)}
-.hero p{color:var(--sub);font-size:17px;margin:0 0 22px}
-.badge{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;color:var(--sub)}
-.badge b{color:var(--pt-d)}
-.hero img{border-radius:20px;background:#fff;border:1px solid var(--line)}
-section{padding:44px 0}h2{font-size:26px;margin:0 0 6px;letter-spacing:-.01em}.lead{color:var(--sub);margin:0 0 24px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.box .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--pt);color:#fff;font-weight:700;font-size:14px;margin-bottom:10px}
-.box h3{margin:0 0 6px;font-size:17px}.box p{margin:0;color:var(--sub);font-size:15px}
-.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.thumbs div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
-.thumbs b{display:block;font-size:22px}.thumbs span{font-size:13px;color:var(--sub)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
-.chips a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;text-decoration:none}.chips a:hover{border-color:var(--pt);color:var(--pt-d)}
-.char{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;margin-bottom:18px;scroll-margin-top:72px}
-.char header{display:flex;align-items:center;gap:14px}
-.no{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#FDF1E7;color:var(--pt-d);font-weight:800}
-.char h3{margin:0;font-size:22px}.role{margin:0;color:var(--sub);font-size:14px}
-blockquote{margin:16px 0;padding:12px 16px;background:#FDF1E7;border-radius:12px;font-weight:600}
-dl{display:grid;grid-template-columns:110px 1fr;gap:6px 14px;margin:0 0 18px;font-size:15px}dt{color:var(--sub)}dd{margin:0}
-.figs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-figure{margin:0}figure img,figure.wait div{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;border:1px solid var(--line);background:#fff}
-figure.wait div{display:grid;place-items:center;color:#9CA3AF;font-size:14px;background:repeating-linear-gradient(45deg,#fff,#fff 10px,#FAFAFB 10px,#FAFAFB 20px)}
-figcaption{font-size:13px;color:var(--sub);text-align:center;margin-top:6px}
-footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--sub);font-size:13px}
-@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.grid3{grid-template-columns:1fr}.thumbs{grid-template-columns:repeat(2,1fr)}.figs{grid-template-columns:1fr}.top nav{display:none}dl{grid-template-columns:90px 1fr}}
-.faces{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}.faces img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;border:1px solid var(--line);background:#fff}@media(max-width:640px){.faces{grid-template-columns:repeat(4,1fr)}}.more{display:inline-block;background:var(--pt);color:#fff;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:999px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+.kicker{display:inline-block;font-size:14px;font-weight:700;letter-spacing:.02em;color:var(--pt-d);background:var(--pt-l);border-radius:999px;padding:5px 14px;margin-bottom:14px}
+h1,h2,h3{letter-spacing:-.015em;line-height:1.25}
+h2{font-size:clamp(28px,4vw,42px);margin:0 0 12px}
+.lead{color:var(--sub);font-size:18px;margin:0 0 36px;max-width:680px}
+section{padding:84px 0}
+/* 상단 */
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.86);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}.logo img{width:36px;height:36px;border-radius:10px}.logo b{font-size:19px}
+.top nav{margin-inline-start:auto;display:flex;align-items:center;gap:22px;font-size:15px;color:var(--sub)}
+.top nav>a{text-decoration:none}.top nav>a:hover{color:var(--pt-d)}
+.lang{position:relative}
+.lang summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:14px;color:var(--ink)}
+.lang summary::-webkit-details-marker{display:none}
+.lang summary:before{content:"";width:16px;height:16px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235B6472' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20'/%3E%3C/svg%3E")}
+.lang .menu{position:absolute;inset-inline-end:0;top:calc(100% + 8px);width:min(460px,92vw);background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);padding:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;max-height:70vh;overflow:auto}
+.lang .menu a{text-decoration:none;padding:7px 10px;border-radius:10px;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lang .menu a:hover{background:var(--pt-l)}.lang .menu a[aria-current]{background:var(--pt);color:#fff;font-weight:700}
+/* 첫 화면 */
+.hero{position:relative;overflow:hidden;padding:72px 0 96px;background:radial-gradient(900px 520px at 85% 10%,rgba(59,63,143,.18),transparent 60%),radial-gradient(800px 600px at 5% 90%,rgba(244,128,28,.20),transparent 60%),linear-gradient(180deg,#fff 0%,var(--bg) 100%)}
+.hero .wrap{display:grid;grid-template-columns:1.02fr 1fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(38px,6.2vw,68px);margin:0 0 20px;letter-spacing:-.03em;line-height:1.12}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--pt),#E2502B);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--sub);font-size:19px;margin:0 0 30px;max-width:560px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;border-radius:999px;padding:14px 26px;font-size:16px;transition:transform .15s,box-shadow .15s}
+.btn.main{background:var(--pt);color:#fff;box-shadow:0 12px 24px -10px rgba(244,128,28,.7)}.btn.main:hover{transform:translateY(-2px)}
+.btn.ghost{background:#fff;border:1px solid var(--line);color:var(--ink);font-weight:600}
+.dot{width:8px;height:8px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 4px rgba(34,197,94,.18)}
+.shot{position:relative}
+.shot .frame{border-radius:28px;overflow:hidden;background:#fff;box-shadow:var(--sh);transform:rotate(-1.5deg);border:6px solid #fff}
+.shot .frame img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.chip{position:absolute;background:#fff;border-radius:16px;box-shadow:var(--sh);padding:10px 14px;font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.chip small{font-weight:500;color:var(--sub);font-size:13px}
+.chip.a{inset-inline-start:-18px;bottom:-22px}.chip.b{inset-inline-end:-12px;top:-18px}
+/* 숫자 띠 */
+.stats{margin-top:-48px;position:relative;z-index:2}
+.stats .wrap>div{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
+.stat{padding:26px 28px;border-inline-start:1px solid var(--line)}.stat:first-child{border-inline-start:0}
+.stat b{display:block;font-size:clamp(26px,3.4vw,36px);color:var(--pt-d);line-height:1.2}.stat span{color:var(--sub);font-size:15px}
+/* 카드 */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:var(--card);border-radius:var(--r);overflow:hidden;border:1px solid var(--line);transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-4px);box-shadow:var(--sh)}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#fff}
+.card .t{padding:22px 24px 26px}
+.card h3{margin:0 0 8px;font-size:21px;display:flex;align-items:center;gap:10px}
+.card p{margin:0;color:var(--sub);font-size:16px}
+.num{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--pt);color:#fff;font-size:15px}
+/* 앱: 번갈아 놓는 줄 */
+.app{background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-bottom:64px}
+.row:last-of-type{margin-bottom:0}
+.row:nth-of-type(even) .pic{order:2}
+.row .pic{border-radius:28px;overflow:hidden;background:var(--bg);box-shadow:var(--sh)}
+.row .pic img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.row h3{font-size:clamp(24px,3vw,32px);margin:0 0 12px}.row p{color:var(--sub);font-size:18px;margin:0}
+.step{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--in-l);color:var(--in);font-weight:800;margin-bottom:16px}
+/* 평가 4단계 */
+.rates{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.rate{border-radius:20px;padding:26px 18px;text-align:center;border:1px solid var(--line);background:#fff}
+.rate b{display:block;font-size:40px;line-height:1.2;margin-bottom:8px}.rate span{font-weight:700;font-size:16px}
+.rate.r1{background:#F3F4F6}.rate.r2{background:#F9FAFB}.rate.r3{background:var(--pt-l);border-color:#F8D3B0}.rate.r4{background:linear-gradient(160deg,#FFE3C8,#FDF1E7);border-color:#F4B47A}
+.gap{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--sub);font-size:14px;margin-top:14px}
+.gap:before,.gap:after{content:"";height:1px;flex:1;background:var(--line)}
+/* 여행자 띠 */
+.travel{background:linear-gradient(135deg,var(--in-d),var(--in) 55%,#5B4FA8);color:#fff;position:relative;overflow:hidden}
+.travel:after{content:"";position:absolute;inset-inline-end:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(244,128,28,.45),transparent 70%)}
+.travel .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:center;position:relative;z-index:1}
+.travel .kicker{background:rgba(255,255,255,.14);color:#FFD2A8}
+.travel p{color:rgba(255,255,255,.82);font-size:18px}
+.travel .pic{border-radius:28px;overflow:hidden;border:6px solid rgba(255,255,255,.14)}
+.travel .pic img{width:100%;aspect-ratio:1;object-fit:cover}
+.langs{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.langs a{text-decoration:none;font-size:14px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18)}
+.langs a:hover,.langs a[aria-current]{background:var(--pt);border-color:var(--pt)}
+/* 고양이들 */
+.faces{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-bottom:28px}
+.faces a{display:block;border-radius:20px;overflow:hidden;background:#fff;border:1px solid var(--line);transition:transform .2s}
+.faces a:hover{transform:translateY(-4px) rotate(-2deg)}
+.faces img{width:100%;aspect-ratio:1;object-fit:cover}
+/* 사장님 */
+.owner{background:#fff}
+/* 마지막 */
+.cta .box{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:30px;border-radius:32px;padding:46px 52px;background:linear-gradient(120deg,#FFF4EA,#FDE7D3 50%,#ECEDFB);border:1px solid #F7D9BC}
+.cta h2{margin-bottom:10px}.cta p{color:var(--sub);font-size:18px;margin:0 0 24px}
+.cta img{border-radius:24px;width:100%;aspect-ratio:1;object-fit:cover;box-shadow:var(--sh)}
+footer{padding:44px 0 60px;color:var(--sub);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
+footer nav{display:flex;gap:18px;flex-wrap:wrap}
+footer .note{flex-basis:100%;font-size:13px}
+@media(max-width:900px){
+ .hero .wrap,.travel .wrap,.row,.cta .box{grid-template-columns:1fr}
+ .row:nth-of-type(even) .pic{order:0}
+ .grid3{grid-template-columns:1fr}.rates{grid-template-columns:repeat(2,1fr)}.faces{grid-template-columns:repeat(4,1fr)}
+ .top nav>a{display:none}.hero{padding:44px 0 84px}.chip.a{inset-inline-start:6px}.chip.b{inset-inline-end:6px}
+ section{padding:60px 0}.cta .box{padding:30px 24px}.cta img{max-width:280px}
+}
+@media(max-width:560px){.stats .wrap>div{grid-template-columns:1fr}.stat{border-inline-start:0;border-top:1px solid var(--line)}.stat:first-child{border-top:0}.lang .menu{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style></head><body>
-<div class="top"><div class="wrap"><img src="/img/icon.jpg" alt=""><b>Honbap</b><nav><a href="/en/#about">Promises</a><a href="/en/#app">App</a><a href="/en/cast/">The cats</a><a href="/en/#owner">Owners</a><a href="/">한국어</a></nav></div></div>
+<header class="top"><div class="wrap">
+<a class="logo" href="/en/"><img src="/img/icon.jpg" alt=""><b>Honbap</b></a>
+<nav><a href="#promises">Promises</a><a href="#app">App</a><a href="#cats">The cats</a><a href="#owners">Owners</a>
+<details class="lang"><summary aria-label="Language">English</summary><div class="menu"><a href="/" hreflang="ko" lang="ko">한국어</a><a href="/en/" hreflang="en" lang="en" aria-current="page">English</a><a href="/ja/" hreflang="ja" lang="ja">日本語</a><a href="/zh-hant/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><a href="/zh-hans/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/vi/" hreflang="vi" lang="vi">Tiếng Việt</a><a href="/th/" hreflang="th" lang="th">ไทย</a><a href="/id/" hreflang="id" lang="id">Bahasa Indonesia</a><a href="/ms/" hreflang="ms" lang="ms">Bahasa Melayu</a><a href="/fil/" hreflang="fil" lang="fil">Filipino</a><a href="/my/" hreflang="my" lang="my">မြန်မာ</a><a href="/km/" hreflang="km" lang="km">ខ្មែរ</a><a href="/lo/" hreflang="lo" lang="lo">ລາວ</a><a href="/hi/" hreflang="hi" lang="hi">हिन्दी</a><a href="/uz/" hreflang="uz" lang="uz">Oʻzbekcha</a><a href="/kk/" hreflang="kk" lang="kk">Қазақша</a><a href="/mn/" hreflang="mn" lang="mn">Монгол</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/pt/" hreflang="pt" lang="pt">Português</a><a href="/de/" hreflang="de" lang="de">Deutsch</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/it/" hreflang="it" lang="it">Italiano</a><a href="/nl/" hreflang="nl" lang="nl">Nederlands</a><a href="/ru/" hreflang="ru" lang="ru">Русский</a><a href="/tr/" hreflang="tr" lang="tr">Türkçe</a><a href="/pl/" hreflang="pl" lang="pl">Polski</a><a href="/hu/" hreflang="hu" lang="hu">Magyar</a><a href="/el/" hreflang="el" lang="el">Ελληνικά</a><a href="/ar/" hreflang="ar" lang="ar">العربية</a><a href="/fa/" hreflang="fa" lang="fa">فارسی</a></div></details></nav>
+</div></header>
 
-<div class="hero"><div class="wrap">
-<div><h1>A table for one.<br><em>The same welcome</em>.</h1>
+<main>
+<section class="hero"><div class="wrap">
+<div><span class="kicker">Solo dining &amp; drinking map</span>
+<h1>A table for one.<br><em>The same welcome.</em></h1>
 <p>Honbap (혼밥, “eating alone”) is a map app for finding places in Korea where a solo guest can walk in without a second thought. Only places that welcome a party of one.</p>
-<span class="badge">Android · iOS <b>coming soon</b></span></div>
-<img src="/img/hero.jpg" alt="A white cat welcoming a solo guest">
-</div></div>
+<div class="btns"><a class="btn main" href="#app">See what it does</a><span class="btn ghost"><i class="dot"></i>Android · iOS coming soon</span></div></div>
+<div class="shot"><div class="frame"><img src="/img/home_hero.jpg" alt="A white cat opening a restaurant door with a warm welcome" fetchpriority="high"></div>
+<div class="chip b">👍👍 <small>I’ll bring a friend</small></div><div class="chip a">👍 <small>I’ll be a regular</small></div></div>
+</div></section>
 
-<section id="about"><div class="wrap"><h2>Three promises from certified places</h2><p class="lead">A solo guest is a guest like any other. Anything that differs is stated up front.</p>
-<div class="grid3">
-<div class="box"><span class="n">1</span><h3>Seating</h3><p>You can sit at any table. If a place may ask you to share a table, the app says so in advance.</p></div>
-<div class="box"><span class="n">2</span><h3>The meal</h3><p>You can order a single portion. Any difference, such as fewer side dishes, is stated in advance.</p></div>
-<div class="box"><span class="n">3</span><h3>Service</h3><p>No side-eye and no rushing. You are treated the same as a group.</p></div>
-</div></div></section>
+<div class="stats"><div class="wrap"><div>
+<div class="stat"><b>4 steps</b><span>Ratings with no middle score</span></div>
+<div class="stat"><b>Free</b><span>Listing for owners</span></div>
+<div class="stat"><b>30</b><span>App languages</span></div>
+</div></div></div>
 
-<section id="app"><div class="wrap"><h2>What the app does</h2><p class="lead">Find, get a suggestion, keep a record.</p>
-<div class="grid3">
-<div class="box"><h3>Find on the map</h3><p>Filter by eating or drinking alone and by cuisine or drink, and see places around you. Search by area, station or dish name too.</p></div>
-<div class="box"><h3>“I can’t decide”</h3><p>The app picks a place for today from distance, ratings and the price range of places you have been to.</p></div>
-<div class="box"><h3>My solo-dining log</h3><p>Ratings have just four steps. Places you give 👍👍 or 👍 are collected on your own map of regulars.</p></div>
-</div>
-<div class="thumbs" style="margin-top:14px">
-<div><b>👎👎</b><span>Never again</span></div><div><b>👎</b><span>Only if nothing else</span></div><div><b>👍</b><span>I’ll be a regular</span></div><div><b>👍👍</b><span>I’ll bring a friend</span></div>
-</div></div></section>
+<section id="promises"><div class="wrap">
+<span class="kicker">Promises from certified places</span><h2>A solo guest is a guest like any other</h2><p class="lead">Certified places make three promises. Anything that differs is stated up front.</p>
+<div class="grid3"><article class="card"><img loading="lazy" src="/img/home_seat.jpg" alt="Cats eating alone side by side at a bar counter"><div class="t"><h3><span class="num">1</span>Any seat</h3><p>If a 2- or 4-seat table is free, you can take it. Places that may ask you to share a table say so in the app.</p></div></article><article class="card"><img loading="lazy" src="/img/home_meal.jpg" alt="A white cat cooking a pot of food"><div class="t"><h3><span class="num">2</span>A proper meal for one</h3><p>You can order a single portion. Any difference, such as fewer side dishes, is stated in advance.</p></div></article><article class="card"><img loading="lazy" src="/img/home_service.jpg" alt="A white cat welcoming a guest with open arms"><div class="t"><h3><span class="num">3</span>No pressure</h3><p>No rushing and no being asked to move. You are treated the same as a group.</p></div></article></div>
+</div></section>
 
-<section id="cast"><div class="wrap"><h2>Twelve cats who eat alone</h2><p class="lead">People eat alone for all sorts of reasons, so there are twelve cats.</p>
+<section id="app" class="app"><div class="wrap">
+<span class="kicker">What the app does</span><h2>Find, get a pick, keep a log</h2>
+<div class="row"><div class="pic"><img loading="lazy" src="/img/home_find.jpg" alt="A white cat studying a map with a magnifying glass"></div><div><span class="step">1</span><h3>Find on the map</h3><p>Filter by eating or drinking alone and by cuisine or drink, and see places around you. Search by area, station or dish name too.</p></div></div><div class="row"><div class="pic"><img loading="lazy" src="/img/home_pick.jpg" alt="A white cat wondering what to eat"></div><div><span class="step">2</span><h3>“I can’t decide”</h3><p>The app picks a place for today from distance, ratings and the price range of places you’ve been to.</p></div></div><div class="row"><div class="pic"><img loading="lazy" src="/img/home_log.jpg" alt="A white cat stamping a paw print in a notebook"></div><div><span class="step">3</span><h3>My solo-dining log</h3><p>Keep a record of places you’ve been. Places you give a 👍 build up on your own map of regulars.</p></div></div>
+</div></section>
+
+<section id="rating"><div class="wrap">
+<h2>Ratings have just four steps</h2><p class="lead">With no vague middle score, you can tell at a glance whether a place is worth it.</p>
+<div class="rates"><div class="rate r1"><b>👎👎</b><span>Never again</span></div><div class="rate r2"><b>👎</b><span>Only if nothing else</span></div><div class="rate r3"><b>👍</b><span>I’ll be a regular</span></div><div class="rate r4"><b>👍👍</b><span>I’ll bring a friend</span></div></div>
+</div></section>
+
+<section class="travel"><div class="wrap">
+<div><span class="kicker">Traveling in Korea?</span><h2>A solo-dining map in 30 languages</h2><p>You can switch the app to any of 30 languages. No Korean map app? Directions open in your phone’s own maps.</p>
+<nav class="langs" aria-label="Language"><a href="/" hreflang="ko" lang="ko">한국어</a><a href="/en/" hreflang="en" lang="en" aria-current="page">English</a><a href="/ja/" hreflang="ja" lang="ja">日本語</a><a href="/zh-hant/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><a href="/zh-hans/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/vi/" hreflang="vi" lang="vi">Tiếng Việt</a><a href="/th/" hreflang="th" lang="th">ไทย</a><a href="/id/" hreflang="id" lang="id">Bahasa Indonesia</a><a href="/ms/" hreflang="ms" lang="ms">Bahasa Melayu</a><a href="/fil/" hreflang="fil" lang="fil">Filipino</a><a href="/my/" hreflang="my" lang="my">မြန်မာ</a><a href="/km/" hreflang="km" lang="km">ខ្មែរ</a><a href="/lo/" hreflang="lo" lang="lo">ລາວ</a><a href="/hi/" hreflang="hi" lang="hi">हिन्दी</a><a href="/uz/" hreflang="uz" lang="uz">Oʻzbekcha</a><a href="/kk/" hreflang="kk" lang="kk">Қазақша</a><a href="/mn/" hreflang="mn" lang="mn">Монгол</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/pt/" hreflang="pt" lang="pt">Português</a><a href="/de/" hreflang="de" lang="de">Deutsch</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/it/" hreflang="it" lang="it">Italiano</a><a href="/nl/" hreflang="nl" lang="nl">Nederlands</a><a href="/ru/" hreflang="ru" lang="ru">Русский</a><a href="/tr/" hreflang="tr" lang="tr">Türkçe</a><a href="/pl/" hreflang="pl" lang="pl">Polski</a><a href="/hu/" hreflang="hu" lang="hu">Magyar</a><a href="/el/" hreflang="el" lang="el">Ελληνικά</a><a href="/ar/" hreflang="ar" lang="ar">العربية</a><a href="/fa/" hreflang="fa" lang="fa">فارسی</a></nav></div>
+<div class="pic"><img loading="lazy" src="/img/home_travel.jpg" alt="A white cat greeting a traveler cat with a backpack"></div>
+</div></section>
+
+<section id="cats"><div class="wrap">
+<span class="kicker">Twelve cats</span><h2>Everyone eats alone for a reason</h2><p class="lead">People eat alone for all sorts of reasons, so there are twelve cats to show you around.</p>
 <div class="faces"><a href="/en/cast/#c01"><img loading="lazy" src="/img/01_face.jpg" alt="Bamsaem"></a><a href="/en/cast/#c02"><img loading="lazy" src="/img/02_face.jpg" alt="Saerom"></a><a href="/en/cast/#c03"><img loading="lazy" src="/img/03_face.jpg" alt="Luna"></a><a href="/en/cast/#c04"><img loading="lazy" src="/img/04_face.jpg" alt="Jay"></a><a href="/en/cast/#c05"><img loading="lazy" src="/img/05_face.jpg" alt="Bori"></a><a href="/en/cast/#c06"><img loading="lazy" src="/img/06_face.jpg" alt="Code"></a><a href="/en/cast/#c07"><img loading="lazy" src="/img/07_face.jpg" alt="Gomtaeng"></a><a href="/en/cast/#c08"><img loading="lazy" src="/img/08_face.jpg" alt="Granny Baekseol"></a><a href="/en/cast/#c09"><img loading="lazy" src="/img/09_face.jpg" alt="Milo"></a><a href="/en/cast/#c10"><img loading="lazy" src="/img/10_face.jpg" alt="Professor Kkachil"></a><a href="/en/cast/#c11"><img loading="lazy" src="/img/11_face.jpg" alt="Geundol"></a><a href="/en/cast/#c12"><img loading="lazy" src="/img/12_face.jpg" alt="Hayang"></a></div>
-<p style="margin-top:18px"><a class="more" href="/en/cast/">Meet the cats →</a></p></div></section>
+<a class="btn main" href="/en/cast/">Meet the cats</a>
+</div></section>
 
-<section id="owner"><div class="wrap"><h2>For owners</h2><p class="lead">Listing your place is free.</p>
-<div class="grid3">
-<div class="box"><h3>Register yourself</h3><p>Upload a photo of your business registration in the app. After it is checked, your place appears on the map.</p></div>
-<div class="box"><h3>Certification</h3><p>Places that keep the three promises above get a certified mark.</p></div>
-<div class="box"><h3>Sponsored</h3><p>You can pay to appear higher. Ads are always marked “Sponsored” and are never mixed into the guest-rating ranking.</p></div>
+<section id="owners" class="owner"><div class="wrap">
+<span class="kicker">For owners</span><h2>Listing your place is free</h2>
+<div class="grid3"><article class="card"><img loading="lazy" src="/img/home_reg.jpg" alt="A white cat photographing a document with a phone"><div class="t"><h3>Register yourself</h3><p>Upload a photo of your business registration certificate in the app. After it’s checked, your place appears on the map.</p></div></article><article class="card"><img loading="lazy" src="/img/home_cert.jpg" alt="A white cat holding a big check mark"><div class="t"><h3>Certification</h3><p>Places that keep the three promises get a certified mark.</p></div></article><article class="card"><img loading="lazy" src="/img/home_ad.jpg" alt="A white cat announcing with a megaphone"><div class="t"><h3>Sponsored</h3><p>You can pay to appear higher. Ads are always marked “Sponsored” and are never mixed into the guest-rating ranking.</p></div></article></div>
+</div></section>
+
+<section class="cta"><div class="wrap"><div class="box">
+<div><h2>See you soon</h2><p>We’re getting ready to launch on Android and iOS. If you have a question, get in touch anytime.</p><a class="btn main" href="/en/support/">Contact us</a></div>
+<img loading="lazy" src="/img/home_cta.jpg" alt="A white cat cheering in a shower of confetti">
 </div></div></section>
+</main>
 
-<footer><div class="wrap">Honbap: Table for One — artwork is a draft and may change.<br><a href="/en/privacy/">Privacy</a> · <a href="/en/terms/">Terms</a> · <a href="/en/support/">Support</a></div></footer>
+<footer><div class="wrap">
+<span>Honbap · Table for One — Artwork is a draft and may change.</span>
+<nav><a href="/en/privacy/">Privacy</a><a href="/en/terms/">Terms</a><a href="/en/support/">Support</a></nav>
+
+</div></footer>
 </body></html>

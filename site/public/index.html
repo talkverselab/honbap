@@ -1,85 +1,184 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ko" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>혼술혼밥 — 혼자여도 똑같은 손님</title>
-<meta name="description" content="1인 손님이 편하게 갈 수 있는 가게를 지도에서 찾는 앱, 혼술혼밥. 열두 마리 고양이가 안내합니다.">
-<meta property="og:title" content="혼술혼밥 — 혼자여도 똑같은 손님"><meta property="og:image" content="https://honbob.app/img/icon.jpg">
-<link rel="icon" href="/img/icon.jpg">
+<meta name="description" content="1인 손님이 편하게 갈 수 있는 가게를 지도에서 찾는 앱, 혼술혼밥. 혼자 와도 반기는 가게만 모았습니다.">
+<meta name="theme-color" content="#F4801C">
+<link rel="canonical" href="https://honbob.app/"><link rel="alternate" hreflang="ko" href="https://honbob.app/"><link rel="alternate" hreflang="en" href="https://honbob.app/en/"><link rel="alternate" hreflang="ja" href="https://honbob.app/ja/"><link rel="alternate" hreflang="zh-Hant" href="https://honbob.app/zh-hant/"><link rel="alternate" hreflang="zh-Hans" href="https://honbob.app/zh-hans/"><link rel="alternate" hreflang="vi" href="https://honbob.app/vi/"><link rel="alternate" hreflang="th" href="https://honbob.app/th/"><link rel="alternate" hreflang="id" href="https://honbob.app/id/"><link rel="alternate" hreflang="ms" href="https://honbob.app/ms/"><link rel="alternate" hreflang="fil" href="https://honbob.app/fil/"><link rel="alternate" hreflang="my" href="https://honbob.app/my/"><link rel="alternate" hreflang="km" href="https://honbob.app/km/"><link rel="alternate" hreflang="lo" href="https://honbob.app/lo/"><link rel="alternate" hreflang="hi" href="https://honbob.app/hi/"><link rel="alternate" hreflang="uz" href="https://honbob.app/uz/"><link rel="alternate" hreflang="kk" href="https://honbob.app/kk/"><link rel="alternate" hreflang="mn" href="https://honbob.app/mn/"><link rel="alternate" hreflang="es" href="https://honbob.app/es/"><link rel="alternate" hreflang="pt" href="https://honbob.app/pt/"><link rel="alternate" hreflang="de" href="https://honbob.app/de/"><link rel="alternate" hreflang="fr" href="https://honbob.app/fr/"><link rel="alternate" hreflang="it" href="https://honbob.app/it/"><link rel="alternate" hreflang="nl" href="https://honbob.app/nl/"><link rel="alternate" hreflang="ru" href="https://honbob.app/ru/"><link rel="alternate" hreflang="tr" href="https://honbob.app/tr/"><link rel="alternate" hreflang="pl" href="https://honbob.app/pl/"><link rel="alternate" hreflang="hu" href="https://honbob.app/hu/"><link rel="alternate" hreflang="el" href="https://honbob.app/el/"><link rel="alternate" hreflang="ar" href="https://honbob.app/ar/"><link rel="alternate" hreflang="fa" href="https://honbob.app/fa/"><link rel="alternate" hreflang="x-default" href="https://honbob.app/en/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://honbob.app/"><meta property="og:title" content="혼술혼밥 — 혼자여도 똑같은 손님"><meta property="og:description" content="1인 손님이 편하게 갈 수 있는 가게를 지도에서 찾는 앱, 혼술혼밥. 혼자 와도 반기는 가게만 모았습니다."><meta property="og:image" content="https://honbob.app/img/home_hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/icon.jpg"><link rel="apple-touch-icon" href="/img/icon.jpg">
 <style>
-:root{--bg:#F5F6F8;--card:#fff;--ink:#1F2937;--sub:#6B7280;--line:#E5E7EB;--pt:#F4801C;--pt-d:#C96208}
+:root{--bg:#F5F6F8;--card:#fff;--ink:#1F2937;--sub:#5B6472;--line:#E5E7EB;--pt:#F4801C;--pt-d:#C96208;--pt-l:#FDF1E7;--in:#3B3F8F;--in-d:#24275E;--in-l:#ECEDFB;--r:22px;--sh:0 18px 40px -18px rgba(31,41,55,.28)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Pretendard","Apple SD Gothic Neo","Noto Sans","Noto Sans KR","Noto Sans JP","Noto Sans SC","Noto Sans TC","Noto Sans Thai","Noto Sans Myanmar","Noto Sans Khmer","Noto Sans Lao","Noto Sans Devanagari","Noto Sans Arabic",Tahoma,sans-serif}
+:lang(ko){word-break:keep-all}
+:lang(ar),:lang(fa){line-height:1.85}
 a{color:inherit}img{max-width:100%;display:block}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-.top{position:sticky;top:0;z-index:5;background:rgba(245,246,248,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;gap:12px;height:56px}
-.top img{width:32px;height:32px;border-radius:8px}.top b{font-size:17px}
-.top nav{margin-left:auto;display:flex;gap:18px;font-size:14px;color:var(--sub)}.top nav a{text-decoration:none}.top nav a:hover{color:var(--pt-d)}
-.hero{padding:56px 0 40px}.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
-.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.25;margin:0 0 14px;letter-spacing:-.02em}.hero h1 em{font-style:normal;color:var(--pt)}
-.hero p{color:var(--sub);font-size:17px;margin:0 0 22px}
-.badge{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;color:var(--sub)}
-.badge b{color:var(--pt-d)}
-.hero img{border-radius:20px;background:#fff;border:1px solid var(--line)}
-section{padding:44px 0}h2{font-size:26px;margin:0 0 6px;letter-spacing:-.01em}.lead{color:var(--sub);margin:0 0 24px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.box .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--pt);color:#fff;font-weight:700;font-size:14px;margin-bottom:10px}
-.box h3{margin:0 0 6px;font-size:17px}.box p{margin:0;color:var(--sub);font-size:15px}
-.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.thumbs div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
-.thumbs b{display:block;font-size:22px}.thumbs span{font-size:13px;color:var(--sub)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
-.chips a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;text-decoration:none}.chips a:hover{border-color:var(--pt);color:var(--pt-d)}
-.char{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;margin-bottom:18px;scroll-margin-top:72px}
-.char header{display:flex;align-items:center;gap:14px}
-.no{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#FDF1E7;color:var(--pt-d);font-weight:800}
-.char h3{margin:0;font-size:22px}.role{margin:0;color:var(--sub);font-size:14px}
-blockquote{margin:16px 0;padding:12px 16px;background:#FDF1E7;border-radius:12px;font-weight:600}
-dl{display:grid;grid-template-columns:110px 1fr;gap:6px 14px;margin:0 0 18px;font-size:15px}dt{color:var(--sub)}dd{margin:0}
-.figs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-figure{margin:0}figure img,figure.wait div{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;border:1px solid var(--line);background:#fff}
-figure.wait div{display:grid;place-items:center;color:#9CA3AF;font-size:14px;background:repeating-linear-gradient(45deg,#fff,#fff 10px,#FAFAFB 10px,#FAFAFB 20px)}
-figcaption{font-size:13px;color:var(--sub);text-align:center;margin-top:6px}
-footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--sub);font-size:13px}
-@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.grid3{grid-template-columns:1fr}.thumbs{grid-template-columns:repeat(2,1fr)}.figs{grid-template-columns:1fr}.top nav{display:none}dl{grid-template-columns:90px 1fr}}
-.faces{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}.faces img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;border:1px solid var(--line);background:#fff}@media(max-width:640px){.faces{grid-template-columns:repeat(4,1fr)}}.more{display:inline-block;background:var(--pt);color:#fff;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:999px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+.kicker{display:inline-block;font-size:14px;font-weight:700;letter-spacing:.02em;color:var(--pt-d);background:var(--pt-l);border-radius:999px;padding:5px 14px;margin-bottom:14px}
+h1,h2,h3{letter-spacing:-.015em;line-height:1.25}
+h2{font-size:clamp(28px,4vw,42px);margin:0 0 12px}
+.lead{color:var(--sub);font-size:18px;margin:0 0 36px;max-width:680px}
+section{padding:84px 0}
+/* 상단 */
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.86);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}.logo img{width:36px;height:36px;border-radius:10px}.logo b{font-size:19px}
+.top nav{margin-inline-start:auto;display:flex;align-items:center;gap:22px;font-size:15px;color:var(--sub)}
+.top nav>a{text-decoration:none}.top nav>a:hover{color:var(--pt-d)}
+.lang{position:relative}
+.lang summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:14px;color:var(--ink)}
+.lang summary::-webkit-details-marker{display:none}
+.lang summary:before{content:"";width:16px;height:16px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235B6472' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20'/%3E%3C/svg%3E")}
+.lang .menu{position:absolute;inset-inline-end:0;top:calc(100% + 8px);width:min(460px,92vw);background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);padding:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;max-height:70vh;overflow:auto}
+.lang .menu a{text-decoration:none;padding:7px 10px;border-radius:10px;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lang .menu a:hover{background:var(--pt-l)}.lang .menu a[aria-current]{background:var(--pt);color:#fff;font-weight:700}
+/* 첫 화면 */
+.hero{position:relative;overflow:hidden;padding:72px 0 96px;background:radial-gradient(900px 520px at 85% 10%,rgba(59,63,143,.18),transparent 60%),radial-gradient(800px 600px at 5% 90%,rgba(244,128,28,.20),transparent 60%),linear-gradient(180deg,#fff 0%,var(--bg) 100%)}
+.hero .wrap{display:grid;grid-template-columns:1.02fr 1fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(38px,6.2vw,68px);margin:0 0 20px;letter-spacing:-.03em;line-height:1.12}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--pt),#E2502B);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--sub);font-size:19px;margin:0 0 30px;max-width:560px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;border-radius:999px;padding:14px 26px;font-size:16px;transition:transform .15s,box-shadow .15s}
+.btn.main{background:var(--pt);color:#fff;box-shadow:0 12px 24px -10px rgba(244,128,28,.7)}.btn.main:hover{transform:translateY(-2px)}
+.btn.ghost{background:#fff;border:1px solid var(--line);color:var(--ink);font-weight:600}
+.dot{width:8px;height:8px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 4px rgba(34,197,94,.18)}
+.shot{position:relative}
+.shot .frame{border-radius:28px;overflow:hidden;background:#fff;box-shadow:var(--sh);transform:rotate(-1.5deg);border:6px solid #fff}
+.shot .frame img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.chip{position:absolute;background:#fff;border-radius:16px;box-shadow:var(--sh);padding:10px 14px;font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.chip small{font-weight:500;color:var(--sub);font-size:13px}
+.chip.a{inset-inline-start:-18px;bottom:-22px}.chip.b{inset-inline-end:-12px;top:-18px}
+/* 숫자 띠 */
+.stats{margin-top:-48px;position:relative;z-index:2}
+.stats .wrap>div{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
+.stat{padding:26px 28px;border-inline-start:1px solid var(--line)}.stat:first-child{border-inline-start:0}
+.stat b{display:block;font-size:clamp(26px,3.4vw,36px);color:var(--pt-d);line-height:1.2}.stat span{color:var(--sub);font-size:15px}
+/* 카드 */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:var(--card);border-radius:var(--r);overflow:hidden;border:1px solid var(--line);transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-4px);box-shadow:var(--sh)}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#fff}
+.card .t{padding:22px 24px 26px}
+.card h3{margin:0 0 8px;font-size:21px;display:flex;align-items:center;gap:10px}
+.card p{margin:0;color:var(--sub);font-size:16px}
+.num{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--pt);color:#fff;font-size:15px}
+/* 앱: 번갈아 놓는 줄 */
+.app{background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-bottom:64px}
+.row:last-of-type{margin-bottom:0}
+.row:nth-of-type(even) .pic{order:2}
+.row .pic{border-radius:28px;overflow:hidden;background:var(--bg);box-shadow:var(--sh)}
+.row .pic img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.row h3{font-size:clamp(24px,3vw,32px);margin:0 0 12px}.row p{color:var(--sub);font-size:18px;margin:0}
+.step{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--in-l);color:var(--in);font-weight:800;margin-bottom:16px}
+/* 평가 4단계 */
+.rates{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.rate{border-radius:20px;padding:26px 18px;text-align:center;border:1px solid var(--line);background:#fff}
+.rate b{display:block;font-size:40px;line-height:1.2;margin-bottom:8px}.rate span{font-weight:700;font-size:16px}
+.rate.r1{background:#F3F4F6}.rate.r2{background:#F9FAFB}.rate.r3{background:var(--pt-l);border-color:#F8D3B0}.rate.r4{background:linear-gradient(160deg,#FFE3C8,#FDF1E7);border-color:#F4B47A}
+.gap{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--sub);font-size:14px;margin-top:14px}
+.gap:before,.gap:after{content:"";height:1px;flex:1;background:var(--line)}
+/* 여행자 띠 */
+.travel{background:linear-gradient(135deg,var(--in-d),var(--in) 55%,#5B4FA8);color:#fff;position:relative;overflow:hidden}
+.travel:after{content:"";position:absolute;inset-inline-end:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(244,128,28,.45),transparent 70%)}
+.travel .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:center;position:relative;z-index:1}
+.travel .kicker{background:rgba(255,255,255,.14);color:#FFD2A8}
+.travel p{color:rgba(255,255,255,.82);font-size:18px}
+.travel .pic{border-radius:28px;overflow:hidden;border:6px solid rgba(255,255,255,.14)}
+.travel .pic img{width:100%;aspect-ratio:1;object-fit:cover}
+.langs{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.langs a{text-decoration:none;font-size:14px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18)}
+.langs a:hover,.langs a[aria-current]{background:var(--pt);border-color:var(--pt)}
+/* 고양이들 */
+.faces{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-bottom:28px}
+.faces a{display:block;border-radius:20px;overflow:hidden;background:#fff;border:1px solid var(--line);transition:transform .2s}
+.faces a:hover{transform:translateY(-4px) rotate(-2deg)}
+.faces img{width:100%;aspect-ratio:1;object-fit:cover}
+/* 사장님 */
+.owner{background:#fff}
+/* 마지막 */
+.cta .box{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:30px;border-radius:32px;padding:46px 52px;background:linear-gradient(120deg,#FFF4EA,#FDE7D3 50%,#ECEDFB);border:1px solid #F7D9BC}
+.cta h2{margin-bottom:10px}.cta p{color:var(--sub);font-size:18px;margin:0 0 24px}
+.cta img{border-radius:24px;width:100%;aspect-ratio:1;object-fit:cover;box-shadow:var(--sh)}
+footer{padding:44px 0 60px;color:var(--sub);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
+footer nav{display:flex;gap:18px;flex-wrap:wrap}
+footer .note{flex-basis:100%;font-size:13px}
+@media(max-width:900px){
+ .hero .wrap,.travel .wrap,.row,.cta .box{grid-template-columns:1fr}
+ .row:nth-of-type(even) .pic{order:0}
+ .grid3{grid-template-columns:1fr}.rates{grid-template-columns:repeat(2,1fr)}.faces{grid-template-columns:repeat(4,1fr)}
+ .top nav>a{display:none}.hero{padding:44px 0 84px}.chip.a{inset-inline-start:6px}.chip.b{inset-inline-end:6px}
+ section{padding:60px 0}.cta .box{padding:30px 24px}.cta img{max-width:280px}
+}
+@media(max-width:560px){.stats .wrap>div{grid-template-columns:1fr}.stat{border-inline-start:0;border-top:1px solid var(--line)}.stat:first-child{border-top:0}.lang .menu{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style></head><body>
-<div class="top"><div class="wrap"><img src="/img/icon.jpg" alt=""><b>혼술혼밥</b><nav><a href="/#about">원칙</a><a href="/#app">앱</a><a href="/cast/">고양이들</a><a href="/#owner">사장님</a><a href="/en/">English</a></nav></div></div>
+<header class="top"><div class="wrap">
+<a class="logo" href="/"><img src="/img/icon.jpg" alt=""><b>혼술혼밥</b></a>
+<nav><a href="#promises">약속</a><a href="#app">앱</a><a href="#cats">고양이들</a><a href="#owners">사장님</a>
+<details class="lang"><summary aria-label="언어">한국어</summary><div class="menu"><a href="/" hreflang="ko" lang="ko" aria-current="page">한국어</a><a href="/en/" hreflang="en" lang="en">English</a><a href="/ja/" hreflang="ja" lang="ja">日本語</a><a href="/zh-hant/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><a href="/zh-hans/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/vi/" hreflang="vi" lang="vi">Tiếng Việt</a><a href="/th/" hreflang="th" lang="th">ไทย</a><a href="/id/" hreflang="id" lang="id">Bahasa Indonesia</a><a href="/ms/" hreflang="ms" lang="ms">Bahasa Melayu</a><a href="/fil/" hreflang="fil" lang="fil">Filipino</a><a href="/my/" hreflang="my" lang="my">မြန်မာ</a><a href="/km/" hreflang="km" lang="km">ខ្មែរ</a><a href="/lo/" hreflang="lo" lang="lo">ລາວ</a><a href="/hi/" hreflang="hi" lang="hi">हिन्दी</a><a href="/uz/" hreflang="uz" lang="uz">Oʻzbekcha</a><a href="/kk/" hreflang="kk" lang="kk">Қазақша</a><a href="/mn/" hreflang="mn" lang="mn">Монгол</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/pt/" hreflang="pt" lang="pt">Português</a><a href="/de/" hreflang="de" lang="de">Deutsch</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/it/" hreflang="it" lang="it">Italiano</a><a href="/nl/" hreflang="nl" lang="nl">Nederlands</a><a href="/ru/" hreflang="ru" lang="ru">Русский</a><a href="/tr/" hreflang="tr" lang="tr">Türkçe</a><a href="/pl/" hreflang="pl" lang="pl">Polski</a><a href="/hu/" hreflang="hu" lang="hu">Magyar</a><a href="/el/" hreflang="el" lang="el">Ελληνικά</a><a href="/ar/" hreflang="ar" lang="ar">العربية</a><a href="/fa/" hreflang="fa" lang="fa">فارسی</a></div></details></nav>
+</div></header>
 
-<div class="hero"><div class="wrap">
-<div><h1>혼자여도<br><em>똑같은 손님</em>이니까.</h1>
+<main>
+<section class="hero"><div class="wrap">
+<div><span class="kicker">혼밥 · 혼술 지도</span>
+<h1>혼자여도<br><em>똑같은 손님이니까.</em></h1>
 <p>혼술혼밥은 1인 손님이 눈치 보지 않고 갈 수 있는 가게를 지도에서 찾아 주는 앱입니다. 한 명도 반기는 가게만 모았습니다.</p>
-<span class="badge">안드로이드 · iOS <b>출시 준비 중</b></span></div>
-<img src="/img/hero.jpg" alt="혼자 밥 먹는 하얀 고양이">
-</div></div>
+<div class="btns"><a class="btn main" href="#app">어떤 앱인지 보기</a><span class="btn ghost"><i class="dot"></i>안드로이드 · iOS 출시 준비 중</span></div></div>
+<div class="shot"><div class="frame"><img src="/img/home_hero.jpg" alt="가게 문을 열고 반갑게 맞이하는 하얀 고양이" fetchpriority="high"></div>
+<div class="chip b">👍👍 <small>친구를 데려올 거야</small></div><div class="chip a">👍 <small>단골이 될 거야</small></div></div>
+</div></section>
 
-<section id="about"><div class="wrap"><h2>인증 가게의 약속 세 가지</h2><p class="lead">1인 손님도 똑같은 손님, 다른 점은 미리 알립니다.</p>
-<div class="grid3">
-<div class="box"><span class="n">1</span><h3>자리</h3><p>어느 자리든 앉을 수 있습니다. 합석을 부탁할 수 있는 가게는 앱에 미리 적어 둡니다.</p></div>
-<div class="box"><span class="n">2</span><h3>상차림</h3><p>1인분 주문이 됩니다. 반찬이 줄어드는 것처럼 달라지는 점은 미리 알립니다.</p></div>
-<div class="box"><span class="n">3</span><h3>응대</h3><p>눈치도 재촉도 없습니다. 여럿이 온 손님과 똑같이 대합니다.</p></div>
-</div></div></section>
+<div class="stats"><div class="wrap"><div>
+<div class="stat"><b>4단계</b><span>가운데 점수 없는 평가</span></div>
+<div class="stat"><b>무료</b><span>가게 등록</span></div>
+<div class="stat"><b>30개</b><span>화면 언어</span></div>
+</div></div></div>
 
-<section id="app"><div class="wrap"><h2>앱에서 하는 일</h2><p class="lead">찾고, 추천받고, 기록합니다.</p>
-<div class="grid3">
-<div class="box"><h3>지도에서 찾기</h3><p>혼밥·혼술, 음식과 술 종류로 골라 내 주변 가게를 봅니다. 지역·역 이름, 메뉴 이름으로도 찾습니다.</p></div>
-<div class="box"><h3>뭐 먹을지 모르겠어요</h3><p>거리와 평가, 내가 다닌 가게의 가격대를 보고 오늘 갈 곳을 골라 드립니다.</p></div>
-<div class="box"><h3>내 혼밥 기록장</h3><p>평가는 네 단계뿐. 👍👍 또는 👍 준 가게는 내 단골 지도에 쌓입니다.</p></div>
-</div>
-<div class="thumbs" style="margin-top:14px">
-<div><b>👎👎</b><span>안 갈 거야</span></div><div><b>👎</b><span>대안 없으면</span></div><div><b>👍</b><span>단골이 될 거야</span></div><div><b>👍👍</b><span>친구를 데려올 거야</span></div>
-</div></div></section>
+<section id="promises"><div class="wrap">
+<span class="kicker">인증 가게의 약속</span><h2>1인 손님도 똑같은 손님</h2><p class="lead">인증 가게는 세 가지를 약속합니다. 다른 점이 있으면 미리 알립니다.</p>
+<div class="grid3"><article class="card"><img loading="lazy" src="/img/home_seat.jpg" alt="바 자리에 나란히 앉아 혼자 밥 먹는 고양이들"><div class="t"><h3><span class="num">1</span>어느 자리든</h3><p>빈자리라면 2인석·4인석에도 앉을 수 있습니다. 합석을 부탁할 수 있는 가게는 앱에 미리 적어 둡니다.</p></div></article><article class="card"><img loading="lazy" src="/img/home_meal.jpg" alt="냄비에 음식을 끓이는 하얀 고양이"><div class="t"><h3><span class="num">2</span>1인분도 제대로</h3><p>1인분 주문을 받습니다. 반찬이 줄어드는 것처럼 달라지는 점은 미리 알립니다.</p></div></article><article class="card"><img loading="lazy" src="/img/home_service.jpg" alt="두 팔을 벌려 손님을 맞는 하얀 고양이"><div class="t"><h3><span class="num">3</span>눈치 없이</h3><p>재촉하지도, 자리를 옮기라고 하지도 않습니다. 여럿이 온 손님과 똑같이 대합니다.</p></div></article></div>
+</div></section>
 
-<section id="cast"><div class="wrap"><h2>혼자 먹는 열두 마리</h2><p class="lead">혼자 먹는 이유도 사람도 가지가지라, 고양이도 열둘입니다.</p>
+<section id="app" class="app"><div class="wrap">
+<span class="kicker">앱에서 하는 일</span><h2>찾고, 추천받고, 기록하고</h2>
+<div class="row"><div class="pic"><img loading="lazy" src="/img/home_find.jpg" alt="돋보기로 지도를 살피는 하얀 고양이"></div><div><span class="step">1</span><h3>지도에서 찾기</h3><p>혼밥·혼술, 음식과 술 종류로 골라 내 주변 가게를 봅니다. 지역·역 이름이나 메뉴 이름으로도 찾습니다.</p></div></div><div class="row"><div class="pic"><img loading="lazy" src="/img/home_pick.jpg" alt="어떤 음식을 먹을지 고민하는 하얀 고양이"></div><div><span class="step">2</span><h3>뭐 먹을지 모르겠어요</h3><p>거리와 평가, 내가 다닌 가게의 가격대를 보고 오늘 갈 곳을 골라 드립니다.</p></div></div><div class="row"><div class="pic"><img loading="lazy" src="/img/home_log.jpg" alt="기록장에 발바닥 도장을 찍는 하얀 고양이"></div><div><span class="step">3</span><h3>내 혼밥 기록장</h3><p>다녀온 가게를 기록하고, 👍 준 가게는 내 단골 지도에 쌓입니다.</p></div></div>
+</div></section>
+
+<section id="rating"><div class="wrap">
+<h2>평가는 네 단계뿐</h2><p class="lead">애매한 가운데 점수가 없어서, 갈 만한 곳인지 바로 보입니다.</p>
+<div class="rates"><div class="rate r1"><b>👎👎</b><span>안 갈 거야</span></div><div class="rate r2"><b>👎</b><span>대안 없으면</span></div><div class="rate r3"><b>👍</b><span>단골이 될 거야</span></div><div class="rate r4"><b>👍👍</b><span>친구를 데려올 거야</span></div></div>
+</div></section>
+
+<section class="travel"><div class="wrap">
+<div><span class="kicker">한국 여행 중이세요?</span><h2>30개 언어로 보는 혼밥 지도</h2><p>앱 화면을 30개 언어로 바꿀 수 있습니다. 한국 지도 앱이 없어도 휴대폰의 기본 지도로 길을 찾을 수 있습니다.</p>
+<nav class="langs" aria-label="언어"><a href="/" hreflang="ko" lang="ko" aria-current="page">한국어</a><a href="/en/" hreflang="en" lang="en">English</a><a href="/ja/" hreflang="ja" lang="ja">日本語</a><a href="/zh-hant/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><a href="/zh-hans/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/vi/" hreflang="vi" lang="vi">Tiếng Việt</a><a href="/th/" hreflang="th" lang="th">ไทย</a><a href="/id/" hreflang="id" lang="id">Bahasa Indonesia</a><a href="/ms/" hreflang="ms" lang="ms">Bahasa Melayu</a><a href="/fil/" hreflang="fil" lang="fil">Filipino</a><a href="/my/" hreflang="my" lang="my">မြန်မာ</a><a href="/km/" hreflang="km" lang="km">ខ្មែរ</a><a href="/lo/" hreflang="lo" lang="lo">ລາວ</a><a href="/hi/" hreflang="hi" lang="hi">हिन्दी</a><a href="/uz/" hreflang="uz" lang="uz">Oʻzbekcha</a><a href="/kk/" hreflang="kk" lang="kk">Қазақша</a><a href="/mn/" hreflang="mn" lang="mn">Монгол</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/pt/" hreflang="pt" lang="pt">Português</a><a href="/de/" hreflang="de" lang="de">Deutsch</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/it/" hreflang="it" lang="it">Italiano</a><a href="/nl/" hreflang="nl" lang="nl">Nederlands</a><a href="/ru/" hreflang="ru" lang="ru">Русский</a><a href="/tr/" hreflang="tr" lang="tr">Türkçe</a><a href="/pl/" hreflang="pl" lang="pl">Polski</a><a href="/hu/" hreflang="hu" lang="hu">Magyar</a><a href="/el/" hreflang="el" lang="el">Ελληνικά</a><a href="/ar/" hreflang="ar" lang="ar">العربية</a><a href="/fa/" hreflang="fa" lang="fa">فارسی</a></nav></div>
+<div class="pic"><img loading="lazy" src="/img/home_travel.jpg" alt="배낭을 멘 여행자 고양이와 인사하는 하얀 고양이"></div>
+</div></section>
+
+<section id="cats"><div class="wrap">
+<span class="kicker">열두 마리 고양이</span><h2>혼자 먹는 이유도 가지가지</h2><p class="lead">혼자 먹는 사람도 이유도 다양해서, 안내하는 고양이도 열두 마리입니다.</p>
 <div class="faces"><a href="/cast/#c01"><img loading="lazy" src="/img/01_face.jpg" alt="밤샘이"></a><a href="/cast/#c02"><img loading="lazy" src="/img/02_face.jpg" alt="새롬이"></a><a href="/cast/#c03"><img loading="lazy" src="/img/03_face.jpg" alt="루나"></a><a href="/cast/#c04"><img loading="lazy" src="/img/04_face.jpg" alt="제이"></a><a href="/cast/#c05"><img loading="lazy" src="/img/05_face.jpg" alt="보리"></a><a href="/cast/#c06"><img loading="lazy" src="/img/06_face.jpg" alt="코드"></a><a href="/cast/#c07"><img loading="lazy" src="/img/07_face.jpg" alt="곰탱"></a><a href="/cast/#c08"><img loading="lazy" src="/img/08_face.jpg" alt="백설 할매"></a><a href="/cast/#c09"><img loading="lazy" src="/img/09_face.jpg" alt="마일로"></a><a href="/cast/#c10"><img loading="lazy" src="/img/10_face.jpg" alt="까칠 선생"></a><a href="/cast/#c11"><img loading="lazy" src="/img/11_face.jpg" alt="근돌이"></a><a href="/cast/#c12"><img loading="lazy" src="/img/12_face.jpg" alt="하양이"></a></div>
-<p style="margin-top:18px"><a class="more" href="/cast/">고양이들 만나러 가기 →</a></p></div></section>
+<a class="btn main" href="/cast/">고양이들 만나러 가기</a>
+</div></section>
 
-<section id="owner"><div class="wrap"><h2>사장님께</h2><p class="lead">가게 등록은 무료입니다.</p>
-<div class="grid3">
-<div class="box"><h3>직접 등록</h3><p>앱에서 사업자등록증 사진을 올리면 확인 뒤 지도에 올라갑니다.</p></div>
-<div class="box"><h3>혼밥 인증</h3><p>위 세 가지 약속을 지키는 가게에 인증 표시를 붙입니다.</p></div>
-<div class="box"><h3>스폰서</h3><p>원하면 위쪽 노출을 살 수 있습니다. 광고는 항상 "스폰서"로 표시하고 손님 평가 순위와 섞지 않습니다.</p></div>
+<section id="owners" class="owner"><div class="wrap">
+<span class="kicker">사장님께</span><h2>가게 등록은 무료입니다</h2>
+<div class="grid3"><article class="card"><img loading="lazy" src="/img/home_reg.jpg" alt="휴대폰으로 서류를 찍는 하얀 고양이"><div class="t"><h3>직접 등록</h3><p>앱에서 사업자등록증 사진을 올리면 확인 뒤 지도에 올라갑니다.</p></div></article><article class="card"><img loading="lazy" src="/img/home_cert.jpg" alt="커다란 체크 표시를 안고 있는 하얀 고양이"><div class="t"><h3>혼밥 인증</h3><p>세 가지 약속을 지키는 가게에는 인증 표시가 붙습니다.</p></div></article><article class="card"><img loading="lazy" src="/img/home_ad.jpg" alt="확성기로 알리는 하얀 고양이"><div class="t"><h3>스폰서</h3><p>원하면 위쪽 노출을 살 수 있습니다. 광고는 항상 &quot;스폰서&quot;로 표시하고 손님 평가 순위와 섞지 않습니다.</p></div></article></div>
+</div></section>
+
+<section class="cta"><div class="wrap"><div class="box">
+<div><h2>곧 만나요</h2><p>안드로이드와 iOS 출시를 준비하고 있습니다. 궁금한 점은 언제든 문의해 주세요.</p><a class="btn main" href="/support/">문의하기</a></div>
+<img loading="lazy" src="/img/home_cta.jpg" alt="색종이 속에서 기뻐하는 하얀 고양이">
 </div></div></section>
+</main>
 
-<footer><div class="wrap">혼술혼밥 · Table for One — 그림은 시안이며 바뀔 수 있습니다.<br><a href="/privacy/">개인정보 처리방침</a> · <a href="/terms/">이용약관</a> · <a href="/support/">문의</a></div></footer>
+<footer><div class="wrap">
+<span>혼술혼밥 · Table for One — 그림은 시안이며 바뀔 수 있습니다.</span>
+<nav><a href="/privacy/">개인정보 처리방침</a><a href="/terms/">이용약관</a><a href="/support/">문의</a></nav>
+
+</div></footer>
 </body></html>

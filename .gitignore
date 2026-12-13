@@ -27,3 +27,4 @@ data/lora_set_food/
 site/.wrangler/
 worker/.wrangler/
 docs/screenshots/
+__pycache__/
