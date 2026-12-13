@@ -71,6 +71,6 @@
 ## 30. 외국 출시 부제(2026-12-13 사용자 지시)
 "외국 출시 땐 korean food for travelling 이런 느낌으로 부제를 달아줘야 해" — 이름 "Honbap: Table for One"만으로는 외국인이 무슨 앱인지 모르므로, 한국 밖 스토어에는 한국 음식·여행자용이라는 부제를 붙인다.
 - 앱스토어 부제(30자 한도) 안: **"Korean food for travelers"**(25자) / "Eat solo in Korea, made easy"(28자) / "Korean food guide for one"(25자). 한국 스토어 부제는 따로(예: "혼자여도 똑같은 손님").
-- 구글 플레이 짧은 설명(80자 한도) 안: "Korean food for travelers: find solo-friendly places and know what you're eating."(80자)
+- 구글 플레이 짧은 설명(80자 한도) 안: "Korean food for travelers: find solo-friendly spots and know what you're eating."(80자)
 - 정할 것: travelers(미국식)/travellers(영국식) 표기, 위 안 가운데 어느 것. 홈페이지 영어·외국어판 제목과 앱 영어 `appTitle` 에도 같은 부제를 넣을지.
 - 이 부제가 사실이 되려면: 음식 설명(재료·알레르기·할랄·먹는 법)이 앱에 들어가야 하고(지금은 `foods/desc/` 자료만 있음), 30개 언어 PR(#2)이 합쳐져야 한다.
