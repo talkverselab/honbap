@@ -43,7 +43,7 @@
 42,비빔밥,,bibimbap,dish
 43,돼지국밥,,dwaeji-gukbap,dish
 44,스테이크,,,dish
-45,와인,포도주,wine,dish
+45,와인,포도주,wine,beverage
 46,새우장,,shrimp paste,dish
 47,도시락,,Dosirac,dish
 48,간장밥,,,dish
@@ -450,7 +450,6 @@
 449,약소주,,,beverage
 450,철판구이,,,dish
 451,콜드 브루,콜드 브루 커피 · 더치 커피,cold brew coffee,beverage
-452,보신탕,개장 · 영양탕 · 사철탕 · 개장국,bosintang,dish
 453,밀칼국수,,,dish
 454,타코야끼,문어빵 · 타코야키 · 다코야키,takoyaki,dish
 455,꽈배기,,Kkwabaegi,dish

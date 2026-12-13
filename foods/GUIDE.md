@@ -113,3 +113,40 @@
 
 ## 그다음(2차, 지금은 하지 않음)
 나머지 흔한 음식 965개 → 외국 음식 756개 순으로 같은 형식. 일본어·중국어 설명은 영어가 확정된 뒤.
+
+## 2차 요청 (2026-12-13, 1차 설명 500개를 받은 뒤)
+
+1차 설명(`foods/desc/descriptions.jsonl` 499줄)은 main 에 합쳤다. 목록에서는 452 보신탕을 지우고(번호는 당기지 않는다 — 452 는 빈 번호), 45 와인을 beverage 로 고쳤다. 아래 세 가지를 더 부탁한다. 급한 순서대로다.
+
+### ① 겉모습 설명 `look_en` — 그림 만들 때 쓴다 (가장 급함)
+우리 그림 모델은 한국 음식 이름을 모른다(떡볶이를 밥 덩어리로, 순대국을 완자탕으로 그렸다). 이름 대신 **눈에 보이는 모습을 영어로 풀어 쓰면** 24종 중 22종이 맞게 나왔다. 그래서 음식마다 겉모습 설명이 필요하다. `summary_en` 은 "무엇으로 만드는가"라서 그림에는 모자란다.
+
+`foods/desc/look.jsonl` 에 한 줄에 한 음식(설명이 있는 499개 전부):
+```json
+{"name": "떡볶이", "look_en": "A shallow white bowl of thick finger-length cylindrical white rice cakes and flat triangular fish cake slices coated in glossy bright red sauce, topped with a halved boiled egg and chopped green onion.", "vessel": "shallow bowl", "view": "three-quarter", "look_confidence": "high"}
+```
+- **look_en**: 한두 문장, 25~45 낱말. 순서는 **그릇 → 주된 덩어리의 모양·크기·색 → 국물이나 소스의 색과 윤기 → 위에 올린 것**.
+- 한국어 로마자 이름(tteok, sundae, gochujang)은 쓰지 않는다. 모델이 모른다. "cylindrical white rice cakes", "dark blood sausage slices", "red chili sauce" 처럼 **모양과 색**으로 쓴다. 영어로 굳은 이름(kimchi, tofu, ramen, sushi)은 써도 된다.
+- 1인분 한 그릇만. 곁들임 반찬·수저·사람·상표·글자는 쓰지 않는다. 술·음료는 잔이나 병 하나(상표 없음).
+- 맛·냄새·먹는 법은 쓰지 않는다(눈에 안 보인다).
+- **vessel**: `bowl` `shallow bowl` `stone pot` `plate` `platter` `tray` `basket` `skewer` `cup` `glass` `bottle` `hand-held`(버거·김밥 한 줄처럼 그릇이 없는 것) 가운데 하나.
+- **view**: `three-quarter`(보통) / `top`(피자·전·비빔밥처럼 위에서 봐야 알아보는 것) / `side`(버거·샌드위치·잔에 담긴 음료).
+- 넓은 분류(국수, 찌개, 케이크)는 1차 설명에서 기준으로 삼은 음식의 모습을 쓴다.
+- 어떻게 생겼는지 확신이 없으면 지어내지 말고 `look_confidence: "low"`.
+
+### ② 사진 (위 "사진 모으기" 그대로, 아직 안 받음)
+바뀐 것 두 가지만 더한다.
+- 사진 속에 **음식이 하나만** 있어야 한다. 시험해 보니 그림 모델이 사진의 병·화분·옆 접시까지 그대로 따라 그렸고, 음식만 잘라 내는 도구(`tools/food_crop.swift`)도 음식이 둘이면 엉뚱한 쪽을 골랐다. 여러 접시가 놓인 상차림 사진은 고르지 않는다.
+- 흐리거나 재료가 안 보이는 사진(국물만 보이는 순대국)은 쓰지 않는다. 주재료가 눈에 보여야 한다.
+- ①로도 잘 그려지는 음식(버거·피자·파스타·라면·초밥 같은 세계 공통 음식)보다 **한국에만 있는 음식을 먼저** 모은다.
+
+### ③ 묶음 `foods/desc/groups.jsonl`
+`list_fixes.md` 의 "같은 음식이 두 번 있음"을 기계가 읽을 수 있게 정리한다. 그림을 묶음마다 한 장만 그리고, 앱에서 같은 음식을 한 번만 보여 주려는 것이다.
+```json
+{"main": "돈가스", "same": ["카츠", "수제돈까스", "옛날돈까스"], "variants": ["왕돈까스"], "note": ""}
+```
+- **same** = 사실상 같은 음식(그림·설명을 함께 써도 됨). **variants** = 모습이나 재료가 눈에 띄게 다른 하위 메뉴(그림은 따로).
+- 조리 방식·가게 형태·조합(숯불구이, 회전초밥, 치맥)은 `{"main": "숯불구이", "not_a_dish": true, "note": "조리 방식"}` 으로 표시한다.
+- 확실한 것만 묶는다. 애매하면 묶지 말고 `note` 에 적는다.
+
+끝나면 1차와 같은 방식으로 스스로 검사하고(줄 수, 이름이 설명 파일과 일치, 값 목록, 낱말 수) 풀 리퀘스트로 올린다.
