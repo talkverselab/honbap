@@ -68,9 +68,10 @@
 8. **스토어 데이터 신고(28번)에 추가** — 성별·나이대(선택 입력), 방문 기록(위치에서 나온 이력). 손님 기록 삭제 방법 = 앱 "내 기록 모두 삭제".
 9. 아직 안 한 것: 비밀번호 재설정 메일·이메일 확인(메일 발송 수단 필요), 지도 마커 묶기, 방문 감지 반경(250m, 사용자 지정값이라 그대로), 프랜차이즈 페이지의 고양이 그림(상표 걱정), 영어 화면의 한국어 업종 이름·주소, 아이패드 빈 곳.
 
-## 30. 외국 출시 부제(2026-12-13 사용자 지시)
-"외국 출시 땐 korean food for travelling 이런 느낌으로 부제를 달아줘야 해" — 이름 "Honbap: Table for One"만으로는 외국인이 무슨 앱인지 모르므로, 한국 밖 스토어에는 한국 음식·여행자용이라는 부제를 붙인다.
-- 앱스토어 부제(30자 한도) 안: **"Korean food for travelers"**(25자) / "Eat solo in Korea, made easy"(28자) / "Korean food guide for one"(25자). 한국 스토어 부제는 따로(예: "혼자여도 똑같은 손님").
-- 구글 플레이 짧은 설명(80자 한도) 안: "Korean food for travelers: find solo-friendly spots and know what you're eating."(80자)
-- 정할 것: travelers(미국식)/travellers(영국식) 표기, 위 안 가운데 어느 것. 홈페이지 영어·외국어판 제목과 앱 영어 `appTitle` 에도 같은 부제를 넣을지.
-- 이 부제가 사실이 되려면: 음식 설명(재료·알레르기·할랄·먹는 법)이 앱에 들어가야 하고(지금은 `foods/desc/` 자료만 있음), 30개 언어 PR(#2)이 합쳐져야 한다.
+## 30. 외국 출시 부제(2026-12-13 사용자 확정)
+이름 "Honbap: Table for One"만으로는 외국인이 무슨 앱인지 모르므로 한국 밖 스토어에는 부제를 붙인다. 처음엔 "Korean food for travelling" 느낌이었으나, 앱이 다루는 것은 음식이 아니라 한국에 있는 가게라서 아래로 확정("너무 좋아 바꾸자").
+- **앱스토어 부제(30자 한도): "Solo dining in Korea"**(20자)
+- **구글 플레이 짧은 설명(80자 한도): "Restaurants in Korea for solo travelers. Find places that welcome a table of one."**(80자)
+- "Korean restaurant"는 쓰지 않는다(영어로는 한식당이라는 뜻 — 버거집·이자카야도 있으므로 "restaurants in Korea"). "travelers" 는 설명문과 검색 키워드 칸에 넣는다.
+- 한국 스토어 부제는 따로(예: "혼자여도 똑같은 손님") — 미정.
+- 미정: 홈페이지 외국어판 제목과 앱 영어 `appTitle` 에도 같은 부제를 넣을지.
