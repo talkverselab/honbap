@@ -10,7 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 def chat(prompt, img=None):
     m = {'role': 'user', 'content': prompt}
     if img: m['images'] = [base64.b64encode(open(img, 'rb').read()).decode()]
-    b = {'model': MODEL, 'stream': False, 'format': 'json', 'options': {'temperature': 0, 'num_ctx': 8192}, 'keep_alive': '10m', 'messages': [m]}
+    b = {'model': MODEL, 'stream': False, 'think': False, 'format': 'json', 'options': {'temperature': 0, 'num_ctx': 8192}, 'keep_alive': '10m', 'messages': [m]}
     r = urllib.request.urlopen(urllib.request.Request(OLL + '/api/chat', json.dumps(b).encode(), {'Content-Type': 'application/json'}), timeout=900)
     return json.loads(json.load(r)['message']['content'])
 
@@ -19,7 +19,8 @@ norm = lambda s: re.sub(r'[\s·•()]', '', s or '')
 def main():
     a = sys.argv[1:]; draw = None
     if '--draw' in a: i = a.index('--draw'); draw = a[i + 1]; del a[i:i + 2]
-    out, photos = a[0], a[1:]; pages = []; n = 0
+    out, photos = a[0], a[1:]; pages = []; n = 0; jf = out.replace('.html', '.json')
+    if '--reuse' in photos: photos = []; pages = json.load(open(jf))['pages']
     for p in photos:
         d = json.loads(subprocess.check_output(['/usr/bin/python3', os.path.join(HERE, 'menu_parse.py'), p, '--json']))
         v = chat('이 메뉴판에 적힌 메뉴를 보이는 그대로 읽어 JSON 으로만 답해. 가격은 원 단위 정수(크기별 가격이면 가장 싼 것). {"items":[{"name":"메뉴 이름","price":0}]}', p).get('items', [])
@@ -28,17 +29,24 @@ def main():
             n += 1; it['no'] = n; k = norm(it['name']); pr = it['price'] or (it['options'][0]['price'] if it['options'] else None)
             it['check'] = [] if (k in vm and vm[k] == pr) else ['판독 대조 불일치: 젬마 %s' % (vm.get(k, '이름 없음'),)]
         pages.append(d); print(p, len(d['items']), '개, 대조 불일치', sum(1 for i in d['items'] if i['check']), flush=True)
-    S = []
+    T = {}; HG = re.compile('[가-힣]')
+    RULE = ('한국 음식점 메뉴판을 외국인 손님용으로 번역해. 지어내지 말고 주어진 글만 옮겨. '
+            '음식 이름(name)의 영어는 "로마자 이름 (짧은 뜻)" 꼴, 예: "Jjamppong (spicy seafood noodle soup)". 이름의 뜻은 함께 준 설명(desc)과 base 를 보고 정해 — 예: 설명에 고추가 나오면 고추 요리다. '
+            '설명(desc)·안내 문장은 이름 꼴로 줄이지 말고 문장 그대로 옮겨. 가게 이름·지명은 로마자(영어)·가타카나(일본어)·로마자(중국어)로. 중국어는 간체. 번역문에 한글을 남기지 마. ')
+    def tr(items, kind):
+        q = RULE + ('입력의 각 항목에 대해 name·desc 를 번역. ' if kind == 'item' else '각 문구를 번역. ') + 'JSON 으로만: {"원문":{"en":"","zh":"","ja":""}} — name 과 desc 원문을 각각 키로. 원문 키는 글자 그대로.\n' + json.dumps(items, ensure_ascii=False)
+        for _ in range(2):
+            r = chat(q); bad = [k for k, v in r.items() if not isinstance(v, dict) or any(not isinstance(v.get(l), str) or not v[l] or HG.search(v[l]) for l in ('en', 'zh', 'ja'))]
+            T.update({k: v for k, v in r.items() if k not in bad})
+            if not bad: break
+            q = RULE + '각 문구를 번역(번역문에 한글 금지). JSON 으로만: {"원문":{"en":"","zh":"","ja":""}}\n' + json.dumps(bad, ensure_ascii=False)
     for d in pages:
-        for it in d['items']:
-            S += [it['name'], it['desc'], it['section']] + it['notes'] + [o['label'] for o in it['options']]
-        for k, v in d['boxes'].items(): S += [k] + v
-    S = sorted({s for s in S if s}); T = {}
-    for i in range(0, len(S), 25):
-        T.update(chat('한국 음식점 메뉴판의 문구를 외국인 손님용으로 번역해. 음식 이름의 영어는 "로마자 이름 (짧은 뜻)" 꼴, 예: "Jjamppong (spicy seafood noodle soup)". 가게 이름은 로마자로만. 중국어는 간체, 일본어는 자연스러운 메뉴 표기. '
-                      'JSON 으로만: {"원문":{"en":"","zh":"","ja":""}}. 원문 키는 그대로.\n' + json.dumps(S[i:i + 25], ensure_ascii=False)))
-        print('번역', min(i + 25, len(S)), '/', len(S), flush=True)
-    json.dump({'pages': pages, 'tr': T}, open(out.replace('.html', '.json'), 'w'), ensure_ascii=False, indent=1)
+        tr([{'name': it['name'], 'desc': it['desc'], 'base': it['gloss_en'] if it['how'] == 'exact' else (it['match'] or '')} for it in d['items']], 'item')
+        S = [it['section'] for it in d['items']] + [x for it in d['items'] for x in it['notes'] + [o['label'] for o in it['options']]] + [x for k, v in d['boxes'].items() for x in [k] + v]
+        S = sorted({x for x in S if x and x not in T})
+        if S: tr(S, 'text')
+        print('번역', len(T), flush=True)
+    json.dump({'pages': pages, 'tr': T}, open(jf, 'w'), ensure_ascii=False, indent=1)
     L = [('en', 'English'), ('zh', '中文'), ('ja', '日本語'), ('ko', '한국어')]
     t = lambda s, l: s if l == 'ko' else (T.get(s, {}).get(l) or s)
     won = lambda v: '₩{:,}'.format(v)
