@@ -28,3 +28,4 @@ site/.wrangler/
 worker/.wrangler/
 docs/screenshots/
 __pycache__/
+data/kcomwel/
