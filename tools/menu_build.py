@@ -7,6 +7,27 @@ import sys, os, json, re, base64, subprocess, urllib.request, html, io
 OLL = os.environ.get('HONBAP_OLLAMA', 'http://100.84.94.23:11434'); MODEL = 'gemma4:31b-it-qat'
 HERE = os.path.dirname(os.path.abspath(__file__))
 
+LG = ['en', 'zh', 'ja']
+# 꾸밈말(재료·조리법) — 사람이 확정한 것만. 없는 낱말은 번역하지 않고 로마자로 둔다.
+WORDS = {'소고기': ('beef', '牛肉', '牛肉'), '돼지고기': ('pork', '猪肉', '豚肉'), '문어': ('octopus', '章鱼', 'タコ'), '꼬막': ('cockle', '血蛤', '赤貝'), '해물': ('seafood', '海鲜', '海鮮'),
+         '치즈': ('cheese', '芝士', 'チーズ'), '김치': ('kimchi', '泡菜', 'キムチ'), '새우': ('shrimp', '虾仁', 'エビ'), '군': ('pan-fried', '煎', '焼き'), '찐': ('steamed', '蒸', '蒸し'), '물': ('boiled', '水', '水'),
+         '왕': ('jumbo', '大', '大'), '매운': ('spicy', '辣', '辛い'), '중화': ('Chinese-style', '中式', '中華風'), '벌교': ('Beolgyo', '筏桥', 'ポルギョ'), '몸보신': ('nourishing', '滋补', '滋養'), '통': ('whole', '整', '丸ごと')}
+# 사전 음식의 중국어·일본어 이름 — 사람이 확인한 것(음식 사전 중·일 번역이 끝나면 사전으로 옮김)
+BASE = {'만두': ('饺子', '餃子'), '짬뽕': ('炒码面', 'チャンポン'), '짜장면': ('炸酱面', 'ジャージャー麺'), '탕수육': ('糖醋肉', 'タンスユク（韓国式酢豚）'), '비빔밥': ('拌饭', 'ビビンバ')}
+FIXED = [(r'곱빼기', ('Large portion', '大份', '大盛り')), (r'식사류', ('Meals', '主食', 'お食事')), (r'요리', ('Dishes to share', '菜肴', '一品料理')), (r'추가 ?메뉴', ('Extras', '加点', '追加メニュー')),
+         (r'주류', ('Alcohol', '酒类', 'お酒')), (r'음료(수)?', ('Soft drinks', '饮料', 'ソフトドリンク')), (r'순한맛', ('Mild', '不辣', '辛くない')), (r'약간 매운맛', ('Slightly spicy', '微辣', 'やや辛い')), (r'매운맛', ('Spicy', '辣', '辛い')),
+         (r'보통맛', ('Regular', '普通', '普通')), (r'(\d+)인 추천 \((소|중|대)\)', lambda m: tuple(a % m.group(1) + b for a, b in zip(('For %s · ', '%s人份 · ', '%s人前 · '), {'소': ('Small', '小', '小'), '중': ('Medium', '中', '中'), '대': ('Large', '大', '大')}[m.group(2)]))),
+         (r'(\d+)\s*[Pp]', lambda m: ('%s pcs' % m.group(1), '%s个' % m.group(1), '%s個' % m.group(1)))]
+_I = ['g', 'kk', 'n', 'd', 'tt', 'r', 'm', 'b', 'pp', 's', 'ss', '', 'j', 'jj', 'ch', 'k', 't', 'p', 'h']
+_V = ['a', 'ae', 'ya', 'yae', 'eo', 'e', 'yeo', 'ye', 'o', 'wa', 'wae', 'oe', 'yo', 'u', 'wo', 'we', 'wi', 'yu', 'eu', 'ui', 'i']
+_F = ['', 'k', 'k', 'k', 'n', 'n', 'n', 't', 'l', 'k', 'm', 'l', 'l', 'l', 'p', 'l', 'm', 'p', 'p', 't', 't', 'ng', 't', 't', 'k', 't', 'p', 't']
+def roman(s):                                                   # 글자 단위 로마자(소리 바뀜 규칙 없음 — 고유 이름 표기용)
+    o = ''
+    for ch in s:
+        c = ord(ch) - 0xAC00
+        o += (_I[c // 588] + _V[c % 588 // 28] + _F[c % 28]) if 0 <= c < 11172 else ch
+    return ' '.join(w.capitalize() for w in o.split()) if o else o
+
 def chat(prompt, img=None):
     m = {'role': 'user', 'content': prompt}
     if img: m['images'] = [base64.b64encode(open(img, 'rb').read()).decode()]
@@ -29,23 +50,53 @@ def main():
             n += 1; it['no'] = n; k = norm(it['name']); pr = it['price'] or (it['options'][0]['price'] if it['options'] else None)
             it['check'] = [] if (k in vm and vm[k] == pr) else ['판독 대조 불일치: 젬마 %s' % (vm.get(k, '이름 없음'),)]
         pages.append(d); print(p, len(d['items']), '개, 대조 불일치', sum(1 for i in d['items'] if i['check']), flush=True)
-    T = {}; HG = re.compile('[가-힣]')
-    RULE = ('한국 음식점 메뉴판을 외국인 손님용으로 번역해. 지어내지 말고 주어진 글만 옮겨. '
-            '음식 이름(name)의 영어는 "로마자 이름 (짧은 뜻)" 꼴, 예: "Jjamppong (spicy seafood noodle soup)". 이름의 뜻은 함께 준 설명(desc)과 base 를 보고 정해 — 예: 설명에 고추가 나오면 고추 요리다. '
-            '설명(desc)·안내 문장은 이름 꼴로 줄이지 말고 문장 그대로 옮겨. 가게 이름·지명은 로마자(영어)·가타카나(일본어)·로마자(중국어)로. 중국어는 간체. 번역문에 한글을 남기지 마. ')
-    def tr(items, kind):
-        q = RULE + ('입력의 각 항목에 대해 name·desc 를 번역. ' if kind == 'item' else '각 문구를 번역. ') + 'JSON 으로만: {"원문":{"en":"","zh":"","ja":""}} — name 과 desc 원문을 각각 키로. 원문 키는 글자 그대로.\n' + json.dumps(items, ensure_ascii=False)
-        for _ in range(2):
-            r = chat(q); bad = [k for k, v in r.items() if not isinstance(v, dict) or any(not isinstance(v.get(l), str) or not v[l] or HG.search(v[l]) for l in ('en', 'zh', 'ja'))]
-            T.update({k: v for k, v in r.items() if k not in bad})
-            if not bad: break
-            q = RULE + '각 문구를 번역(번역문에 한글 금지). JSON 으로만: {"원문":{"en":"","zh":"","ja":""}}\n' + json.dumps(bad, ensure_ascii=False)
+    T = {}
+    sys.path.insert(0, HERE); import menu_parse
+    D, DESC = menu_parse.load_dict(); cf = os.path.join(os.path.dirname(HERE), 'data', 'menu_names_cache.json')
+    C = json.load(open(cf)) if os.path.exists(cf) else {}
+    def one(text, lang, kind):                                   # 짧은 글 하나를 한 언어로(답은 글만)
+        k = lang + '|' + kind + '|' + text
+        if k not in C:
+            q = {'en': '영어', 'zh': '중국어 간체', 'ja': '일본어'}[lang]
+            r = chat(('한국 음식 이름 "%s" 을 %s 메뉴판 표기로. ' if kind == 'name' else '한국 음식점 메뉴판의 문구 "%s" 를 %s 로 번역. 지어내지 말고 그대로 옮겨. ') % (text, q) + '번역문에 한글·다른 언어를 섞지 마. JSON 으로만: {"t":"번역"}')
+            C[k] = re.sub('[가-힣]+', lambda m: roman(m.group()), str(r.get('t', '')).strip()); json.dump(C, open(cf, 'w'), ensure_ascii=False, indent=0)
+        return C[k]
+    def base_name(b, lang):                                      # 사전 음식의 이름: 영어는 사전, 중·일은 캐시(젬마 1회)
+        j = DESC[b]
+        if lang != 'en' and b in BASE: return BASE[b][LG.index(lang) - 1]
+        return '%s (%s)' % (j['name_en'], j['gloss_en'][0].lower() + j['gloss_en'][1:]) if lang == 'en' else one(b, lang, 'name')
+    def mods(m):                                                 # 꾸밈말을 아는 낱말로 다 쪼갤 수 있으면 낱말 목록, 아니면 None
+        if not m: return []
+        for w in sorted(WORDS, key=len, reverse=True):
+            if m.startswith(w):
+                r = mods(m[len(w):])
+                if r is not None: return [w] + r
+        return None
+    def name_tr(it):
+        n = menu_parse.norm(re.sub(r'\(.*?\)', '', it['name'])); cand = [(k, mods(n[:-len(k)])) for k in D if len(k) >= 2 and n.endswith(k)]
+        if n in D: return {l: base_name(D[n], l) for l in LG}, None
+        if not cand: return {l: (roman(it['name']) if l == 'en' else one(it['name'], l, 'name')) for l in LG}, '사전에 없는 메뉴 — 번역 확인 필요'
+        k, m = max(cand, key=lambda c: (c[1] is not None, len(c[0]))); pre = n[:-len(k)]; r = {}
+        for l in LG:
+            b = base_name(D[k], l)
+            if m is not None: r[l] = (' '.join(WORDS[w][0] for w in m) + ' ' + b).strip() if l == 'en' else ''.join(WORDS[w][LG.index(l)] for w in m) + b
+            else: r[l] = roman(pre) + ' ' + b                    # 가게가 지은 꾸밈말은 번역하지 않고 로마자로만
+        return r, (None if m is not None else '가게 고유 이름 — 로마자로만 적음')
+    def text_tr(x):
+        if x in T: return
+        for pat, f in FIXED:
+            mm = re.fullmatch(pat, x.strip())
+            if mm: T[x] = dict(zip(LG, f(mm) if callable(f) else f)); return
+        T[x] = {l: one(x, l, 'text') for l in LG}
     for d in pages:
-        tr([{'name': it['name'], 'desc': it['desc'], 'base': it['gloss_en'] if it['how'] == 'exact' else (it['match'] or '')} for it in d['items']], 'item')
-        S = [it['section'] for it in d['items']] + [x for it in d['items'] for x in it['notes'] + [o['label'] for o in it['options']]] + [x for k, v in d['boxes'].items() for x in [k] + v]
-        S = sorted({x for x in S if x and x not in T})
-        if S: tr(S, 'text')
-        print('번역', len(T), flush=True)
+        for it in d['items']:
+            T[it['name']], w = name_tr(it)
+            if w: it['check'] = [c for c in it['check'] if '번역' not in c and '고유' not in c] + [w]
+            for x in [it['section'], it['desc']] + it['notes'] + [o['label'] for o in it['options']]:
+                if x: text_tr(x)
+            print(it['name'], '→', T[it['name']]['en'], flush=True)
+        for k, v in d['boxes'].items():
+            for x in [k] + v: text_tr(x)
     json.dump({'pages': pages, 'tr': T}, open(jf, 'w'), ensure_ascii=False, indent=1)
     L = [('en', 'English'), ('zh', '中文'), ('ja', '日本語'), ('ko', '한국어')]
     t = lambda s, l: s if l == 'ko' else (T.get(s, {}).get(l) or s)

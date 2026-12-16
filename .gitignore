@@ -30,3 +30,4 @@ docs/screenshots/
 __pycache__/
 data/kcomwel/
 data/menu_test/
+data/menu_names_cache.json
