@@ -10,8 +10,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 LG = ['en', 'zh', 'ja']
 # 꾸밈말(재료·조리법) — 사람이 확정한 것만. 없는 낱말은 번역하지 않고 로마자로 둔다.
 WORDS = {'소고기': ('beef', '牛肉', '牛肉'), '돼지고기': ('pork', '猪肉', '豚肉'), '문어': ('octopus', '章鱼', 'タコ'), '꼬막': ('cockle', '血蛤', '赤貝'), '해물': ('seafood', '海鲜', '海鮮'),
-         '치즈': ('cheese', '芝士', 'チーズ'), '김치': ('kimchi', '泡菜', 'キムチ'), '새우': ('shrimp', '虾仁', 'エビ'), '군': ('pan-fried', '煎', '焼き'), '찐': ('steamed', '蒸', '蒸し'), '물': ('boiled', '水', '水'),
-         '왕': ('jumbo', '大', '大'), '매운': ('spicy', '辣', '辛い'), '중화': ('Chinese-style', '中式', '中華風'), '벌교': ('Beolgyo', '筏桥', 'ポルギョ'), '몸보신': ('nourishing', '滋补', '滋養'), '통': ('whole', '整', '丸ごと')}
+         '치즈': ('cheese', '芝士', 'チーズ'), '김치': ('kimchi', '泡菜', 'キムチ'), '새우': ('shrimp', '虾仁', 'エビ'), '군': ('pan-fried', '煎', '焼き'), '찐': ('steamed', '蒸', '蒸し'),
+         '왕': ('jumbo', '大', '大'), '매운': ('spicy', '辣', '辛い'), '중화': ('Chinese-style', '中式', '中華風'), '벌교': ('Beolgyo', '筏桥', 'ポルギョ'), '몸보신': ('nourishing', '滋补', '滋養'), '통': ('whole', '整', '丸ごと'), '비빔': ('spicy mixed', '拌', 'ビビン'), '양념': ('marinated', '调味', '味付け'), '소금': ('salted', '盐烤', '塩'), '물': ('cold broth', '水', '水')}
 # 사전 음식의 중국어·일본어 이름 — 사람이 확인한 것(음식 사전 중·일 번역이 끝나면 사전으로 옮김)
 BASE = {'만두': ('饺子', '餃子'), '짬뽕': ('炒码面', 'チャンポン'), '짜장면': ('炸酱面', 'ジャージャー麺'), '탕수육': ('糖醋肉', 'タンスユク（韓国式酢豚）'), '비빔밥': ('拌饭', 'ビビンバ')}
 FIXED = [(r'곱빼기', ('Large portion', '大份', '大盛り')), (r'식사류', ('Meals', '主食', 'お食事')), (r'요리', ('Dishes to share', '菜肴', '一品料理')), (r'추가 ?메뉴', ('Extras', '加点', '追加メニュー')),
@@ -73,6 +73,9 @@ def main():
                 if r is not None: return [w] + r
         return None
     def name_tr(it):
+        if '+' in it['name']:                                    # 세트 메뉴: 구성 음식을 하나씩 옮겨 잇는다
+            ps = [name_tr({'name': x.strip(' :')}) for x in it['name'].split('+') if x.strip(' :')]
+            return {l: ' + '.join(re.sub(r' \(.*\)$', '', p[0][l]) for p in ps) for l in LG}, next((p[1] for p in ps if p[1]), None)
         n = menu_parse.norm(re.sub(r'\(.*?\)', '', it['name'])); cand = [(k, mods(n[:-len(k)])) for k in D if len(k) >= 2 and n.endswith(k)]
         if n in D: return {l: base_name(D[n], l) for l in LG}, None
         if not cand: return {l: (roman(it['name']) if l == 'en' else one(it['name'], l, 'name')) for l in LG}, '사전에 없는 메뉴 — 번역 확인 필요'
