@@ -64,7 +64,7 @@ def main():
     def base_name(b, lang):                                      # 사전 음식의 이름: 영어는 사전, 중·일은 캐시(젬마 1회)
         j = DESC[b]
         if lang != 'en' and b in BASE: return BASE[b][LG.index(lang) - 1]
-        return '%s (%s)' % (j['name_en'], j['gloss_en'][0].lower() + j['gloss_en'][1:]) if lang == 'en' else one(b, lang, 'name')
+        return '%s (%s)' % (j['name_en'], j['gloss_en'] if j['gloss_en'].startswith('Korean') else j['gloss_en'][0].lower() + j['gloss_en'][1:]) if lang == 'en' else one(b, lang, 'name')
     def mods(m):                                                 # 꾸밈말을 아는 낱말로 다 쪼갤 수 있으면 낱말 목록, 아니면 None
         if not m: return []
         for w in sorted(WORDS, key=len, reverse=True):
@@ -81,6 +81,7 @@ def main():
             b = base_name(D[k], l)
             if m is not None: r[l] = (' '.join(WORDS[w][0] for w in m) + ' ' + b).strip() if l == 'en' else ''.join(WORDS[w][LG.index(l)] for w in m) + b
             else: r[l] = roman(pre) + ' ' + b                    # 가게가 지은 꾸밈말은 번역하지 않고 로마자로만
+        r['en'] = r['en'][0].upper() + r['en'][1:]
         return r, (None if m is not None else '가게 고유 이름 — 로마자로만 적음')
     def text_tr(x):
         if x in T: return
