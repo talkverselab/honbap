@@ -1,3 +1,5 @@
+import '../util/en_text.dart';
+
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -38,7 +40,10 @@ class _RecommendScreenState extends State<RecommendScreen> {
 
   Future<void> _loadProfile() async {
     final p = await SharedPreferences.getInstance();
-    _profile = Profile(gender: p.getString('gender'), ageBand: p.getString('age_band'));
+    _profile = Profile(
+      gender: p.getString('gender'),
+      ageBand: p.getString('age_band'),
+    );
     _profileOpen = _profile.gender == null && _profile.ageBand == null;
   }
 
@@ -52,7 +57,8 @@ class _RecommendScreenState extends State<RecommendScreen> {
   }
 
   /// 현재 위치(못 잡으면 마지막 위치). 권한이 없거나 꺼져 있으면 서울시청 기준으로라도 보여 준다.
-  Future<(double, double)> _position() async => await LocationService.current(ask: true) ?? (37.5666, 126.979);
+  Future<(double, double)> _position() async =>
+      await LocationService.current(ask: true) ?? (37.5666, 126.979);
 
   Future<void> _run() async {
     setState(() {
@@ -61,7 +67,13 @@ class _RecommendScreenState extends State<RecommendScreen> {
     });
     try {
       final (lat, lng) = await _position();
-      final items = await widget.repository.recommend(lat: lat, lng: lng, cuisines: _cuisines, kind: _kind, surprise: _surprise);
+      final items = await widget.repository.recommend(
+        lat: lat,
+        lng: lng,
+        cuisines: _cuisines,
+        kind: _kind,
+        surprise: _surprise,
+      );
       if (!mounted) return;
       setState(() => _items = items);
     } catch (e) {
@@ -91,7 +103,10 @@ class _RecommendScreenState extends State<RecommendScreen> {
           padding: pagePadding(context, 16, reserved: 80),
           children: [
             // 큰 화면에서는 그림이 결과를 아래로 밀지 않게 작게
-            if (isWide(context)) const Center(child: Illust(6, height: 120, radius: 16)) else const Illust(6, wide: true, radius: 16),
+            if (isWide(context))
+              const Center(child: Illust(6, height: 120, radius: 16))
+            else
+              const Illust(6, wide: true, radius: 16),
             const SizedBox(height: 12),
             Text(l.recTitle, style: theme.textTheme.titleLarge),
             const SizedBox(height: 4),
@@ -106,7 +121,10 @@ class _RecommendScreenState extends State<RecommendScreen> {
                   _run();
                 },
                 icon: const Icon(Icons.casino_outlined),
-                label: Padding(padding: const EdgeInsets.symmetric(vertical: 10), child: Text(l.surpriseButton)),
+                label: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 10),
+                  child: Text(l.surpriseButton),
+                ),
               ),
             ),
             if (_surprise)
@@ -124,15 +142,32 @@ class _RecommendScreenState extends State<RecommendScreen> {
             _filters(),
             const SizedBox(height: 8),
             if (_error != null) ...[
-              Text(l.loadFailed, style: TextStyle(color: theme.colorScheme.error)),
-              Align(alignment: Alignment.centerLeft, child: TextButton.icon(onPressed: _run, icon: const Icon(Icons.refresh, size: 18), label: Text(l.retry))),
+              Text(
+                l.loadFailed,
+                style: TextStyle(color: theme.colorScheme.error),
+              ),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton.icon(
+                  onPressed: _run,
+                  icon: const Icon(Icons.refresh, size: 18),
+                  label: Text(l.retry),
+                ),
+              ),
             ],
             if (_items == null && _error == null)
               const Padding(
                 padding: EdgeInsets.all(20),
-                child: Column(children: [Illust(10, height: 110, radius: 55), SizedBox(height: 12), SizedBox(width: 120, child: LinearProgressIndicator())]),
+                child: Column(
+                  children: [
+                    Illust(10, height: 110, radius: 55),
+                    SizedBox(height: 12),
+                    SizedBox(width: 120, child: LinearProgressIndicator()),
+                  ],
+                ),
               ),
-            if (_items != null && _items!.isEmpty) EmptyState(illust: 3, text: l.recEmpty, hint: l.noStoresHint),
+            if (_items != null && _items!.isEmpty)
+              EmptyState(illust: 3, text: l.recEmpty, hint: l.noStoresHint),
             if (_items != null)
               for (final (i, r) in _items!.indexed) _card(theme, i + 1, r),
           ],
@@ -144,13 +179,21 @@ class _RecommendScreenState extends State<RecommendScreen> {
   Widget _profileCard(ThemeData theme) {
     final l = context.l10n;
     final en = context.isEn;
-    Widget chips(Map<String, String> opts, String? sel, void Function(String) on) => Wrap(
-          spacing: 6,
-          children: [
-            for (final e in opts.entries)
-              ChoiceChip(label: Text(e.value), selected: sel == e.key, onSelected: (_) => on(e.key)),
-          ],
-        );
+    Widget chips(
+      Map<String, String> opts,
+      String? sel,
+      void Function(String) on,
+    ) => Wrap(
+      spacing: 6,
+      children: [
+        for (final e in opts.entries)
+          ChoiceChip(
+            label: Text(e.value),
+            selected: sel == e.key,
+            onSelected: (_) => on(e.key),
+          ),
+      ],
+    );
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
       child: Padding(
@@ -160,9 +203,18 @@ class _RecommendScreenState extends State<RecommendScreen> {
           children: [
             Text(l.profileTitle, style: theme.textTheme.titleSmall),
             const SizedBox(height: 8),
-            chips(en ? Profile.gendersEn : Profile.genders, _profile.gender, (v) => _saveProfile(Profile(gender: v, ageBand: _profile.ageBand))),
+            chips(
+              en ? Profile.gendersEn : Profile.genders,
+              _profile.gender,
+              (v) =>
+                  _saveProfile(Profile(gender: v, ageBand: _profile.ageBand)),
+            ),
             const SizedBox(height: 6),
-            chips(en ? Profile.ageBandsEn : Profile.ageBands, _profile.ageBand, (v) => _saveProfile(Profile(gender: _profile.gender, ageBand: v))),
+            chips(
+              en ? Profile.ageBandsEn : Profile.ageBands,
+              _profile.ageBand,
+              (v) => _saveProfile(Profile(gender: _profile.gender, ageBand: v)),
+            ),
           ],
         ),
       ),
@@ -201,7 +253,9 @@ class _RecommendScreenState extends State<RecommendScreen> {
                     label: Text(c.lbl(context)),
                     selected: _cuisines.contains(c),
                     onSelected: (v) {
-                      setState(() => v ? _cuisines.add(c) : _cuisines.remove(c));
+                      setState(
+                        () => v ? _cuisines.add(c) : _cuisines.remove(c),
+                      );
                       _run();
                     },
                   ),
@@ -220,9 +274,12 @@ class _RecommendScreenState extends State<RecommendScreen> {
     return Card(
       margin: const EdgeInsets.only(bottom: 10),
       child: InkWell(
-        onTap: () => Navigator.of(context).push(MaterialPageRoute(
-          builder: (_) => StoreDetailScreen(store: s, repository: widget.repository),
-        )),
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute(
+            builder: (_) =>
+                StoreDetailScreen(store: s, repository: widget.repository),
+          ),
+        ),
         child: Padding(
           padding: const EdgeInsets.all(12),
           child: Column(
@@ -233,17 +290,30 @@ class _RecommendScreenState extends State<RecommendScreen> {
                   CircleAvatar(
                     radius: 13,
                     backgroundColor: theme.colorScheme.primary,
-                    child: Text('$rank', style: const TextStyle(color: Colors.white, fontSize: 13)),
+                    child: Text(
+                      '$rank',
+                      style: const TextStyle(color: Colors.white, fontSize: 13),
+                    ),
                   ),
                   const SizedBox(width: 8),
-                  Expanded(child: Text(s.name, style: theme.textTheme.titleMedium, overflow: TextOverflow.ellipsis)),
-                  if (s.isAd) Padding(padding: const EdgeInsets.only(right: 6), child: SponsorTag(l.sponsored)),
+                  Expanded(
+                    child: Text(
+                      context.isEn ? storeNameEn(s.name) : s.name,
+                      style: theme.textTheme.titleMedium,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                  if (s.isAd)
+                    Padding(
+                      padding: const EdgeInsets.only(right: 6),
+                      child: SponsorTag(l.sponsored),
+                    ),
                   CertBadge(s),
                 ],
               ),
               const SizedBox(height: 6),
               Text(
-                '${s.category}${price != null ? ' · ${l.soloMenuPrice(_won(price))}' : ''} · ${r.km < 1 ? '${(r.km * 1000).round()}m' : '${r.km.toStringAsFixed(1)}km'}',
+                '${context.isEn ? categoryEn(s.category) : s.category}${price != null ? ' · ${l.soloMenuPrice(_won(price))}' : ''} · ${r.km < 1 ? '${(r.km * 1000).round()}m' : '${r.km.toStringAsFixed(1)}km'}',
                 style: theme.textTheme.bodySmall,
               ),
               if (r.reasons.isNotEmpty) ...[
@@ -254,12 +324,18 @@ class _RecommendScreenState extends State<RecommendScreen> {
                   children: [
                     for (final why in r.reasons)
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 3,
+                        ),
                         decoration: BoxDecoration(
                           color: theme.colorScheme.primaryContainer,
                           borderRadius: BorderRadius.circular(10),
                         ),
-                        child: Text('✨ $why', style: const TextStyle(fontSize: 12)),
+                        child: Text(
+                          '✨ $why',
+                          style: const TextStyle(fontSize: 12),
+                        ),
                       ),
                   ],
                 ),

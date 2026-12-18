@@ -778,4 +778,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tooMany => 'Too many requests. Please try again later.';
+
+  @override
+  String get reachWalk => 'Walk';
+
+  @override
+  String reachCar(int n) {
+    return 'Drive $n min';
+  }
+
+  @override
+  String get reachCarHour => 'Drive 1 hr';
+
+  @override
+  String etaCar(int n) {
+    return '~$n min drive';
+  }
+
+  @override
+  String etaWalk(int n) {
+    return '~$n min walk';
+  }
 }

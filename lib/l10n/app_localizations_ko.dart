@@ -754,4 +754,25 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get tooMany => '요청이 너무 많아요. 잠시 뒤에 다시 해 주세요.';
+
+  @override
+  String get reachWalk => '도보';
+
+  @override
+  String reachCar(int n) {
+    return '차 $n분';
+  }
+
+  @override
+  String get reachCarHour => '차 1시간';
+
+  @override
+  String etaCar(int n) {
+    return '차로 약 $n분';
+  }
+
+  @override
+  String etaWalk(int n) {
+    return '걸어서 약 $n분';
+  }
 }

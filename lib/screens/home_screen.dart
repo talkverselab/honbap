@@ -1,3 +1,5 @@
+import '../util/en_text.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_naver_map/flutter_naver_map.dart';
 
@@ -195,6 +197,100 @@ class _HomeScreenState extends State<HomeScreen> {
   /// (빌드 30 까지는 버려서, 지도는 GPS 위치로 갔는데 목록은 처음 위치로 남는 일이 있었다).
   bool _again = false;
 
+  /// 이동 방식별 찾는 범위(미터, 직선거리 어림): 도보 10분, 차 10·20·30분·1시간(시내 평균 시속 30km).
+  /// 1시간은 서버가 한 번에 내주는 범위(약 55km) 때문에 25km.
+  static const _reaches = [800.0, 5000.0, 10000.0, 15000.0, 25000.0];
+  int? _reach;
+
+  Future<void> _onReach(int i) async {
+    final pos = await LocationService.locate(context);
+    if (pos == null || !mounted) return;
+    final r = _reaches[i];
+    final dLat = r / 111000,
+        dLng = r / (111000 * math.cos(pos.$1 * math.pi / 180));
+    setState(() {
+      _me = pos;
+      _reach = i;
+    });
+    final map = _map;
+    if (map == null) {
+      _bounds = Bounds(
+        south: pos.$1 - dLat,
+        north: pos.$1 + dLat,
+        west: pos.$2 - dLng,
+        east: pos.$2 + dLng,
+      );
+      _load();
+      return;
+    }
+    await map.updateCamera(
+      NCameraUpdate.fitBounds(
+        NLatLngBounds(
+          southWest: NLatLng(pos.$1 - dLat, pos.$2 - dLng),
+          northEast: NLatLng(pos.$1 + dLat, pos.$2 + dLng),
+        ),
+        padding: const EdgeInsets.all(12),
+      ),
+    );
+  }
+
+  Bounds _around((double, double) c, double r) {
+    final dLat = r / 111000,
+        dLng = r / (111000 * math.cos(c.$1 * math.pi / 180));
+    return Bounds(
+      south: c.$1 - dLat,
+      north: c.$1 + dLat,
+      west: c.$2 - dLng,
+      east: c.$2 + dLng,
+    );
+  }
+
+  /// 차로 가는 넓은 범위: 서버가 한 번에 2,000곳까지만 순서 없이 주므로, 안쪽부터 네 겹(10·25·50·100%)으로
+  /// 나눠 받아 겹마다 고르게 100곳씩 쓴다(가까운 곳이 빠지지 않고, 먼 곳도 골고루 보이게).
+  Future<List<Store>> _fetch() async {
+    final me = _me, i = _reach;
+    if (me == null || i == null || i == 0) {
+      return widget.repository.fetchStores(bounds: _bounds);
+    }
+    const cuts = [0.1, 0.25, 0.5, 1.0];
+    final r = _reaches[i];
+    final parts = await Future.wait([
+      for (final f in cuts)
+        widget.repository.fetchStores(bounds: _around(me, r * f)),
+    ]);
+    final seen = <String>{}, out = <Store>[];
+    for (var k = 0; k < cuts.length; k++) {
+      final lo = k == 0 ? 0.0 : r * cuts[k - 1], hi = r * cuts[k];
+      final ring = [
+        for (final s in parts[k])
+          if (_meters(me.$1, me.$2, s.lat, s.lng) case final m
+              when m >= lo && m < hi)
+            (m, s),
+      ]..sort((a, b) => a.$1.compareTo(b.$1));
+      final keep = ring.where((e) => e.$2.isAd).toList(),
+          rest = ring.where((e) => !e.$2.isAd).toList();
+      final step = math.max(1, (rest.length / 100).ceil());
+      for (var j = 0; j < rest.length; j += step) {
+        keep.add(rest[j]);
+      }
+      for (final e in keep) {
+        if (seen.add(e.$2.id)) out.add(e.$2);
+      }
+    }
+    return out;
+  }
+
+  /// 걸리는 시간 어림(길이 굽은 만큼 직선거리의 1.3배, 걷기 분당 67m·차 시속 30km).
+  String? _etaLabel(Store s) {
+    final me = _me, i = _reach;
+    if (me == null || i == null) return null;
+    final m = _meters(me.$1, me.$2, s.lat, s.lng) * 1.3;
+    final l = context.l10n;
+    return i == 0
+        ? l.etaWalk(math.max(1, (m / 67).round()))
+        : l.etaCar(math.max(1, (m / 500).round()));
+  }
+
   Future<void> _load() async {
     if (_loading) {
       _again = true;
@@ -204,7 +300,7 @@ class _HomeScreenState extends State<HomeScreen> {
     try {
       do {
         _again = false;
-        final stores = await widget.repository.fetchStores(bounds: _bounds);
+        final stores = await _fetch();
         if (!mounted) return;
         setState(() {
           _stores = stores;
@@ -221,7 +317,8 @@ class _HomeScreenState extends State<HomeScreen> {
 
   static double _meters(double lat1, double lng1, double lat2, double lng2) {
     const r = 6371000.0, d = math.pi / 180;
-    final x = (lng2 - lng1) * d * math.cos((lat1 + lat2) / 2 * d), y = (lat2 - lat1) * d;
+    final x = (lng2 - lng1) * d * math.cos((lat1 + lat2) / 2 * d),
+        y = (lat2 - lat1) * d;
     return math.sqrt(x * x + y * y) * r;
   }
 
@@ -229,7 +326,12 @@ class _HomeScreenState extends State<HomeScreen> {
   (double, double)? get _ref {
     final b = _bounds, me = _me;
     if (b == null) return me;
-    if (me != null && me.$1 >= b.south && me.$1 <= b.north && me.$2 >= b.west && me.$2 <= b.east) return me;
+    if (me != null &&
+        me.$1 >= b.south &&
+        me.$1 <= b.north &&
+        me.$2 >= b.west &&
+        me.$2 <= b.east)
+      return me;
     return ((b.south + b.north) / 2, (b.west + b.east) / 2);
   }
 
@@ -238,7 +340,9 @@ class _HomeScreenState extends State<HomeScreen> {
     if (me == null) return null;
     final m = _meters(me.$1, me.$2, s.lat, s.lng);
     if (m > 50000) return null;
-    return m < 1000 ? '${(m / 10).round() * 10}m' : '${(m / 1000).toStringAsFixed(1)}km';
+    return m < 1000
+        ? '${(m / 10).round() * 10}m'
+        : '${(m / 1000).toStringAsFixed(1)}km';
   }
 
   /// 지도를 움직여 멈추면 그 범위의 가게를 다시 불러온다.
@@ -268,7 +372,9 @@ class _HomeScreenState extends State<HomeScreen> {
     // 스폰서 → 전에 간 곳 → 가까운 순(검색 결과는 서버 순서 그대로)
     final idx = {for (final (i, s) in list.indexed) s.id: i};
     final ref = _searchResult == null ? _ref : null;
-    final dist = ref == null ? null : {for (final s in list) s.id: _meters(ref.$1, ref.$2, s.lat, s.lng)};
+    final dist = ref == null
+        ? null
+        : {for (final s in list) s.id: _meters(ref.$1, ref.$2, s.lat, s.lng)};
     list.sort((a, b) {
       if (key(b) != key(a)) return key(b) - key(a);
       if (dist != null) return dist[a.id]!.compareTo(dist[b.id]!);
@@ -290,9 +396,11 @@ class _HomeScreenState extends State<HomeScreen> {
         id: s.id,
         position: NLatLng(s.lat, s.lng),
         caption: NOverlayCaption(
-          text: s.isAd ? '★ ${s.name}' : s.name,
+          text:
+              '${s.isAd ? '★ ' : ''}${context.isEn ? storeNameEn(s.name) : s.name}',
           textSize: partner || s.isAd ? 12 : 10,
         ),
+        isHideCollidedCaptions: true, // 넓게 볼 때 겹치는 이름은 숨긴다
         icon: NOverlayImage.fromAssetImage(
           partner ? 'assets/marker_partner.png' : 'assets/marker_pin.png',
         ),
@@ -376,7 +484,9 @@ class _HomeScreenState extends State<HomeScreen> {
         _filterBar(),
         Expanded(
           child: ListView(
-            padding: EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom + 16),
+            padding: EdgeInsets.only(
+              bottom: MediaQuery.paddingOf(context).bottom + 16,
+            ),
             children: [
               if (_failed)
                 ListTile(
@@ -446,7 +556,10 @@ class _HomeScreenState extends State<HomeScreen> {
       return Column(
         children: [
           // 폰을 가로로 눕혀도 목록이 보이게 지도 높이를 화면의 42% 로 묶는다
-          SizedBox(height: math.min(260.0, MediaQuery.sizeOf(context).height * 0.42), child: _mapArea()),
+          SizedBox(
+            height: math.min(260.0, MediaQuery.sizeOf(context).height * 0.42),
+            child: _mapArea(),
+          ),
           ...panel,
         ],
       );
@@ -457,7 +570,10 @@ class _HomeScreenState extends State<HomeScreen> {
         children: [
           Expanded(child: _mapArea()),
           const VerticalDivider(width: 1),
-          SizedBox(width: (c.maxWidth * 0.45).clamp(300.0, 420.0), child: Column(children: panel)),
+          SizedBox(
+            width: (c.maxWidth * 0.45).clamp(300.0, 420.0),
+            child: Column(children: panel),
+          ),
         ],
       ),
     );
@@ -470,16 +586,21 @@ class _HomeScreenState extends State<HomeScreen> {
     return ListTile(
       title: Row(
         children: [
-          Flexible(child: Text(s.name, overflow: TextOverflow.ellipsis)),
+          Flexible(
+            child: Text(
+              context.isEn ? storeNameEn(s.name) : s.name,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
           const SizedBox(width: 8),
           if (s.isAd) ...[SponsorTag(l.sponsored), const SizedBox(width: 6)],
           CertBadge(s),
         ],
       ),
       subtitle: Text(
-        '${s.category} · ${s.cuisines.map((c) => c.lbl(context)).join(', ')}'
+        '${context.isEn ? '${s.name} · ${categoryEn(s.category)}' : s.category} · ${s.cuisines.map((c) => c.lbl(context)).join(', ')}'
         '${s.matchedMenu != null ? ' · ${l.menuMatch(s.matchedMenu!)}' : ''}'
-        '${mine ? ' · ✓ ${l.visitedBefore}' : ''}\n${s.address}',
+        '${mine ? ' · ✓ ${l.visitedBefore}' : ''}\n${context.isEn ? addressEn(s.address) : s.address}',
         style: mine
             ? theme.textTheme.bodySmall?.copyWith(
                 color: theme.colorScheme.primary,
@@ -492,7 +613,10 @@ class _HomeScreenState extends State<HomeScreen> {
         mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
-          if (_distLabel(s) case final d?) Text(d, style: theme.textTheme.bodySmall),
+          if (_distLabel(s) case final d?)
+            Text(d, style: theme.textTheme.bodySmall),
+          if (_etaLabel(s) case final e?)
+            Text(e, style: theme.textTheme.bodySmall),
           if (s.ratings.total > 0) RatingBadge(s.ratings),
         ],
       ),
@@ -507,6 +631,34 @@ class _HomeScreenState extends State<HomeScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: [
+                for (var i = 0; i < _reaches.length; i++)
+                  Padding(
+                    padding: const EdgeInsets.only(right: 8),
+                    child: ChoiceChip(
+                      avatar: Icon(
+                        i == 0 ? Icons.directions_walk : Icons.directions_car,
+                        size: 18,
+                      ),
+                      label: Text(
+                        i == 0
+                            ? l.reachWalk
+                            : i == 4
+                            ? l.reachCarHour
+                            : l.reachCar(i * 10),
+                      ),
+                      selected: _reach == i,
+                      showCheckmark: false,
+                      onSelected: (_) => _onReach(i),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 6),
           Row(
             children: [
               FilterChip(
@@ -614,6 +766,12 @@ class _HomeScreenState extends State<HomeScreen> {
             symbolScale: 0.9,
             indoorEnable: false,
           ),
+          onCameraChange: (reason, _) {
+            // 손으로 지도를 움직이면 이동 방식 선택을 풀고 보이는 범위대로 찾는다
+            if (reason == NCameraUpdateReason.gesture && _reach != null) {
+              setState(() => _reach = null);
+            }
+          },
           onMapReady: (controller) {
             _map = controller;
             _onCameraIdle();

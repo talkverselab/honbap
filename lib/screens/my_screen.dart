@@ -1,3 +1,5 @@
+import '../util/en_text.dart';
+
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -58,8 +60,17 @@ class _MyScreenState extends State<MyScreen> {
         title: Text(l.deleteMyData),
         content: Text(l.deleteMyDataBody),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(l.cancel)),
-          TextButton(onPressed: () => Navigator.pop(c, true), child: Text(l.deleteMyData, style: TextStyle(color: Theme.of(c).colorScheme.error))),
+          TextButton(
+            onPressed: () => Navigator.pop(c, false),
+            child: Text(l.cancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(c, true),
+            child: Text(
+              l.deleteMyData,
+              style: TextStyle(color: Theme.of(c).colorScheme.error),
+            ),
+          ),
         ],
       ),
     );
@@ -67,32 +78,50 @@ class _MyScreenState extends State<MyScreen> {
     try {
       await widget.repository.deleteMyData();
     } catch (_) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.loadFailed)));
+      if (mounted)
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(l.loadFailed)));
       return;
     }
     await _load();
-    if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.deleteMyDataDone)));
+    if (mounted)
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l.deleteMyDataDone)));
   }
 
   Future<void> _fetch() async {
     final status = await widget.repository.myStatus();
     final mine = await widget.repository.myRatings();
-    final stores = mine.isEmpty ? <Store>[] : await widget.repository.fetchByIds(mine.keys.toList());
+    final stores = mine.isEmpty
+        ? <Store>[]
+        : await widget.repository.fetchByIds(mine.keys.toList());
     final visits = await widget.repository.myVisits();
-    final vids = visits.map((v) => v.storeId).toSet().difference(mine.keys.toSet()).toList();
-    final vstores = vids.isEmpty ? <Store>[] : await widget.repository.fetchByIds(vids);
+    final vids = visits
+        .map((v) => v.storeId)
+        .toSet()
+        .difference(mine.keys.toSet())
+        .toList();
+    final vstores = vids.isEmpty
+        ? <Store>[]
+        : await widget.repository.fetchByIds(vids);
     if (!mounted) return;
     setState(() {
       _status = status;
       _mine = mine;
       _stores = stores;
       _visits = visits;
-      _visitStores = {for (final s in [...stores, ...vstores]) s.id: s};
+      _visitStores = {
+        for (final s in [...stores, ...vstores]) s.id: s,
+      };
     });
   }
 
   Future<void> _ownerLogin() async {
-    final ok = await Navigator.of(context).push<bool>(MaterialPageRoute(builder: (_) => OwnerLoginScreen(repository: widget.repository)));
+    final ok = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(
+        builder: (_) => OwnerLoginScreen(repository: widget.repository),
+      ),
+    );
     if (ok == true) await AppSettings.setRole('owner');
   }
 
@@ -101,7 +130,9 @@ class _MyScreenState extends State<MyScreen> {
     final l = context.l10n;
     final theme = Theme.of(context);
     final st = _status;
-    final favorites = _stores.where((s) => (_mine[s.id]?.score ?? 0) >= 4).toList();
+    final favorites = _stores
+        .where((s) => (_mine[s.id]?.score ?? 0) >= 4)
+        .toList();
     final others = _stores.where((s) => (_mine[s.id]?.score ?? 0) < 4).toList();
     return Scaffold(
       appBar: AppBar(title: Text(l.myTitle), actions: const [LanguageMenu()]),
@@ -160,18 +191,29 @@ class _MyScreenState extends State<MyScreen> {
                 if (_visitStores[v.storeId] case final st?)
                   ListTile(
                     contentPadding: EdgeInsets.zero,
-                    title: Text(st.name),
-                    subtitle: Text('${v.date.month}/${v.date.day} · ${v.source == 'gps' ? l.auto : l.manual}'),
+                    title: Text(context.isEn ? storeNameEn(st.name) : st.name),
+                    subtitle: Text(
+                      '${v.date.month}/${v.date.day} · ${v.source == 'gps' ? l.auto : l.manual}',
+                    ),
                     trailing: IconButton(
                       icon: const Icon(Icons.close, size: 18),
                       onPressed: () async {
-                        await widget.repository.visit(v.storeId, removed: true, source: v.source);
+                        await widget.repository.visit(
+                          v.storeId,
+                          removed: true,
+                          source: v.source,
+                        );
                         _load();
                       },
                     ),
-                    onTap: () => Navigator.of(context).push(MaterialPageRoute(
-                      builder: (_) => StoreDetailScreen(store: st, repository: widget.repository),
-                    )),
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => StoreDetailScreen(
+                          store: st,
+                          repository: widget.repository,
+                        ),
+                      ),
+                    ),
                   ),
             ],
             const SizedBox(height: 28),
@@ -187,16 +229,37 @@ class _MyScreenState extends State<MyScreen> {
             Center(
               child: TextButton(
                 onPressed: _deleteMine,
-                child: Text(l.deleteMyData, style: TextStyle(color: theme.colorScheme.error, decoration: TextDecoration.underline)),
+                child: Text(
+                  l.deleteMyData,
+                  style: TextStyle(
+                    color: theme.colorScheme.error,
+                    decoration: TextDecoration.underline,
+                  ),
+                ),
               ),
             ),
             Wrap(
               alignment: WrapAlignment.center,
               children: [
-                for (final (label, path) in [(l.privacyPolicy, 'privacy/'), (l.termsOfUse, 'terms/'), (l.support, 'support/')])
+                for (final (label, path) in [
+                  (l.privacyPolicy, 'privacy/'),
+                  (l.termsOfUse, 'terms/'),
+                  (l.support, 'support/'),
+                ])
                   TextButton(
-                    onPressed: () => launchUrl(Uri.parse('https://honbob.app/${context.isEn ? 'en/' : ''}$path'), mode: LaunchMode.externalApplication),
-                    child: Text(label, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant, decoration: TextDecoration.underline)),
+                    onPressed: () => launchUrl(
+                      Uri.parse(
+                        'https://honbob.app/${context.isEn ? 'en/' : ''}$path',
+                      ),
+                      mode: LaunchMode.externalApplication,
+                    ),
+                    child: Text(
+                      label,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                        decoration: TextDecoration.underline,
+                      ),
+                    ),
                   ),
               ],
             ),
@@ -207,28 +270,53 @@ class _MyScreenState extends State<MyScreen> {
   }
 
   Widget _stat(ThemeData theme, String label, String value) => Expanded(
-        child: Column(
-          children: [
-            Text(value, style: theme.textTheme.titleLarge?.copyWith(color: theme.colorScheme.primary), textAlign: TextAlign.center),
-            Text(label, style: theme.textTheme.bodySmall),
-          ],
+    child: Column(
+      children: [
+        Text(
+          value,
+          style: theme.textTheme.titleLarge?.copyWith(
+            color: theme.colorScheme.primary,
+          ),
+          textAlign: TextAlign.center,
         ),
-      );
+        Text(label, style: theme.textTheme.bodySmall),
+      ],
+    ),
+  );
 
   Widget _tile(Store s) => ListTile(
-        contentPadding: EdgeInsets.zero,
-        leading: Text(_mine[s.id]?.emoji ?? '', style: const TextStyle(fontSize: 20)),
-        title: Row(children: [
-          Flexible(child: Text(s.name, overflow: TextOverflow.ellipsis)),
-          const SizedBox(width: 8),
-          CertBadge(s),
-        ]),
-        subtitle: Text('${s.category} · ${s.address}', maxLines: 1, overflow: TextOverflow.ellipsis),
-        onTap: () async {
-          await Navigator.of(context).push(MaterialPageRoute(
-            builder: (_) => StoreDetailScreen(store: s, repository: widget.repository),
-          ));
-          _load();
-        },
+    contentPadding: EdgeInsets.zero,
+    leading: Text(
+      _mine[s.id]?.emoji ?? '',
+      style: const TextStyle(fontSize: 20),
+    ),
+    title: Row(
+      children: [
+        Flexible(
+          child: Text(
+            context.isEn ? storeNameEn(s.name) : s.name,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
+        const SizedBox(width: 8),
+        CertBadge(s),
+      ],
+    ),
+    subtitle: Text(
+      context.isEn
+          ? '${categoryEn(s.category)} · ${addressEn(s.address)}'
+          : '${s.category} · ${s.address}',
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+    ),
+    onTap: () async {
+      await Navigator.of(context).push(
+        MaterialPageRoute(
+          builder: (_) =>
+              StoreDetailScreen(store: s, repository: widget.repository),
+        ),
       );
+      _load();
+    },
+  );
 }

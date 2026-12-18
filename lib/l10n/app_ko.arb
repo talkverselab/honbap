@@ -227,5 +227,10 @@
   "soloMainLegend": "👍 = 혼자 먹기 좋은 대표 메뉴",
   "noRatingsHint": "아직 평가가 없어요. 다녀오셨다면 첫 평가를 남겨 주세요.",
   "navDefault": "기본 지도",
-  "tooMany": "요청이 너무 많아요. 잠시 뒤에 다시 해 주세요."
+  "tooMany": "요청이 너무 많아요. 잠시 뒤에 다시 해 주세요.",
+  "reachWalk": "도보",
+  "reachCar": "차 {n}분",
+  "reachCarHour": "차 1시간",
+  "etaCar": "차로 약 {n}분",
+  "etaWalk": "걸어서 약 {n}분"
 }

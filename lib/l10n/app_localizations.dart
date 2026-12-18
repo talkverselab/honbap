@@ -1465,6 +1465,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Too many requests. Please try again later.'**
   String get tooMany;
+
+  /// No description provided for @reachWalk.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk'**
+  String get reachWalk;
+
+  /// No description provided for @reachCar.
+  ///
+  /// In en, this message translates to:
+  /// **'Drive {n} min'**
+  String reachCar(int n);
+
+  /// No description provided for @reachCarHour.
+  ///
+  /// In en, this message translates to:
+  /// **'Drive 1 hr'**
+  String get reachCarHour;
+
+  /// No description provided for @etaCar.
+  ///
+  /// In en, this message translates to:
+  /// **'~{n} min drive'**
+  String etaCar(int n);
+
+  /// No description provided for @etaWalk.
+  ///
+  /// In en, this message translates to:
+  /// **'~{n} min walk'**
+  String etaWalk(int n);
 }
 
 class _AppLocalizationsDelegate

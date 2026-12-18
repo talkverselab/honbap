@@ -387,5 +387,31 @@
   "soloMainLegend": "👍 = a good main dish for one",
   "noRatingsHint": "No ratings yet. If you've been here, leave the first one.",
   "navDefault": "Maps",
-  "tooMany": "Too many requests. Please try again later."
+  "tooMany": "Too many requests. Please try again later.",
+  "reachWalk": "Walk",
+  "reachCar": "Drive {n} min",
+  "@reachCar": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "reachCarHour": "Drive 1 hr",
+  "etaCar": "~{n} min drive",
+  "@etaCar": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "etaWalk": "~{n} min walk",
+  "@etaWalk": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  }
 }
