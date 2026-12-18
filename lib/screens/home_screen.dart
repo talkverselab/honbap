@@ -7,7 +7,6 @@ import '../data/app_settings.dart';
 import '../data/auth.dart';
 import '../data/store_repository.dart';
 import '../l10n/l10n.dart';
-import '../theme.dart';
 import '../util/layout.dart';
 import '../models/store.dart';
 import '../services/location.dart';
@@ -284,7 +283,7 @@ class _HomeScreenState extends State<HomeScreen> {
     await map.clearOverlays();
     final markers = <NMarker>{};
     for (final s in _visible) {
-      // 제휴(인증·제휴 브랜드)만 작은 고양이 마크. 공공데이터로 예측한 가게는 아무 표시 없는 기본 핀.
+      // 제휴(인증·제휴 브랜드)는 작은 고양이 마크, 그 밖의 가게는 아이콘과 같은 주황 핀(스폰서는 조금 크게).
       final partner =
           s.tier == StoreTier.certified || s.tier == StoreTier.brandPartner;
       final marker = NMarker(
@@ -294,15 +293,14 @@ class _HomeScreenState extends State<HomeScreen> {
           text: s.isAd ? '★ ${s.name}' : s.name,
           textSize: partner || s.isAd ? 12 : 10,
         ),
-        icon: partner
-            ? const NOverlayImage.fromAssetImage('assets/marker_partner.png')
-            : null,
-        size: partner ? const Size(22, 22) : const Size(18, 24),
-        iconTintColor: partner
-            ? Colors.transparent
+        icon: NOverlayImage.fromAssetImage(
+          partner ? 'assets/marker_partner.png' : 'assets/marker_pin.png',
+        ),
+        size: partner
+            ? const Size(22, 22)
             : s.isAd
-            ? HonbapColors.apricot
-            : const Color(0xFF9E9E9E),
+            ? const Size(24, 32)
+            : const Size(18, 24),
       );
       marker.setOnTapListener((_) => _open(s));
       markers.add(marker);
