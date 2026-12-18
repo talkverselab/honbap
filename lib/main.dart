@@ -26,7 +26,7 @@ const naverMapClientId = String.fromEnvironment('NAVER_MAP_CLIENT_ID');
 /// API = Cloudflare Worker `honbap-api`(D1·R2). `config/dart_defines.json` 의 HONBAP_API_BASE.
 const apiBase = String.fromEnvironment(
   'HONBAP_API_BASE',
-  defaultValue: 'https://honbap-api.talkverse-lab.workers.dev',
+  defaultValue: 'https://api.honbob.app',
 );
 
 /// `--dart-define=USE_SAMPLE=true` 면 가상 가게로 실행(화면 확인용).

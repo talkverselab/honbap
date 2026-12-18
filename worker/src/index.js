@@ -1034,6 +1034,12 @@ async function foodLookup(env, u) {
   const names = r ? [r.main] : findDishes(q, 1);
   return json(await dishRows(env, u, names), 200, { 'cache-control': 'public, max-age=3600' });
 }
+// GET /files/<menus|foods>/…: 공개 버킷(honbap-files)의 파일
+async function publicFile(env, key) {
+  const o = await env.FILES.get(key);
+  if (!o) return new Response('not found', { status: 404 });
+  return new Response(o.body, { headers: { 'content-type': o.httpMetadata?.contentType || 'image/jpeg', 'cache-control': 'public, max-age=86400', 'access-control-allow-origin': '*' } });
+}
 async function foodImage(env, no) {
   const o = await env.FILES.get(`foods/${no}.jpg`);
   if (!o) return new Response('not found', { status: 404 });
@@ -1054,6 +1060,7 @@ export default {
         if (p === '/stores/search') return search(env, u);
         if (/^\/stores\/[^/]+\/dishes$/.test(p)) return storeDishes(env, u, p.split('/')[2]);
         if (p === '/foods') return foodLookup(env, u);
+        if (/^\/files\/(menus|foods)\/[\w.\/-]{1,200}$/.test(p) && !p.includes('..')) return publicFile(env, p.slice(7));
         if (/^\/foods\/img\/\d+\.jpg$/.test(p)) return foodImage(env, p.split('/')[3].replace('.jpg', ''));
         if (p === '/geo/search') return geoSearch(env, u);
         let m = p.match(/^\/stores\/([0-9a-f-]{8,40})\/menus$/i);
