@@ -270,5 +270,9 @@
   "travelerHint": "그 지역 대표 음식과 블로그에 많이 소개된 한국 음식을 먼저 보여 줍니다.",
   "googleReviews": "구글 지도 리뷰",
   "countryLabel": "국적 (선택)",
-  "ratingsByCountry": "국적별 평가"
+  "ratingsByCountry": "국적별 평가",
+  "dishFind": "{name} 파는 가게 찾기",
+  "dishKnownFor": "대표 음식",
+  "dishKoreanName": "한국어 이름",
+  "dishGuess": "가게 이름과 업종으로 짐작한 것이라 실제 메뉴와 다를 수 있습니다."
 }

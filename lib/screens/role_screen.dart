@@ -1,3 +1,4 @@
+import '../util/languages.dart';
 import 'package:flutter/material.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';
@@ -104,15 +105,14 @@ class LanguageMenu extends StatelessWidget {
       onSelected: (v) => AppSettings.setLocale(v == 'system' ? null : v),
       itemBuilder: (_) => [
         PopupMenuItem(value: 'system', child: Text(l.langSystem)),
-        PopupMenuItem(value: 'ko', child: Text(l.langKo)),
-        PopupMenuItem(value: 'en', child: Text(l.langEn)),
+        for (final (c, n) in appLanguages) PopupMenuItem(value: c, child: Text(n)),
       ],
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
           const Icon(Icons.language, size: 20),
           const SizedBox(width: 4),
-          Text(context.isEn ? 'EN' : '한국어'),
+          Text(languageName(Localizations.localeOf(context))),
         ]),
       ),
     );

@@ -1,4 +1,5 @@
 import { TRAVELER_DISHES } from './traveler.js';
+import { DISH_KEYS } from './dishes.js';
 // 혼술혼밥 API (Supabase RPC·뷰 대체). D1 `honbap-db`, R2 `honbap-biz`(비공개)·`honbap-files`(공개).
 // 손님 = 기기 ID(로그인 없음), 사장님 = 이메일 계정(owners·sessions, Authorization: Bearer). 관리 = 헤더 X-Admin-Key(sha256 이 admin_key 와 같아야 함).
 // 대량 적재(가게·키워드·메뉴·폐업·지명)는 M4 도구가 `wrangler d1 execute --file` 로 직접 한다(D1 요청당 쿼리·바인딩 한도 때문).
@@ -956,6 +957,62 @@ async function admin(env, req, action, u) {
   return err('unknown action', 404);
 }
 
+// ───── 음식 사전: 가게 이름·업종에서 음식을 찾아 그림과 설명을 준다(같은 음식의 다른 표기는 대표 이름으로 묶음) ─────
+const DISH_LANGS = ['en', 'zh', 'zh_tw', 'ja', 'vi', 'th', 'id', 'es', 'fr', 'ru', 'ar'];
+function dishLang(u) {
+  const l = (u.searchParams.get('dl') || u.searchParams.get('lang') || 'en').replace('-', '_').toLowerCase();
+  if (l === 'zh_hant' || l === 'zh_tw' || l === 'zh_hk') return 'zh_tw';
+  const b = l.split('_')[0];
+  return b === 'ko' ? 'ko' : (DISH_LANGS.includes(b) ? b : 'en');
+}
+function findDishes(text, max, out = []) {
+  let t = String(text || '').replace(/[\s·\/(),]+/g, '');
+  for (const [k, m] of DISH_KEYS) {
+    if (out.length >= max) break;
+    const i = t.indexOf(k);
+    if (i < 0) continue;
+    t = t.slice(0, i) + '\u0000'.repeat(k.length) + t.slice(i + k.length);   // 긴 이름이 잡은 자리는 짧은 이름이 다시 못 잡게
+    if (!out.includes(m)) out.push(m);
+  }
+  return out;
+}
+async function dishRows(env, u, names) {
+  if (!names.length) return [];
+  const lang = dishLang(u);
+  const { results } = await env.DB.prepare(`SELECT name, img, data FROM foods WHERE name IN (${names.map(() => '?').join(',')})`).bind(...names).all();
+  const by = Object.fromEntries(results.map((r) => [r.name, r]));
+  return names.filter((n) => by[n] && by[n].data).map((n) => {
+    const r = by[n], d = JSON.parse(r.data);
+    return {
+      name: n,
+      local: lang === 'ko' ? n : (d.names[lang] || d.names.en),
+      summary: d.sums[lang] || d.sums.en,
+      img: r.img ? `${u.origin}/foods/img/${r.img}.jpg` : null,
+    };
+  });
+}
+// GET /stores/<id>/dishes?dl=<언어>: 그 가게의 대표 음식(이름·업종에서 찾은 것, 3개까지)
+async function storeDishes(env, u, id) {
+  const s = await env.DB.prepare('SELECT name, category FROM stores WHERE id = ?').bind(id).first();
+  if (!s) return json([]);
+  const names = findDishes(s.name, 3);
+  if (names.length < 3) findDishes(s.category, 3, names);
+  return json(await dishRows(env, u, names), 200, { 'cache-control': 'public, max-age=3600' });
+}
+// GET /foods?q=<음식 이름>&dl=<언어>: 사전에서 한 음식(다른 표기도 받음)
+async function foodLookup(env, u) {
+  const q = (u.searchParams.get('q') || '').replace(/\s+/g, '').slice(0, 40);
+  if (!q) return json([]);
+  const r = await env.DB.prepare('SELECT main FROM foods WHERE key = ? LIMIT 1').bind(q).first();
+  const names = r ? [r.main] : findDishes(q, 1);
+  return json(await dishRows(env, u, names), 200, { 'cache-control': 'public, max-age=3600' });
+}
+async function foodImage(env, no) {
+  const o = await env.FILES.get(`foods/${no}.jpg`);
+  if (!o) return new Response('not found', { status: 404 });
+  return new Response(o.body, { headers: { 'content-type': 'image/jpeg', 'cache-control': 'public, max-age=2592000', 'access-control-allow-origin': '*' } });
+}
+
 export default {
   async fetch(req, env) {
     const u = new URL(req.url);
@@ -968,6 +1025,9 @@ export default {
         if (p === '/stores') return storesBbox(env, u);
         if (/^\/stores\/[^/]+\/ratings\/countries$/.test(p)) return ratingsByCountry(env, p.split('/')[2]);
         if (p === '/stores/search') return search(env, u);
+        if (/^\/stores\/[^/]+\/dishes$/.test(p)) return storeDishes(env, u, p.split('/')[2]);
+        if (p === '/foods') return foodLookup(env, u);
+        if (/^\/foods\/img\/\d+\.jpg$/.test(p)) return foodImage(env, p.split('/')[3].replace('.jpg', ''));
         if (p === '/geo/search') return geoSearch(env, u);
         let m = p.match(/^\/stores\/([0-9a-f-]{8,40})\/menus$/i);
         if (m) return menus(env, m[1]);

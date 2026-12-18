@@ -1,3 +1,4 @@
+import '../models/dish.dart';
 import 'dart:convert';
 import 'dart:typed_data';
 
@@ -270,6 +271,16 @@ class ApiStoreRepository implements StoreRepository {
   @override
   Future<void> setProfile(Profile profile) =>
       _post('/profile', {'p_device': Device.id, 'p_gender': profile.gender ?? '', 'p_age_band': profile.ageBand ?? '', 'p_country': profile.country ?? ''});
+
+  String _dishLang = 'en';
+  @override
+  set dishLang(String v) => _dishLang = v;
+
+  @override
+  Future<List<Dish>> storeDishes(String storeId) async {
+    final rows = await _get('/stores/$storeId/dishes', {'dl': _dishLang}) as List;
+    return [for (final r in rows.cast<Map<String, dynamic>>()) Dish.fromJson(r)];
+  }
 
   @override
   Future<List<CountryRating>> ratingsByCountry(String storeId) async {

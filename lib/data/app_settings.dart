@@ -1,3 +1,4 @@
+import '../util/languages.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -19,7 +20,7 @@ class AppSettings {
   static Future<void> init() async {
     final p = await SharedPreferences.getInstance();
     final lang = p.getString('lang');
-    locale.value = lang == null ? null : Locale(lang);
+    locale.value = lang == null ? null : localeOfCode(lang);
     role.value = p.getString('role');
     traveler.value = p.getBool('traveler') ?? false;
     final t = p.get('start_tab');
@@ -33,7 +34,7 @@ class AppSettings {
     } else {
       await p.setString('lang', lang);
     }
-    locale.value = lang == null ? null : Locale(lang);
+    locale.value = lang == null ? null : localeOfCode(lang);
   }
 
   static Future<void> setRole(String role_) async {

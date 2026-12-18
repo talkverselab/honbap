@@ -492,5 +492,16 @@
   "travelerHint": "Local specialties first, then Korean dishes most featured on food blogs.",
   "googleReviews": "Google Maps reviews",
   "countryLabel": "Where are you from? (optional)",
-  "ratingsByCountry": "Ratings by nationality"
+  "ratingsByCountry": "Ratings by nationality",
+  "dishFind": "Find places serving {name}",
+  "@dishFind": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dishKnownFor": "Known for",
+  "dishKoreanName": "Korean name",
+  "dishGuess": "Guessed from the store name and category, so the actual menu may differ."
 }

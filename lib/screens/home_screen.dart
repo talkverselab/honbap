@@ -1,3 +1,4 @@
+import '../data/find_bus.dart';
 import '../util/en_text.dart';
 
 import 'package:flutter/material.dart';
@@ -61,6 +62,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
+    findRequest.addListener(_onFind);
     _loadMine();
     LocationService.cached().then((v) {
       if (!mounted) return;
@@ -134,6 +136,14 @@ class _HomeScreenState extends State<HomeScreen> {
   List<Store>? _searchResult;
   List<GeoPlace> _places = [];
   String _query = '';
+
+  void _onFind() {
+    final q = findRequest.value;
+    if (q == null || !mounted) return;
+    findRequest.value = null;
+    _search.text = q;
+    _doSearch(q);
+  }
 
   Future<void> _doSearch(String q) async {
     q = q.trim();

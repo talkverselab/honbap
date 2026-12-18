@@ -1,3 +1,4 @@
+import 'data/find_bus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_naver_map/flutter_naver_map.dart';
 
@@ -125,6 +126,7 @@ class _ShellState extends State<_Shell> with WidgetsBindingObserver {
     _tracker.start();
     _usage.start();
     if (widget.owner) _tab = 3;
+    findRequest.addListener(_onFind);
     final st = AppSettings.startTab;
     if (st != null && st >= 0 && st <= (widget.owner ? 3 : 2)) _tab = st;
   }
@@ -141,8 +143,13 @@ class _ShellState extends State<_Shell> with WidgetsBindingObserver {
     }
   }
 
+  void _onFind() {
+    if (findRequest.value != null && mounted) setState(() => _tab = 0);
+  }
+
   @override
   void dispose() {
+    findRequest.removeListener(_onFind);
     WidgetsBinding.instance.removeObserver(this);
     _tracker.stop();
     _usage.stop();
@@ -154,6 +161,7 @@ class _ShellState extends State<_Shell> with WidgetsBindingObserver {
     final l = context.l10n;
     // 서버 문구(추천 이유·배지)도 화면 언어로
     widget.repository.lang = context.isEn ? 'en' : 'ko';
+    widget.repository.dishLang = Localizations.localeOf(context).toString();
     final tabs = [
       HomeScreen(repository: widget.repository, mapEnabled: widget.mapEnabled),
       RecommendScreen(repository: widget.repository),

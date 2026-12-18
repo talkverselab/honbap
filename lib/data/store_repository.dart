@@ -1,3 +1,4 @@
+import '../models/dish.dart';
 import 'dart:typed_data';
 
 import '../models/owner.dart';
@@ -18,6 +19,12 @@ abstract class StoreRepository {
 
   /// 화면 언어(서버 문구용). 기본 ko.
   set lang(String v);
+
+  /// 음식 이름·설명을 받을 언어(화면 언어 코드, 예: ja, zh_Hant).
+  set dishLang(String v);
+
+  /// 가게 이름·업종에서 찾은 대표 음식(3개까지).
+  Future<List<Dish>> storeDishes(String storeId);
 
   // ---- 사장님 계정·결제 ----
   Future<(String token, Owner owner)> signup({required String email, required String password, String? name, String? phone});
@@ -121,6 +128,12 @@ class SampleStoreRepository implements StoreRepository {
 
   @override
   set lang(String v) {}
+
+  @override
+  set dishLang(String v) {}
+
+  @override
+  Future<List<Dish>> storeDishes(String storeId) async => const [];
 
   static const _owner = Owner(id: 'sample', email: 'sample@example.com', name: '예시 사장님');
 

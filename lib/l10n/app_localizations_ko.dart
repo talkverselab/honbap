@@ -902,4 +902,18 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get ratingsByCountry => '국적별 평가';
+
+  @override
+  String dishFind(String name) {
+    return '$name 파는 가게 찾기';
+  }
+
+  @override
+  String get dishKnownFor => '대표 음식';
+
+  @override
+  String get dishKoreanName => '한국어 이름';
+
+  @override
+  String get dishGuess => '가게 이름과 업종으로 짐작한 것이라 실제 메뉴와 다를 수 있습니다.';
 }

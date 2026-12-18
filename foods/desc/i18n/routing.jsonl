@@ -1,0 +1,1025 @@
+{"main": "치킨", "same": ["닭튀김", "후라이드치킨"], "alias": ["프라이드치킨", "후라이드", "프라이드"], "variants": ["양념치킨", "순살치킨", "간장치킨", "마늘치킨", "숯불치킨", "숯불양념치킨", "파닭", "바베큐 치킨"], "not": ["통닭"], "note": ""}
+{"main": "버거", "same": ["햄버거"], "alias": [], "variants": ["치즈버거", "수제버거", "불고기버거", "소고기버거", "김치버거", "데리야키버거", "라이스버거", "밥버거", "스매시 버거", "치킨 버거"], "not": [], "note": ""}
+{"main": "김치", "same": ["배추김치"], "alias": [], "variants": ["백김치", "열무김치", "파김치", "물김치", "보쌈김치", "겉절이", "묵은지"], "not": [], "note": ""}
+{"main": "제육볶음", "same": ["제육"], "alias": ["제육뽁음"], "variants": ["제육덮밥", "돼지불고기"], "not": [], "note": "list_fixes 권고대로 대표를 제육볶음으로 둠."}
+{"main": "짜장면", "same": ["짜장"], "alias": ["자장면", "쨔장면"], "variants": ["손짜장", "쟁반짜장", "간짜장", "삼선짜장", "사천짜장", "유니짜장", "짜장밥"], "not": ["짜장라면", "짜장떡볶이"], "note": "짜장은 짜장밥을 뜻할 때도 있음."}
+{"main": "비빔국수", "same": ["국수비빔"], "alias": [], "variants": ["비빔당면", "열무국수"], "not": [], "note": ""}
+{"main": "순두부찌개", "same": ["순두부"], "alias": ["순두부찌게"], "variants": ["짬뽕순두부"], "not": [], "note": ""}
+{"main": "돈가스", "same": ["카츠", "수제돈까스", "옛날돈까스"], "alias": ["돈까스", "돈카츠", "돈까쓰", "돈가쓰", "돈카쓰"], "variants": ["왕돈까스", "수제왕돈까스", "치즈돈까스", "볼카츠"], "not": ["규카츠", "치킨가스", "비프가스", "멘치카츠", "카츠카레", "가츠동"], "note": "카츠는 보통 더 두꺼운 일본식이라 그림을 따로 그릴지 검토."}
+{"main": "칼국수", "same": ["손칼국수", "밀칼국수"], "alias": ["칼국시"], "variants": ["해물칼국수", "바지락칼국수", "조개칼국수", "닭칼국수", "장칼국수", "만두칼국수", "들깨칼국수", "얼큰칼국수", "팥칼국수", "버섯칼국수", "샤브칼국수", "칼제비"], "not": [], "note": "조개칼국수는 바지락칼국수와 거의 같음."}
+{"main": "꼬치", "same": ["꼬치구이"], "alias": ["꼬지"], "variants": ["닭꼬치", "양꼬치", "야키토리", "쿠시야키", "떡꼬치", "마라꼬치"], "not": [], "note": "닭꼬치·양꼬치는 모습이 달라 묶지 않음."}
+{"main": "초밥", "same": ["회초밥"], "alias": ["스시", "니기리"], "variants": ["유부초밥", "지라시즈시", "캘리포니아 롤"], "not": ["회전초밥"], "note": ""}
+{"main": "떡볶이", "same": ["매운떡볶이", "쌀떡볶이"], "alias": ["떡뽁이", "떡볶기", "떡복이", "떡뽂이", "떡볶끼"], "variants": ["국물떡볶이", "치즈떡볶이", "로제떡볶이", "즉석떡볶이", "옛날떡볶이", "짜장떡볶이", "라볶이", "쫄볶이", "간장 떡볶이"], "not": ["궁중떡볶이"], "note": "간장 떡볶이는 궁중떡볶이일 수 있어 묶지 않음."}
+{"main": "통닭", "same": ["옛날통닭"], "alias": [], "variants": ["전기구이통닭", "구이통닭", "누룽지통닭", "바베큐통닭", "마늘통닭", "한방통닭", "로스트치킨"], "not": [], "note": "통닭의 다른 이름(통닭구이·오븐구이)은 튀기지 않은 통닭이라 정리가 필요."}
+{"main": "감자탕", "same": ["뼈감자탕"], "alias": [], "variants": ["뼈다귀해장국", "뼈해장국", "뼈다귀탕"], "not": [], "note": "감자국은 보통 감자탕을 뜻하지만 맑은 감자국일 수도 있어 묶지 않음(감자국은 따로)."}
+{"main": "곱창", "same": ["소곱창", "한우곱창"], "alias": [], "variants": ["양곱창", "곱창구이", "곱창전골", "막창", "대창"], "not": [], "note": "곱창은 돼지곱창을 뜻하는 가게도 있음."}
+{"main": "짬뽕", "same": ["해물짬뽕"], "alias": ["잠뽕"], "variants": ["고기짬뽕", "오징어짬뽕", "삼선짬뽕", "굴짬뽕", "차돌짬뽕", "고추짬뽕", "백짬뽕", "볶음짬뽕", "짬뽕밥", "짬뽕순두부", "짬뽕라면"], "not": [], "note": ""}
+{"main": "와인", "same": [], "alias": [], "variants": ["레드 와인", "화이트 와인"], "not": [], "note": ""}
+{"main": "만두", "same": ["손만두", "수제만두"], "alias": [], "variants": ["왕만두", "고기만두", "김치만두", "군만두", "물만두", "찐만두", "튀김만두", "납작만두", "교자", "딤섬"], "not": [], "note": ""}
+{"main": "해장국", "same": [], "alias": [], "variants": ["양평해장국", "선지해장국", "콩나물해장국", "황태해장국", "뼈다귀해장국", "다슬기해장국"], "not": [], "note": "해장국 자체가 넓은 분류."}
+{"main": "냉면", "same": ["물냉면"], "alias": [], "variants": ["비빔냉면", "불냉면", "왕냉면", "평양냉면", "함흥냉면", "회냉면", "칡냉면", "열무냉면", "후식냉면"], "not": ["중국냉면"], "note": "냉면은 물냉면 기준(물냉면은 같은 음식으로 묶음)."}
+{"main": "갈비", "same": ["숯불갈비"], "alias": [], "variants": ["소갈비", "돼지갈비", "왕갈비", "양념갈비", "생갈비", "LA갈비", "등갈비"], "not": ["갈비탕", "갈비찜"], "note": "돼지갈비는 아래 묶음의 대표이기도 함."}
+{"main": "돼지갈비", "same": ["숯불돼지갈비", "양념돼지갈비"], "alias": [], "variants": ["돼지생갈비", "돼지갈비살", "돼지갈비찜"], "not": [], "note": ""}
+{"main": "곰탕", "same": ["한우곰탕"], "alias": [], "variants": ["나주곰탕", "소머리곰탕", "꼬리곰탕", "닭곰탕"], "not": ["설렁탕"], "note": ""}
+{"main": "삼계탕", "same": [], "alias": ["삼게탕"], "variants": ["한방삼계탕", "누룽지삼계탕", "전복삼계탕", "상황버섯삼계탕", "반계탕"], "not": [], "note": ""}
+{"main": "갈비찜", "same": [], "alias": [], "variants": ["돼지갈비찜", "매운갈비찜", "등갈비찜"], "not": [], "note": ""}
+{"main": "김치찜", "same": ["묵은지찜", "묵은지김치찜"], "alias": [], "variants": ["삼겹김치찜", "갈비김치찜", "등갈비김치찜"], "not": [], "note": ""}
+{"main": "순대", "same": ["찹쌀순대"], "alias": [], "variants": ["병천순대", "백암순대", "아바이순대", "오징어순대", "백순대", "순대볶음"], "not": ["순대국"], "note": ""}
+{"main": "밀면", "same": ["부산밀면"], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "막국수", "same": ["메밀막국수"], "alias": [], "variants": ["비빔막국수", "물막국수", "들기름막국수", "동치미막국수", "춘천막국수"], "not": [], "note": ""}
+{"main": "갈비탕", "same": [], "alias": [], "variants": ["왕갈비탕"], "not": ["갈비찜"], "note": ""}
+{"main": "닭발", "same": ["불닭발"], "alias": [], "variants": [], "not": ["불닭"], "note": ""}
+{"main": "잔치국수", "same": ["멸치국수", "옛날국수"], "alias": [], "variants": [], "not": [], "note": "2 국수는 넓은 분류라 묶지 않았지만 설명은 잔치국수 기준."}
+{"main": "닭칼국수", "same": ["닭국수"], "alias": [], "variants": [], "not": [], "note": "닭칼국수는 칼국수 묶음의 하위 메뉴이기도 함."}
+{"main": "솥밥", "same": ["돌솥밥", "가마솥밥"], "alias": [], "variants": ["영양돌솥밥"], "not": [], "note": ""}
+{"main": "삼겹살", "same": ["생삼겹살"], "alias": ["삼겹", "생삼겹"], "variants": ["대패삼겹살", "냉동삼겹살", "통삼겹", "오겹살", "양념삼겹살", "고추장삼겹살"], "not": [], "note": ""}
+{"main": "카레", "same": ["카레라이스"], "alias": ["커리라이스"], "variants": ["카츠카레", "카레우동", "하이라이스", "일본 카레"], "not": [], "note": ""}
+{"main": "라면", "same": [], "alias": [], "variants": ["컵라면", "치즈라면", "떡라면", "만두라면", "해물라면", "짬뽕라면", "짜장라면", "김치라면", "볶음라면"], "not": ["라멘"], "note": "컵라면은 포장 제품."}
+{"main": "닭갈비", "same": [], "alias": [], "variants": ["치즈닭갈비", "숯불닭갈비"], "not": [], "note": ""}
+{"main": "닭볶음탕", "same": ["도리탕"], "alias": ["닭도리탕", "닭매운탕"], "variants": ["곱도리탕"], "not": [], "note": "도리탕 단독은 다른 고기에도 쓰임."}
+{"main": "찰떡", "same": [], "alias": ["찹쌀떡"], "variants": ["모찌"], "not": [], "note": ""}
+{"main": "생선회", "same": [], "alias": ["모둠회", "모듬회", "활어회"], "variants": ["숙성회", "막회", "물회", "무침회"], "not": [], "note": ""}
+{"main": "소국밥", "same": ["한우국밥"], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "주스", "same": ["과일 주스"], "alias": ["쥬스"], "variants": ["오렌지 주스"], "not": [], "note": ""}
+{"main": "케이크", "same": [], "alias": ["케잌"], "variants": ["생일 케이크", "크리스마스 케이크"], "not": [], "note": "딸기·과일·치즈 케이크 등은 묶지 않음."}
+{"main": "쿠키", "same": [], "alias": [], "variants": ["버터 쿠키", "초코 칩 쿠키"], "not": [], "note": ""}
+{"main": "치킨 버거", "same": [], "alias": [], "variants": [], "not": ["치킨 샌드위치"], "note": "다른 이름 '치킨 샌드위치'가 442 치킨 샌드위치와 겹치지만 모습이 달라 묶지 않음."}
+{"main": "치맥", "same": [], "alias": [], "variants": [], "not": [], "note": "음식 아님(조합) — 기존 groups.jsonl not_a_dish."}
+{"main": "소맥", "same": [], "alias": [], "variants": [], "not": [], "note": "음식 아님(조합) — 기존 groups.jsonl not_a_dish."}
+{"main": "숯불구이", "same": [], "alias": [], "variants": [], "not": [], "note": "음식 아님(조리 방식) — 기존 groups.jsonl not_a_dish."}
+{"main": "참숯구이", "same": [], "alias": [], "variants": [], "not": [], "note": "음식 아님(조리 방식) — 기존 groups.jsonl not_a_dish."}
+{"main": "철판구이", "same": [], "alias": [], "variants": [], "not": [], "note": "음식 아님(조리 방식) — 기존 groups.jsonl not_a_dish."}
+{"main": "직화구이", "same": [], "alias": [], "variants": [], "not": [], "note": "음식 아님(조리 방식) — 기존 groups.jsonl not_a_dish."}
+{"main": "회전초밥", "same": [], "alias": [], "variants": [], "not": [], "note": "음식 아님(가게 형태) — 기존 groups.jsonl not_a_dish."}
+{"main": "뼈다귀해장국", "same": ["뼈다귀탕", "등뼈해장국", "뼈해장국"], "alias": ["뼈다구해장국", "뼈다귀해장", "뼈해장", "뼈다구탕"], "variants": [], "not": ["감자탕", "감자국"], "note": "뼈다귀탕은 감자를 넣기도 하나 1인분 뼈 해장국 설명으로 틀리지 않음. 감자탕(여럿이 먹는 냄비)은 따로."}
+{"main": "다슬기해장국", "same": ["올갱이해장국", "고디탕"], "alias": ["다슬기국", "올갱이국", "고디국", "다슬기탕", "올뱅이국", "올갱이국밥"], "variants": [], "not": [], "note": ""}
+{"main": "동태찌개", "same": ["동태탕"], "alias": ["동태찌게", "동태매운탕"], "variants": ["생태찌개", "생태탕", "동태찜"], "not": [], "note": "동태(얼린 명태)와 생태(생물)는 재료 상태가 달라 variants."}
+{"main": "생태찌개", "same": ["생태탕"], "alias": ["생태찌게", "생태매운탕"], "variants": ["동태찌개", "동태탕"], "not": [], "note": ""}
+{"main": "북어국", "same": ["황태국"], "alias": ["북엇국", "황탯국", "북어해장국"], "variants": ["황태해장국"], "not": [], "note": "황태는 북어의 한 종류, 두 사전 설명이 사실상 같음. 황태해장국(콩나물 넣은 해장국)은 따로."}
+{"main": "등뼈찜", "same": ["뼈찜"], "alias": ["뼈다귀찜"], "variants": ["감자탕"], "not": [], "note": ""}
+{"main": "녹두전", "same": ["녹두지짐"], "alias": ["빈대떡", "녹두빈대떡", "녹두부침개"], "variants": [], "not": [], "note": ""}
+{"main": "흑염소탕", "same": ["염소탕"], "alias": ["염소전골"], "variants": [], "not": [], "note": ""}
+{"main": "찜닭", "same": ["안동찜닭"], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "꽈배기", "same": ["꽈배기 도넛"], "alias": [], "variants": ["찹쌀도넛"], "not": [], "note": ""}
+{"main": "군만두", "same": ["야끼만두"], "alias": ["야키만두", "구운만두"], "variants": ["튀김만두", "교자"], "not": [], "note": ""}
+{"main": "공기밥", "same": ["쌀밥"], "alias": ["공깃밥", "흰쌀밥"], "variants": ["흑미밥", "잡곡밥", "즉석밥", "보리밥"], "not": [], "note": ""}
+{"main": "알밥", "same": ["날치알밥"], "alias": ["돌솥알밥"], "variants": [], "not": [], "note": ""}
+{"main": "불고기", "same": ["소불고기"], "alias": ["쇠불고기", "소고기불고기"], "variants": ["돼지불고기", "콩나물불고기", "오삼불고기", "너비아니"], "not": [], "note": "불고기는 보통 소고기."}
+{"main": "콩나물국밥", "same": ["콩나물해장국"], "alias": ["전주콩나물국밥"], "variants": ["콩나물국"], "not": [], "note": "두 사전 설명 모두 전주식 콩나물국밥이라 묶음."}
+{"main": "백반", "same": ["가정식백반"], "alias": [], "variants": ["한정식"], "not": [], "note": ""}
+{"main": "어묵탕", "same": ["오뎅탕"], "alias": ["어묵국", "오뎅국"], "variants": ["어묵"], "not": [], "note": "오뎅↔어묵: 사전이 오뎅탕·어묵탕을 둘 다 두었으나 같은 음식."}
+{"main": "수제비", "same": ["손수제비"], "alias": [], "variants": ["감자수제비", "김치수제비", "칼제비"], "not": [], "note": ""}
+{"main": "라떼", "same": [], "alias": ["라테"], "variants": ["카페라떼", "바닐라라떼"], "not": [], "note": "라떼는 고구마·녹차 등 커피 아닌 음료에도 쓰여 카페라떼와 묶지 않음."}
+{"main": "국수", "same": [], "alias": [], "variants": ["잔치국수", "비빔국수", "고기국수", "콩국수", "회국수", "칼국수", "손국수", "찬국수"], "not": [], "note": "국수는 넓은 분류(설명은 잔치국수풍 기본형)."}
+{"main": "김밥", "same": [], "alias": ["김빱"], "variants": ["야채김밥", "참치김밥", "치즈김밥", "돈까스김밥", "소고기김밥", "불고기김밥", "김치김밥", "땡초김밥", "멸치김밥", "스팸김밥", "계란김밥", "누드김밥", "꼬마김밥", "충무김밥", "말이김밥"], "not": ["삼각김밥"], "note": ""}
+{"main": "피자", "same": [], "alias": [], "variants": ["치즈피자", "화덕피자", "쌀피자", "마르게리타 피자", "나폴리 피자", "콰트로 치즈 피자", "하와이안 피자", "해물 피자", "팬 피자", "시카고 피자"], "not": [], "note": ""}
+{"main": "커피", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "맥주", "same": [], "alias": [], "variants": ["생맥주", "병맥주", "수제맥주", "무알콜맥주", "피처"], "not": [], "note": ""}
+{"main": "국밥", "same": [], "alias": [], "variants": ["돼지국밥", "소국밥", "순대국", "콩나물국밥", "수육국밥", "굴국밥", "선지국밥", "소머리국밥"], "not": [], "note": "국밥은 넓은 분류."}
+{"main": "찌개", "same": [], "alias": [], "variants": ["김치찌개", "된장찌개", "부대찌개", "순두부찌개", "동태찌개", "고추장찌개"], "not": [], "note": "찌개는 넓은 분류."}
+{"main": "샐러드", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "튀김", "same": [], "alias": [], "variants": ["새우튀김", "오징어튀김", "고구마튀김", "버섯튀김", "생선튀김", "모둠튀김", "김말이", "덴뿌라"], "not": [], "note": "튀김은 넓은 분류."}
+{"main": "파스타", "same": [], "alias": [], "variants": ["봉골레 파스타", "투움바 파스타", "포모도로 파스타", "까르보나라", "알리오 올리오", "아라비아타", "파스타 샐러드"], "not": [], "note": ""}
+{"main": "순대국", "same": [], "alias": ["순댓국", "순대국밥", "순댓국밥", "순대국빱"], "variants": ["얼큰순대국", "사골순대국", "병천순대국"], "not": ["순대"], "note": ""}
+{"main": "추어탕", "same": [], "alias": [], "variants": ["우렁추어탕"], "not": [], "note": ""}
+{"main": "김치전", "same": [], "alias": ["김치부침개", "김치지짐"], "variants": [], "not": [], "note": ""}
+{"main": "볶음밥", "same": [], "alias": [], "variants": ["김치볶음밥", "새우볶음밥", "삼선볶음밥", "치즈볶음밥"], "not": [], "note": ""}
+{"main": "마라탕", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "양꼬치", "same": [], "alias": ["양꼬지", "양뀀"], "variants": [], "not": [], "note": ""}
+{"main": "우동", "same": [], "alias": ["우동국수"], "variants": ["튀김우동", "유부우동", "냉우동", "카레우동", "즉석우동", "나베야키우동"], "not": [], "note": ""}
+{"main": "소주", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "김치찌개", "same": [], "alias": ["김치찌게", "김치찌계"], "variants": [], "not": [], "note": ""}
+{"main": "아이스크림", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "아메리카노", "same": [], "alias": [], "variants": ["아이스 아메리카노"], "not": [], "note": ""}
+{"main": "부대찌개", "same": [], "alias": ["부대찌게"], "variants": [], "not": [], "note": ""}
+{"main": "비빔밥", "same": [], "alias": [], "variants": ["돌솥비빔밥", "전주비빔밥", "진주비빔밥", "육회비빔밥"], "not": ["중화비빔밥"], "note": ""}
+{"main": "돼지국밥", "same": [], "alias": [], "variants": ["밀양돼지국밥", "수육국밥"], "not": [], "note": ""}
+{"main": "스테이크", "same": [], "alias": [], "variants": ["비프스테이크", "함박스테이크", "티본 스테이크", "서로인 스테이크", "큐브 스테이크", "포터하우스"], "not": [], "note": ""}
+{"main": "새우장", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "도시락", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "간장밥", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "고기국수", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "양념치킨", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "된장찌개", "same": [], "alias": ["된장찌게"], "variants": [], "not": [], "note": ""}
+{"main": "샤브샤브", "same": [], "alias": [], "variants": ["샤브칼국수"], "not": [], "note": ""}
+{"main": "고기국", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "치즈빵", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "덮밥", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "감자전", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "크림빵", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "소갈비", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "보쌈", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "어묵", "same": [], "alias": ["오뎅"], "variants": ["어묵탕", "어묵볶음"], "not": [], "note": ""}
+{"main": "새우튀김", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "우유", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "양갈비", "same": [], "alias": [], "variants": ["양다리구이", "징기스칸"], "not": [], "note": ""}
+{"main": "샌드위치", "same": [], "alias": [], "variants": ["클럽 샌드위치", "햄 샌드위치", "햄 치즈 샌드위치", "치즈 샌드위치", "에그 샌드위치", "참치 샌드위치", "베이컨 샌드위치", "치킨 샌드위치", "오픈 샌드위치", "몬테크리스토 샌드위치", "파니니"], "not": [], "note": ""}
+{"main": "전골", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "계란찜", "same": [], "alias": ["달걀찜"], "variants": [], "not": [], "note": ""}
+{"main": "나물", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "콩나물밥", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "육회", "same": [], "alias": [], "variants": ["한우육회"], "not": ["육사시미", "뭉티기"], "note": ""}
+{"main": "꼬마김밥", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "돼지찌개", "same": [], "alias": ["돼지찌게"], "variants": [], "not": [], "note": ""}
+{"main": "기름밥", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "목살", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "닭강정", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "토스트", "same": [], "alias": [], "variants": ["치즈 토스트", "허니 토스트", "프렌치 토스트", "길거리 토스트"], "not": [], "note": ""}
+{"main": "막걸리", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "아이스 커피", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "파김치", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "김치볶음밥", "same": [], "alias": ["김볶밥", "김치볶밥"], "variants": [], "not": [], "note": ""}
+{"main": "두부밥", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "수육", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "무김치", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "보리밥", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "단무지", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "하이볼", "same": [], "alias": ["하이보루"], "variants": [], "not": [], "note": ""}
+{"main": "치즈피자", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "파스타 샐러드", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "탕수육", "same": [], "alias": [], "variants": ["찹쌀탕수육", "꿔바로우"], "not": [], "note": ""}
+{"main": "족발", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "감자튀김", "same": [], "alias": ["프렌치프라이", "후렌치후라이", "감튀"], "variants": [], "not": [], "note": ""}
+{"main": "깍두기", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "조림", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "숭늉", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "라멘", "same": [], "alias": [], "variants": ["돈코츠라멘", "미소라멘", "시오라멘", "쇼유라멘", "냉라멘", "하카타 라멘"], "not": ["라면"], "note": ""}
+{"main": "치즈케이크", "same": [], "alias": [], "variants": ["뉴욕 치즈케이크", "바스크 치즈케이크", "수플레 치즈케이크"], "not": [], "note": ""}
+{"main": "콜라", "same": [], "alias": ["코카콜라", "펩시", "펩시콜라", "코크"], "variants": ["제로콜라"], "not": [], "note": ""}
+{"main": "나물밥", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "장칼국수", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "설렁탕", "same": [], "alias": ["설농탕"], "variants": [], "not": [], "note": ""}
+{"main": "소바", "same": [], "alias": ["메밀소바"], "variants": [], "not": [], "note": ""}
+{"main": "샐러드빵", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "파이", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "커피 아이스크림", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "요거트", "same": [], "alias": ["요거트볼"], "variants": ["프로즌 요거트"], "not": ["요구르트"], "note": ""}
+{"main": "쌈밥", "same": [], "alias": [], "variants": ["우렁쌈밥", "멸치쌈밥"], "not": [], "note": ""}
+{"main": "생맥주", "same": [], "alias": ["생맥"], "variants": [], "not": [], "note": ""}
+{"main": "소금빵", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "한정식", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "막창", "same": [], "alias": [], "variants": ["소막창", "돼지막창", "양념막창"], "not": [], "note": "막창은 대구식 돼지막창을 뜻하는 가게가 많음."}
+{"main": "치킨볼", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "게장", "same": [], "alias": ["간장게장"], "variants": ["꽃게장", "양념게장"], "not": [], "note": "게장 설명은 간장게장·양념게장을 함께 다룸."}
+{"main": "쌀국수", "same": [], "alias": ["베트남쌀국수"], "variants": [], "not": [], "note": ""}
+{"main": "생선구이", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "초콜릿", "same": [], "alias": ["초콜렛", "쵸콜릿"], "variants": [], "not": [], "note": ""}
+{"main": "과일차", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "10원빵", "same": [], "alias": ["십원빵"], "variants": [], "not": [], "note": ""}
+{"main": "쭈꾸미", "same": [], "alias": ["주꾸미", "쭈꾸미볶음", "주꾸미볶음", "쭈꾸미구이", "주꾸미구이"], "variants": [], "not": [], "note": ""}
+{"main": "닭구이", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "크림새우", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "볶음국수", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "구운 감자", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "잡채", "same": [], "alias": [], "variants": ["잡채밥", "고추잡채", "부추잡채"], "not": [], "note": ""}
+{"main": "볶음라면", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "커피 우유", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "과하주", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "해물탕", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "감자 샐러드", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "빙수", "same": [], "alias": ["팥빙수"], "variants": [], "not": [], "note": ""}
+{"main": "감자볶음", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "미역국", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "양평해장국", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "샤브칼국수", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "매운탕", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "감자빵", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "탄산수", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "타르트", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "고기짬뽕", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "비빔냉면", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "해물칼국수", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "묵은지", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "된장국", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "물회", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "겉절이", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "딸기 케이크", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "주먹밥", "same": [], "alias": [], "variants": ["오니기리", "삼각김밥"], "not": [], "note": ""}
+{"main": "말차", "same": [], "alias": [], "variants": [], "not": ["녹차"], "note": ""}
+{"main": "리조또", "same": [], "alias": ["리조토", "리소토"], "variants": [], "not": [], "note": ""}
+{"main": "소머리국밥", "same": [], "alias": [], "variants": ["소머리곰탕"], "not": [], "note": ""}
+{"main": "백김치", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "바게트", "same": [], "alias": ["바게뜨", "바게뜨빵"], "variants": [], "not": [], "note": ""}
+{"main": "국물떡볶이", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "손국수", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "녹차", "same": [], "alias": [], "variants": [], "not": ["말차"], "note": ""}
+{"main": "콩나물국", "same": [], "alias": [], "variants": ["콩나물국밥"], "not": [], "note": ""}
+{"main": "계란탕", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "칵테일", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "무침회", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "계란빵", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "갈비김치찌개", "same": [], "alias": ["갈비김치찌게"], "variants": [], "not": [], "note": ""}
+{"main": "젓갈", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "숯불치킨", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "대패삼겹살", "same": [], "alias": ["대패삼겹", "대패"], "variants": [], "not": [], "note": ""}
+{"main": "간장계란밥", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "오징어볶음", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "오징어튀김", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "양곱창", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "튀김우동", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "생일 케이크", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "조개구이", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "밀크티", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "치즈떡볶이", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "회국수", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "타코", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "파전", "same": [], "alias": [], "variants": ["부침개", "김치전"], "not": [], "note": ""}
+{"main": "아이스 티", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "해물찜", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "대창", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "과일 샐러드", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "식빵", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "치즈 샌드위치", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "차돌박이", "same": [], "alias": ["차돌"], "variants": [], "not": [], "note": ""}
+{"main": "푸딩", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "강정", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "베이글", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "스콘", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "탄산음료", "same": [], "alias": ["탄산"], "variants": [], "not": [], "note": ""}
+{"main": "사이다", "same": [], "alias": ["칠성사이다"], "variants": [], "not": [], "note": ""}
+{"main": "닭한마리", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "과일 케이크", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "양념게장", "same": [], "alias": ["양념꽃게장"], "variants": [], "not": [], "note": ""}
+{"main": "계란 후라이", "same": [], "alias": ["계란프라이", "달걀프라이", "에그프라이"], "variants": [], "not": [], "note": ""}
+{"main": "생선튀김", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "만두칼국수", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "수제맥주", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "아이스크림 바", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "왕만두", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "바지락칼국수", "same": [], "alias": [], "variants": ["조개칼국수"], "not": [], "note": "조개칼국수와 거의 같지만 사전이 따로 두어 묶지 않음."}
+{"main": "닭꼬치", "same": [], "alias": [], "variants": ["야키토리", "닭날개구이"], "not": [], "note": ""}
+{"main": "마늘빵", "same": [], "alias": ["갈릭브레드"], "variants": [], "not": [], "note": ""}
+{"main": "불냉면", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "왕돈까스", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "스무디", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "도넛", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "사케", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "아이스크림 케이크", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "감자국", "same": [], "alias": [], "variants": [], "not": ["감자탕"], "note": "식당에선 보통 감자탕을 뜻하지만 맑은 감자국일 수도 있어 감자탕과 묶지 않음."}
+{"main": "사탕", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "밀크 커피", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "열무김치", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "버섯튀김", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "스파게티", "same": [], "alias": [], "variants": ["미트볼 스파게티"], "not": [], "note": ""}
+{"main": "얼 그레이", "same": [], "alias": ["얼그레이티"], "variants": [], "not": [], "note": ""}
+{"main": "드립커피", "same": [], "alias": ["핸드드립", "핸드드립커피"], "variants": [], "not": [], "note": ""}
+{"main": "국수 샐러드", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "숙성회", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "돼지 껍데기", "same": [], "alias": ["돼지껍질", "껍데기"], "variants": [], "not": [], "note": ""}
+{"main": "에스프레소", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "말이김밥", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "백숙", "same": [], "alias": ["닭백숙"], "variants": [], "not": [], "note": ""}
+{"main": "위스키", "same": [], "alias": ["위스끼"], "variants": [], "not": [], "note": ""}
+{"main": "생고기", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "치즈버거", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "와플", "same": [], "alias": [], "variants": ["벨기에 와플", "리에주 와플", "크로플"], "not": [], "note": ""}
+{"main": "떡갈비", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "수제버거", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "삼겹김치찜", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "찬국수", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "보리차", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "닭고기밥", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "초코 아이스크림", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "갈비김치찜", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "갈치조림", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "뼈구이", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "에그 타르트", "same": [], "alias": ["에그타트"], "variants": [], "not": [], "note": ""}
+{"main": "낙지볶음", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "동치미", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "마카롱", "same": [], "alias": ["마까롱"], "variants": ["뚱카롱"], "not": [], "note": ""}
+{"main": "아구찜", "same": [], "alias": ["아귀찜"], "variants": [], "not": [], "note": ""}
+{"main": "훠궈", "same": [], "alias": ["훠거", "훠꿔"], "variants": [], "not": [], "note": ""}
+{"main": "보쌈김치", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "장어구이", "same": [], "alias": [], "variants": ["풍천장어", "히츠마부시"], "not": [], "note": ""}
+{"main": "쫄면", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "버터 케이크", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "티라미수", "same": [], "alias": ["티라미슈"], "variants": [], "not": [], "note": ""}
+{"main": "대구탕", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "핫도그", "same": [], "alias": ["핫독"], "variants": ["콘도그", "치즈도그"], "not": [], "note": ""}
+{"main": "바베큐 치킨", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "생채", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "곱창전골", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "초코 우유", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "생선국", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "카라멜", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "육회비빔밥", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "손두부", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "화덕피자", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "고구마튀김", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "딸기 우유", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "청국장", "same": [], "alias": ["청국장찌개", "청국장찌게"], "variants": [], "not": [], "note": ""}
+{"main": "아이스크림 튀김", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "매운갈비찜", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "옥수수차", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "불닭", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "인절미", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "컵케이크", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "만두국", "same": [], "alias": ["만둣국"], "variants": [], "not": [], "note": ""}
+{"main": "꼼장어", "same": [], "alias": ["곰장어", "꼼장어구이", "곰장어구이"], "variants": [], "not": [], "note": ""}
+{"main": "수육국밥", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "딸기 아이스크림", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "계란덮밥", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "화이트 와인", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "장국", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "젤라또", "same": [], "alias": ["젤라토"], "variants": [], "not": [], "note": ""}
+{"main": "크로플", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "꿀빵", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "맑은술", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "간장치킨", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "돼지갈비찜", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "두루치기", "same": [], "alias": [], "variants": ["두부두루치기"], "not": [], "note": ""}
+{"main": "전복죽", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "칡냉면", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "함박스테이크", "same": [], "alias": ["햄버그스테이크", "함박", "함바그"], "variants": [], "not": [], "note": ""}
+{"main": "손짜장", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "마늘치킨", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "육개장", "same": [], "alias": ["육계장"], "variants": [], "not": [], "note": ""}
+{"main": "육전", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "나베", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "바닐라 아이스크림", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "콩국수", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "칠리새우", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "즉석밥", "same": [], "alias": [], "variants": [], "not": ["공기밥"], "note": "즉석밥은 포장 제품."}
+{"main": "조개칼국수", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "푸른차", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "아이스크림선데", "same": [], "alias": ["선데", "선데이아이스크림"], "variants": [], "not": [], "note": ""}
+{"main": "오픈 샌드위치", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "모찌", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "고로케", "same": [], "alias": ["크로켓", "크로게", "고르케"], "variants": [], "not": [], "note": ""}
+{"main": "쌀피자", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "버섯칼국수", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "크루아상", "same": [], "alias": ["크로와상", "크라상", "크로아상"], "variants": [], "not": [], "note": ""}
+{"main": "순살치킨", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "식혜", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "밥버거", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "왕냉면", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "호떡", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "회냉면", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "삼합", "same": [], "alias": [], "variants": ["홍탁삼합"], "not": [], "note": ""}
+{"main": "즉석떡볶이", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "초콜릿 케이크", "same": [], "alias": ["초코케이크", "초코케익", "초콜렛케이크"], "variants": [], "not": [], "note": ""}
+{"main": "마들렌", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "두부튀김", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "레드 와인", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "옥수수빵", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "나주곰탕", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "떡꼬치", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "수프", "same": [], "alias": ["스프"], "variants": [], "not": [], "note": ""}
+{"main": "일본 카레", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "팥죽", "same": [], "alias": [], "variants": [], "not": ["단팥죽"], "note": "팥죽(새알심, 단맛 적음)과 단팥죽(단맛)은 다름."}
+{"main": "크리스마스 케이크", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "컵라면", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "오징어짬뽕", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "버터 쿠키", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "가라아게", "same": [], "alias": ["카라아게", "가라아케"], "variants": [], "not": [], "note": ""}
+{"main": "찐빵", "same": [], "alias": [], "variants": ["꿀빵"], "not": [], "note": ""}
+{"main": "닭죽", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "붕어빵", "same": [], "alias": [], "variants": ["국화빵", "타이야키"], "not": [], "note": ""}
+{"main": "만두전골", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "파닭", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "부침개", "same": [], "alias": [], "variants": ["파전", "김치전", "감자전", "녹두전"], "not": [], "note": "부침개는 넓은 분류."}
+{"main": "월남쌈", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "유부초밥", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "모닝빵", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "유자차", "same": [], "alias": ["유자티"], "variants": [], "not": [], "note": ""}
+{"main": "고추장찌개", "same": [], "alias": ["고추장찌게"], "variants": [], "not": [], "note": ""}
+{"main": "딤섬", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "메밀차", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "충무김밥", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "팬케이크", "same": [], "alias": ["핫케이크", "핫케익"], "variants": [], "not": [], "note": ""}
+{"main": "치즈 토스트", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "라구", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "홍차", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "까르보나라", "same": [], "alias": ["카르보나라", "까르보나라파스타"], "variants": [], "not": [], "note": ""}
+{"main": "로제떡볶이", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "롤케이크", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "치아바타", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "아인슈페너", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "매실차", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "팝콘", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "내장탕", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "교자", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "선지국", "same": [], "alias": ["선짓국"], "variants": ["선지국밥", "선지해장국"], "not": [], "note": ""}
+{"main": "숙회", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "등갈비", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "치즈닭갈비", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "마라샹궈", "same": [], "alias": ["마라향궈"], "variants": [], "not": [], "note": ""}
+{"main": "옛날떡볶이", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "망고 아이스크림", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "바나나빵", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "물김치", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "우육면", "same": [], "alias": ["우육탕면"], "variants": [], "not": [], "note": ""}
+{"main": "당근 샐러드", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "왕갈비", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "카페 모카", "same": [], "alias": ["모카", "카페모까"], "variants": [], "not": [], "note": ""}
+{"main": "오리탕", "same": [], "alias": [], "variants": ["용봉탕"], "not": [], "note": ""}
+{"main": "마라꼬치", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "치킨 샌드위치", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "한과", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "병천순대", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "추로스", "same": [], "alias": ["츄러스", "츄로스"], "variants": [], "not": [], "note": ""}
+{"main": "오징어순대", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "약소주", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "콜드 브루", "same": [], "alias": ["콜드브류"], "variants": [], "not": [], "note": ""}
+{"main": "타코야끼", "same": [], "alias": ["타코야키", "다코야키"], "variants": [], "not": [], "note": ""}
+{"main": "한방삼계탕", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "핫초코", "same": [], "alias": ["핫초콜릿", "핫쵸코", "핫쪼꼬"], "variants": [], "not": [], "note": ""}
+{"main": "당근 케이크", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "평양냉면", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "함흥냉면", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "고추잡채", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "곤드레밥", "same": [], "alias": ["곤드레나물밥", "곤드레솥밥"], "variants": [], "not": [], "note": ""}
+{"main": "텐동", "same": [], "alias": ["텐돈"], "variants": [], "not": [], "note": ""}
+{"main": "프렌치 토스트", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "쟁반짜장", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "멘보샤", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "간장 떡볶이", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "왕갈비탕", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "산낙지", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "커피믹스", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "생강차", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "카레우동", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "햄 샌드위치", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "오렌지 주스", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "오므라이스", "same": [], "alias": ["오무라이스"], "variants": [], "not": [], "note": ""}
+{"main": "소머리곰탕", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "바나나 케이크", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "감바스", "same": [], "alias": ["감바스알아히요", "감바스알하이요"], "variants": [], "not": [], "note": ""}
+{"main": "땅콩빵", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "회덮밥", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "울면", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "오믈렛", "same": [], "alias": ["오믈릿"], "variants": [], "not": [], "note": ""}
+{"main": "누룽지삼계탕", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "양탕", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "필라프", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "치즈스틱", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "바스크 치즈케이크", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "감자칩", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "허브차", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "닭곰탕", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "선지해장국", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "요구르트", "same": [], "alias": [], "variants": [], "not": ["요거트"], "note": "요구르트는 한국에서 보통 작은 병 발효유 음료."}
+{"main": "마제소바", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "규카츠", "same": [], "alias": ["규가츠", "규까스"], "variants": [], "not": [], "note": ""}
+{"main": "통갈매기살", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "갈매기살", "same": [], "alias": [], "variants": ["통갈매기살"], "not": [], "note": ""}
+{"main": "항정살", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "가브리살", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "소갈비살", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "양념소갈비살", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "소금구이", "same": [], "alias": [], "variants": [], "not": [], "note": "소금구이는 가게에 따라 돼지·소·생선 등 부위가 다름 — 무엇이든 묶지 않음."}
+{"main": "안창살", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "토시살", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "등심", "same": [], "alias": [], "variants": ["꽃등심", "생등심"], "not": [], "note": "등심은 소·돼지 모두 쓰여 가게에 따라 다름."}
+{"main": "안심", "same": [], "alias": [], "variants": [], "not": [], "note": "안심은 소·돼지 모두 쓰여 가게에 따라 다름."}
+{"main": "살치살", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "갈비본살", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "우삼겹", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "오겹살", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "염통", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "닭목살", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "양념갈비", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "생갈비", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "LA갈비", "same": [], "alias": ["엘에이갈비"], "variants": [], "not": [], "note": ""}
+{"main": "육사시미", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "뭉티기", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "꽃등심", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "채끝", "same": [], "alias": ["채끝살", "채끝등심"], "variants": [], "not": [], "note": ""}
+{"main": "부채살", "same": [], "alias": ["부챗살"], "variants": [], "not": [], "note": ""}
+{"main": "제비추리", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "업진살", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "치마살", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "우설", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "돼지생갈비", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "목전지", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "앞다리살", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "양념삼겹살", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "고추장삼겹살", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "돼지불고기", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "주물럭", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "한우모둠", "same": [], "alias": ["한우모듬"], "variants": [], "not": [], "note": ""}
+{"main": "모둠구이", "same": [], "alias": ["모듬구이"], "variants": [], "not": [], "note": ""}
+{"main": "특수부위", "same": [], "alias": [], "variants": [], "not": [], "note": "특수부위는 가게마다 부위가 다름."}
+{"main": "소막창", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "돼지막창", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "곱창구이", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "대창구이", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "양구이", "same": [], "alias": [], "variants": ["벌집양"], "not": ["양곱창"], "note": "양은 소의 첫째 위."}
+{"main": "벌집양", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "숯불닭갈비", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "닭똥집", "same": [], "alias": ["똥집", "닭근위", "근위"], "variants": [], "not": [], "note": ""}
+{"main": "오돌뼈", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "돼지모둠", "same": [], "alias": ["돼지모듬"], "variants": [], "not": [], "note": ""}
+{"main": "냉동삼겹살", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "한우육회", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "생등심", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "돼지갈비살", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "양념막창", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "오리주물럭", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "생오리구이", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "훈제오리", "same": [], "alias": [], "variants": ["생오리구이", "오리주물럭", "유황오리"], "not": [], "note": ""}
+{"main": "통삼겹", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "라면사리", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "우동사리", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "당면사리", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "치즈추가", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "누룽지", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "쌈채소", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "후식냉면", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "떡사리", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "쫄면사리", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "칼국수사리", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "소면사리", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "만두사리", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "치즈볶음밥", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "흑미밥", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "잡곡밥", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "계란말이", "same": [], "alias": ["달걀말이"], "variants": [], "not": [], "note": ""}
+{"main": "뚝배기계란찜", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "폭탄계란찜", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "콘치즈", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "파절이", "same": [], "alias": ["파무침", "파채무침"], "variants": [], "not": [], "note": ""}
+{"main": "양파절임", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "명이나물", "same": [], "alias": ["명이", "명이장아찌"], "variants": [], "not": [], "note": ""}
+{"main": "쌈무", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "도토리묵", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "묵사발", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "김가루", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "감자사리", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "냉면사리", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "햄사리", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "볶음김치", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "쌈장", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "오이소박이", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "콩나물무침", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "시금치나물", "same": [], "alias": ["시금치무침"], "variants": [], "not": [], "note": ""}
+{"main": "어묵볶음", "same": [], "alias": ["오뎅볶음"], "variants": [], "not": [], "note": ""}
+{"main": "멸치볶음", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "콩자반", "same": [], "alias": ["콩조림", "검은콩조림"], "variants": [], "not": [], "note": ""}
+{"main": "메추리알장조림", "same": [], "alias": ["메추리알조림", "메추리알"], "variants": [], "not": [], "note": ""}
+{"main": "두부부침", "same": [], "alias": ["두부구이", "두부지짐"], "variants": [], "not": [], "note": ""}
+{"main": "미역줄기볶음", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "병맥주", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "동동주", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "청하", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "백세주", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "복분자주", "same": [], "alias": ["복분자", "복분자술"], "variants": [], "not": [], "note": ""}
+{"main": "매실주", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "음료수", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "수정과", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "제로콜라", "same": [], "alias": ["콜라제로", "코카콜라제로", "펩시제로"], "variants": [], "not": [], "note": ""}
+{"main": "환타", "same": [], "alias": ["환타오렌지"], "variants": [], "not": [], "note": ""}
+{"main": "생수", "same": [], "alias": ["물병"], "variants": [], "not": [], "note": ""}
+{"main": "참이슬", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "처음처럼", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "진로", "same": [], "alias": ["진로이즈백"], "variants": [], "not": [], "note": ""}
+{"main": "새로", "same": [], "alias": ["새로소주"], "variants": [], "not": [], "note": ""}
+{"main": "좋은데이", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "대선", "same": [], "alias": ["대선소주"], "variants": [], "not": [], "note": ""}
+{"main": "카스", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "테라", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "켈리", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "하이트", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "클라우드", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "아사히", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "칭따오", "same": [], "alias": ["칭다오", "청도맥주"], "variants": [], "not": [], "note": ""}
+{"main": "하이네켄", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "생막걸리", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "과일소주", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "매화수", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "산사춘", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "고량주", "same": [], "alias": ["빼갈", "배갈"], "variants": [], "not": [], "note": ""}
+{"main": "연태고량주", "same": [], "alias": ["연태", "옌타이고량주"], "variants": [], "not": [], "note": ""}
+{"main": "이과두주", "same": [], "alias": ["이과두"], "variants": [], "not": [], "note": ""}
+{"main": "공부가주", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "카페라떼", "same": [], "alias": ["카페라테", "까페라떼"], "variants": [], "not": [], "note": ""}
+{"main": "바닐라라떼", "same": [], "alias": ["바닐라라테"], "variants": [], "not": [], "note": ""}
+{"main": "레모네이드", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "자몽에이드", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "청포도에이드", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "아이스 아메리카노", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "오미자차", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "대추차", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "쌍화차", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "진저에일", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "토닉워터", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "무알콜맥주", "same": [], "alias": ["무알코올맥주", "논알콜맥주", "논알코올맥주"], "variants": [], "not": [], "note": ""}
+{"main": "레몬사워", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "미숫가루", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "카푸치노", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "피처", "same": [], "alias": ["피쳐", "피쳐맥주"], "variants": [], "not": [], "note": ""}
+{"main": "진토닉", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "짜장밥", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "간짜장", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "삼선짜장", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "삼선짬뽕", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "짬뽕밥", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "볶음짬뽕", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "백짬뽕", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "잡채밥", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "마파두부밥", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "마파두부", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "유산슬", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "유산슬밥", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "팔보채", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "양장피", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "깐풍기", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "라조기", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "유린기", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "꽃빵", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "물만두", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "찐만두", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "깐쇼새우", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "누룽지탕", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "기스면", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "중국냉면", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "고추잡채밥", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "짬짜면", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "탕짜면", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "볶짜면", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "사천짜장", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "유니짜장", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "굴짬뽕", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "차돌짬뽕", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "새우볶음밥", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "삼선볶음밥", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "송이덮밥", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "꿔바로우", "same": [], "alias": ["궈바로우", "꿔바로"], "variants": [], "not": [], "note": ""}
+{"main": "난자완스", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "전가복", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "동파육", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "부추잡채", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "짬뽕순두부", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "잡탕밥", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "해파리냉채", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "오향장육", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "깐풍육", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "찹쌀탕수육", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "중화비빔밥", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "춘권", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "고추짬뽕", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "비빔쫄면", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "물쫄면", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "치즈라면", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "떡라면", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "만두라면", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "참치김밥", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "치즈김밥", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "돈까스김밥", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "라볶이", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "순대볶음", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "모둠튀김", "same": [], "alias": ["모듬튀김"], "variants": [], "not": [], "note": ""}
+{"main": "김말이", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "칼제비", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "들깨칼국수", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "해물라면", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "짬뽕라면", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "야채김밥", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "소고기김밥", "same": [], "alias": ["쇠고기김밥"], "variants": [], "not": [], "note": ""}
+{"main": "불고기김밥", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "김치김밥", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "땡초김밥", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "멸치김밥", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "스팸김밥", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "계란김밥", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "누드김밥", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "삼각김밥", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "쫄볶이", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "짜장떡볶이", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "궁중떡볶이", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "떡튀순", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "물떡", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "열무국수", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "열무냉면", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "김치말이국수", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "비빔막국수", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "물막국수", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "들기름막국수", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "판모밀", "same": [], "alias": ["판메밀", "판소바"], "variants": [], "not": [], "note": ""}
+{"main": "냉모밀", "same": [], "alias": ["냉메밀", "냉소바"], "variants": [], "not": [], "note": ""}
+{"main": "비빔당면", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "유부우동", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "냉우동", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "납작만두", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "고기만두", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "김치만두", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "튀김만두", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "떡국", "same": [], "alias": ["떡꾹"], "variants": [], "not": [], "note": ""}
+{"main": "감자수제비", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "김치수제비", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "팥칼국수", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "얼큰칼국수", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "맛탕", "same": [], "alias": ["고구마맛탕"], "variants": [], "not": [], "note": ""}
+{"main": "치즈돈까스", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "제육덮밥", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "참치마요덮밥", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "짜장라면", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "김치라면", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "곱도리탕", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "짜글이", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "떡만둣국", "same": [], "alias": ["떡만두국"], "variants": [], "not": [], "note": ""}
+{"main": "굴국밥", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "감자옹심이", "same": [], "alias": ["옹심이"], "variants": [], "not": [], "note": ""}
+{"main": "아구탕", "same": [], "alias": ["아귀탕"], "variants": [], "not": [], "note": ""}
+{"main": "알탕", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "연포탕", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "황태해장국", "same": [], "alias": [], "variants": ["북어국"], "not": [], "note": ""}
+{"main": "무국", "same": [], "alias": ["뭇국", "무우국"], "variants": [], "not": [], "note": ""}
+{"main": "쑥국", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "재첩국", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "메기탕", "same": [], "alias": ["메기매운탕"], "variants": [], "not": [], "note": ""}
+{"main": "복국", "same": [], "alias": ["복어국", "복어탕"], "variants": [], "not": [], "note": ""}
+{"main": "도가니탕", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "꼬리곰탕", "same": [], "alias": ["꼬리탕", "소꼬리곰탕"], "variants": [], "not": [], "note": ""}
+{"main": "선지국밥", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "수구레국밥", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "따로국밥", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "안동국밥", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "시락국밥", "same": [], "alias": ["시락국"], "variants": [], "not": [], "note": ""}
+{"main": "밀양돼지국밥", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "얼큰순대국", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "사골순대국", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "병천순대국", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "닭개장", "same": [], "alias": ["닭계장"], "variants": [], "not": [], "note": ""}
+{"main": "반계탕", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "전복삼계탕", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "상황버섯삼계탕", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "해신탕", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "유황오리", "same": [], "alias": ["유황오리백숙", "유황오리진흙구이"], "variants": [], "not": [], "note": ""}
+{"main": "용봉탕", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "우렁추어탕", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "몸국", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "초계탕", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "초계국수", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "어탕국수", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "어죽", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "건진국수", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "모리국수", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "동치미막국수", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "춘천막국수", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "묵밥", "same": [], "alias": [], "variants": ["묵사발"], "not": [], "note": ""}
+{"main": "편수", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "어만두", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "평양 온반", "same": [], "alias": ["온반"], "variants": [], "not": [], "note": ""}
+{"main": "등갈비김치찜", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "등갈비찜", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "코다리찜", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "동태찜", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "뽈찜", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "꼬막찜", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "알찜", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "편육", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "족편", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "홍탁삼합", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "홍어회", "same": [], "alias": [], "variants": ["홍탁삼합", "삼합"], "not": [], "note": ""}
+{"main": "막회", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "과메기", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "꽃게장", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "골뱅이무침", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "타코와사비", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "번데기", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "마약계란", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "장조림", "same": [], "alias": ["소고기장조림"], "variants": [], "not": [], "note": ""}
+{"main": "동그랑땡", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "완자", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "연근전", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "메밀부치기", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "화전", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "탕평채", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "구절판", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "신선로", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "너비아니", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "맥적", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "콩나물불고기", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "오삼불고기", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "두부두루치기", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "석쇠구이", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "장작구이", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "양다리구이", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "징기스칸", "same": [], "alias": ["징키스칸"], "variants": [], "not": [], "note": ""}
+{"main": "닭날개구이", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "닭껍질튀김", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "숯불양념치킨", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "구이통닭", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "전기구이통닭", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "누룽지통닭", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "바베큐통닭", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "마늘통닭", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "한방통닭", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "로스트치킨", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "팝콘 치킨", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "치킨 텐더", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "치킨 윙", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "치킨 너겟", "same": [], "alias": ["치킨너깃", "너겟", "너깃"], "variants": [], "not": [], "note": ""}
+{"main": "탄두리 치킨", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "치킨 커리", "same": [], "alias": ["치킨카레"], "variants": [], "not": [], "note": ""}
+{"main": "버터 치킨 커리", "same": [], "alias": ["버터치킨", "버터치킨카레"], "variants": [], "not": [], "note": ""}
+{"main": "치킨 티카 마살라", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "하이라이스", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "카츠카레", "same": [], "alias": ["돈까스카레", "돈가스카레", "카츠커리"], "variants": [], "not": [], "note": ""}
+{"main": "치킨마요덮밥", "same": [], "alias": ["치킨마요"], "variants": [], "not": [], "note": ""}
+{"main": "참치마요", "same": [], "alias": [], "variants": ["참치마요덮밥"], "not": [], "note": "참치마요는 덮밥·김밥·주먹밥 어느 것일 수도 있어 참치마요덮밥과 묶지 않음."}
+{"main": "컵밥", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "돌솥비빔밥", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "전주비빔밥", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "진주비빔밥", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "영양돌솥밥", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "대통밥", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "굴밥", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "헛제삿밥", "same": [], "alias": ["헛제사밥"], "variants": [], "not": [], "note": ""}
+{"main": "우렁쌈밥", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "멸치쌈밥", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "아바이순대", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "백암순대", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "백순대", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "호박죽", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "단팥죽", "same": [], "alias": [], "variants": [], "not": ["팥죽"], "note": ""}
+{"main": "흑임자죽", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "잣죽", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "송편", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "꿀떡", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "쑥떡", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "백설기", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "시루떡", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "절편", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "증편", "same": [], "alias": ["기정떡", "술떡"], "variants": [], "not": [], "note": ""}
+{"main": "무지개떡", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "오메기떡", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "경단", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "부꾸미", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "빙떡", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "약과", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "유과", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "약밥", "same": [], "alias": ["약식"], "variants": [], "not": [], "note": ""}
+{"main": "군고구마", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "호두과자", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "경주빵", "same": [], "alias": ["황남빵"], "variants": [], "not": [], "note": ""}
+{"main": "찰보리빵", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "국화빵", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "찹쌀도넛", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "핫바", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "치즈도그", "same": [], "alias": ["치즈핫도그"], "variants": [], "not": [], "note": ""}
+{"main": "콘도그", "same": [], "alias": ["콘독"], "variants": [], "not": [], "note": ""}
+{"main": "회오리감자", "same": [], "alias": ["토네이도감자"], "variants": [], "not": [], "note": ""}
+{"main": "길거리 토스트", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "탕후루", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "뚱카롱", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "스키야키", "same": [], "alias": ["스끼야끼", "스키야끼"], "variants": [], "not": [], "note": ""}
+{"main": "돈코츠라멘", "same": [], "alias": ["돈꼬츠라멘", "돈코쓰라멘"], "variants": [], "not": [], "note": ""}
+{"main": "미소라멘", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "시오라멘", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "쇼유라멘", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "하카타 라멘", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "냉라멘", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "탄탄면", "same": [], "alias": ["탄탄멘", "단단면"], "variants": [], "not": [], "note": ""}
+{"main": "야끼소바", "same": [], "alias": ["야키소바"], "variants": [], "not": [], "note": ""}
+{"main": "나베야키우동", "same": [], "alias": ["나베우동", "냄비우동"], "variants": [], "not": [], "note": ""}
+{"main": "즉석우동", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "규동", "same": [], "alias": ["소고기덮밥"], "variants": [], "not": [], "note": ""}
+{"main": "부타돈", "same": [], "alias": ["돼지고기덮밥"], "variants": [], "not": [], "note": ""}
+{"main": "가츠동", "same": [], "alias": ["카츠동", "가쓰동", "까스동"], "variants": [], "not": [], "note": ""}
+{"main": "오야코동", "same": [], "alias": ["오야꼬동"], "variants": [], "not": [], "note": ""}
+{"main": "카이센동", "same": [], "alias": ["카이센돈", "해산물덮밥"], "variants": [], "not": [], "note": ""}
+{"main": "히츠마부시", "same": [], "alias": ["히쯔마부시", "장어덮밥"], "variants": [], "not": [], "note": ""}
+{"main": "풍천장어", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "지라시즈시", "same": [], "alias": ["지라시스시", "치라시스시", "치라시즈시"], "variants": [], "not": [], "note": ""}
+{"main": "캘리포니아 롤", "same": [], "alias": ["캘리포니아말이"], "variants": [], "not": [], "note": ""}
+{"main": "오니기리", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "오차즈케", "same": [], "alias": ["오차즈께", "오챠즈케"], "variants": [], "not": [], "note": ""}
+{"main": "미소시루", "same": [], "alias": ["미소국", "미소된장국"], "variants": [], "not": [], "note": ""}
+{"main": "아게다시도후", "same": [], "alias": ["아게다시두부", "아게다시토후"], "variants": [], "not": [], "note": ""}
+{"main": "오코노미야끼", "same": [], "alias": ["오코노미야키"], "variants": [], "not": [], "note": ""}
+{"main": "야키토리", "same": [], "alias": ["야끼토리", "야키도리", "야끼도리"], "variants": [], "not": [], "note": ""}
+{"main": "쿠시야키", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "츠쿠네", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "쿠시카츠", "same": [], "alias": ["쿠시카쓰", "꾸시카츠"], "variants": [], "not": [], "note": ""}
+{"main": "덴뿌라", "same": [], "alias": ["덴푸라", "텐푸라", "텐뿌라"], "variants": [], "not": [], "note": ""}
+{"main": "치킨난반", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "멘치카츠", "same": [], "alias": ["멘치까스", "멘치가스"], "variants": [], "not": [], "note": ""}
+{"main": "볼카츠", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "수제왕돈까스", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "치킨가스", "same": [], "alias": ["치킨까스", "치킨카츠", "치킨까쓰"], "variants": [], "not": [], "note": ""}
+{"main": "비프가스", "same": [], "alias": ["비프까스", "비프카츠"], "variants": [], "not": [], "note": ""}
+{"main": "야키니쿠", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "화과자", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "모나카", "same": [], "alias": ["모나까"], "variants": [], "not": [], "note": ""}
+{"main": "타이야키", "same": [], "alias": ["타이야끼"], "variants": [], "not": [], "note": ""}
+{"main": "모찌 아이스크림", "same": [], "alias": ["찹쌀떡아이스크림"], "variants": [], "not": [], "note": ""}
+{"main": "봉골레 파스타", "same": [], "alias": ["봉골레"], "variants": [], "not": [], "note": ""}
+{"main": "알리오 올리오", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "투움바 파스타", "same": [], "alias": ["투움바"], "variants": [], "not": [], "note": ""}
+{"main": "포모도로 파스타", "same": [], "alias": ["포모도로"], "variants": [], "not": [], "note": ""}
+{"main": "아라비아타", "same": [], "alias": ["아라비아따", "아라비아타파스타"], "variants": [], "not": [], "note": ""}
+{"main": "미트볼 스파게티", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "라자냐", "same": [], "alias": ["라쟈냐", "라자니아"], "variants": [], "not": [], "note": ""}
+{"main": "뇨키", "same": [], "alias": ["뇨끼"], "variants": [], "not": [], "note": ""}
+{"main": "그라탱", "same": [], "alias": ["그라탕"], "variants": [], "not": [], "note": ""}
+{"main": "스튜", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "크림 수프", "same": [], "alias": ["크림스프"], "variants": [], "not": [], "note": ""}
+{"main": "토마토 수프", "same": [], "alias": ["토마토스프"], "variants": [], "not": [], "note": ""}
+{"main": "클램 차우더", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "비프스테이크", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "티본 스테이크", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "포터하우스", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "서로인 스테이크", "same": [], "alias": ["설로인 스테이크", "써로인스테이크"], "variants": [], "not": [], "note": ""}
+{"main": "큐브 스테이크", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "풀드 포크", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "피쉬앤칩스", "same": [], "alias": ["피시앤칩스", "피쉬앤칩"], "variants": [], "not": [], "note": ""}
+{"main": "맥앤치즈", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "에그 베네딕트", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "잉글리시 브렉퍼스트", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "스크램블 에그", "same": [], "alias": ["스크램블드에그"], "variants": [], "not": [], "note": ""}
+{"main": "해시 브라운", "same": [], "alias": ["해쉬브라운", "해시브라운스"], "variants": [], "not": [], "note": ""}
+{"main": "웨지감자", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "컬리 프라이", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "어니언 링", "same": [], "alias": ["어니언링스", "양파링"], "variants": [], "not": [], "note": ""}
+{"main": "매쉬드 포테이토", "same": [], "alias": ["매시드포테이토", "매쉬포테이토"], "variants": [], "not": [], "note": ""}
+{"main": "콜슬로", "same": [], "alias": ["코울슬로", "콜슬로우"], "variants": [], "not": [], "note": ""}
+{"main": "시저 샐러드", "same": [], "alias": ["시져샐러드", "씨저샐러드"], "variants": [], "not": [], "note": ""}
+{"main": "코브 샐러드", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "치킨 샐러드", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "카프레세", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "카르파초", "same": [], "alias": ["카르파치오"], "variants": [], "not": [], "note": ""}
+{"main": "브루스케타", "same": [], "alias": ["브루스게타", "부르스케타"], "variants": [], "not": [], "note": ""}
+{"main": "카나페", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "나쵸", "same": [], "alias": ["나초"], "variants": [], "not": [], "note": ""}
+{"main": "퀘사디아", "same": [], "alias": ["퀘사디야", "케사디아"], "variants": [], "not": [], "note": ""}
+{"main": "부리또", "same": [], "alias": ["부리토"], "variants": [], "not": [], "note": ""}
+{"main": "파히타", "same": [], "alias": ["화이타", "파히따"], "variants": [], "not": [], "note": ""}
+{"main": "케밥", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "반미", "same": [], "alias": ["반미샌드위치"], "variants": [], "not": [], "note": ""}
+{"main": "짜 조", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "포케", "same": [], "alias": ["포케볼"], "variants": [], "not": [], "note": ""}
+{"main": "스팸 무스비", "same": [], "alias": ["스팸무수비", "무스비"], "variants": [], "not": [], "note": ""}
+{"main": "아사이 볼", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "마르게리타 피자", "same": [], "alias": ["마르게리따피자", "마르게리타", "마르게리따"], "variants": [], "not": [], "note": ""}
+{"main": "나폴리 피자", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "콰트로 치즈 피자", "same": [], "alias": ["콰트로포르마지", "콰트로치즈"], "variants": [], "not": [], "note": ""}
+{"main": "하와이안 피자", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "해물 피자", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "팬 피자", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "시카고 피자", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "불고기버거", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "소고기버거", "same": [], "alias": ["쇠고기버거"], "variants": [], "not": [], "note": ""}
+{"main": "김치버거", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "데리야키버거", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "스매시 버거", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "라이스버거", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "클럽 샌드위치", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "몬테크리스토 샌드위치", "same": [], "alias": ["몬테크리스토"], "variants": [], "not": [], "note": ""}
+{"main": "햄 치즈 샌드위치", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "에그 샌드위치", "same": [], "alias": ["계란샌드위치", "달걀샌드위치"], "variants": [], "not": [], "note": ""}
+{"main": "참치 샌드위치", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "베이컨 샌드위치", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "파니니", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "크로크무슈", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "잠봉뵈르", "same": [], "alias": ["잠봉버터", "잠봉뵈흐"], "variants": [], "not": [], "note": ""}
+{"main": "허니 토스트", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "크레페", "same": [], "alias": ["크레이프"], "variants": [], "not": [], "note": ""}
+{"main": "벨기에 와플", "same": [], "alias": ["벨지안와플", "벨기안와플"], "variants": [], "not": [], "note": ""}
+{"main": "리에주 와플", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "수플레", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "수플레 치즈케이크", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "뉴욕 치즈케이크", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "레드 벨벳 케이크", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "쉬폰 케이크", "same": [], "alias": ["시폰케이크", "쉬폰케익"], "variants": [], "not": [], "note": ""}
+{"main": "쇼트케이크", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "파운드 케이크", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "몽블랑", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "밀푀유", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "밀크레이프", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "초콜릿 브라우니", "same": [], "alias": ["브라우니", "초코브라우니"], "variants": [], "not": [], "note": ""}
+{"main": "애플파이", "same": [], "alias": ["사과파이"], "variants": [], "not": [], "note": ""}
+{"main": "피칸 파이", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "에클레어", "same": [], "alias": ["에끌레어", "에클레르"], "variants": [], "not": [], "note": ""}
+{"main": "슈크림", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "까눌레", "same": [], "alias": ["카눌레", "까눌래"], "variants": [], "not": [], "note": ""}
+{"main": "휘낭시에", "same": [], "alias": ["피낭시에", "휘낭세"], "variants": [], "not": [], "note": ""}
+{"main": "다쿠아즈", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "퀴냐만", "same": [], "alias": ["퀸아망", "쿠인아망"], "variants": [], "not": [], "note": ""}
+{"main": "크러핀", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "뺑오쇼콜라", "same": [], "alias": ["팡오쇼콜라", "뱅오쇼콜라", "팽오쇼콜라"], "variants": [], "not": [], "note": ""}
+{"main": "브리오슈", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "포카치아", "same": [], "alias": ["포카챠", "포카치야"], "variants": [], "not": [], "note": ""}
+{"main": "시나몬 롤", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "프레츨", "same": [], "alias": ["프레첼", "프렛첼"], "variants": [], "not": [], "note": ""}
+{"main": "머핀", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "카스텔라", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "단팥빵", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "소보로빵", "same": [], "alias": ["소보로", "곰보빵"], "variants": [], "not": [], "note": ""}
+{"main": "카레빵", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "소시지 빵", "same": [], "alias": ["소세지빵"], "variants": [], "not": [], "note": ""}
+{"main": "메론빵", "same": [], "alias": ["멜론빵"], "variants": [], "not": [], "note": ""}
+{"main": "소라빵", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "양갱", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "판나 코타", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "크렘 브륄레", "same": [], "alias": ["크림브륄레", "크렘브륄래"], "variants": [], "not": [], "note": ""}
+{"main": "캐러멜 푸딩", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "망고 푸딩", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "아포가토", "same": [], "alias": ["아포카토", "아포가또"], "variants": [], "not": [], "note": ""}
+{"main": "파르페", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "소프트 아이스크림", "same": [], "alias": ["소프트콘", "소프트아이스"], "variants": [], "not": [], "note": ""}
+{"main": "녹차 아이스크림", "same": [], "alias": ["말차아이스크림"], "variants": [], "not": [], "note": ""}
+{"main": "소르베", "same": [], "alias": ["셔벗", "샤베트", "샤벳"], "variants": [], "not": [], "note": ""}
+{"main": "프로즌 요거트", "same": [], "alias": [], "variants": [], "not": [], "note": ""}
+{"main": "초코 칩 쿠키", "same": [], "alias": ["초콜릿칩쿠키", "초콜렛칩쿠키"], "variants": [], "not": [], "note": ""}

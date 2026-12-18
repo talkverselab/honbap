@@ -931,4 +931,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ratingsByCountry => 'Ratings by nationality';
+
+  @override
+  String dishFind(String name) {
+    return 'Find places serving $name';
+  }
+
+  @override
+  String get dishKnownFor => 'Known for';
+
+  @override
+  String get dishKoreanName => 'Korean name';
+
+  @override
+  String get dishGuess =>
+      'Guessed from the store name and category, so the actual menu may differ.';
 }

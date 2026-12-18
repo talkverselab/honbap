@@ -15,6 +15,8 @@ import '../widgets/scene_image.dart';
 import '../widgets/illust.dart';
 import '../models/recommendation.dart';
 import '../util/countries.dart';
+import '../models/dish.dart';
+import '../widgets/dish_row.dart';
 
 class StoreDetailScreen extends StatefulWidget {
   const StoreDetailScreen({
@@ -39,6 +41,7 @@ class _StoreDetailScreenState extends State<StoreDetailScreen> {
   bool _visited = false;
 
   List<CountryRating> _byCountry = const [];
+  List<Dish> _dishes = const [];
 
   @override
   void initState() {
@@ -46,6 +49,9 @@ class _StoreDetailScreenState extends State<StoreDetailScreen> {
     widget.repository.myRatings().then((m) {
       if (mounted && m[_store.id] != null) setState(() => _mine = m[_store.id]);
     });
+    widget.repository.storeDishes(_store.id).then((v) {
+      if (mounted) setState(() => _dishes = v);
+    }).catchError((_) {});
     widget.repository.ratingsByCountry(_store.id).then((v) {
       if (mounted) setState(() => _byCountry = v);
     }).catchError((_) {});
@@ -251,6 +257,10 @@ class _StoreDetailScreenState extends State<StoreDetailScreen> {
                 ],
               ),
             ),
+          ],
+          if (_dishes.isNotEmpty) ...[
+            const Divider(height: 32),
+            DishRow(_dishes),
           ],
           const Divider(height: 32),
           Row(

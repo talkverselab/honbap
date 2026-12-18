@@ -1,0 +1,263 @@
+{"name": "통갈매기살", "name_zh_tw": "整條烤豬橫膈膜肉", "summary_zh_tw": "整條豬橫膈膜肉不切開直接用炭火烤,烤好後在桌上剪開吃。", "name_vi": "Tong-galmaegisal (nguyên dải thịt hoành cách mô heo nướng)", "summary_vi": "Nguyên dải thịt hoành cách mô heo, nướng trên than hồng mà không cắt rồi cắt lát ngay tại bàn."}
+{"name": "갈매기살", "name_zh_tw": "烤豬橫膈膜肉", "summary_zh_tw": "豬橫膈膜周圍有嚼勁的肉,在桌上烤著吃。", "name_vi": "Galmaegisal (thịt hoành cách mô heo nướng)", "summary_vi": "Thịt hoành cách mô heo dai giòn, nướng ngay tại bàn."}
+{"name": "항정살", "name_zh_tw": "烤松阪豬", "summary_zh_tw": "豬頸部油花細密的肉,烤到邊緣焦脆。", "name_vi": "Hangjeongsal (thịt nọng heo nướng)", "summary_vi": "Thịt nọng heo vùng cổ, vân mỡ mịn, nướng đến khi mép giòn."}
+{"name": "가브리살", "name_zh_tw": "烤豬肩胛上蓋肉", "summary_zh_tw": "豬里肌與肩頸之間的一條薄肉,屬稀有部位,在桌上烤著吃。", "name_vi": "Gabeurisal (thịt nắp vai heo nướng)", "summary_vi": "Dải thịt heo mỏng nằm giữa thăn lưng và vai, phần thịt hiếm được nướng tại bàn.", "unsure": true}
+{"name": "소갈비살", "name_zh_tw": "烤牛肋條", "summary_zh_tw": "從牛肋骨之間剔下的肉,不醃直接烤。", "name_vi": "So-galbisal (thịt dẻ sườn bò nướng)", "summary_vi": "Thịt dẻ sườn bò lóc từ giữa các xương sườn, nướng không ướp."}
+{"name": "양념소갈비살", "name_zh_tw": "醃烤牛肋條", "summary_zh_tw": "牛肋條用甜醬油醃過再烤。", "name_vi": "Yangnyeom So-galbisal (thịt dẻ sườn bò ướp nướng)", "summary_vi": "Thịt dẻ sườn bò ướp nước tương ngọt rồi nướng."}
+{"name": "소금구이", "name_zh_tw": "鹽烤肉", "summary_zh_tw": "不醃,只撒鹽烤的肉;是豬肉或牛肉依店家而定。", "name_vi": "Sogeum-gui (thịt nướng muối)", "summary_vi": "Thịt chỉ nướng với muối, không ướp; là thịt heo hay bò tùy từng quán."}
+{"name": "안창살", "name_zh_tw": "烤牛橫膈膜肉", "summary_zh_tw": "牛橫膈膜外側的肉,軟嫩多汁,在桌上烤著吃。", "name_vi": "Anchangsal (thịt hoành cách mô bò nướng)", "summary_vi": "Thịt hoành cách mô ngoài của bò, mềm và mọng nước, nướng tại bàn."}
+{"name": "토시살", "name_zh_tw": "烤牛肝連", "summary_zh_tw": "牛橫膈膜內側的肉,味道濃郁,每頭牛只取得少量。", "name_vi": "Tosisal (thịt thăn treo bò nướng)", "summary_vi": "Thịt thăn treo bên trong hoành cách mô bò, vị đậm đà, mỗi con chỉ có rất ít.", "unsure": true}
+{"name": "등심", "name_zh_tw": "牛沙朗", "summary_zh_tw": "牛背部的外脊肉,有油花,通常用來烤。", "name_vi": "Deungsim (thăn ngoại bò)", "summary_vi": "Thăn ngoại bò ở phần lưng, có vân mỡ, thường dùng để nướng."}
+{"name": "안심", "name_zh_tw": "牛菲力", "summary_zh_tw": "牛里肌,最軟嫩且瘦的部位,用烤或煎的。", "name_vi": "Ansim (thăn nội bò)", "summary_vi": "Thăn nội bò, phần mềm và nạc nhất, nướng hoặc áp chảo."}
+{"name": "살치살", "name_zh_tw": "烤牛肩胛眼肉", "summary_zh_tw": "牛里肌靠肩那一端的肉,油花多且軟嫩。", "name_vi": "Salchisal (thịt nạc vai bò nướng)", "summary_vi": "Thịt bò ở đầu thăn phía vai, nhiều vân mỡ và mềm.", "unsure": true}
+{"name": "갈비본살", "name_zh_tw": "烤無骨牛肋肉", "summary_zh_tw": "牛肋排去骨後的主要肉,拿來烤。", "name_vi": "Galbi-bonsal (thịt sườn bò rút xương nướng)", "summary_vi": "Phần thịt chính của sườn bò được lóc khỏi xương rồi nướng.", "unsure": true}
+{"name": "우삼겹", "name_zh_tw": "牛五花薄片", "summary_zh_tw": "牛腹肉切成極薄片,像豬五花一樣快速烤熟。", "name_vi": "Usamgyeop (ba chỉ bò thái mỏng)", "summary_vi": "Thịt ba chỉ bò thái mỏng như giấy, nướng nhanh giống ba chỉ heo."}
+{"name": "오겹살", "name_zh_tw": "烤帶皮豬五花", "summary_zh_tw": "厚切的帶皮豬五花,烤到豬皮Q脆。", "name_vi": "Ogyeopsal (ba chỉ heo nướng cả da)", "summary_vi": "Ba chỉ heo cắt dày còn nguyên da, nướng đến khi da dai giòn."}
+{"name": "염통", "name_zh_tw": "烤心(牛心或雞心)", "summary_zh_tw": "牛心或雞心,用烤的或串起來烤。", "name_vi": "Yeomtong (tim nướng)", "summary_vi": "Tim bò hoặc tim gà, nướng hoặc xiên que."}
+{"name": "닭목살", "name_zh_tw": "烤雞脖子肉", "summary_zh_tw": "有嚼勁的雞脖子肉,拿來烤。", "name_vi": "Dak-moksal (thịt cổ gà nướng)", "summary_vi": "Thịt cổ gà dai, nướng."}
+{"name": "양념갈비", "name_zh_tw": "醃烤排骨", "summary_zh_tw": "排骨用甜醬油醃過再烤;豬或牛依店家而定。", "name_vi": "Yangnyeom-galbi (sườn ướp nướng)", "summary_vi": "Sườn ướp nước tương ngọt rồi nướng; là heo hay bò tùy quán."}
+{"name": "생갈비", "name_zh_tw": "原味烤排骨", "summary_zh_tw": "不醃直接烤的排骨,沾鹽或醬吃。", "name_vi": "Saeng-galbi (sườn nướng không ướp)", "summary_vi": "Sườn nướng không ướp, chấm muối hoặc nước chấm."}
+{"name": "LA갈비", "name_zh_tw": "LA牛小排", "summary_zh_tw": "牛小排橫著骨頭切成薄片,用甜醬油醃過再烤。", "name_vi": "Sườn bò LA Galbi", "summary_vi": "Sườn bò cắt mỏng ngang xương, ướp nước tương ngọt rồi nướng."}
+{"name": "육사시미", "name_zh_tw": "生牛肉片", "summary_zh_tw": "新鮮生牛肉切薄片不調味,沾香油和鹽吃。", "name_vi": "Yuk-sasimi (bò sống thái lát)", "summary_vi": "Thịt bò sống tươi thái mỏng không nêm, chấm dầu mè và muối."}
+{"name": "뭉티기", "name_zh_tw": "大邱生牛肉塊", "summary_zh_tw": "大邱式吃法,把牛臀瘦肉切成厚塊生吃,沾香油醬。", "name_vi": "Mungtigi (bò sống cắt khối kiểu Daegu)", "summary_vi": "Thịt bò sống kiểu Daegu: phần mông nạc cắt khối dày, ăn sống với nước chấm dầu mè."}
+{"name": "꽃등심", "name_zh_tw": "霜降牛肋眼", "summary_zh_tw": "油花很多的牛肋眼,拿來烤。", "name_vi": "Kkot-deungsim (thăn lưng bò vân mỡ)", "summary_vi": "Thăn lưng bò nhiều vân mỡ, dùng để nướng."}
+{"name": "채끝", "name_zh_tw": "牛紐約客", "summary_zh_tw": "牛里肌後段的肉,軟嫩,用烤的或做成牛排。", "name_vi": "Chaekkeut (thăn bò phần đuôi)", "summary_vi": "Thăn bò ở phía sau lưng, mềm, nướng hoặc làm bít tết."}
+{"name": "부채살", "name_zh_tw": "牛板腱", "summary_zh_tw": "牛肩部的肉,軟嫩,中間有一條細筋。", "name_vi": "Buchaesal (thịt nạc vai bò)", "summary_vi": "Thịt bò phần vai, mềm, có một đường gân mỏng ở giữa."}
+{"name": "제비추리", "name_zh_tw": "牛頸脊肉條", "summary_zh_tw": "沿著牛頸骨的一長條肉,稀有部位,在桌上烤。", "name_vi": "Jebichuri (thịt dọc xương cổ bò)", "summary_vi": "Dải thịt bò dài dọc theo xương cổ, phần hiếm được nướng tại bàn.", "unsure": true}
+{"name": "업진살", "name_zh_tw": "烤牛胸腹肉", "summary_zh_tw": "牛腹部的肉,油脂多、味道濃,拿來烤。", "name_vi": "Eopjinsal (thịt ba chỉ bò nướng)", "summary_vi": "Thịt bụng bò nhiều mỡ, béo ngậy, dùng để nướng.", "unsure": true}
+{"name": "치마살", "name_zh_tw": "牛腹脇肉", "summary_zh_tw": "紋理粗、有嚼勁且味道濃的牛腹脇肉,拿來烤。", "name_vi": "Chimasal (thịt sườn bụng bò)", "summary_vi": "Thịt sườn bụng bò thớ to, dai và đậm vị, dùng để nướng.", "unsure": true}
+{"name": "우설", "name_zh_tw": "牛舌", "summary_zh_tw": "牛舌切薄片烤著吃。", "name_vi": "Useol (lưỡi bò)", "summary_vi": "Lưỡi bò thái mỏng rồi nướng."}
+{"name": "양념돼지갈비", "name_zh_tw": "醃烤豬排骨", "summary_zh_tw": "豬排骨用甜醬油醃過,用炭火烤。", "name_vi": "Yangnyeom Dwaeji-galbi (sườn heo ướp nướng)", "summary_vi": "Sườn heo ướp nước tương ngọt rồi nướng trên than hồng."}
+{"name": "돼지생갈비", "name_zh_tw": "原味烤豬排骨", "summary_zh_tw": "不醃直接烤的豬排骨,沾鹽吃。", "name_vi": "Dwaeji Saeng-galbi (sườn heo nướng không ướp)", "summary_vi": "Sườn heo nướng không ướp, chấm muối."}
+{"name": "목전지", "name_zh_tw": "烤豬頸肩肉", "summary_zh_tw": "豬頸與前腿之間的肩肉,有嚼勁且便宜,拿來烤。", "name_vi": "Mokjeonji (thịt vai heo nướng)", "summary_vi": "Thịt vai heo nằm giữa cổ và chân trước, dai và rẻ, dùng để nướng.", "unsure": true}
+{"name": "앞다리살", "name_zh_tw": "豬前腿肉", "summary_zh_tw": "豬前腿的瘦肉,有嚼勁,用烤或炒的。", "name_vi": "Apdarisal (thịt chân trước heo)", "summary_vi": "Thịt chân trước heo, nạc và dai, nướng hoặc xào."}
+{"name": "양념삼겹살", "name_zh_tw": "醃烤豬五花", "summary_zh_tw": "豬五花用醬油醬或辣醬醃過再烤。", "name_vi": "Yangnyeom Samgyeopsal (ba chỉ heo ướp nướng)", "summary_vi": "Ba chỉ heo ướp nước tương hoặc sốt cay rồi nướng."}
+{"name": "고추장삼겹살", "name_zh_tw": "韓式辣醬烤豬五花", "summary_zh_tw": "豬五花用韓式辣椒醬醃過再烤,甜辣口味。", "name_vi": "Gochujang Samgyeopsal (ba chỉ heo nướng tương ớt)", "summary_vi": "Ba chỉ heo ướp tương ớt gochujang rồi nướng, vị cay ngọt."}
+{"name": "돼지불고기", "name_zh_tw": "韓式烤豬肉", "summary_zh_tw": "豬肉薄片醃過後用烤或炒的,有醬油口味和辣味。", "name_vi": "Bulgogi heo", "summary_vi": "Thịt heo thái mỏng ướp rồi nướng hoặc xào, vị nước tương hoặc vị cay."}
+{"name": "소불고기", "name_zh_tw": "韓式烤牛肉", "summary_zh_tw": "牛肉薄片用甜醬油醃過,用烤或在鍋上煮。", "name_vi": "Bulgogi bò", "summary_vi": "Thịt bò thái mỏng ướp nước tương ngọt, nướng hoặc nấu trên chảo."}
+{"name": "주물럭", "name_zh_tw": "手抓醃烤肉", "summary_zh_tw": "用手把調味料抓揉進肉裡,馬上烤;是牛、豬或鴨依店家而定。", "name_vi": "Jumulleok (thịt bóp gia vị nướng)", "summary_vi": "Thịt được bóp gia vị bằng tay rồi nướng ngay; là bò, heo hay vịt tùy quán."}
+{"name": "한우모둠", "name_zh_tw": "韓牛拼盤", "summary_zh_tw": "好幾種韓牛(韓國本土牛)部位的拼盤,用來烤。", "name_vi": "Hanu Modum (đĩa thịt bò Hàn tổng hợp)", "summary_vi": "Đĩa gồm nhiều phần thịt bò Hanu (bò bản địa Hàn Quốc) để nướng."}
+{"name": "모둠구이", "name_zh_tw": "烤肉拼盤", "summary_zh_tw": "各種部位的肉組成的拼盤,用來烤。", "name_vi": "Modum-gui (đĩa thịt nướng tổng hợp)", "summary_vi": "Đĩa gồm nhiều phần thịt khác nhau để nướng."}
+{"name": "특수부위", "name_zh_tw": "豬特殊部位拼盤", "summary_zh_tw": "橫膈膜肉、松阪豬、肩胛上蓋肉等稀有豬肉部位一起上桌烤。", "name_vi": "Teuksu-buwi (đĩa phần thịt heo hiếm)", "summary_vi": "Các phần thịt heo hiếm như hoành cách mô, nọng và nắp vai, dọn chung để nướng."}
+{"name": "소막창", "name_zh_tw": "烤牛皺胃", "summary_zh_tw": "牛的第四個胃,烤到有嚼勁且香,沾大醬醬汁吃。", "name_vi": "So-makchang (dạ múi khế bò nướng)", "summary_vi": "Dạ múi khế (dạ dày thứ tư) của bò nướng đến khi dai và thơm, chấm sốt tương đậu."}
+{"name": "돼지막창", "name_zh_tw": "烤豬大腸", "summary_zh_tw": "豬大腸末段,烤到有嚼勁,沾大醬醬汁吃。", "name_vi": "Dwaeji-makchang (lòng già heo nướng)", "summary_vi": "Đoạn cuối lòng già heo nướng đến khi dai, chấm sốt tương đậu."}
+{"name": "곱창구이", "name_zh_tw": "烤牛小腸", "summary_zh_tw": "連同腸內油脂一起烤的牛小腸,有嚼勁且濃郁。", "name_vi": "Gopchang-gui (lòng non bò nướng)", "summary_vi": "Lòng non bò nướng cùng lớp mỡ bên trong, dai và béo ngậy."}
+{"name": "대창구이", "name_zh_tw": "烤牛大腸", "summary_zh_tw": "連同油脂一起烤的牛大腸,非常油潤濃郁。", "name_vi": "Daechang-gui (lòng già bò nướng)", "summary_vi": "Lòng già bò nướng cùng mỡ, rất béo và nhiều dầu."}
+{"name": "양구이", "name_zh_tw": "烤牛肚", "summary_zh_tw": "牛的第一個胃(瘤胃),烤到緊實脆口。", "name_vi": "Yang-gui (dạ dày bò nướng)", "summary_vi": "Dạ cỏ (dạ dày thứ nhất) của bò nướng đến khi chắc và giòn."}
+{"name": "벌집양", "name_zh_tw": "牛蜂巢胃", "summary_zh_tw": "牛的第二個胃(蜂巢胃),用烤或炒的。", "name_vi": "Beoljip-yang (lá sách tổ ong bò)", "summary_vi": "Dạ tổ ong (dạ dày thứ hai) của bò, nướng hoặc xào."}
+{"name": "숯불닭갈비", "name_zh_tw": "炭烤雞排", "summary_zh_tw": "醃過的雞肉用炭火烤,有醬油口味和辣味。", "name_vi": "Sutbul Dak-galbi (gà nướng than)", "summary_vi": "Thịt gà ướp rồi nướng trên than hồng, vị nước tương hoặc vị cay."}
+{"name": "닭똥집", "name_zh_tw": "雞胗", "summary_zh_tw": "雞胗用炸、炒或烤的,脆又有嚼勁。", "name_vi": "Dak-ttongjip (mề gà)", "summary_vi": "Mề gà chiên, xào hoặc nướng, giòn và dai."}
+{"name": "오돌뼈", "name_zh_tw": "辣炒豬脆骨", "summary_zh_tw": "豬軟骨用辣醬炒或烤,咬起來脆脆的。", "name_vi": "Odolppyeo (sụn heo cay)", "summary_vi": "Sụn heo xào hoặc nướng với sốt cay, nhai giòn sần sật."}
+{"name": "돼지모둠", "name_zh_tw": "豬肉拼盤", "summary_zh_tw": "各種豬肉部位組成的拼盤,用來烤。", "name_vi": "Dwaeji Modum (đĩa thịt heo tổng hợp)", "summary_vi": "Đĩa gồm nhiều phần thịt heo khác nhau để nướng."}
+{"name": "냉동삼겹살", "name_zh_tw": "冷凍豬五花薄片", "summary_zh_tw": "冷凍豬五花切成薄片,快速烤熟。", "name_vi": "Naengdong Samgyeopsal (ba chỉ heo đông lạnh thái mỏng)", "summary_vi": "Ba chỉ heo đông lạnh thái mỏng, nướng nhanh."}
+{"name": "한우육회", "name_zh_tw": "韓牛生拌牛肉", "summary_zh_tw": "生的韓牛(韓國本土牛)切成細條,拌香油和水梨。", "name_vi": "Yukhoe bò Hanu (bò sống trộn kiểu Hàn)", "summary_vi": "Thịt bò Hanu (bò bản địa Hàn Quốc) sống cắt sợi, trộn dầu mè và lê."}
+{"name": "생등심", "name_zh_tw": "鮮牛沙朗", "summary_zh_tw": "從未冷凍的新鮮牛外脊,不醃直接烤。", "name_vi": "Saeng-deungsim (thăn ngoại bò tươi)", "summary_vi": "Thăn ngoại bò tươi chưa từng đông lạnh, nướng không ướp."}
+{"name": "돼지갈비살", "name_zh_tw": "豬肋條肉", "summary_zh_tw": "從豬肋骨之間剔下的肉,拿來烤。", "name_vi": "Dwaeji Galbisal (thịt dẻ sườn heo)", "summary_vi": "Thịt sườn heo lóc từ giữa các xương, dùng để nướng."}
+{"name": "양념막창", "name_zh_tw": "醃烤大腸", "summary_zh_tw": "豬或牛的大腸用甜辣醬醃過再烤。", "name_vi": "Yangnyeom Makchang (lòng ướp nướng)", "summary_vi": "Lòng (heo hoặc bò) ướp sốt cay ngọt rồi nướng."}
+{"name": "오리주물럭", "name_zh_tw": "辣拌鴨肉", "summary_zh_tw": "鴨肉用辣味調料抓揉後在鐵板上煮。", "name_vi": "Ori Jumulleok (thịt vịt bóp cay)", "summary_vi": "Thịt vịt bóp gia vị cay rồi nấu trên chảo nóng."}
+{"name": "생오리구이", "name_zh_tw": "烤鮮鴨肉", "summary_zh_tw": "不醃的鴨肉烤熟,沾鹽或醬吃。", "name_vi": "Saeng Ori-gui (thịt vịt tươi nướng)", "summary_vi": "Thịt vịt không ướp nướng chín, chấm muối hoặc nước chấm."}
+{"name": "훈제오리", "name_zh_tw": "燻鴨", "summary_zh_tw": "燻鴨片加熱或烤過,用蔬菜包著吃。", "name_vi": "Hunje Ori (vịt xông khói)", "summary_vi": "Vịt xông khói thái lát, hâm nóng hoặc nướng rồi cuốn với rau."}
+{"name": "통삼겹", "name_zh_tw": "整塊豬五花", "summary_zh_tw": "厚厚一整塊豬五花,烤好後在桌上剪開。", "name_vi": "Tong-samgyeop (ba chỉ heo nguyên tảng)", "summary_vi": "Ba chỉ heo nướng nguyên tảng dày rồi cắt ngay tại bàn."}
+{"name": "공기밥", "name_zh_tw": "白飯", "summary_zh_tw": "一碗白米飯。", "name_vi": "Cơm trắng (Gonggi-bap)", "summary_vi": "Một bát cơm trắng."}
+{"name": "라면사리", "name_zh_tw": "加泡麵", "summary_zh_tw": "加一份泡麵麵條,放進鍋物或燉湯裡煮。", "name_vi": "Thêm mì gói (Ramyeon-sari)", "summary_vi": "Thêm một phần mì gói để nấu chung trong món hầm hoặc lẩu."}
+{"name": "우동사리", "name_zh_tw": "加烏龍麵", "summary_zh_tw": "加一份粗烏龍麵,放進鍋物或炒菜裡。", "name_vi": "Thêm mì udon (Udong-sari)", "summary_vi": "Thêm một phần mì udon sợi to để cho vào lẩu hoặc món xào."}
+{"name": "당면사리", "name_zh_tw": "加冬粉", "summary_zh_tw": "加一份Q彈的地瓜冬粉,放進燉湯或鍋物。", "name_vi": "Thêm miến (Dangmyeon-sari)", "summary_vi": "Thêm một phần miến khoai lang dai để cho vào món hầm hoặc lẩu."}
+{"name": "치즈추가", "name_zh_tw": "加起司", "summary_zh_tw": "在菜上多加融化的起司。", "name_vi": "Thêm phô mai", "summary_vi": "Thêm phô mai tan chảy phủ lên món ăn."}
+{"name": "누룽지", "name_zh_tw": "鍋巴", "summary_zh_tw": "鍋底烤香的飯巴,可以直接脆脆吃,或加水煮成清淡的粥。", "name_vi": "Nurungji (cơm cháy)", "summary_vi": "Lớp cơm cháy giòn ở đáy nồi, ăn giòn hoặc nấu với nước thành cháo nhạt."}
+{"name": "날치알밥", "name_zh_tw": "飛魚卵拌飯", "summary_zh_tw": "白飯上鋪飛魚卵和蔬菜拌著吃,有時用熱碗盛。", "name_vi": "Nalchial-bap (cơm trứng cá chuồn)", "summary_vi": "Cơm phủ trứng cá chuồn và rau để trộn, đôi khi dọn trong bát nóng."}
+{"name": "쌈채소", "name_zh_tw": "生菜包肉用菜", "summary_zh_tw": "包烤肉用的生菜、紫蘇葉等葉菜,想多要時點。", "name_vi": "Rau cuốn (Ssam-chaeso)", "summary_vi": "Xà lách, lá tía tô Hàn và các loại lá khác để cuốn thịt nướng; gọi thêm khi cần."}
+{"name": "후식냉면", "name_zh_tw": "飯後冷麵", "summary_zh_tw": "吃完烤肉後吃的一小碗冷麵,為一餐收尾。", "name_vi": "Husik Naengmyeon (mì lạnh bát nhỏ sau bữa)", "summary_vi": "Một bát nhỏ mì lạnh ăn sau thịt nướng để kết thúc bữa."}
+{"name": "떡사리", "name_zh_tw": "加年糕", "summary_zh_tw": "加一份Q彈的年糕,放進燉湯或辣炒年糕。", "name_vi": "Thêm bánh gạo (Tteok-sari)", "summary_vi": "Thêm một phần bánh gạo dai cho món hầm hoặc tokbokki."}
+{"name": "쫄면사리", "name_zh_tw": "加Q麵", "summary_zh_tw": "加一份很有嚼勁的韓式Q麵,常加進辣炒年糕。", "name_vi": "Thêm mì dai (Jjolmyeon-sari)", "summary_vi": "Thêm một phần mì jjolmyeon rất dai, thường cho vào tokbokki."}
+{"name": "칼국수사리", "name_zh_tw": "加刀削麵", "summary_zh_tw": "加一份手切小麥麵,放進涮涮鍋或鍋物湯裡煮。", "name_vi": "Thêm mì cắt (Kalguksu-sari)", "summary_vi": "Thêm một phần mì lúa mì cắt bằng dao để nấu trong nước lẩu shabu-shabu."}
+{"name": "소면사리", "name_zh_tw": "加細麵", "summary_zh_tw": "加一份細的小麥麵。", "name_vi": "Thêm mì sợi nhỏ (Somyeon-sari)", "summary_vi": "Thêm một phần mì lúa mì sợi nhỏ."}
+{"name": "만두사리", "name_zh_tw": "加餃子", "summary_zh_tw": "多加餃子,放進燉湯、鍋物或辣炒年糕。", "name_vi": "Thêm há cảo (Mandu-sari)", "summary_vi": "Thêm há cảo (mandu) để cho vào món hầm, lẩu hoặc tokbokki."}
+{"name": "치즈볶음밥", "name_zh_tw": "起司炒飯", "summary_zh_tw": "用鍋裡剩下的醬汁炒飯,上面鋪融化的起司。", "name_vi": "Cơm chiên phô mai", "summary_vi": "Cơm chiên với phần nước sốt còn lại của món ăn, phủ phô mai tan chảy."}
+{"name": "흑미밥", "name_zh_tw": "黑米飯", "summary_zh_tw": "白米加黑米一起煮,飯呈紫色。", "name_vi": "Cơm gạo đen (Heungmi-bap)", "summary_vi": "Cơm nấu có trộn gạo đen nên có màu tím."}
+{"name": "잡곡밥", "name_zh_tw": "雜糧飯", "summary_zh_tw": "白米加大麥、小米等雜糧和豆子一起煮。", "name_vi": "Cơm ngũ cốc (Japgok-bap)", "summary_vi": "Cơm nấu cùng các loại ngũ cốc và đậu như lúa mạch, kê."}
+{"name": "계란말이", "name_zh_tw": "韓式玉子燒", "summary_zh_tw": "蛋液加入切碎的蔬菜煎成薄片,捲起來切塊。", "name_vi": "Trứng cuộn (Gyeran-mari)", "summary_vi": "Trứng đánh với rau thái nhỏ, chiên mỏng rồi cuộn lại và cắt khoanh."}
+{"name": "뚝배기계란찜", "name_zh_tw": "砂鍋蒸蛋", "summary_zh_tw": "蛋液放進燒熱的陶鍋裡,煮到蓬鬆隆起。", "name_vi": "Trứng hấp nồi đất (Gyeran-jjim)", "summary_vi": "Trứng đánh nấu trong nồi đất nóng đến khi bông xốp và phồng lên."}
+{"name": "폭탄계란찜", "name_zh_tw": "爆炸蒸蛋", "summary_zh_tw": "做到高高隆起、超出陶鍋邊緣的蒸蛋。", "name_vi": "Trứng hấp \"núi lửa\" (Poktan Gyeran-jjim)", "summary_vi": "Trứng hấp được làm phồng cao vượt khỏi miệng nồi đất."}
+{"name": "콘치즈", "name_zh_tw": "起司玉米", "summary_zh_tw": "甜玉米拌美乃滋和糖,在鐵板上鋪起司融化。", "name_vi": "Ngô phô mai (Kon-chijeu)", "summary_vi": "Ngô ngọt trộn mayonnaise và đường, phủ phô mai tan chảy trên chảo nóng."}
+{"name": "파절이", "name_zh_tw": "涼拌蔥絲", "summary_zh_tw": "蔥切細絲,拌辣椒粉和醋,配烤肉吃。", "name_vi": "Pa-jeori (hành lá trộn cay)", "summary_vi": "Hành lá thái sợi trộn bột ớt và giấm, ăn kèm thịt nướng."}
+{"name": "양파절임", "name_zh_tw": "醬醃洋蔥", "summary_zh_tw": "洋蔥用醬油和醋醃漬,配肉吃。", "name_vi": "Yangpa-jeorim (hành tây ngâm tương)", "summary_vi": "Hành tây ngâm nước tương và giấm, ăn kèm thịt."}
+{"name": "명이나물", "name_zh_tw": "醃茖蔥葉", "summary_zh_tw": "茖蔥(山蒜)葉用醬油醃漬,用來包烤肉。", "name_vi": "Myeongi-namul (lá tỏi rừng ngâm tương)", "summary_vi": "Lá tỏi rừng ngâm nước tương, dùng để cuốn thịt nướng."}
+{"name": "쌈무", "name_zh_tw": "醃蘿蔔片", "summary_zh_tw": "酸甜醃蘿蔔薄片,用來包肉。", "name_vi": "Ssam-mu (củ cải ngâm thái lát cuốn thịt)", "summary_vi": "Lát củ cải ngâm chua ngọt thái mỏng, dùng để cuốn thịt."}
+{"name": "도토리묵", "name_zh_tw": "橡實涼粉", "summary_zh_tw": "用橡實澱粉做的涼粉,切片後拌醬油調料和蔬菜。", "name_vi": "Dotori-muk (thạch hạt dẻ sồi trộn)", "summary_vi": "Thạch làm từ tinh bột hạt sồi, cắt lát trộn gia vị nước tương và rau."}
+{"name": "묵사발", "name_zh_tw": "橡實涼粉冷湯", "summary_zh_tw": "切條的橡實涼粉放在加了泡菜的冷湯裡。", "name_vi": "Muk-sabal (thạch hạt sồi trong canh lạnh)", "summary_vi": "Thạch hạt sồi cắt sợi trong nước canh lạnh có kimchi."}
+{"name": "김가루", "name_zh_tw": "海苔碎", "summary_zh_tw": "烤海苔弄碎,撒在飯或麵上。", "name_vi": "Rong biển vụn (Gim-garu)", "summary_vi": "Rong biển nướng bóp vụn, rắc lên cơm hoặc mì."}
+{"name": "감자사리", "name_zh_tw": "加馬鈴薯", "summary_zh_tw": "多加馬鈴薯,放進馬鈴薯排骨湯等燉湯。", "name_vi": "Thêm khoai tây (Gamja-sari)", "summary_vi": "Thêm khoai tây để cho vào món hầm như gamjatang."}
+{"name": "냉면사리", "name_zh_tw": "加冷麵麵條", "summary_zh_tw": "加一份有嚼勁的冷麵麵條。", "name_vi": "Thêm mì lạnh (Naengmyeon-sari)", "summary_vi": "Thêm một phần sợi mì lạnh naengmyeon dai."}
+{"name": "햄사리", "name_zh_tw": "加火腿", "summary_zh_tw": "多加火腿和香腸,放進部隊鍋等燉湯。", "name_vi": "Thêm xúc xích, giăm bông (Haem-sari)", "summary_vi": "Thêm giăm bông và xúc xích cho lẩu quân đội (budae-jjigae) và các món hầm tương tự."}
+{"name": "볶음김치", "name_zh_tw": "炒泡菜", "summary_zh_tw": "泡菜用油炒過,配豆腐或肉吃。", "name_vi": "Kimchi xào (Bokkeum-gimchi)", "summary_vi": "Kimchi xào với dầu, ăn kèm đậu phụ hoặc thịt."}
+{"name": "쌈장", "name_zh_tw": "包飯醬", "summary_zh_tw": "大醬和韓式辣椒醬做成的濃稠沾醬,包生菜時用。", "name_vi": "Ssamjang (tương chấm cuốn rau)", "summary_vi": "Tương chấm đặc làm từ tương đậu và tương ớt, dùng khi cuốn rau xà lách."}
+{"name": "오이소박이", "name_zh_tw": "小黃瓜泡菜", "summary_zh_tw": "小黃瓜切口塞進韭菜和辣椒調料,爽脆的泡菜。", "name_vi": "Oi-sobagi (kimchi dưa chuột nhồi)", "summary_vi": "Dưa chuột khía và nhồi hẹ cùng gia vị ớt, một loại kimchi giòn."}
+{"name": "콩나물무침", "name_zh_tw": "涼拌黃豆芽", "summary_zh_tw": "黃豆芽燙過,拌香油和鹽。", "name_vi": "Kongnamul-muchim (giá đậu nành trộn)", "summary_vi": "Giá đậu nành chần, trộn dầu mè và muối."}
+{"name": "시금치나물", "name_zh_tw": "涼拌菠菜", "summary_zh_tw": "菠菜燙過,拌香油和蒜。", "name_vi": "Sigeumchi-namul (rau chân vịt trộn)", "summary_vi": "Rau chân vịt chần, trộn dầu mè và tỏi."}
+{"name": "어묵볶음", "name_zh_tw": "炒魚板", "summary_zh_tw": "扁平的魚板用醬油底的醬汁炒,是一道小菜。", "name_vi": "Eomuk-bokkeum (chả cá xào)", "summary_vi": "Chả cá dẹt xào với sốt nước tương, một món ăn kèm."}
+{"name": "멸치볶음", "name_zh_tw": "炒小魚乾", "summary_zh_tw": "小魚乾用醬油和糖漿炒,甜甜鹹鹹。", "name_vi": "Myeolchi-bokkeum (cá cơm khô rim)", "summary_vi": "Cá cơm khô nhỏ xào với nước tương và siro, vị mặn ngọt."}
+{"name": "콩자반", "name_zh_tw": "醬黑豆", "summary_zh_tw": "黑豆用醬油和糖漿燉煮,甜甜鹹鹹。", "name_vi": "Kong-jaban (đậu đen rim tương)", "summary_vi": "Đậu đen rim nước tương và siro, vị mặn ngọt."}
+{"name": "메추리알장조림", "name_zh_tw": "醬鵪鶉蛋", "summary_zh_tw": "煮熟的鵪鶉蛋用醬油燉煮。", "name_vi": "Mechurial Jangjorim (trứng cút rim tương)", "summary_vi": "Trứng cút luộc rim trong nước tương."}
+{"name": "두부부침", "name_zh_tw": "煎豆腐", "summary_zh_tw": "豆腐切片煎到金黃,配醬油沾醬。", "name_vi": "Đậu phụ chiên (Dubu-buchim)", "summary_vi": "Đậu phụ cắt lát áp chảo đến vàng, ăn với nước tương chấm."}
+{"name": "미역줄기볶음", "name_zh_tw": "炒海帶莖", "summary_zh_tw": "海帶芽的莖用油炒,咬起來脆脆的。", "name_vi": "Miyeok-julgi Bokkeum (cọng rong biển xào)", "summary_vi": "Cọng rong biển miyeok xào dầu, nhai giòn."}
+{"name": "병맥주", "name_zh_tw": "瓶裝啤酒", "summary_zh_tw": "一瓶一瓶賣的啤酒,通常是韓國拉格。", "name_vi": "Bia chai", "summary_vi": "Bia bán theo chai, thường là bia lager Hàn Quốc."}
+{"name": "동동주", "name_zh_tw": "東東酒", "summary_zh_tw": "像馬格利一樣的乳白色米酒,上面浮著米粒。", "name_vi": "Dongdongju (rượu gạo có hạt nổi)", "summary_vi": "Rượu gạo màu trắng đục giống makgeolli, có hạt gạo nổi trên mặt."}
+{"name": "청하", "name_zh_tw": "清河清酒", "summary_zh_tw": "清淡透明的韓國米酒(約13度),冰鎮飲用。", "name_vi": "Rượu gạo trong Chungha", "summary_vi": "Rượu gạo Hàn Quốc trong và nhẹ (khoảng 13 độ), uống lạnh."}
+{"name": "백세주", "name_zh_tw": "百歲酒", "summary_zh_tw": "加入藥草釀製的米酒,有淡淡的草本香。", "name_vi": "Rượu thảo mộc Baekseju", "summary_vi": "Rượu gạo ủ cùng thảo dược, có hương thảo mộc nhẹ."}
+{"name": "복분자주", "name_zh_tw": "覆盆子酒", "summary_zh_tw": "用韓國黑覆盆子做的甜味深紅色酒。", "name_vi": "Rượu phúc bồn tử Bokbunjaju", "summary_vi": "Rượu ngọt màu đỏ sẫm làm từ quả phúc bồn tử đen Hàn Quốc."}
+{"name": "매실주", "name_zh_tw": "青梅酒", "summary_zh_tw": "青梅泡在酒裡做成的酸甜利口酒。", "name_vi": "Rượu mơ xanh Maesilju", "summary_vi": "Rượu mùi chua ngọt làm bằng cách ngâm mơ xanh trong rượu."}
+{"name": "음료수", "name_zh_tw": "飲料", "summary_zh_tw": "罐裝或瓶裝的汽水,例如可樂或檸檬汽水。", "name_vi": "Nước ngọt", "summary_vi": "Nước ngọt có ga đóng lon hoặc chai như cola hay soda chanh."}
+{"name": "수정과", "name_zh_tw": "水正果(肉桂薑汁)", "summary_zh_tw": "肉桂和生薑煮成的傳統冰飲,加甜,配柿餅。", "name_vi": "Sujeonggwa (nước quế gừng)", "summary_vi": "Thức uống truyền thống ướp lạnh từ quế và gừng, có vị ngọt, kèm hồng khô."}
+{"name": "제로콜라", "name_zh_tw": "零卡可樂", "summary_zh_tw": "無糖可樂。", "name_vi": "Cola không đường", "summary_vi": "Cola không đường."}
+{"name": "환타", "name_zh_tw": "芬達", "summary_zh_tw": "水果口味汽水(柳橙或葡萄)。", "name_vi": "Fanta", "summary_vi": "Nước ngọt có ga vị trái cây (cam hoặc nho)."}
+{"name": "생수", "name_zh_tw": "礦泉水", "summary_zh_tw": "瓶裝飲用水。", "name_vi": "Nước suối", "summary_vi": "Nước uống đóng chai."}
+{"name": "참이슬", "name_zh_tw": "真露燒酒(Chamisul)", "summary_zh_tw": "韓國最常見的燒酒(透明蒸餾酒)品牌之一。", "name_vi": "Soju Chamisul", "summary_vi": "Một trong những nhãn soju (rượu chưng cất trong) phổ biến nhất Hàn Quốc."}
+{"name": "처음처럼", "name_zh_tw": "初飲初樂燒酒", "summary_zh_tw": "以口感順口聞名的韓國燒酒品牌。", "name_vi": "Soju Chum Churum", "summary_vi": "Nhãn soju Hàn Quốc được ưa chuộng, nổi tiếng vị êm.", "unsure": true}
+{"name": "진로", "name_zh_tw": "真露燒酒(天藍瓶)", "summary_zh_tw": "裝在天藍色瓶子裡的韓國燒酒,是經典真露的復刻版。", "name_vi": "Soju Jinro", "summary_vi": "Nhãn soju Hàn Quốc chai màu xanh da trời, tái bản của Jinro cổ điển."}
+{"name": "새로", "name_zh_tw": "Saero無糖燒酒", "summary_zh_tw": "不加糖的韓國燒酒品牌。", "name_vi": "Soju Saero", "summary_vi": "Nhãn soju Hàn Quốc làm không đường.", "unsure": true}
+{"name": "좋은데이", "name_zh_tw": "Good Day燒酒", "summary_zh_tw": "口味溫和的燒酒品牌,在釜山和東南部很受歡迎。", "name_vi": "Soju Good Day", "summary_vi": "Nhãn soju vị nhẹ, được ưa chuộng ở Busan và vùng đông nam.", "unsure": true}
+{"name": "대선", "name_zh_tw": "大鮮燒酒", "summary_zh_tw": "來自釜山的燒酒品牌。", "name_vi": "Soju Daesun", "summary_vi": "Nhãn soju của Busan.", "unsure": true}
+{"name": "카스", "name_zh_tw": "Cass啤酒", "summary_zh_tw": "韓國最常見的拉格啤酒品牌之一。", "name_vi": "Bia Cass", "summary_vi": "Một trong những nhãn bia lager phổ biến nhất Hàn Quốc."}
+{"name": "테라", "name_zh_tw": "Terra啤酒", "summary_zh_tw": "韓國拉格啤酒品牌。", "name_vi": "Bia Terra", "summary_vi": "Nhãn bia lager Hàn Quốc."}
+{"name": "켈리", "name_zh_tw": "Kelly啤酒", "summary_zh_tw": "韓國拉格啤酒品牌。", "name_vi": "Bia Kelly", "summary_vi": "Nhãn bia lager Hàn Quốc."}
+{"name": "하이트", "name_zh_tw": "Hite啤酒", "summary_zh_tw": "韓國拉格啤酒品牌。", "name_vi": "Bia Hite", "summary_vi": "Nhãn bia lager Hàn Quốc."}
+{"name": "클라우드", "name_zh_tw": "Kloud啤酒", "summary_zh_tw": "韓國拉格啤酒品牌。", "name_vi": "Bia Kloud", "summary_vi": "Nhãn bia lager Hàn Quốc."}
+{"name": "아사히", "name_zh_tw": "朝日啤酒", "summary_zh_tw": "日本拉格啤酒品牌。", "name_vi": "Bia Asahi", "summary_vi": "Nhãn bia lager Nhật Bản."}
+{"name": "칭따오", "name_zh_tw": "青島啤酒", "summary_zh_tw": "中國拉格啤酒品牌,在羊肉串店和中華料理店很常見。", "name_vi": "Bia Tsingtao", "summary_vi": "Nhãn bia lager Trung Quốc, phổ biến ở quán xiên thịt cừu và quán Trung Hoa."}
+{"name": "하이네켄", "name_zh_tw": "海尼根啤酒", "summary_zh_tw": "荷蘭拉格啤酒品牌。", "name_vi": "Bia Heineken", "summary_vi": "Nhãn bia lager Hà Lan."}
+{"name": "생막걸리", "name_zh_tw": "生馬格利", "summary_zh_tw": "未經殺菌、含活酵母的米酒,帶點微微氣泡。", "name_vi": "Makgeolli tươi (rượu gạo chưa thanh trùng)", "summary_vi": "Rượu gạo chưa thanh trùng còn men sống, hơi có ga."}
+{"name": "과일소주", "name_zh_tw": "水果燒酒", "summary_zh_tw": "加了葡萄柚、青葡萄或水蜜桃等水果風味的甜燒酒,酒精度較低。", "name_vi": "Soju trái cây", "summary_vi": "Soju ngọt, nồng độ thấp hơn, có hương trái cây như bưởi, nho xanh hay đào."}
+{"name": "매화수", "name_zh_tw": "梅花水", "summary_zh_tw": "帶青梅風味的清淡甜酒。", "name_vi": "Rượu Maehwasu", "summary_vi": "Rượu ngọt nhẹ có hương mơ xanh.", "unsure": true}
+{"name": "산사춘", "name_zh_tw": "山楂春", "summary_zh_tw": "加入山楂釀製的米酒,微酸。", "name_vi": "Rượu sơn tra Sansachun", "summary_vi": "Rượu gạo ủ cùng quả sơn tra, hơi chua."}
+{"name": "고량주", "name_zh_tw": "高粱酒", "summary_zh_tw": "烈性的中國高粱酒,在韓式中華料理店常喝。", "name_vi": "Rượu cao lương", "summary_vi": "Rượu cao lương Trung Quốc nồng độ cao, thường uống ở quán Trung Hoa kiểu Hàn."}
+{"name": "연태고량주", "name_zh_tw": "煙台古釀", "summary_zh_tw": "產自中國煙台的高粱酒,香氣甜而濃烈。", "name_vi": "Rượu cao lương Yên Đài", "summary_vi": "Rượu cao lương từ Yên Đài, Trung Quốc; thơm, mùi ngọt và nồng.", "unsure": true}
+{"name": "이과두주", "name_zh_tw": "二鍋頭", "summary_zh_tw": "二鍋頭,小瓶裝的北京式烈性高粱酒。", "name_vi": "Rượu Nhị Oa Đầu (Erguotou)", "summary_vi": "Erguotou, rượu cao lương mạnh kiểu Bắc Kinh đóng chai nhỏ."}
+{"name": "공부가주", "name_zh_tw": "孔府家酒", "summary_zh_tw": "產自山東的中國高粱酒,很多韓式中華料理店都有賣。", "name_vi": "Rượu Khổng Phủ Gia (Kong Fu Jia)", "summary_vi": "Rượu cao lương Trung Quốc từ Sơn Đông, có bán ở nhiều quán Trung Hoa kiểu Hàn."}
+{"name": "카페라떼", "name_zh_tw": "拿鐵咖啡", "summary_zh_tw": "濃縮咖啡加蒸氣熱牛奶。", "name_vi": "Cà phê latte", "summary_vi": "Espresso pha với sữa nóng đánh hơi."}
+{"name": "바닐라라떼", "name_zh_tw": "香草拿鐵", "summary_zh_tw": "加香草糖漿調甜的拿鐵咖啡。", "name_vi": "Latte vani", "summary_vi": "Cà phê latte thêm siro vani cho ngọt."}
+{"name": "레모네이드", "name_zh_tw": "檸檬水(檸檬汽水)", "summary_zh_tw": "檸檬汁加甜,兌氣泡水或白開水。", "name_vi": "Nước chanh", "summary_vi": "Nước cốt chanh pha ngọt với nước có ga hoặc nước lọc."}
+{"name": "자몽에이드", "name_zh_tw": "葡萄柚氣泡飲", "summary_zh_tw": "葡萄柚糖漿兌氣泡水,酸酸甜甜。", "name_vi": "Nước bưởi có ga (Grapefruit ade)", "summary_vi": "Siro bưởi pha với nước có ga, chua ngọt."}
+{"name": "청포도에이드", "name_zh_tw": "青葡萄氣泡飲", "summary_zh_tw": "青葡萄糖漿兌氣泡水。", "name_vi": "Nước nho xanh có ga", "summary_vi": "Siro nho xanh pha với nước có ga."}
+{"name": "아이스 아메리카노", "name_zh_tw": "冰美式咖啡", "summary_zh_tw": "濃縮咖啡加冷水和冰塊。", "name_vi": "Americano đá", "summary_vi": "Espresso pha với nước lạnh và đá."}
+{"name": "오미자차", "name_zh_tw": "五味子茶", "summary_zh_tw": "用五味子果實做的紅色微酸茶,常喝冰的。", "name_vi": "Trà ngũ vị tử (Omija-cha)", "summary_vi": "Trà màu đỏ vị chua làm từ quả ngũ vị tử, thường uống lạnh."}
+{"name": "대추차", "name_zh_tw": "紅棗茶", "summary_zh_tw": "用紅棗熬煮的濃稠甜茶。", "name_vi": "Trà táo đỏ (Daechu-cha)", "summary_vi": "Trà đặc, ngọt, nấu từ táo đỏ (táo tàu)."}
+{"name": "쌍화차", "name_zh_tw": "雙和茶", "summary_zh_tw": "藥草熬煮的濃茶,有時加堅果或蛋黃。", "name_vi": "Trà thảo dược Ssanghwa", "summary_vi": "Trà đậm nấu từ thảo dược, đôi khi thêm hạt hoặc lòng đỏ trứng."}
+{"name": "진저에일", "name_zh_tw": "薑汁汽水", "summary_zh_tw": "薑味汽水,也用來調嗨棒。", "name_vi": "Ginger ale (soda gừng)", "summary_vi": "Nước ngọt có ga vị gừng, cũng dùng để pha highball."}
+{"name": "토닉워터", "name_zh_tw": "通寧水", "summary_zh_tw": "略帶苦味的碳酸水,用來調酒。", "name_vi": "Nước tonic", "summary_vi": "Nước có ga hơi đắng, dùng để pha rượu."}
+{"name": "무알콜맥주", "name_zh_tw": "無酒精啤酒", "summary_zh_tw": "去除或幾乎去除酒精的啤酒風味飲料。", "name_vi": "Bia không cồn", "summary_vi": "Đồ uống vị bia đã loại bỏ hoặc gần như loại bỏ cồn."}
+{"name": "레몬사워", "name_zh_tw": "檸檬沙瓦", "summary_zh_tw": "燒酒或其他烈酒加檸檬和蘇打水調成。", "name_vi": "Lemon sour (rượu chanh soda)", "summary_vi": "Soju hoặc rượu mạnh khác pha với chanh và nước soda."}
+{"name": "미숫가루", "name_zh_tw": "韓式五穀粉飲", "summary_zh_tw": "烘焙穀物磨成粉,沖水或牛奶,加甜飲用。", "name_vi": "Misutgaru (bột ngũ cốc rang pha uống)", "summary_vi": "Bột ngũ cốc rang khuấy với nước hoặc sữa, thêm ngọt."}
+{"name": "카푸치노", "name_zh_tw": "卡布奇諾", "summary_zh_tw": "濃縮咖啡加蒸氣熱牛奶和奶泡。", "name_vi": "Cappuccino", "summary_vi": "Espresso phủ sữa nóng và bọt sữa."}
+{"name": "피처", "name_zh_tw": "生啤酒(大壺)", "summary_zh_tw": "一大壺生啤酒,適合大家分著喝。", "name_vi": "Bia tươi ca lớn (Pitcher)", "summary_vi": "Một ca lớn bia tươi để chia nhau uống."}
+{"name": "진토닉", "name_zh_tw": "琴通寧", "summary_zh_tw": "琴酒加通寧水和萊姆。", "name_vi": "Gin tonic", "summary_vi": "Rượu gin pha nước tonic và chanh xanh."}
+{"name": "짜장밥", "name_zh_tw": "韓式炸醬飯", "summary_zh_tw": "白飯上淋韓式中華的黑豆醬,醬裡炒了豬肉和蔬菜。", "name_vi": "Cơm tương đen (Jjajang-bap)", "summary_vi": "Cơm rưới sốt tương đen kiểu Hàn-Hoa xào với thịt heo và rau."}
+{"name": "간짜장", "name_zh_tw": "乾炸醬麵", "summary_zh_tw": "黑豆醬用大火炒到收乾,和麵分開上桌,自己拌。", "name_vi": "Gan-jjajang (mì tương đen xào khô)", "summary_vi": "Sốt tương đen xào khô trên lửa lớn, dọn riêng với mì để tự trộn."}
+{"name": "삼선짜장", "name_zh_tw": "三鮮炸醬麵", "summary_zh_tw": "加了蝦、魷魚等海鮮的韓式炸醬麵。", "name_vi": "Mì tương đen hải sản (Samseon-jjajang)", "summary_vi": "Mì sốt tương đen có hải sản như tôm và mực."}
+{"name": "삼선짬뽕", "name_zh_tw": "三鮮炒碼麵", "summary_zh_tw": "加了更多海鮮的韓式中華辣味湯麵。", "name_vi": "Mì hải sản cay đặc biệt (Samseon-jjamppong)", "summary_vi": "Mì nước cay kiểu Hàn-Hoa với nhiều hải sản hơn."}
+{"name": "짬뽕밥", "name_zh_tw": "炒碼湯飯", "summary_zh_tw": "辣味炒碼海鮮湯配白飯,不配麵。", "name_vi": "Canh hải sản cay ăn với cơm (Jjamppong-bap)", "summary_vi": "Canh hải sản cay jjamppong ăn với cơm thay cho mì."}
+{"name": "볶음짬뽕", "name_zh_tw": "乾炒炒碼麵", "summary_zh_tw": "炒碼麵的麵和海鮮不加湯,炒成辣味。", "name_vi": "Jjamppong xào khô (mì hải sản xào cay)", "summary_vi": "Mì jjamppong và hải sản xào cay, không có nước."}
+{"name": "백짬뽕", "name_zh_tw": "白湯炒碼麵", "summary_zh_tw": "清澈白湯的海鮮湯麵,不加辣椒。", "name_vi": "Jjamppong trắng (mì hải sản không cay)", "summary_vi": "Mì nước hải sản nước dùng trắng trong, không có ớt."}
+{"name": "잡채밥", "name_zh_tw": "韓式雜菜蓋飯", "summary_zh_tw": "白飯上鋪與蔬菜、肉一起炒的冬粉。", "name_vi": "Cơm miến xào (Japchae-bap)", "summary_vi": "Cơm phủ miến xào cùng rau và thịt."}
+{"name": "마파두부밥", "name_zh_tw": "麻婆豆腐飯", "summary_zh_tw": "豆腐和絞肉的辣醬淋在白飯上。", "name_vi": "Cơm đậu phụ Tứ Xuyên (Mapa-dubu-bap)", "summary_vi": "Đậu phụ và thịt băm sốt cay rưới lên cơm."}
+{"name": "마파두부", "name_zh_tw": "麻婆豆腐", "summary_zh_tw": "豆腐和絞肉用辣醬煮成。", "name_vi": "Đậu phụ Tứ Xuyên (Mapo tofu)", "summary_vi": "Đậu phụ và thịt băm nấu trong sốt cay."}
+{"name": "유산슬", "name_zh_tw": "溜三絲", "summary_zh_tw": "切絲的海鮮、肉和菇類,用濃稠溫和的醬汁炒。", "name_vi": "Yusanseul (hải sản và thịt thái sợi xào sốt sệt)", "summary_vi": "Hải sản, thịt và nấm thái sợi xào với sốt sệt vị nhẹ."}
+{"name": "유산슬밥", "name_zh_tw": "溜三絲蓋飯", "summary_zh_tw": "白飯上鋪濃稠醬汁炒的海鮮絲、肉絲和菇類。", "name_vi": "Cơm Yusanseul", "summary_vi": "Cơm phủ hải sản, thịt và nấm thái sợi trong sốt sệt."}
+{"name": "팔보채", "name_zh_tw": "八寶菜", "summary_zh_tw": "各種海鮮和蔬菜用濃稠醬汁炒。", "name_vi": "Bát bửu thái (Palbochae)", "summary_vi": "Hải sản và rau các loại xào với sốt sệt."}
+{"name": "양장피", "name_zh_tw": "兩張皮", "summary_zh_tw": "粉皮、海鮮、蔬菜和肉組成的冷盤,拌嗆辣的芥末醬。", "name_vi": "Yangjangpi (đĩa nguội trộn sốt mù tạt)", "summary_vi": "Đĩa nguội gồm bánh tinh bột mỏng, hải sản, rau và thịt, trộn sốt mù tạt nồng."}
+{"name": "깐풍기", "name_zh_tw": "乾烹雞", "summary_zh_tw": "炸雞裹上酸甜辣的蒜味辣椒醬。", "name_vi": "Kkanpunggi (gà chiên sốt tỏi ớt chua ngọt cay)", "summary_vi": "Gà chiên đảo trong sốt tỏi ớt vị ngọt, chua và cay."}
+{"name": "라조기", "name_zh_tw": "辣子雞", "summary_zh_tw": "炸雞和蔬菜用辣油醬炒。", "name_vi": "Lajogi (gà xào ớt cay)", "summary_vi": "Gà chiên xào cùng rau trong sốt dầu ớt cay."}
+{"name": "유린기", "name_zh_tw": "油淋雞", "summary_zh_tw": "炸雞淋上酸香的醬油醋汁,配蔬菜。", "name_vi": "Yuringi (gà chiên sốt giấm tương)", "summary_vi": "Gà chiên rưới sốt nước tương giấm chua nhẹ, kèm rau."}
+{"name": "꽃빵", "name_zh_tw": "花捲", "summary_zh_tw": "捲成花形的原味蒸麵包,配青椒肉絲等炒菜吃。", "name_vi": "Bánh bao hoa cuốn (Kkot-ppang)", "summary_vi": "Bánh bao hấp không nhân cuộn hình bông hoa, ăn kèm món xào như gochu-japchae."}
+{"name": "군만두", "name_zh_tw": "煎餃", "summary_zh_tw": "煎或炸到酥脆的餃子。", "name_vi": "Há cảo chiên (Gun-mandu)", "summary_vi": "Há cảo áp chảo hoặc chiên ngập dầu đến giòn."}
+{"name": "물만두", "name_zh_tw": "水餃", "summary_zh_tw": "小餃子用水煮熟,沾醬油吃。", "name_vi": "Há cảo luộc (Mul-mandu)", "summary_vi": "Há cảo nhỏ luộc trong nước, chấm nước tương."}
+{"name": "찐만두", "name_zh_tw": "蒸餃", "summary_zh_tw": "放在蒸籠裡蒸的餃子。", "name_vi": "Há cảo hấp (Jjin-mandu)", "summary_vi": "Há cảo hấp trong xửng."}
+{"name": "깐쇼새우", "name_zh_tw": "乾燒蝦仁", "summary_zh_tw": "炸蝦裹上甜辣的辣椒醬。", "name_vi": "Kkansyo-saeu (tôm sốt ớt cay ngọt)", "summary_vi": "Tôm chiên đảo trong sốt ớt cay ngọt."}
+{"name": "누룽지탕", "name_zh_tw": "三鮮鍋巴", "summary_zh_tw": "酥炸鍋巴淋上海鮮和蔬菜的濃稠醬汁。", "name_vi": "Nurungji-tang (cơm cháy sốt hải sản)", "summary_vi": "Cơm cháy chiên giòn rưới sốt sệt hải sản và rau."}
+{"name": "기스면", "name_zh_tw": "雞絲麵", "summary_zh_tw": "清雞湯麵,加雞肉絲。", "name_vi": "Mì gà xé (Giseu-myeon)", "summary_vi": "Mì trong nước dùng gà trong, có thịt gà xé."}
+{"name": "중국냉면", "name_zh_tw": "韓式中華涼麵", "summary_zh_tw": "冰涼湯頭加海鮮、蔬菜和花生醬的冷麵,夏季料理。", "name_vi": "Mì lạnh kiểu Hàn-Hoa (Jungguk Naengmyeon)", "summary_vi": "Mì lạnh trong nước dùng mát với hải sản, rau và sốt đậu phộng, món mùa hè."}
+{"name": "고추잡채밥", "name_zh_tw": "青椒肉絲飯", "summary_zh_tw": "青椒絲和豬肉絲一起炒,放在白飯上。", "name_vi": "Cơm ớt chuông xào thịt heo (Gochu-japchae-bap)", "summary_vi": "Ớt chuông và thịt heo thái sợi xào, dọn trên cơm."}
+{"name": "짬짜면", "name_zh_tw": "炸醬炒碼雙拼麵", "summary_zh_tw": "半碗炸醬麵、半碗辣味海鮮湯麵,裝在分格碗裡。", "name_vi": "Jjamjja-myeon (nửa mì tương đen, nửa mì hải sản cay)", "summary_vi": "Một nửa mì tương đen và một nửa mì nước hải sản cay trong bát chia ngăn."}
+{"name": "탕짜면", "name_zh_tw": "糖醋肉炸醬麵雙拼", "summary_zh_tw": "糖醋肉和炸醬麵一起裝在分格碗裡。", "name_vi": "Tangjja-myeon (thịt heo chua ngọt và mì tương đen)", "summary_vi": "Thịt heo chiên chua ngọt và mì tương đen dọn chung trong bát chia ngăn."}
+{"name": "볶짜면", "name_zh_tw": "炒飯炸醬麵雙拼", "summary_zh_tw": "半份炒飯、半份炸醬麵,裝在分格碗裡。", "name_vi": "Bokjja-myeon (cơm chiên và mì tương đen)", "summary_vi": "Một nửa cơm chiên và một nửa mì tương đen trong bát chia ngăn."}
+{"name": "사천짜장", "name_zh_tw": "四川炸醬麵", "summary_zh_tw": "加辣椒做成辣味的炸醬麵。", "name_vi": "Mì tương đen cay kiểu Tứ Xuyên", "summary_vi": "Mì sốt tương đen làm cay bằng ớt."}
+{"name": "유니짜장", "name_zh_tw": "肉末炸醬麵", "summary_zh_tw": "用細絞肉和蔬菜做的黑豆醬,淋在麵上。", "name_vi": "Mì tương đen thịt băm (Yuni-jjajang)", "summary_vi": "Sốt tương đen làm từ thịt băm nhuyễn và rau, rưới lên mì."}
+{"name": "굴짬뽕", "name_zh_tw": "鮮蚵炒碼麵", "summary_zh_tw": "加了牡蠣的湯麵,常用清澈的白湯(不辣)。", "name_vi": "Mì hàu (Gul-jjamppong)", "summary_vi": "Mì nước có hàu, thường nấu với nước dùng trắng trong (không cay)."}
+{"name": "차돌짬뽕", "name_zh_tw": "牛胸腹肉炒碼麵", "summary_zh_tw": "加了牛胸腹肉薄片的辣味湯麵。", "name_vi": "Mì cay ba chỉ bò (Chadol-jjamppong)", "summary_vi": "Mì nước cay với thịt ba chỉ bò thái mỏng."}
+{"name": "새우볶음밥", "name_zh_tw": "蝦仁炒飯", "summary_zh_tw": "白飯和蝦仁、蛋、蔬菜一起炒。", "name_vi": "Cơm chiên tôm", "summary_vi": "Cơm chiên với tôm, trứng và rau."}
+{"name": "삼선볶음밥", "name_zh_tw": "三鮮炒飯", "summary_zh_tw": "白飯和蝦、魷魚等海鮮一起炒。", "name_vi": "Cơm chiên hải sản", "summary_vi": "Cơm chiên với hải sản như tôm và mực."}
+{"name": "송이덮밥", "name_zh_tw": "菇菇燴飯", "summary_zh_tw": "菇類、蔬菜和海鮮用濃稠醬汁燴煮,淋在白飯上。", "name_vi": "Cơm nấm sốt sệt (Songi-deopbap)", "summary_vi": "Nấm, rau và hải sản trong sốt sệt rưới lên cơm.", "unsure": true}
+{"name": "꿔바로우", "name_zh_tw": "鍋包肉", "summary_zh_tw": "豬肉薄片裹糯米粉漿炸酥,再裹上酸甜醬。", "name_vi": "Thịt heo chiên giòn sốt chua ngọt (Kkwobarou)", "summary_vi": "Thịt heo thái mỏng tẩm bột nếp chiên giòn, phủ sốt chua ngọt."}
+{"name": "난자완스", "name_zh_tw": "南煎丸子", "summary_zh_tw": "壓扁的豬肉丸子煎過,再和蔬菜一起用濃稠的褐色醬汁燉煮。", "name_vi": "Nanjawanseu (thịt viên chiên sốt nâu)", "summary_vi": "Thịt heo viên dẹt áp chảo rồi om cùng rau trong sốt nâu sệt."}
+{"name": "전가복", "name_zh_tw": "全家福", "summary_zh_tw": "海參、蝦、鮑魚等海鮮加肉和蔬菜的高級炒菜。", "name_vi": "Toàn gia phúc (Jeongabok, hải sản xào thập cẩm)", "summary_vi": "Món xào cao cấp với hải sản như hải sâm, tôm, bào ngư cùng thịt và rau."}
+{"name": "동파육", "name_zh_tw": "東坡肉", "summary_zh_tw": "厚塊豬五花用醬油底的醬汁慢慢燉煮。", "name_vi": "Thịt kho Đông Pha (Dongpayuk)", "summary_vi": "Ba chỉ heo cắt dày om chậm trong sốt nước tương."}
+{"name": "부추잡채", "name_zh_tw": "韭菜炒肉絲", "summary_zh_tw": "韭菜和豬肉絲一起炒,配饅頭吃。", "name_vi": "Hẹ xào thịt heo (Buchu-japchae)", "summary_vi": "Hẹ và thịt heo thái sợi xào, ăn kèm bánh bao hấp."}
+{"name": "짬뽕순두부", "name_zh_tw": "炒碼嫩豆腐鍋", "summary_zh_tw": "嫩豆腐用辣味炒碼海鮮湯煮。", "name_vi": "Canh đậu phụ non hải sản cay (Jjamppong Sundubu)", "summary_vi": "Đậu phụ non nấu trong nước dùng hải sản cay jjamppong."}
+{"name": "잡탕밥", "name_zh_tw": "什錦海鮮燴飯", "summary_zh_tw": "各種海鮮和蔬菜用濃稠醬汁燴煮,淋在白飯上。", "name_vi": "Cơm hải sản thập cẩm sốt sệt (Japtang-bap)", "summary_vi": "Hải sản và rau các loại trong sốt sệt, dọn trên cơm."}
+{"name": "해파리냉채", "name_zh_tw": "涼拌海蜇皮", "summary_zh_tw": "海蜇絲和蔬菜拌芥末醬,冰涼上桌。", "name_vi": "Gỏi sứa (Haepari-naengchae)", "summary_vi": "Sứa thái sợi và rau trộn sốt mù tạt, dọn lạnh."}
+{"name": "오향장육", "name_zh_tw": "五香醬肉", "summary_zh_tw": "豬肉用五香醬油滷過,切薄片冷食。", "name_vi": "Thịt heo ngũ vị (Ohyang-jangyuk)", "summary_vi": "Thịt heo om nước tương ngũ vị hương, thái mỏng ăn nguội."}
+{"name": "깐풍육", "name_zh_tw": "乾烹肉", "summary_zh_tw": "炸豬肉裹上酸甜辣的蒜味辣椒醬。", "name_vi": "Kkanpungyuk (thịt heo chiên sốt tỏi ớt chua ngọt cay)", "summary_vi": "Thịt heo chiên đảo trong sốt tỏi ớt vị ngọt, chua và cay."}
+{"name": "찹쌀탕수육", "name_zh_tw": "糯米糖醋肉", "summary_zh_tw": "豬肉裹Q彈的糯米粉漿炸,配酸甜醬。", "name_vi": "Thịt heo chua ngọt bột nếp (Chapssal Tangsuyuk)", "summary_vi": "Thịt heo tẩm bột nếp dai chiên, ăn với sốt chua ngọt."}
+{"name": "중화비빔밥", "name_zh_tw": "中華拌飯", "summary_zh_tw": "白飯上鋪用辣醬炒的海鮮和蔬菜,拌勻再吃。", "name_vi": "Cơm trộn kiểu Hàn-Hoa (Junghwa Bibimbap)", "summary_vi": "Cơm phủ hải sản và rau xào sốt cay, trộn đều trước khi ăn."}
+{"name": "춘권", "name_zh_tw": "春捲", "summary_zh_tw": "薄皮包蔬菜和肉,炸到酥脆。", "name_vi": "Chả giò (Chungwon)", "summary_vi": "Vỏ mỏng cuốn rau và thịt, chiên ngập dầu đến giòn."}
+{"name": "고추짬뽕", "name_zh_tw": "辣椒炒碼麵", "summary_zh_tw": "加了辣椒、做得特別辣的炒碼麵。", "name_vi": "Jjamppong siêu cay (Gochu-jjamppong)", "summary_vi": "Mì jjamppong làm thật cay với ớt cay."}
+{"name": "물냉면", "name_zh_tw": "水冷麵", "summary_zh_tw": "Q彈的蕎麥麵泡在冰涼的牛肉湯或蘿蔔水泡菜湯裡,可自行加醋和芥末。", "name_vi": "Mì lạnh nước (Mul-naengmyeon)", "summary_vi": "Mì kiều mạch dai trong nước dùng bò hoặc kimchi củ cải ướp đá, tự thêm giấm và mù tạt."}
+{"name": "비빔쫄면", "name_zh_tw": "拌Q麵", "summary_zh_tw": "非常有嚼勁的麵,拌蔬菜和酸甜辣的韓式辣椒醬。", "name_vi": "Jjolmyeon trộn cay (Bibim-jjolmyeon)", "summary_vi": "Mì rất dai trộn rau và sốt tương ớt gochujang chua ngọt cay."}
+{"name": "물쫄면", "name_zh_tw": "湯Q麵", "summary_zh_tw": "Q麵泡在冰涼、酸辣的湯裡。", "name_vi": "Jjolmyeon nước lạnh (Mul-jjolmyeon)", "summary_vi": "Mì jjolmyeon dai trong nước dùng lạnh, chua và cay."}
+{"name": "치즈라면", "name_zh_tw": "起司拉麵", "summary_zh_tw": "辣味泡麵上鋪一片融化的起司。", "name_vi": "Mì cay phô mai (Chijeu Ramyeon)", "summary_vi": "Mì gói cay phủ một lát phô mai tan chảy."}
+{"name": "떡라면", "name_zh_tw": "年糕拉麵", "summary_zh_tw": "辣味泡麵加年糕片一起煮。", "name_vi": "Mì cay bánh gạo (Tteok-ramyeon)", "summary_vi": "Mì gói cay nấu cùng bánh gạo thái lát."}
+{"name": "만두라면", "name_zh_tw": "餃子拉麵", "summary_zh_tw": "辣味泡麵加餃子一起煮。", "name_vi": "Mì cay há cảo (Mandu-ramyeon)", "summary_vi": "Mì gói cay nấu cùng há cảo."}
+{"name": "참치김밥", "name_zh_tw": "鮪魚飯捲", "summary_zh_tw": "海苔飯捲,包美乃滋拌鮪魚罐頭和紫蘇葉。", "name_vi": "Kimbap cá ngừ", "summary_vi": "Cơm cuộn rong biển nhân cá ngừ hộp trộn mayonnaise và lá tía tô Hàn."}
+{"name": "치즈김밥", "name_zh_tw": "起司飯捲", "summary_zh_tw": "海苔飯捲,內餡有起司片。", "name_vi": "Kimbap phô mai", "summary_vi": "Cơm cuộn rong biển có phô mai lát trong nhân."}
+{"name": "돈까스김밥", "name_zh_tw": "炸豬排飯捲", "summary_zh_tw": "海苔飯捲,包裹粉炸豬排。", "name_vi": "Kimbap thịt heo chiên xù", "summary_vi": "Cơm cuộn rong biển nhân thịt heo chiên xù."}
+{"name": "라볶이", "name_zh_tw": "拉麵炒年糕", "summary_zh_tw": "辣炒年糕加泡麵,用甜辣醬煮。", "name_vi": "Rabokki (tokbokki nấu mì)", "summary_vi": "Tokbokki nấu cùng mì gói trong sốt cay ngọt."}
+{"name": "순대볶음", "name_zh_tw": "炒米腸", "summary_zh_tw": "韓式米腸和蔬菜、紫蘇籽粉一起用辣醬或醬油炒。", "name_vi": "Sundae xào (dồi Hàn xào)", "summary_vi": "Dồi tiết Hàn Quốc xào cùng rau và bột hạt tía tô với sốt cay hoặc nước tương."}
+{"name": "모둠튀김", "name_zh_tw": "炸物拼盤", "summary_zh_tw": "海苔捲、魷魚、地瓜、餃子等各種炸物一盤。", "name_vi": "Đồ chiên tổng hợp (Modum-twigim)", "summary_vi": "Một đĩa đồ chiên các loại như cuộn rong biển, mực, khoai lang và há cảo."}
+{"name": "김말이", "name_zh_tw": "炸海苔捲", "summary_zh_tw": "冬粉用海苔捲起,裹粉漿油炸。", "name_vi": "Gim-mari (cuộn rong biển nhân miến chiên)", "summary_vi": "Miến cuộn trong rong biển, nhúng bột rồi chiên ngập dầu."}
+{"name": "칼제비", "name_zh_tw": "刀削麵疙瘩湯", "summary_zh_tw": "手切麵和手撕麵片一起在同一鍋湯裡煮。", "name_vi": "Kaljebi (mì cắt và bánh canh xé tay)", "summary_vi": "Mì cắt bằng dao và miếng bột xé tay nấu chung trong một nồi nước dùng."}
+{"name": "들깨칼국수", "name_zh_tw": "紫蘇籽刀削麵", "summary_zh_tw": "手切麵泡在用紫蘇籽磨成的濃稠香醇湯裡。", "name_vi": "Mì cắt nước hạt tía tô (Deulkkae Kalguksu)", "summary_vi": "Mì cắt bằng dao trong nước dùng sệt, bùi làm từ hạt tía tô xay."}
+{"name": "해물라면", "name_zh_tw": "海鮮拉麵", "summary_zh_tw": "辣味泡麵加蝦、淡菜、魷魚等海鮮一起煮。", "name_vi": "Mì cay hải sản (Haemul-ramyeon)", "summary_vi": "Mì gói cay nấu cùng hải sản như tôm, vẹm và mực."}
+{"name": "짬뽕라면", "name_zh_tw": "炒碼風味拉麵", "summary_zh_tw": "加海鮮和蔬菜做成炒碼風味的辣味泡麵。", "name_vi": "Mì gói kiểu jjamppong", "summary_vi": "Mì gói nấu cay với hải sản và rau theo kiểu jjamppong."}
+{"name": "야채김밥", "name_zh_tw": "蔬菜飯捲", "summary_zh_tw": "基本款海苔飯捲,包菠菜、紅蘿蔔、醃黃蘿蔔和蛋。", "name_vi": "Kimbap rau", "summary_vi": "Cơm cuộn rong biển cơ bản với rau chân vịt, cà rốt, củ cải muối vàng và trứng."}
+{"name": "소고기김밥", "name_zh_tw": "牛肉飯捲", "summary_zh_tw": "海苔飯捲,內餡有調味牛肉。", "name_vi": "Kimbap bò", "summary_vi": "Cơm cuộn rong biển có thịt bò tẩm ướp trong nhân."}
+{"name": "불고기김밥", "name_zh_tw": "韓式烤肉飯捲", "summary_zh_tw": "海苔飯捲,包甜醬油醃的韓式烤肉。", "name_vi": "Kimbap bulgogi", "summary_vi": "Cơm cuộn rong biển nhân thịt bulgogi ướp nước tương ngọt."}
+{"name": "김치김밥", "name_zh_tw": "泡菜飯捲", "summary_zh_tw": "海苔飯捲,包炒泡菜,酸香帶點辣。", "name_vi": "Kimbap kimchi", "summary_vi": "Cơm cuộn rong biển nhân kimchi xào, chua và hơi cay."}
+{"name": "땡초김밥", "name_zh_tw": "青辣椒飯捲", "summary_zh_tw": "海苔飯捲,包切碎的超辣青辣椒;非常辣。", "name_vi": "Kimbap ớt xanh cay (Ttaengcho Gimbap)", "summary_vi": "Cơm cuộn rong biển nhân ớt xanh rất cay băm nhỏ; rất cay."}
+{"name": "멸치김밥", "name_zh_tw": "小魚乾飯捲", "summary_zh_tw": "海苔飯捲,包炒小魚乾。", "name_vi": "Kimbap cá cơm", "summary_vi": "Cơm cuộn rong biển nhân cá cơm khô xào."}
+{"name": "스팸김밥", "name_zh_tw": "午餐肉飯捲", "summary_zh_tw": "海苔飯捲,包煎過的Spam午餐肉。", "name_vi": "Kimbap Spam", "summary_vi": "Cơm cuộn rong biển nhân thịt hộp Spam áp chảo."}
+{"name": "계란김밥", "name_zh_tw": "雞蛋飯捲", "summary_zh_tw": "海苔飯捲,包滿厚厚的蛋捲條。", "name_vi": "Kimbap trứng", "summary_vi": "Cơm cuộn rong biển nhiều trứng chiên cắt sợi dày."}
+{"name": "누드김밥", "name_zh_tw": "反捲飯捲", "summary_zh_tw": "米飯在外面的反捲海苔飯捲。", "name_vi": "Kimbap cuộn ngược (Nudeu Gimbap)", "summary_vi": "Cơm cuộn rong biển kiểu cuộn ngược, cơm ở bên ngoài."}
+{"name": "삼각김밥", "name_zh_tw": "三角飯糰", "summary_zh_tw": "三角形的飯糰,包鮪魚美乃滋等餡料,外面包海苔。", "name_vi": "Cơm nắm tam giác (Samgak Gimbap)", "summary_vi": "Cơm nắm hình tam giác có nhân như cá ngừ mayonnaise, bọc rong biển."}
+{"name": "쫄볶이", "name_zh_tw": "Q麵炒年糕", "summary_zh_tw": "辣炒年糕加有嚼勁的Q麵一起煮。", "name_vi": "Jjolbokki (tokbokki nấu mì dai)", "summary_vi": "Tokbokki nấu cùng mì jjolmyeon dai."}
+{"name": "짜장떡볶이", "name_zh_tw": "炸醬炒年糕", "summary_zh_tw": "年糕用黑豆醬煮,甜鹹不辣。", "name_vi": "Tokbokki tương đen (Jjajang Tteokbokki)", "summary_vi": "Bánh gạo nấu trong sốt tương đen, vị ngọt mặn chứ không cay."}
+{"name": "궁중떡볶이", "name_zh_tw": "宮廷炒年糕", "summary_zh_tw": "年糕和牛肉、蔬菜用醬油炒;不辣。", "name_vi": "Tokbokki cung đình (Gungjung Tteokbokki)", "summary_vi": "Bánh gạo xào cùng thịt bò và rau với nước tương; không cay."}
+{"name": "떡튀순", "name_zh_tw": "炒年糕炸物米腸套餐", "summary_zh_tw": "辣炒年糕、炸物和韓式米腸組成的小吃套餐。", "name_vi": "Tteok-twi-sun (combo tokbokki, đồ chiên và sundae)", "summary_vi": "Suất ăn vặt gồm tokbokki, đồ chiên và dồi Hàn Quốc."}
+{"name": "오뎅탕", "name_zh_tw": "魚板湯", "summary_zh_tw": "魚板和蘿蔔、蔥一起在清湯裡煮,很受歡迎的下酒菜。", "name_vi": "Canh chả cá (Odeng-tang)", "summary_vi": "Chả cá nấu cùng củ cải và hành lá trong nước dùng trong, món nhắm rượu được ưa chuộng."}
+{"name": "어묵탕", "name_zh_tw": "魚板湯", "summary_zh_tw": "各種魚板在清湯裡煮。", "name_vi": "Canh chả cá (Eomuk-tang)", "summary_vi": "Chả cá các loại nấu trong nước dùng trong."}
+{"name": "물떡", "name_zh_tw": "魚板湯年糕串", "summary_zh_tw": "釜山式年糕串泡在魚板湯裡泡到軟。", "name_vi": "Mul-tteok (xiên bánh gạo ngâm nước chả cá)", "summary_vi": "Xiên bánh gạo kiểu Busan ngâm trong nước dùng chả cá đến khi mềm."}
+{"name": "열무국수", "name_zh_tw": "蘿蔔葉泡菜麵", "summary_zh_tw": "細麵泡在冰涼的泡菜湯裡,加蘿蔔葉泡菜。", "name_vi": "Mì kimchi củ cải non (Yeolmu-guksu)", "summary_vi": "Mì sợi nhỏ trong nước kimchi lạnh với kimchi lá củ cải non."}
+{"name": "열무냉면", "name_zh_tw": "蘿蔔葉泡菜冷麵", "summary_zh_tw": "冷麵麵條泡在冰涼湯裡,加蘿蔔葉泡菜。", "name_vi": "Mì lạnh kimchi củ cải non (Yeolmu-naengmyeon)", "summary_vi": "Mì naengmyeon trong nước dùng lạnh với kimchi lá củ cải non."}
+{"name": "김치말이국수", "name_zh_tw": "泡菜冷湯麵", "summary_zh_tw": "細麵泡在冰涼酸香的泡菜湯裡。", "name_vi": "Mì nước kimchi lạnh (Gimchi-mari Guksu)", "summary_vi": "Mì sợi nhỏ trong nước kimchi ướp lạnh, chua nhẹ."}
+{"name": "비빔막국수", "name_zh_tw": "辣拌蕎麥麵", "summary_zh_tw": "蕎麥麵拌辣醬和蔬菜。", "name_vi": "Mì kiều mạch trộn cay (Bibim Makguksu)", "summary_vi": "Mì kiều mạch trộn sốt cay và rau."}
+{"name": "물막국수", "name_zh_tw": "湯蕎麥麵", "summary_zh_tw": "蕎麥麵泡在冰涼的蘿蔔水泡菜湯或肉湯裡。", "name_vi": "Mì kiều mạch nước lạnh (Mul Makguksu)", "summary_vi": "Mì kiều mạch trong nước kimchi củ cải hoặc nước dùng thịt lạnh."}
+{"name": "들기름막국수", "name_zh_tw": "紫蘇油蕎麥麵", "summary_zh_tw": "蕎麥麵拌紫蘇油、醬油和海苔碎;香醇不辣。", "name_vi": "Mì kiều mạch dầu tía tô (Deulgireum Makguksu)", "summary_vi": "Mì kiều mạch trộn dầu tía tô, nước tương và rong biển vụn; bùi, không cay."}
+{"name": "판모밀", "name_zh_tw": "竹篩蕎麥麵", "summary_zh_tw": "冰涼的蕎麥麵放在木盤上,沾醬油底的沾醬吃。", "name_vi": "Mì soba khay gỗ (Pan-momil)", "summary_vi": "Mì kiều mạch lạnh bày trên khay gỗ, chấm nước sốt nước tương."}
+{"name": "냉모밀", "name_zh_tw": "冷湯蕎麥麵", "summary_zh_tw": "蕎麥麵泡在冰涼的醬油底湯裡,加蘿蔔泥和蔥。", "name_vi": "Mì soba nước lạnh (Naeng-momil)", "summary_vi": "Mì kiều mạch trong nước dùng nước tương ướp lạnh với củ cải bào và hành lá."}
+{"name": "비빔당면", "name_zh_tw": "釜山拌冬粉", "summary_zh_tw": "釜山市場小吃,冬粉拌魚板、蔬菜和辣醬。", "name_vi": "Miến trộn cay Busan (Bibim-dangmyeon)", "summary_vi": "Món chợ Busan: miến trộn chả cá, rau và sốt cay."}
+{"name": "유부우동", "name_zh_tw": "豆皮烏龍麵", "summary_zh_tw": "熱湯烏龍麵,上面放甜甜的滷油豆腐。", "name_vi": "Udon đậu phụ chiên (Yubu-udong)", "summary_vi": "Mì udon nước nóng phủ đậu phụ chiên om ngọt."}
+{"name": "냉우동", "name_zh_tw": "冷烏龍麵", "summary_zh_tw": "烏龍麵泡在冰涼的醬油底湯裡。", "name_vi": "Udon lạnh (Naeng-udong)", "summary_vi": "Mì udon trong nước dùng nước tương ướp lạnh."}
+{"name": "야끼만두", "name_zh_tw": "炸餃子", "summary_zh_tw": "小吃店的餃子,炸或煎到酥脆。", "name_vi": "Há cảo chiên (Yakki-mandu)", "summary_vi": "Há cảo quán ăn vặt, chiên ngập dầu hoặc áp chảo đến giòn."}
+{"name": "납작만두", "name_zh_tw": "大邱扁餃子", "summary_zh_tw": "薄薄扁扁、只包少量冬粉的餃子,煎過後沾醬油和辣椒粉吃(大邱名物)。", "name_vi": "Napjak-mandu (há cảo dẹt Daegu)", "summary_vi": "Há cảo mỏng dẹt nhân ít miến, áp chảo rồi ăn với nước tương và ớt bột (đặc sản Daegu)."}
+{"name": "고기만두", "name_zh_tw": "肉餃子", "summary_zh_tw": "包豬絞肉和蔬菜的餃子。", "name_vi": "Há cảo thịt (Gogi-mandu)", "summary_vi": "Há cảo nhân thịt heo băm và rau."}
+{"name": "김치만두", "name_zh_tw": "泡菜餃子", "summary_zh_tw": "包泡菜、豆腐和肉的餃子;微辣。", "name_vi": "Há cảo kimchi (Gimchi-mandu)", "summary_vi": "Há cảo nhân kimchi, đậu phụ và thịt; hơi cay."}
+{"name": "튀김만두", "name_zh_tw": "炸餃子", "summary_zh_tw": "油炸到酥脆的餃子。", "name_vi": "Há cảo chiên giòn (Twigim-mandu)", "summary_vi": "Há cảo chiên ngập dầu đến giòn."}
+{"name": "떡국", "name_zh_tw": "年糕湯", "summary_zh_tw": "年糕片放在清湯裡,上面鋪蛋和海苔。", "name_vi": "Canh bánh gạo (Tteokguk)", "summary_vi": "Bánh gạo thái lát trong nước dùng trong, phủ trứng và rong biển."}
+{"name": "감자수제비", "name_zh_tw": "馬鈴薯麵疙瘩", "summary_zh_tw": "手撕麵片和馬鈴薯在清湯裡煮。", "name_vi": "Sujebi khoai tây (canh bột xé tay)", "summary_vi": "Miếng bột xé tay và khoai tây nấu trong nước dùng trong."}
+{"name": "김치수제비", "name_zh_tw": "泡菜麵疙瘩", "summary_zh_tw": "手撕麵片在辣味泡菜湯裡煮。", "name_vi": "Sujebi kimchi (canh bột xé tay kimchi)", "summary_vi": "Miếng bột xé tay nấu trong nước dùng kimchi cay."}
+{"name": "팥칼국수", "name_zh_tw": "紅豆刀削麵", "summary_zh_tw": "手切麵放在濃稠的紅豆粥裡,依口味加糖或鹽。", "name_vi": "Mì cắt chè đậu đỏ (Pat-kalguksu)", "summary_vi": "Mì cắt bằng dao trong cháo đậu đỏ sệt, nêm đường hoặc muối tùy khẩu vị."}
+{"name": "얼큰칼국수", "name_zh_tw": "香辣刀削麵", "summary_zh_tw": "手切麵放在辣椒湯裡。", "name_vi": "Mì cắt cay (Eolkeun Kalguksu)", "summary_vi": "Mì cắt bằng dao trong nước dùng ớt cay."}
+{"name": "맛탕", "name_zh_tw": "拔絲地瓜", "summary_zh_tw": "炸地瓜塊裹上甜糖漿。", "name_vi": "Khoai lang chiên rim đường (Mattang)", "summary_vi": "Khoai lang cắt miếng chiên rồi phủ siro ngọt."}
+{"name": "치즈돈까스", "name_zh_tw": "起司豬排", "summary_zh_tw": "包著起司的裹粉炸豬排,切開時起司會牽絲。", "name_vi": "Thịt heo chiên xù nhân phô mai", "summary_vi": "Thịt heo chiên xù nhồi phô mai, kéo sợi khi cắt."}
+{"name": "제육덮밥", "name_zh_tw": "辣炒豬肉蓋飯", "summary_zh_tw": "豬肉用韓式辣椒醬炒,放在白飯上。", "name_vi": "Cơm thịt heo xào cay (Jeyuk-deopbap)", "summary_vi": "Thịt heo xào sốt tương ớt gochujang cay, dọn trên cơm."}
+{"name": "참치마요덮밥", "name_zh_tw": "鮪魚美乃滋蓋飯", "summary_zh_tw": "白飯上鋪鮪魚罐頭、美乃滋、海苔碎和蛋,拌勻再吃。", "name_vi": "Cơm cá ngừ mayonnaise (Chamchi-mayo Deopbap)", "summary_vi": "Cơm phủ cá ngừ hộp, mayonnaise, rong biển vụn và trứng, trộn đều trước khi ăn."}
+{"name": "짜장라면", "name_zh_tw": "炸醬泡麵", "summary_zh_tw": "泡麵拌黑豆醬,不帶湯。", "name_vi": "Mì gói tương đen (Jjajang Ramyeon)", "summary_vi": "Mì gói trộn sốt tương đen, không có nước."}
+{"name": "김치라면", "name_zh_tw": "泡菜拉麵", "summary_zh_tw": "辣味泡麵加泡菜一起煮。", "name_vi": "Mì cay kimchi (Gimchi Ramyeon)", "summary_vi": "Mì gói cay nấu cùng kimchi."}
