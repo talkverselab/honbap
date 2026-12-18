@@ -775,4 +775,76 @@ class AppLocalizationsKo extends AppLocalizations {
   String etaWalk(int n) {
     return '걸어서 약 $n분';
   }
+
+  @override
+  String get navTransit => '대중교통·걷기';
+
+  @override
+  String get navCar => '차로 가기(내비)';
+
+  @override
+  String get partnerRequest => '제휴 요청';
+
+  @override
+  String get partnerTitle => '혼술혼밥 제휴 요청';
+
+  @override
+  String get partnerIntro =>
+      '세 가지 원칙을 지키겠다고 약속한 가게에 「혼밥 인증」 표시와 스티커를 드립니다. 지금은 비용이 없습니다. 필요한 서류는 사업자등록증 사진 하나입니다. 가게 이름과 주소는 등록증에서 저희가 확인합니다.';
+
+  @override
+  String get partnerP1 =>
+      '자리 — 1인 손님도 어느 자리든 앉을 수 있습니다. 합석을 부탁할 수 있으면 미리 알립니다.';
+
+  @override
+  String get partnerP2 => '상차림 — 1인분 주문을 받습니다. 다른 점은 메뉴판과 앱에 미리 알립니다.';
+
+  @override
+  String get partnerP3 => '응대 — 눈치 주지 않고 재촉하지 않고 똑같이 대합니다.';
+
+  @override
+  String get partnerPhone => '연락처';
+
+  @override
+  String get partnerContact => '담당자 이름';
+
+  @override
+  String get partnerNote => '전할 말(선택)';
+
+  @override
+  String get partnerSubmit => '제휴 요청 보내기';
+
+  @override
+  String get partnerNeedAgree => '세 가지 원칙에 모두 동의해 주세요.';
+
+  @override
+  String partnerDone(String no) {
+    return '제휴 요청 번호 $no\n운영자가 확인한 뒤 승인합니다. 문의할 때 이 번호를 알려 주세요.';
+  }
+
+  @override
+  String get partnersHeader => '제휴 요청';
+
+  @override
+  String get partnerPending => '확인 중';
+
+  @override
+  String get partnerApproved => '승인됨';
+
+  @override
+  String partnerRejected(String reason) {
+    return '보류: $reason';
+  }
+
+  @override
+  String get partnerFailed => '요청을 보내지 못했습니다. 잠시 뒤에 다시 해 주세요.';
+
+  @override
+  String get partnerBizDoc => '사업자등록증 사진';
+
+  @override
+  String get partnerBizHint => '글자가 또렷하게 보이도록 정면에서 찍어 주세요.';
+
+  @override
+  String get partnerNeedDoc => '사업자등록증 사진과 연락처를 넣어 주세요.';
 }

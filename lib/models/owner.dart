@@ -57,11 +57,22 @@ class Order {
 
 /// 사장님 첫 화면 데이터(/auth/me).
 class OwnerDashboard {
-  const OwnerDashboard({required this.owner, required this.stores, required this.registrations, required this.orders});
+  const OwnerDashboard({required this.owner, required this.stores, required this.registrations, required this.orders, this.partners = const []});
   final Owner owner;
   final List<Store> stores;
   final List<RegistrationRow> registrations;
   final List<Order> orders;
+  final List<PartnerRow> partners;
+}
+
+/// 제휴 요청 한 건(요청 번호 no = HB-YYMMDD-0001, 운영자가 직접 승인).
+class PartnerRow {
+  const PartnerRow({required this.no, required this.storeName, required this.status, this.reason, required this.createdAt});
+  final String no;
+  final String storeName;
+  final String status; // pending | approved | rejected
+  final String? reason;
+  final String createdAt;
 }
 
 class RegistrationRow {

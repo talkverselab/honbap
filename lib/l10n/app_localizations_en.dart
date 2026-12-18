@@ -799,4 +799,80 @@ class AppLocalizationsEn extends AppLocalizations {
   String etaWalk(int n) {
     return '~$n min walk';
   }
+
+  @override
+  String get navTransit => 'Transit & walking';
+
+  @override
+  String get navCar => 'Driving (navigation)';
+
+  @override
+  String get partnerRequest => 'Request partnership';
+
+  @override
+  String get partnerTitle => 'Partnership request';
+
+  @override
+  String get partnerIntro =>
+      'Stores that promise the three principles get the \"Solo-friendly certified\" mark and a door sticker. It is free for now. The only document needed is a photo of your business registration certificate. We read the store name and address from it.';
+
+  @override
+  String get partnerP1 =>
+      'Seating — solo diners can take any free seat. If we may ask to share a table, we say so in advance.';
+
+  @override
+  String get partnerP2 =>
+      'Portions — we take single-portion orders. Any difference is stated on the menu and in the app.';
+
+  @override
+  String get partnerP3 =>
+      'Service — no pressure, no rushing, the same welcome.';
+
+  @override
+  String get partnerPhone => 'Phone';
+
+  @override
+  String get partnerContact => 'Contact name';
+
+  @override
+  String get partnerNote => 'Note (optional)';
+
+  @override
+  String get partnerSubmit => 'Send request';
+
+  @override
+  String get partnerNeedAgree => 'Please agree to all three principles.';
+
+  @override
+  String partnerDone(String no) {
+    return 'Request number $no\nOur team will review and approve it. Quote this number when you contact us.';
+  }
+
+  @override
+  String get partnersHeader => 'Partnership requests';
+
+  @override
+  String get partnerPending => 'Under review';
+
+  @override
+  String get partnerApproved => 'Approved';
+
+  @override
+  String partnerRejected(String reason) {
+    return 'On hold: $reason';
+  }
+
+  @override
+  String get partnerFailed =>
+      'Could not send the request. Please try again shortly.';
+
+  @override
+  String get partnerBizDoc => 'Business registration certificate';
+
+  @override
+  String get partnerBizHint => 'Take it straight on so the text is clear.';
+
+  @override
+  String get partnerNeedDoc =>
+      'Please add the certificate photo and a phone number.';
 }

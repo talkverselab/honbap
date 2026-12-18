@@ -1495,6 +1495,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'~{n} min walk'**
   String etaWalk(int n);
+
+  /// No description provided for @navTransit.
+  ///
+  /// In en, this message translates to:
+  /// **'Transit & walking'**
+  String get navTransit;
+
+  /// No description provided for @navCar.
+  ///
+  /// In en, this message translates to:
+  /// **'Driving (navigation)'**
+  String get navCar;
+
+  /// No description provided for @partnerRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Request partnership'**
+  String get partnerRequest;
+
+  /// No description provided for @partnerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Partnership request'**
+  String get partnerTitle;
+
+  /// No description provided for @partnerIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Stores that promise the three principles get the \"Solo-friendly certified\" mark and a door sticker. It is free for now. The only document needed is a photo of your business registration certificate. We read the store name and address from it.'**
+  String get partnerIntro;
+
+  /// No description provided for @partnerP1.
+  ///
+  /// In en, this message translates to:
+  /// **'Seating — solo diners can take any free seat. If we may ask to share a table, we say so in advance.'**
+  String get partnerP1;
+
+  /// No description provided for @partnerP2.
+  ///
+  /// In en, this message translates to:
+  /// **'Portions — we take single-portion orders. Any difference is stated on the menu and in the app.'**
+  String get partnerP2;
+
+  /// No description provided for @partnerP3.
+  ///
+  /// In en, this message translates to:
+  /// **'Service — no pressure, no rushing, the same welcome.'**
+  String get partnerP3;
+
+  /// No description provided for @partnerPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get partnerPhone;
+
+  /// No description provided for @partnerContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact name'**
+  String get partnerContact;
+
+  /// No description provided for @partnerNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get partnerNote;
+
+  /// No description provided for @partnerSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Send request'**
+  String get partnerSubmit;
+
+  /// No description provided for @partnerNeedAgree.
+  ///
+  /// In en, this message translates to:
+  /// **'Please agree to all three principles.'**
+  String get partnerNeedAgree;
+
+  /// No description provided for @partnerDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Request number {no}\nOur team will review and approve it. Quote this number when you contact us.'**
+  String partnerDone(String no);
+
+  /// No description provided for @partnersHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Partnership requests'**
+  String get partnersHeader;
+
+  /// No description provided for @partnerPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Under review'**
+  String get partnerPending;
+
+  /// No description provided for @partnerApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get partnerApproved;
+
+  /// No description provided for @partnerRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'On hold: {reason}'**
+  String partnerRejected(String reason);
+
+  /// No description provided for @partnerFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not send the request. Please try again shortly.'**
+  String get partnerFailed;
+
+  /// No description provided for @partnerBizDoc.
+  ///
+  /// In en, this message translates to:
+  /// **'Business registration certificate'**
+  String get partnerBizDoc;
+
+  /// No description provided for @partnerBizHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Take it straight on so the text is clear.'**
+  String get partnerBizHint;
+
+  /// No description provided for @partnerNeedDoc.
+  ///
+  /// In en, this message translates to:
+  /// **'Please add the certificate photo and a phone number.'**
+  String get partnerNeedDoc;
 }
 
 class _AppLocalizationsDelegate

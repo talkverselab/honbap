@@ -413,5 +413,41 @@
         "type": "int"
       }
     }
-  }
+  },
+  "navTransit": "Transit & walking",
+  "navCar": "Driving (navigation)",
+  "partnerRequest": "Request partnership",
+  "partnerTitle": "Partnership request",
+  "partnerIntro": "Stores that promise the three principles get the \"Solo-friendly certified\" mark and a door sticker. It is free for now. The only document needed is a photo of your business registration certificate. We read the store name and address from it.",
+  "partnerP1": "Seating — solo diners can take any free seat. If we may ask to share a table, we say so in advance.",
+  "partnerP2": "Portions — we take single-portion orders. Any difference is stated on the menu and in the app.",
+  "partnerP3": "Service — no pressure, no rushing, the same welcome.",
+  "partnerPhone": "Phone",
+  "partnerContact": "Contact name",
+  "partnerNote": "Note (optional)",
+  "partnerSubmit": "Send request",
+  "partnerNeedAgree": "Please agree to all three principles.",
+  "partnerDone": "Request number {no}\nOur team will review and approve it. Quote this number when you contact us.",
+  "@partnerDone": {
+    "placeholders": {
+      "no": {
+        "type": "String"
+      }
+    }
+  },
+  "partnersHeader": "Partnership requests",
+  "partnerPending": "Under review",
+  "partnerApproved": "Approved",
+  "partnerRejected": "On hold: {reason}",
+  "@partnerRejected": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "partnerFailed": "Could not send the request. Please try again shortly.",
+  "partnerBizDoc": "Business registration certificate",
+  "partnerBizHint": "Take it straight on so the text is clear.",
+  "partnerNeedDoc": "Please add the certificate photo and a phone number."
 }

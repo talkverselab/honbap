@@ -43,6 +43,7 @@
         <intent><action android:name="android.intent.action.VIEW"/><data android:scheme="nmap"/></intent>
         <intent><action android:name="android.intent.action.VIEW"/><data android:scheme="kakaomap"/></intent>
         <intent><action android:name="android.intent.action.VIEW"/><data android:scheme="tmap"/></intent>
+        <intent><action android:name="android.intent.action.VIEW"/><data android:scheme="google.navigation"/></intent>
         <intent><action android:name="android.intent.action.VIEW"/><data android:scheme="https"/></intent>
         <intent><action android:name="android.intent.action.VIEW"/><data android:scheme="market"/></intent>
         <intent>

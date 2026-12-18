@@ -514,27 +514,54 @@ async function deleteAccount(env, req) {
   const own = await ownerOf(env, req);
   if (!own) return err('login required', 401);
   const { results } = await env.DB.prepare('SELECT biz_doc_key, menu_photo_keys FROM registrations WHERE owner_id = ?').bind(own.id).all();
-  const keys = results.flatMap((r) => [r.biz_doc_key, ...JSON.parse(r.menu_photo_keys || '[]')]).filter(Boolean);
+  const pk = (await env.DB.prepare('SELECT biz_doc_key FROM partner_requests WHERE owner_id = ?').bind(own.id).all()).results.map((r) => r.biz_doc_key);
+  const keys = [...results.flatMap((r) => [r.biz_doc_key, ...JSON.parse(r.menu_photo_keys || '[]')]), ...pk].filter(Boolean);
   for (let i = 0; i < keys.length; i += 500) await env.BIZ.delete(keys.slice(i, i + 500));
   await env.DB.batch([
     env.DB.prepare('DELETE FROM sessions WHERE owner_id = ?').bind(own.id),
     env.DB.prepare('UPDATE stores SET owner_id = NULL WHERE owner_id = ?').bind(own.id),
     env.DB.prepare('DELETE FROM registrations WHERE owner_id = ?').bind(own.id),
     env.DB.prepare('DELETE FROM ad_requests WHERE owner_id = ?').bind(own.id),
+    env.DB.prepare('DELETE FROM partner_requests WHERE owner_id = ?').bind(own.id),
     env.DB.prepare('DELETE FROM owners WHERE id = ?').bind(own.id),
   ]);
   return json({ deleted: true });
 }
 
+// ---------- 제휴 요청(상품 없음, 운영자가 직접 승인) ----------
+// 필요한 서류는 사업자등록증 사진 하나. 요청 번호 = HB-YYMMDD-일련번호(4자리). 사장님 로그인·세 가지 원칙 동의 필수.
+// 가게 이름·주소는 운영자 쪽에서 등록증을 읽어 채운다(tools/partner.py).
+async function partnerRequest(env, own, req) {
+  const f = await req.formData().catch(() => null);
+  if (!f) return err('multipart');
+  if (f.get('agreed') !== '1') return err('세 가지 원칙에 동의해 주세요');
+  const biz = f.get('biz');
+  if (!(biz && typeof biz === 'object' && biz.size > 0 && biz.size <= 10 * 1024 * 1024 && /^image\/(jpeg|png|webp)$/.test(biz.type || 'image/jpeg')))
+    return err('사업자등록증 사진(10MB 이하 jpeg/png/webp)');
+  const open = await env.DB.prepare(`SELECT count(*) AS c FROM partner_requests WHERE owner_id = ? AND status = 'pending'`).bind(own.id).first();
+  if (open.c >= 5) return err('확인을 기다리는 요청이 이미 5건 있습니다');
+  const key = `partner/${own.id}/${Date.now()}/biz.jpg`;
+  await env.BIZ.put(key, biz.stream(), { httpMetadata: { contentType: biz.type || 'image/jpeg' } });
+  const kind = ['honbap', 'honsul', 'both'].includes(f.get('kind')) ? f.get('kind') : 'honbap';
+  const cut = (k, n) => String(f.get(k) || '').trim().slice(0, n) || null;
+  const dev = f.get('device') || '';
+  const r = await env.DB.prepare(`INSERT INTO partner_requests (owner_id, device_id, biz_doc_key, phone, contact_name, kind, note, agreed)
+    VALUES (?, ?, ?, ?, ?, ?, ?, 1) RETURNING id`).bind(own.id, DEVICE.test(dev) ? dev : null, key, cut('phone', 40), cut('contact_name', 40), kind, cut('note', 500)).first();
+  const no = `HB-${todayKst().replaceAll('-', '').slice(2)}-${String(r.id).padStart(4, '0')}`;
+  await env.DB.prepare('UPDATE partner_requests SET no = ? WHERE id = ?').bind(no, r.id).run();
+  return json({ id: r.id, no, status: 'pending' });
+}
+
 // 내 가게·등록 요청·주문 한 번에
 async function ownerMe(env, own) {
-  const [stores, regs, orders] = await env.DB.batch([
+  const [stores, regs, orders, partners] = await env.DB.batch([
     env.DB.prepare(`SELECT * FROM stores WHERE owner_id = ? AND status != 'closed' ORDER BY created_at DESC`).bind(own.id),
     env.DB.prepare('SELECT id, name, status, reject_reason, store_id, created_at FROM registrations WHERE owner_id = ? ORDER BY created_at DESC LIMIT 50').bind(own.id),
     env.DB.prepare(`SELECT o.*, p.name AS product_name, p.name_en AS product_name_en, s.name AS store_name FROM orders o
       JOIN products p ON p.id = o.product_id LEFT JOIN stores s ON s.id = o.store_id WHERE o.owner_id = ? ORDER BY o.created_at DESC LIMIT 50`).bind(own.id),
+    env.DB.prepare('SELECT id, no, store_name, status, reason, created_at, decided_at FROM partner_requests WHERE owner_id = ? ORDER BY created_at DESC LIMIT 50').bind(own.id),
   ]);
-  return json({ owner: ownerOut(own), stores: stores.results.map(storeOut), registrations: regs.results, orders: orders.results });
+  return json({ owner: ownerOut(own), stores: stores.results.map(storeOut), registrations: regs.results, orders: orders.results, partners: partners.results });
 }
 
 // ---------- 결제(토스페이먼츠) ----------
@@ -693,6 +720,37 @@ async function admin(env, req, action, u) {
       daily: await all('SELECT day, count(*) AS devices, sum(seconds) AS seconds, sum(opens) AS opens FROM usage_daily WHERE day >= ? GROUP BY day ORDER BY day', since),
     });
   }
+  if (action === 'partners') {   // ?status=pending(기본)|approved|rejected|all
+    const st = u.searchParams.get('status') || 'pending';
+    const { results } = await env.DB.prepare(`SELECT p.*, o.email AS owner_email, s.name AS matched_store, s.tier AS matched_tier FROM partner_requests p
+      JOIN owners o ON o.id = p.owner_id LEFT JOIN stores s ON s.id = p.store_id WHERE ? = 'all' OR p.status = ? ORDER BY p.created_at LIMIT 200`).bind(st, st).all();
+    return json(results);
+  }
+  if (action === 'set_partner') {
+    // {no, status: approved|rejected|pending, reason?, extracted?, store_id?, name?, address?, lat?, lng?, biz_no?, category?}
+    // 승인: store_id 가 있으면 그 가게를 혼밥 인증으로 올리고, 없으면 name·lat·lng 로 새 가게를 만든다(좌표가 없으면 승인만 기록).
+    const b = await body(req);
+    if (!['approved', 'rejected', 'pending'].includes(b.status)) return err('status');
+    const pr = await env.DB.prepare('SELECT * FROM partner_requests WHERE no = ?').bind(String(b.no || '')).first();
+    if (!pr) return err('request not found', 404);
+    let storeId = b.store_id || pr.store_id || null;
+    if (b.status === 'approved') {
+      if (storeId) {
+        if (!(await env.DB.prepare('SELECT id FROM stores WHERE id = ?').bind(storeId).first())) return err('store not found', 404);
+        await env.DB.prepare(`UPDATE stores SET tier = 'certified', owner_id = ?, kind = ?, biz_no = coalesce(?, biz_no), joined_at = coalesce(joined_at, ?), status = 'published' WHERE id = ?`)
+          .bind(pr.owner_id, pr.kind, b.biz_no || null, todayKst(), storeId).run();
+      } else if (b.name && b.lat != null && b.lng != null) {
+        storeId = crypto.randomUUID();
+        await env.DB.prepare(`INSERT INTO stores (id, name, category, address, lat, lng, tier, kind, biz_no, founding, joined_at, status, owner_id)
+          VALUES (?, ?, ?, ?, ?, ?, 'certified', ?, ?, 1, ?, 'published', ?)`).bind(storeId, String(b.name).slice(0, 60), b.category || null, b.address || null,
+          b.lat, b.lng, pr.kind, b.biz_no || null, todayKst(), pr.owner_id).run();
+      }
+    }
+    await env.DB.prepare(`UPDATE partner_requests SET status = ?, reason = ?, store_id = ?, store_name = coalesce(?, store_name), address = coalesce(?, address),
+      extracted = coalesce(?, extracted), decided_at = datetime('now') WHERE id = ?`).bind(b.status, b.reason ? String(b.reason).slice(0, 200) : null, storeId,
+      b.name || null, b.address || null, b.extracted ? JSON.stringify(b.extracted) : null, pr.id).run();
+    return json({ no: pr.no, status: b.status, store_id: storeId });
+  }
   if (action === 'reports')
     return json((await env.DB.prepare(`SELECT r.store_id, s.name, r.reason, count(*) AS n FROM reports r JOIN stores s ON s.id = r.store_id GROUP BY 1, 2, 3 ORDER BY n DESC`).all()).results);
   if (action === 'pending_registrations') {
@@ -803,6 +861,11 @@ export default {
         }
         if (p === '/auth/logout') return logout(env, req);
         if (p === '/auth/delete') return deleteAccount(env, req);
+        if (p === '/partner/request') {
+          const own = await ownerOf(env, req);
+          if (!own) return err('login required', 401);
+          return (await limited(env, req, 'partner', 10)) ? tooMany() : partnerRequest(env, own, req);
+        }
         if (p === '/pay/order') {
           const own = await ownerOf(env, req);
           if (!own) return err('login required', 401);

@@ -258,15 +258,44 @@ class _StoreDetailScreenState extends State<StoreDetailScreen> {
           const SizedBox(height: 16),
           Text(l.directions, style: theme.textTheme.titleMedium),
           const SizedBox(height: 8),
+          // 대중교통·걷기(영어 화면에서는 기기 기본 지도를 앞에 — 한국 지도 앱이 없는 사람이 많다)
+          Text(l.navTransit, style: theme.textTheme.bodySmall),
+          const SizedBox(height: 4),
           Wrap(
             spacing: 8,
             runSpacing: 4,
             children: [
-              // 영어 화면에서는 기기 기본 지도를 앞에(한국 지도 앱이 없는 사람이 많다)
               for (final a
                   in context.isEn
-                      ? [NavApp.system, NavApp.naver, NavApp.kakao, NavApp.tmap]
-                      : NavApp.values)
+                      ? [NavApp.system, NavApp.naver, NavApp.kakao]
+                      : [NavApp.naver, NavApp.kakao, NavApp.system])
+                FilledButton.tonal(
+                  onPressed: () => Directions.open(a, s),
+                  child: Text(context.isEn ? a.labelEn : a.label),
+                ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Text(l.navCar, style: theme.textTheme.bodySmall),
+          const SizedBox(height: 4),
+          Wrap(
+            spacing: 8,
+            runSpacing: 4,
+            children: [
+              for (final a
+                  in context.isEn
+                      ? [
+                          NavApp.google,
+                          NavApp.naverNavi,
+                          NavApp.kakaoCar,
+                          NavApp.tmap,
+                        ]
+                      : [
+                          NavApp.tmap,
+                          NavApp.naverNavi,
+                          NavApp.kakaoCar,
+                          NavApp.google,
+                        ])
                 FilledButton.tonal(
                   onPressed: () => Directions.open(a, s),
                   child: Text(context.isEn ? a.labelEn : a.label),

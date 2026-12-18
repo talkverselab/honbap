@@ -123,7 +123,23 @@ class ApiStoreRepository implements StoreRepository {
               rejectReason: r['reject_reason'] as String?, createdAt: (r['created_at'] ?? '') as String),
       ],
       orders: [for (final o in (j['orders'] as List).cast<Map<String, dynamic>>()) Order.fromJson(o)],
+      partners: [
+        for (final r in ((j['partners'] ?? const []) as List).cast<Map<String, dynamic>>())
+          PartnerRow(no: (r['no'] ?? '') as String, storeName: (r['store_name'] ?? '') as String, status: (r['status'] ?? 'pending') as String,
+              reason: r['reason'] as String?, createdAt: (r['created_at'] ?? '') as String),
+      ],
     );
+  }
+
+  @override
+  Future<String> requestPartner({required Uint8List bizDoc, required String phone, required String contactName, required String kind, required String note}) async {
+    final req = http.MultipartRequest('POST', _u('/partner/request'))
+      ..headers.addAll(_auth)
+      ..fields.addAll({'device': Device.id, 'phone': phone, 'contact_name': contactName, 'kind': kind, 'note': note, 'agreed': '1'})
+      ..files.add(http.MultipartFile.fromBytes('biz', bizDoc, filename: 'biz.jpg', contentType: _jpeg));
+    final r = await http.Response.fromStream(await _http.send(req));
+    if (r.statusCode != 200) throw Exception('${r.statusCode} ${r.body}');
+    return (jsonDecode(r.body) as Map<String, dynamic>)['no'] as String;
   }
 
   @override

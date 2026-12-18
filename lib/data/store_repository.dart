@@ -28,6 +28,9 @@ abstract class StoreRepository {
   /// 손님 기록(평가·방문·포인트·성별/나이대)을 서버에서 모두 지운다.
   Future<void> deleteMyData();
   Future<OwnerDashboard> ownerDashboard();
+
+  /// 제휴 요청(상품·결제 없음, 서류는 사업자등록증 사진 하나). 요청 번호를 돌려준다. 운영자가 직접 승인한다.
+  Future<String> requestPartner({required Uint8List bizDoc, required String phone, required String contactName, required String kind, required String note});
   Future<List<Product>> products();
   Future<Order> createOrder({required String productId, String? storeId, int months = 1});
   Future<Order> order(String id);
@@ -133,6 +136,10 @@ class SampleStoreRepository implements StoreRepository {
   @override
   Future<OwnerDashboard> ownerDashboard() async =>
       OwnerDashboard(owner: _owner, stores: [_stores['s1']!], registrations: const [], orders: const []);
+
+  @override
+  Future<String> requestPartner({required Uint8List bizDoc, required String phone, required String contactName, required String kind, required String note}) async =>
+      'HB-000000-0000';
 
   @override
   Future<List<Product>> products() async => const [

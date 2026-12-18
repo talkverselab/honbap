@@ -1,3 +1,4 @@
+import 'partner_request_screen.dart';
 import 'package:flutter/material.dart';
 
 import '../data/app_settings.dart';
@@ -171,6 +172,15 @@ class _OwnerHomeScreenState extends State<OwnerHomeScreen> {
                 ],
               ],
             ),
+            const SizedBox(height: 8),
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton.tonalIcon(
+                onPressed: () => _push(PartnerRequestScreen(repository: widget.repository)),
+                icon: const Icon(Icons.handshake_outlined, size: 18),
+                label: Text('${l.partnerRequest} · ${l.free}'),
+              ),
+            ),
             if (_error != null)
               Padding(
                 padding: const EdgeInsets.only(top: 12),
@@ -185,6 +195,24 @@ class _OwnerHomeScreenState extends State<OwnerHomeScreen> {
               Text(l.myStores, style: theme.textTheme.titleMedium),
               if (d.stores.isEmpty) Padding(padding: const EdgeInsets.symmetric(vertical: 8), child: Text(l.noStores, style: theme.textTheme.bodySmall)),
               for (final s in d.stores) _storeCard(s, d),
+              if (d.partners.isNotEmpty) ...[
+                const SizedBox(height: 16),
+                Text(l.partnersHeader, style: theme.textTheme.titleMedium),
+                for (final r in d.partners)
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    leading: Icon(
+                      r.status == 'approved' ? Icons.check_circle : r.status == 'rejected' ? Icons.pause_circle : Icons.hourglass_top,
+                      color: r.status == 'approved' ? Colors.green : r.status == 'rejected' ? theme.colorScheme.error : theme.colorScheme.outline,
+                    ),
+                    title: Text(r.storeName.isEmpty ? r.no : '${r.storeName} · ${r.no}'),
+                    subtitle: Text(switch (r.status) {
+                      'approved' => l.partnerApproved,
+                      'rejected' => l.partnerRejected(r.reason ?? ''),
+                      _ => l.partnerPending,
+                    }),
+                  ),
+              ],
               if (d.registrations.isNotEmpty) ...[
                 const SizedBox(height: 16),
                 Text(l.registrationsHeader, style: theme.textTheme.titleMedium),
