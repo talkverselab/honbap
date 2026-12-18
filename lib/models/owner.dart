@@ -57,12 +57,23 @@ class Order {
 
 /// 사장님 첫 화면 데이터(/auth/me).
 class OwnerDashboard {
-  const OwnerDashboard({required this.owner, required this.stores, required this.registrations, required this.orders, this.partners = const []});
+  const OwnerDashboard({required this.owner, required this.stores, required this.registrations, required this.orders, this.partners = const [], this.qrs = const []});
   final Owner owner;
   final List<Store> stores;
   final List<RegistrationRow> registrations;
   final List<Order> orders;
   final List<PartnerRow> partners;
+  final List<QrRow> qrs;
+}
+
+/// 가게에 연결한 QR 스티커 한 장. label = 'door'(문) 또는 테이블 번호.
+class QrRow {
+  const QrRow({required this.code, required this.storeId, required this.label, required this.scans, required this.scans30});
+  final String code;
+  final String storeId;
+  final String label;
+  final int scans;
+  final int scans30;
 }
 
 /// 제휴 요청 한 건(요청 번호 no = HB-YYMMDD-0001, 운영자가 직접 승인).

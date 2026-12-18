@@ -1,4 +1,5 @@
 import 'partner_request_screen.dart';
+import 'qr_link_screen.dart';
 import 'package:flutter/material.dart';
 
 import '../data/app_settings.dart';
@@ -290,6 +291,19 @@ class _OwnerHomeScreenState extends State<OwnerHomeScreen> {
                     child: Text(l.sponsorBuy),
                   ),
               ],
+            ),
+            for (final q in d.qrs.where((q) => q.storeId == s.id))
+              Padding(
+                padding: const EdgeInsets.only(top: 2),
+                child: Text('${q.label == 'door' ? l.qrDoor : l.qrTableN(q.label)} · ${l.qrScans('${q.scans}', '${q.scans30}')}', style: theme.textTheme.bodySmall),
+              ),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton.icon(
+                onPressed: () => _push(QrLinkScreen(repository: widget.repository, store: s, linked: [for (final q in d.qrs) if (q.storeId == s.id) q])),
+                icon: const Icon(Icons.qr_code_scanner, size: 18),
+                label: Text(l.qrLink),
+              ),
             ),
           ],
         ),

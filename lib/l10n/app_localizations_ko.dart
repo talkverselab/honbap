@@ -847,4 +847,44 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get partnerNeedDoc => '사업자등록증 사진과 연락처를 넣어 주세요.';
+
+  @override
+  String get qrLink => 'QR 스티커 연결';
+
+  @override
+  String get qrIntro =>
+      '스티커를 붙인 뒤 여기서 찍으면 이 가게에 연결됩니다. 테이블 스티커는 번호를 고르고 찍으세요. 번호가 자동으로 하나씩 올라갑니다.';
+
+  @override
+  String get qrDoor => '문';
+
+  @override
+  String get qrTable => '테이블';
+
+  @override
+  String get qrCodeHint => '스티커 번호 6자리(카메라가 안 될 때)';
+
+  @override
+  String get qrLinkManual => '번호로 연결';
+
+  @override
+  String get qrNone => '연결한 스티커가 없습니다.';
+
+  @override
+  String get qrFail => '연결하지 못했습니다. 스티커 번호를 확인해 주세요.';
+
+  @override
+  String qrLinked(String where, String code) {
+    return '$where에 연결했습니다 ($code)';
+  }
+
+  @override
+  String qrTableN(String n) {
+    return '테이블 $n';
+  }
+
+  @override
+  String qrScans(String n, String m) {
+    return '조회 $n회 · 최근 30일 $m회';
+  }
 }

@@ -128,7 +128,17 @@ class ApiStoreRepository implements StoreRepository {
           PartnerRow(no: (r['no'] ?? '') as String, storeName: (r['store_name'] ?? '') as String, status: (r['status'] ?? 'pending') as String,
               reason: r['reason'] as String?, createdAt: (r['created_at'] ?? '') as String),
       ],
+      qrs: [
+        for (final r in ((j['qrs'] ?? const []) as List).cast<Map<String, dynamic>>())
+          QrRow(code: r['code'] as String, storeId: (r['store_id'] ?? '') as String, label: (r['label'] ?? 'door') as String,
+              scans: ((r['scans'] ?? 0) as num).toInt(), scans30: ((r['scans_30'] ?? 0) as num).toInt()),
+      ],
     );
+  }
+
+  @override
+  Future<void> linkQr({required String code, required String storeId, required String label}) async {
+    await _post('/qr/link', {'code': code, 'store_id': storeId, 'label': label});
   }
 
   @override

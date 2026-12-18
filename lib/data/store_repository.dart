@@ -29,6 +29,9 @@ abstract class StoreRepository {
   Future<void> deleteMyData();
   Future<OwnerDashboard> ownerDashboard();
 
+  /// QR 스티커를 내 가게에 연결. label = 'door' 또는 테이블 번호.
+  Future<void> linkQr({required String code, required String storeId, required String label});
+
   /// 제휴 요청(상품·결제 없음, 서류는 사업자등록증 사진 하나). 요청 번호를 돌려준다. 운영자가 직접 승인한다.
   Future<String> requestPartner({required Uint8List bizDoc, required String phone, required String contactName, required String kind, required String note});
   Future<List<Product>> products();
@@ -136,6 +139,9 @@ class SampleStoreRepository implements StoreRepository {
   @override
   Future<OwnerDashboard> ownerDashboard() async =>
       OwnerDashboard(owner: _owner, stores: [_stores['s1']!], registrations: const [], orders: const []);
+
+  @override
+  Future<void> linkQr({required String code, required String storeId, required String label}) async {}
 
   @override
   Future<String> requestPartner({required Uint8List bizDoc, required String phone, required String contactName, required String kind, required String note}) async =>

@@ -1,8 +1,15 @@
 name = "honbob-site"
 compatibility_date = "2026-10-01"
+main = "src/index.js"
 
 [assets]
 directory = "./public"
+binding = "ASSETS"
+
+# /q/<번호> 스티커 주소는 혼밥 API 가 처리(src/index.js)
+[[services]]
+binding = "API"
+service = "honbap-api"
 
 [[routes]]
 pattern = "honbob.talkverse.uk"

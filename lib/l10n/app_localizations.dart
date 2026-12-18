@@ -1627,6 +1627,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Please add the certificate photo and a phone number.'**
   String get partnerNeedDoc;
+
+  /// No description provided for @qrLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Link QR stickers'**
+  String get qrLink;
+
+  /// No description provided for @qrIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Stick it on, then scan it here to link it to this store. For table stickers pick the number first; it goes up by one after each scan.'**
+  String get qrIntro;
+
+  /// No description provided for @qrDoor.
+  ///
+  /// In en, this message translates to:
+  /// **'Door'**
+  String get qrDoor;
+
+  /// No description provided for @qrTable.
+  ///
+  /// In en, this message translates to:
+  /// **'Table'**
+  String get qrTable;
+
+  /// No description provided for @qrCodeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'6-character sticker code (if the camera fails)'**
+  String get qrCodeHint;
+
+  /// No description provided for @qrLinkManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Link by code'**
+  String get qrLinkManual;
+
+  /// No description provided for @qrNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No stickers linked yet.'**
+  String get qrNone;
+
+  /// No description provided for @qrFail.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not link. Please check the sticker code.'**
+  String get qrFail;
+
+  /// No description provided for @qrLinked.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked to {where} ({code})'**
+  String qrLinked(String where, String code);
+
+  /// No description provided for @qrTableN.
+  ///
+  /// In en, this message translates to:
+  /// **'Table {n}'**
+  String qrTableN(String n);
+
+  /// No description provided for @qrScans.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} scans · {m} in 30 days'**
+  String qrScans(String n, String m);
 }
 
 class _AppLocalizationsDelegate

@@ -519,6 +519,7 @@ async function deleteAccount(env, req) {
   for (let i = 0; i < keys.length; i += 500) await env.BIZ.delete(keys.slice(i, i + 500));
   await env.DB.batch([
     env.DB.prepare('DELETE FROM sessions WHERE owner_id = ?').bind(own.id),
+    env.DB.prepare('UPDATE qr_codes SET store_id = NULL, owner_id = NULL, label = NULL, linked_at = NULL WHERE owner_id = ?').bind(own.id),
     env.DB.prepare('UPDATE stores SET owner_id = NULL WHERE owner_id = ?').bind(own.id),
     env.DB.prepare('DELETE FROM registrations WHERE owner_id = ?').bind(own.id),
     env.DB.prepare('DELETE FROM ad_requests WHERE owner_id = ?').bind(own.id),
@@ -552,16 +553,66 @@ async function partnerRequest(env, own, req) {
   return json({ id: r.id, no, status: 'pending' });
 }
 
+// ---------- 번호 QR 스티커 ----------
+const QR_CODE = /^[A-HJ-NP-Z2-9]{6}$/;
+const qrPage = (title, bodyHtml) => html(`<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>${esc(title)} · 혼술혼밥</title><style>
+body{margin:0;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:#F5F6F8;color:#1F2937}
+.c{max-width:480px;margin:0 auto;padding:28px 20px}.k{background:#fff;border:1px solid #E5E7EB;border-radius:18px;padding:22px}
+h1{font-size:24px;margin:0 0 6px}.s{color:#6B7280;font-size:14px;margin:2px 0}.b{display:inline-block;background:#F4801C;color:#fff;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700;margin-bottom:12px}
+a.btn{display:block;text-align:center;background:#F4801C;color:#fff;text-decoration:none;font-weight:800;border-radius:14px;padding:14px;margin-top:14px}
+a.btn.o{background:#fff;color:#C25E00;border:2px solid #F4801C}.n{font-size:13px;color:#6B7280;margin-top:18px;line-height:1.6}
+</style><div class="c"><div class="k">${bodyHtml}</div><p class="n">혼술혼밥 · Honbap: Table for One — <a href="https://honbob.app/">honbob.app</a></p></div></html>`);
+
+// GET /q/<번호>: 손님이 스티커를 찍으면 열리는 화면. 연결된 가게면 가게 소개(외국어 메뉴가 생기면 이 자리), 아니면 안내.
+async function qrOpen(env, code) {
+  if (!QR_CODE.test(code)) return Response.redirect('https://honbob.app/', 302);
+  const q = await env.DB.prepare('SELECT code, store_id, label FROM qr_codes WHERE code = ?').bind(code).first();
+  if (!q) return Response.redirect('https://honbob.app/', 302);
+  if (!q.store_id)
+    return qrPage('연결 전 스티커', `<span class="b">${esc(code)}</span><h1>아직 가게에 연결되지 않은 스티커입니다</h1>
+<p class="s">사장님: 혼술혼밥 앱 → 사장님 → 내 가게 → 「QR 스티커 연결」에서 이 QR 을 찍어 주세요.</p>
+<p class="s">This sticker is not linked to a store yet.</p><a class="btn" href="https://honbob.app/?r=qr">혼술혼밥 앱 알아보기</a>`);
+  const st = await env.DB.prepare(`SELECT name, category, address, lat, lng, tier FROM stores WHERE id = ? AND status != 'closed'`).bind(q.store_id).first();
+  if (!st) return Response.redirect('https://honbob.app/', 302);
+  await env.DB.batch([
+    env.DB.prepare('UPDATE qr_codes SET scans = scans + 1 WHERE code = ?').bind(code),
+    env.DB.prepare('INSERT INTO qr_scan_days (code, day, n) VALUES (?, ?, 1) ON CONFLICT(code, day) DO UPDATE SET n = n + 1').bind(code, todayKst()),
+  ]);
+  const map = `https://map.naver.com/p/search/${encodeURIComponent(st.name)}?c=${st.lng},${st.lat},17,0,0,0,dh`;
+  return qrPage(st.name, `${st.tier === 'certified' ? '<span class="b">1인 손님 환영 · Solo diners welcome</span>' : ''}<h1>${esc(st.name)}</h1>
+${q.label && q.label !== 'door' ? `<p class="s"><b>테이블 ${esc(q.label)} · Table ${esc(q.label)}</b></p>` : ''}<p class="s">${esc(st.category || '')}</p><p class="s">${esc(st.address || '')}</p>
+<p class="s" style="margin-top:14px">외국어 메뉴판을 준비하고 있습니다 · English / 中文 / 日本語 menu coming soon</p>
+<a class="btn" href="https://honbob.app/?r=qr">혼술혼밥 앱에서 보기 · Open in app</a><a class="btn o" href="${map}">지도에서 보기 · Map</a>`);
+}
+
+// POST /qr/link {code, store_id, label}: label = 'door' 또는 테이블 번호(스티커마다 번호가 달라 자리를 서버가 안다 → 손님이 테이블을 고를 필요 없음).
+// 사장님이 자기 가게에 스티커를 연결(다른 계정에 이미 연결된 번호는 거절, 자기 가게끼리는 옮길 수 있다).
+async function qrLink(env, own, b) {
+  const code = String(b.code || '').replace(/^.*\/q\//i, '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (!QR_CODE.test(code)) return err('스티커 번호를 읽지 못했습니다');
+  const st = await env.DB.prepare(`SELECT id, name FROM stores WHERE id = ? AND owner_id = ? AND status != 'closed'`).bind(String(b.store_id || ''), own.id).first();
+  if (!st) return err('내 가게가 아닙니다', 403);
+  const q = await env.DB.prepare('SELECT code, owner_id FROM qr_codes WHERE code = ?').bind(code).first();
+  if (!q) return err('등록되지 않은 스티커 번호입니다', 404);
+  if (q.owner_id && q.owner_id !== own.id) return err('이미 다른 가게에 연결된 스티커입니다', 409);
+  const label = String(b.label || 'door').trim().slice(0, 12) || 'door';
+  await env.DB.prepare(`UPDATE qr_codes SET store_id = ?, owner_id = ?, label = ?, linked_at = datetime('now') WHERE code = ?`).bind(st.id, own.id, label, code).run();
+  return json({ code, store_id: st.id, store_name: st.name, label });
+}
+
 // 내 가게·등록 요청·주문 한 번에
 async function ownerMe(env, own) {
-  const [stores, regs, orders, partners] = await env.DB.batch([
+  const [stores, regs, orders, partners, qrs] = await env.DB.batch([
     env.DB.prepare(`SELECT * FROM stores WHERE owner_id = ? AND status != 'closed' ORDER BY created_at DESC`).bind(own.id),
     env.DB.prepare('SELECT id, name, status, reject_reason, store_id, created_at FROM registrations WHERE owner_id = ? ORDER BY created_at DESC LIMIT 50').bind(own.id),
     env.DB.prepare(`SELECT o.*, p.name AS product_name, p.name_en AS product_name_en, s.name AS store_name FROM orders o
       JOIN products p ON p.id = o.product_id LEFT JOIN stores s ON s.id = o.store_id WHERE o.owner_id = ? ORDER BY o.created_at DESC LIMIT 50`).bind(own.id),
     env.DB.prepare('SELECT id, no, store_name, status, reason, created_at, decided_at FROM partner_requests WHERE owner_id = ? ORDER BY created_at DESC LIMIT 50').bind(own.id),
+    env.DB.prepare(`SELECT q.code, q.store_id, q.label, q.scans, q.linked_at, coalesce((SELECT sum(n) FROM qr_scan_days d WHERE d.code = q.code AND d.day >= date('now', '+9 hours', '-30 days')), 0) AS scans_30
+      FROM qr_codes q WHERE q.owner_id = ? ORDER BY q.linked_at`).bind(own.id),
   ]);
-  return json({ owner: ownerOut(own), stores: stores.results.map(storeOut), registrations: regs.results, orders: orders.results, partners: partners.results });
+  return json({ owner: ownerOut(own), stores: stores.results.map(storeOut), registrations: regs.results, orders: orders.results, partners: partners.results, qrs: qrs.results });
 }
 
 // ---------- 결제(토스페이먼츠) ----------
@@ -726,6 +777,27 @@ async function admin(env, req, action, u) {
       JOIN owners o ON o.id = p.owner_id LEFT JOIN stores s ON s.id = p.store_id WHERE ? = 'all' OR p.status = ? ORDER BY p.created_at LIMIT 200`).bind(st, st).all();
     return json(results);
   }
+  if (action === 'qr_make') {
+    // {count(≤2000), batch}: 새 스티커 번호를 만든다(헷갈리는 글자 I·O·0·1 제외 6자리).
+    const b = await body(req); const n = Math.min(Math.max(parseInt(b.count) || 0, 1), 2000);
+    const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', out = [];
+    while (out.length < n) {
+      const r = crypto.getRandomValues(new Uint8Array(6)); const c = [...r].map((x) => A[x % 32]).join('');
+      const ok = await env.DB.prepare('INSERT OR IGNORE INTO qr_codes (code, batch) VALUES (?, ?)').bind(c, String(b.batch || todayKst())).run();
+      if (ok.meta.changes) out.push(c);
+    }
+    return json(out);
+  }
+  if (action === 'qrs') {
+    const { results } = await env.DB.prepare(`SELECT q.*, s.name AS store_name FROM qr_codes q LEFT JOIN stores s ON s.id = q.store_id
+      ${u.searchParams.get('linked') ? 'WHERE q.store_id IS NOT NULL' : ''} ORDER BY q.created_at DESC LIMIT 2000`).all();
+    return json(results);
+  }
+  if (action === 'qr_unlink') {
+    const b = await body(req);
+    await env.DB.prepare('UPDATE qr_codes SET store_id = NULL, owner_id = NULL, label = NULL, linked_at = NULL WHERE code = ?').bind(String(b.code || '')).run();
+    return json(null);
+  }
   if (action === 'set_partner') {
     // {no, status: approved|rejected|pending, reason?, extracted?, store_id?, name?, address?, lat?, lng?, biz_no?, category?}
     // 승인: store_id 가 있으면 그 가게를 혼밥 인증으로 올리고, 없으면 name·lat·lng 로 새 가게를 만든다(좌표가 없으면 승인만 기록).
@@ -830,6 +902,7 @@ export default {
         if (p === '/nearest') return nearest(env, u);
         if (p === '/recommend') return recommend(env, u);
         if (p === '/places') return places(env, u);
+        if (p.startsWith('/q/')) return qrOpen(env, p.slice(3).toUpperCase());
         if (p === '/admin/biz') return admin(env, req, 'biz', u);
         if (p === '/pay/products') return productsOut(env);
         m = p.match(/^\/pay\/checkout\/([0-9a-f-]{36})$/);
@@ -861,6 +934,11 @@ export default {
         }
         if (p === '/auth/logout') return logout(env, req);
         if (p === '/auth/delete') return deleteAccount(env, req);
+        if (p === '/qr/link') {
+          const own = await ownerOf(env, req);
+          if (!own) return err('login required', 401);
+          return (await limited(env, req, 'qrlink', 60)) ? tooMany() : qrLink(env, own, await body(req));
+        }
         if (p === '/partner/request') {
           const own = await ownerOf(env, req);
           if (!own) return err('login required', 401);

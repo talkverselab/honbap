@@ -875,4 +875,44 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get partnerNeedDoc =>
       'Please add the certificate photo and a phone number.';
+
+  @override
+  String get qrLink => 'Link QR stickers';
+
+  @override
+  String get qrIntro =>
+      'Stick it on, then scan it here to link it to this store. For table stickers pick the number first; it goes up by one after each scan.';
+
+  @override
+  String get qrDoor => 'Door';
+
+  @override
+  String get qrTable => 'Table';
+
+  @override
+  String get qrCodeHint => '6-character sticker code (if the camera fails)';
+
+  @override
+  String get qrLinkManual => 'Link by code';
+
+  @override
+  String get qrNone => 'No stickers linked yet.';
+
+  @override
+  String get qrFail => 'Could not link. Please check the sticker code.';
+
+  @override
+  String qrLinked(String where, String code) {
+    return 'Linked to $where ($code)';
+  }
+
+  @override
+  String qrTableN(String n) {
+    return 'Table $n';
+  }
+
+  @override
+  String qrScans(String n, String m) {
+    return '$n scans · $m in 30 days';
+  }
 }
