@@ -934,4 +934,15 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get partnerAttached => '올렸습니다.';
+
+  @override
+  String get closedNow => '영업 종료';
+
+  @override
+  String get openOnly => '영업 중인 곳만 보기';
+
+  @override
+  String showClosed(int n) {
+    return '영업 끝난 곳 $n곳도 보기';
+  }
 }

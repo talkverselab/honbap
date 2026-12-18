@@ -42,6 +42,7 @@ class _StoreDetailScreenState extends State<StoreDetailScreen> {
 
   List<CountryRating> _byCountry = const [];
   List<Dish> _dishes = const [];
+  bool _dishesReady = false;
 
   @override
   void initState() {
@@ -50,8 +51,15 @@ class _StoreDetailScreenState extends State<StoreDetailScreen> {
       if (mounted && m[_store.id] != null) setState(() => _mine = m[_store.id]);
     });
     widget.repository.storeDishes(_store.id).then((v) {
-      if (mounted) setState(() => _dishes = v);
-    }).catchError((_) {});
+      if (mounted) {
+        setState(() {
+          _dishes = v;
+          _dishesReady = true;
+        });
+      }
+    }).catchError((_) {
+      if (mounted) setState(() => _dishesReady = true);
+    });
     widget.repository.ratingsByCountry(_store.id).then((v) {
       if (mounted) setState(() => _byCountry = v);
     }).catchError((_) {});
@@ -163,7 +171,7 @@ class _StoreDetailScreenState extends State<StoreDetailScreen> {
       body: ListView(
         padding: pagePadding(context, 16),
         children: [
-          SceneImage(s),
+          SceneImage(s, waiting: !_dishesReady, url: [for (final d in _dishes) if (d.scene != null) d.scene!].firstOrNull),
           const SizedBox(height: 14),
           Row(
             children: [

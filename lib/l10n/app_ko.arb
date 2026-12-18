@@ -280,5 +280,8 @@
   "partnerNeedName": "가게 이름과 연락처를 적어 주세요.",
   "partnerAddBiz": "사업자등록증 올리기",
   "partnerAddMenu": "메뉴판 사진 올리기",
-  "partnerAttached": "올렸습니다."
+  "partnerAttached": "올렸습니다.",
+  "closedNow": "영업 종료",
+  "openOnly": "영업 중인 곳만 보기",
+  "showClosed": "영업 끝난 곳 {n}곳도 보기"
 }

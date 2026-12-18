@@ -373,6 +373,7 @@ class ApiStoreRepository implements StoreRepository {
         _ => StoreTier.certified,
       },
       isAd: (r['is_ad'] as bool?) ?? false,
+      openNow: r['open_now'] as bool?,
       sourceUrl: r['source_url'] as String?,
       menuPhotos: [for (final u in (r['menu_photos'] as List? ?? const [])) u as String],
       kind: StoreKind.fromDb((r['kind'] ?? 'honbap') as String),

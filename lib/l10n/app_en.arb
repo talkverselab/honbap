@@ -509,5 +509,15 @@
   "partnerNeedName": "Please enter the store name and a phone number.",
   "partnerAddBiz": "Add business certificate",
   "partnerAddMenu": "Add menu photos",
-  "partnerAttached": "Uploaded."
+  "partnerAttached": "Uploaded.",
+  "closedNow": "Closed now",
+  "openOnly": "Show open places only",
+  "showClosed": "Also show {n} closed places",
+  "@showClosed": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  }
 }

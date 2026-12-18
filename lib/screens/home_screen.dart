@@ -369,15 +369,28 @@ class _HomeScreenState extends State<HomeScreen> {
     _load();
   }
 
+  /// 영업이 끝난 곳도 보기(기본은 숨김 — 영업시간을 모르는 곳은 늘 보인다).
+  bool _showClosed = false;
+
+  int get _closedHidden => _showClosed ? 0 : _filtered.where((s) => s.openNow == false).length;
+
   List<Store> get _visible {
-    final list = (_searchResult ?? _stores).where((s) {
+    final list = _filtered.where((s) => _showClosed || s.openNow != false).toList();
+    return _sorted(list);
+  }
+
+  Iterable<Store> get _filtered {
+    return (_searchResult ?? _stores).where((s) {
       if (_wantHonbap && !s.kind.hasHonbap) return false;
       if (_wantHonsul && !s.kind.hasHonsul) return false;
       if (_cuisines.isNotEmpty && !s.cuisines.any(_cuisines.contains))
         return false;
       if (_drinks.isNotEmpty && !s.drinks.any(_drinks.contains)) return false;
       return true;
-    }).toList();
+    });
+  }
+
+  List<Store> _sorted(List<Store> list) {
     int key(Store s) => (s.isAd ? 2 : 0) + (_mine.contains(s.id) ? 1 : 0);
     // 스폰서 → 전에 간 곳 → 가까운 순(검색 결과는 서버 순서 그대로)
     final idx = {for (final (i, s) in list.indexed) s.id: i};
@@ -604,6 +617,10 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           const SizedBox(width: 8),
           if (s.isAd) ...[SponsorTag(l.sponsored), const SizedBox(width: 6)],
+          if (s.openNow == false) ...[
+            Text(l.closedNow, style: TextStyle(fontSize: 12, color: Theme.of(context).colorScheme.outline)),
+            const SizedBox(width: 6),
+          ],
           CertBadge(s),
         ],
       ),
@@ -668,6 +685,15 @@ class _HomeScreenState extends State<HomeScreen> {
               ],
             ),
           ),
+          if (_closedHidden > 0 || _showClosed)
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton.icon(
+                icon: Icon(_showClosed ? Icons.visibility_off_outlined : Icons.schedule, size: 18),
+                label: Text(_showClosed ? l.openOnly : l.showClosed(_closedHidden)),
+                onPressed: () => _refilter(() => _showClosed = !_showClosed),
+              ),
+            ),
           const SizedBox(height: 6),
           Row(
             children: [

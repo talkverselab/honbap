@@ -1838,6 +1838,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Uploaded.'**
   String get partnerAttached;
+
+  /// No description provided for @closedNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed now'**
+  String get closedNow;
+
+  /// No description provided for @openOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Show open places only'**
+  String get openOnly;
+
+  /// No description provided for @showClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Also show {n} closed places'**
+  String showClosed(int n);
 }
 
 class _AppLocalizationsDelegate

@@ -1,5 +1,6 @@
 import { TRAVELER_DISHES } from './traveler.js';
 import { DISH_KEYS } from './dishes.js';
+import { EATS } from './eats.js';
 // 혼술혼밥 API (Supabase RPC·뷰 대체). D1 `honbap-db`, R2 `honbap-biz`(비공개)·`honbap-files`(공개).
 // 손님 = 기기 ID(로그인 없음), 사장님 = 이메일 계정(owners·sessions, Authorization: Bearer). 관리 = 헤더 X-Admin-Key(sha256 이 admin_key 와 같아야 함).
 // 대량 적재(가게·키워드·메뉴·폐업·지명)는 M4 도구가 `wrangler d1 execute --file` 로 직접 한다(D1 요청당 쿼리·바인딩 한도 때문).
@@ -33,6 +34,17 @@ const todayKst = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 
 const DEVICE = /^[0-9a-zA-Z_-]{8,64}$/;
 const isEn = (u) => (u.searchParams.get('lang') || '').startsWith('en');
 
+// 지금(한국 시각) 영업 중인지: hours = 7칸(월~일)의 [[여는 분, 닫는 분]…]. 모르면 null.
+function openNow(hours) {
+  if (!hours) return null;
+  let h;
+  try { h = JSON.parse(hours); } catch { return null; }
+  if (!Array.isArray(h) || h.length !== 7) return null;
+  const k = new Date(Date.now() + 9 * 3600e3);
+  const day = (k.getUTCDay() + 6) % 7, min = k.getUTCHours() * 60 + k.getUTCMinutes();
+  const hit = (d, m) => (h[d] || []).some(([a, b]) => m >= a && m < b);
+  return hit(day, min) || hit((day + 6) % 7, min + 1440);   // 어제 문 열어 자정을 넘긴 경우
+}
 // 뷰 honbap_store_summary 와 같은 모양으로
 function storeOut(r) {
   const n = r.n1 + r.n2 + r.n4 + r.n5;
@@ -44,6 +56,7 @@ function storeOut(r) {
     share_policy: r.share_policy, share_note: r.share_note, solo_note: r.solo_note, naver_place_id: r.naver_place_id,
     brand: r.brand, founding: !!r.founding, joined_at: r.joined_at, owner_id: r.owner_id || null, ad_until: r.ad_until || null,
     is_ad: !!(r.ad_until && r.ad_until >= todayKst()),
+    open_now: openNow(r.hours),
     rating_count: n, n_two_down: r.n1, n_one_down: r.n2, n_one_up: r.n4, n_two_up: r.n5,
     avg_score: n ? Math.round((sum / n) * 100) / 100 : null,
     rank_score: Math.round(((sum + 3 * 5) / (n + 5)) * 1000) / 1000,
@@ -1015,6 +1028,7 @@ async function dishRows(env, u, names) {
       local: lang === 'ko' ? n : (d.names[lang] || d.names.en),
       summary: d.sums[lang] || d.sums.en,
       img: r.img ? `${u.origin}/foods/img/${r.img}.jpg` : null,
+      scene: EATS[n] ? `${u.origin}/files/foods/eat/${EATS[n]}.jpg` : null,
     };
   });
 }

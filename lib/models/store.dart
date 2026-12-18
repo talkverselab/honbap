@@ -153,6 +153,7 @@ class Store {
     this.naverPlaceId,
     this.ratings = const RatingSummary({}),
     this.isAd = false,
+    this.openNow,
     this.sourceUrl,
     this.menuPhotos = const [],
     this.matchedMenu,
@@ -184,6 +185,9 @@ class Store {
   /// 광고 기간 중(상위 노출). 결과에 "광고" 표시.
   final bool isAd;
 
+  /// 지금 영업 중인지. 영업시간을 모르면 null(숨기지 않는다).
+  final bool? openNow;
+
   /// 수집 출처 링크(네이버 플레이스 등). 있으면 "네이버 리뷰 보기" 가 이걸 연다.
   final String? sourceUrl;
 
@@ -213,6 +217,7 @@ class Store {
         naverPlaceId: naverPlaceId,
         ratings: ratings ?? this.ratings,
         isAd: isAd,
+        openNow: openNow,
         sourceUrl: sourceUrl,
         menuPhotos: menuPhotos,
         matchedMenu: matchedMenu,

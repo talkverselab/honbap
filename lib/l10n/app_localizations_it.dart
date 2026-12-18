@@ -976,4 +976,15 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get partnerAttached => 'Uploaded.';
+
+  @override
+  String get closedNow => 'Closed now';
+
+  @override
+  String get openOnly => 'Show open places only';
+
+  @override
+  String showClosed(int n) {
+    return 'Also show $n closed places';
+  }
 }
