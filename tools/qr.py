@@ -94,6 +94,16 @@ def wide(batch):
     html = '<!doctype html><meta charset="utf-8"><style>' + WIDE_CSS + '</style>' + ''.join(WIDE.format(icon=ic, qr=qr_svg(r['code']), code=r['code']) for r in rows)
     pdf(html, os.path.join(out, 'table_wide.pdf')); print(len(rows), '장 →', os.path.join(out, 'table_wide.pdf'))
 
+def door_roll(batch):
+    """롤 라벨용 문 스티커(100×100mm, 얇은 주황 테두리, 가장자리 1.5mm 비움) → door_roll.pdf"""
+    out = os.path.join(ROOT, 'design', 'partner', 'print', batch)
+    rows = [r for r in csv.DictReader(open(os.path.join(out, 'codes.csv'), encoding='utf-8-sig')) if r['kind'] == 'door']
+    ic = icon(); t = datetime.date.today(); year = t.year + (1 if t.month >= 11 else 0)
+    css = DOOR_CSS.replace('104mm 104mm', '100mm 100mm').replace('.pg{width:104mm;height:104mm;background:#F4801C;padding:4.6mm', '.pg{width:100mm;height:100mm;padding:1.5mm') \
+        .replace('.s{width:94.8mm;height:94.8mm;box-sizing:border-box;background:#fff;border-radius:6mm;padding:3.4mm 4.4mm', '.s{width:97mm;height:97mm;box-sizing:border-box;border:1.6mm solid #F4801C;border-radius:6mm;padding:2.9mm 3.9mm')
+    html = '<!doctype html><meta charset="utf-8"><style>' + css + '</style>' + ''.join(DOOR.format(icon=ic, qr=qr_svg(r['code']), code=r['code'], year=year) for r in rows)
+    pdf(html, os.path.join(out, 'door_roll.pdf')); print(len(rows), '장 →', os.path.join(out, 'door_roll.pdf'))
+
 def sheet(batch):
     """집 프린터용: A4 한 장 = 한 세트(문 1장 + 테이블 10장까지). 이미 발급한 묶음의 codes.csv 로 만든다. → a4_sets.pdf"""
     out = os.path.join(ROOT, 'design', 'partner', 'print', batch)
@@ -120,7 +130,7 @@ def main():
         o = dict(zip(a[2::2], a[3::2]))
         make(int(a[1]), int(o.get('--tables', 10)), o.get('--batch') or datetime.date.today().strftime('%y%m%d'))
     elif a[:1] == ['sheet']: sheet(a[1])
-    elif a[:1] == ['wide']: wide(a[1])
+    elif a[:1] == ['wide']: wide(a[1]); door_roll(a[1])
     elif a[:1] == ['list']:
         rs = d1.admin('qrs', {}); print(len(rs), '장 · 연결', sum(1 for r in rs if r['store_id']), '장')
         for r in rs:
