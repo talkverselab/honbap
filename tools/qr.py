@@ -1,6 +1,7 @@
 #!/usr/bin/python3
 """번호 QR 스티커: 번호 발급 + 인쇄용 PDF.
   /usr/bin/python3 tools/qr.py make <세트 수> [--tables 10] [--batch 이름]   번호를 서버에 발급하고 인쇄 파일을 만든다
+  /usr/bin/python3 tools/qr.py wide <batch>                                  롤 라벨용 가로형 테이블 스티커(100×50mm) table_wide.pdf
   /usr/bin/python3 tools/qr.py sheet <batch>                                 집 프린터용 A4(한 장 = 한 세트) a4_sets.pdf
   /usr/bin/python3 tools/qr.py list                                          발급된 번호·연결 상태·조회 수
 한 세트 = 문 스티커 1장(100mm) + 테이블 스티커 N장(50mm). 스티커에는 가게·테이블 번호를 찍지 않는다(사장님 앱으로 찍어 연결).
@@ -72,6 +73,27 @@ def make(sets, tables, batch):
     if tab: pdf(head % TABLE_CSS + ''.join(tab), os.path.join(out, 'table.pdf'))
     print('%d세트(문 %d장 · 테이블 %d장) → %s' % (sets, len(door), len(tab), out))
 
+# 가로형 테이블 스티커(100mm 폭 롤 라벨용, 100×50mm — 기계 절단기가 자른 그대로 쓴다). 가장자리 1.5mm 는 비워 둔다.
+WIDE = '''<div class="pg"><div class="s"><img class="q" src="{qr}"><div class="r"><div class="h"><img src="{icon}"><b><i>MENU</i> 메뉴</b></div>
+<div class="b">Scan for the menu</div><div class="l"><span>English</span><span>中文</span><span>日本語</span><span>Tiếng Việt</span><span>ไทย</span><span>Español</span><span>Русский</span><span>+4</span></div>
+<div class="c">honbob.app · {code}</div></div></div></div>'''
+WIDE_CSS = '''@page{size:100mm 50mm;margin:0}body{margin:0;font-family:%s;color:#1F2937}
+.pg{width:100mm;height:50mm;padding:1.5mm;box-sizing:border-box;page-break-after:always;overflow:hidden}
+.s{width:97mm;height:47mm;box-sizing:border-box;border:1.6mm solid #F4801C;border-radius:4.5mm;padding:1.6mm 3mm 1.6mm 1.6mm;display:flex;align-items:center;gap:2.6mm}
+.q{width:40.6mm;height:40.6mm;flex:none}.r{flex:1;min-width:0}
+.h{display:flex;align-items:center;gap:1.8mm}.h img{width:9.4mm;height:9.4mm}.h b{font-size:7mm;font-weight:900;letter-spacing:-.2mm;white-space:nowrap}.h b i{font-style:normal;color:#F4801C}
+.b{font:800 4.3mm "Avenir Next","Helvetica Neue",sans-serif;margin-top:1.4mm}
+.l{display:flex;flex-wrap:wrap;gap:1mm 1.1mm;margin-top:1.8mm}.l span{font-size:3.1mm;font-weight:800;color:#C25E00;border:.35mm solid #F4801C;border-radius:5mm;padding:.3mm 1.7mm .5mm;white-space:nowrap}
+.c{font:2.3mm Menlo,monospace;color:#9CA3AF;letter-spacing:.2mm;margin-top:2mm}''' % FONT
+
+def wide(batch):
+    """이미 발급한 묶음의 테이블 번호로 가로형(100×50mm) 한 장씩 → table_wide.pdf"""
+    out = os.path.join(ROOT, 'design', 'partner', 'print', batch)
+    rows = [r for r in csv.DictReader(open(os.path.join(out, 'codes.csv'), encoding='utf-8-sig')) if r['kind'] == 'table']
+    ic = icon()
+    html = '<!doctype html><meta charset="utf-8"><style>' + WIDE_CSS + '</style>' + ''.join(WIDE.format(icon=ic, qr=qr_svg(r['code']), code=r['code']) for r in rows)
+    pdf(html, os.path.join(out, 'table_wide.pdf')); print(len(rows), '장 →', os.path.join(out, 'table_wide.pdf'))
+
 def sheet(batch):
     """집 프린터용: A4 한 장 = 한 세트(문 1장 + 테이블 10장까지). 이미 발급한 묶음의 codes.csv 로 만든다. → a4_sets.pdf"""
     out = os.path.join(ROOT, 'design', 'partner', 'print', batch)
@@ -98,6 +120,7 @@ def main():
         o = dict(zip(a[2::2], a[3::2]))
         make(int(a[1]), int(o.get('--tables', 10)), o.get('--batch') or datetime.date.today().strftime('%y%m%d'))
     elif a[:1] == ['sheet']: sheet(a[1])
+    elif a[:1] == ['wide']: wide(a[1])
     elif a[:1] == ['list']:
         rs = d1.admin('qrs', {}); print(len(rs), '장 · 연결', sum(1 for r in rs if r['store_id']), '장')
         for r in rs:
