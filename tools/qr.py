@@ -94,15 +94,36 @@ def wide(batch):
     html = '<!doctype html><meta charset="utf-8"><style>' + WIDE_CSS + '</style>' + ''.join(WIDE.format(icon=ic, qr=qr_svg(r['code']), code=r['code']) for r in rows)
     pdf(html, os.path.join(out, 'table_wide.pdf')); print(len(rows), '장 →', os.path.join(out, 'table_wide.pdf'))
 
+# 문 스티커(100mm 롤): ① 환영 스티커(주황, QR 없음 — 모든 가게 공통) ② 세 가지 약속 + 그 가게 QR. 가장자리 1.5mm 비움.
+PROMISE = '''<div class="pg"><div class="z"><div class="s c"><div class="h"><img src="{icon}"><div><div class="t">혼술혼밥 인증</div><div class="e">Honbap: Table for One</div></div></div>
+<ol><li><i>1</i><div><b>어느 자리든 앉으세요</b><span>Any seat is yours</span></div></li><li><i>2</i><div><b>1인분 주문 됩니다</b><span>Single portions served</span></div></li><li><i>3</i><div><b>눈치·재촉 없습니다</b><span>No rush, same welcome</span></div></li></ol>
+<div class="qr"><img src="{qr}"><div><div class="q1">메뉴 · 가게 정보</div><div class="q2">Menu in English · 中文 · 日本語 +8</div><div class="q3">honbob.app <i>{code}</i></div></div></div></div></div></div>'''
+WELCOME = '''<div class="pg"><div class="z"><div class="s a"><img src="{icon}"><div class="t">혼밥 환영</div><div class="e">SOLO DINERS WELCOME</div><div class="b">혼술혼밥 인증 가게 · Honbap</div></div></div></div>'''
+PLAIN_CSS = '''@page{size:100mm 100mm;margin:0}body{margin:0;font-family:%s}
+.pg{width:100mm;height:100mm;padding:1.5mm;box-sizing:border-box;page-break-after:always;overflow:hidden}.z{zoom:0.3666}
+.s{width:1000px;height:1000px;border-radius:90px;box-sizing:border-box;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center}
+.a{background:#F4801C;color:#fff;padding:70px 60px}.a img{width:400px;height:400px;border-radius:50%%;background:#fff;border:14px solid #fff}
+.a .t{font-size:118px;font-weight:900;letter-spacing:-3px;margin-top:34px;line-height:1.05}.a .e{font-size:50px;font-weight:700;margin-top:14px;letter-spacing:1px}
+.a .b{position:absolute;bottom:0;left:0;right:0;background:#fff;color:#C25E00;font-size:44px;font-weight:800;padding:26px 0 30px}
+.c{background:#fff;color:#1F2937;border:10px solid #F4801C}
+.c .h{background:#F4801C;color:#fff;width:100%%;padding:30px 0 26px;display:flex;align-items:center;justify-content:center;gap:28px}
+.c .h img{width:130px;height:130px;border-radius:50%%;background:#fff}.c .h div{text-align:left}.c .h .t{font-size:72px;font-weight:900;letter-spacing:-2px;line-height:1}.c .h .e{font-size:32px;font-weight:700;margin-top:10px}
+.c ol{list-style:none;margin:0;padding:8px 60px 0;width:100%%;box-sizing:border-box;text-align:left}
+.c li{display:flex;gap:26px;align-items:center;padding:22px 0;border-bottom:3px solid #E5E7EB}.c li:last-child{border:0}
+.c li i{font-style:normal;flex:none;width:84px;height:84px;border-radius:50%%;background:#FFE8D2;color:#C25E00;font-size:48px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.c li b{font-size:50px;display:block;line-height:1.15}.c li span{font-size:30px;color:#6B7280}
+.c .qr{position:absolute;left:44px;right:44px;bottom:36px;display:flex;align-items:center;gap:28px;background:#FFE8D2;border-radius:36px;padding:16px 30px 16px 16px;text-align:left}
+.c .qr img{width:212px;height:212px;border-radius:16px;background:#fff}
+.c .q1{font-size:46px;font-weight:900}.c .q2{font-size:29px;color:#6B7280;margin-top:6px}.c .q3{font-size:38px;font-weight:800;color:#C25E00;margin-top:10px}.c .q3 i{font:24px Menlo,monospace;color:#9CA3AF;letter-spacing:2px;margin-left:10px}''' % FONT
+
 def door_roll(batch):
-    """롤 라벨용 문 스티커(100×100mm, 얇은 주황 테두리, 가장자리 1.5mm 비움) → door_roll.pdf"""
+    """롤 라벨용 문 스티커 → door_promise.pdf(가게마다: 세 가지 약속 + QR), ../door_welcome.pdf(공통: 환영, QR 없음)"""
     out = os.path.join(ROOT, 'design', 'partner', 'print', batch)
     rows = [r for r in csv.DictReader(open(os.path.join(out, 'codes.csv'), encoding='utf-8-sig')) if r['kind'] == 'door']
-    ic = icon(); t = datetime.date.today(); year = t.year + (1 if t.month >= 11 else 0)
-    css = DOOR_CSS.replace('104mm 104mm', '100mm 100mm').replace('.pg{width:104mm;height:104mm;background:#F4801C;padding:4.6mm', '.pg{width:100mm;height:100mm;padding:1.5mm') \
-        .replace('.s{width:94.8mm;height:94.8mm;box-sizing:border-box;background:#fff;border-radius:6mm;padding:3.4mm 4.4mm', '.s{width:97mm;height:97mm;box-sizing:border-box;border:1.6mm solid #F4801C;border-radius:6mm;padding:2.9mm 3.9mm')
-    html = '<!doctype html><meta charset="utf-8"><style>' + css + '</style>' + ''.join(DOOR.format(icon=ic, qr=qr_svg(r['code']), code=r['code'], year=year) for r in rows)
-    pdf(html, os.path.join(out, 'door_roll.pdf')); print(len(rows), '장 →', os.path.join(out, 'door_roll.pdf'))
+    ic = icon(); head = '<!doctype html><meta charset="utf-8"><style>' + PLAIN_CSS + '</style>'
+    pdf(head + ''.join(PROMISE.format(icon=ic, qr=qr_svg(r['code']), code=r['code']) for r in rows), os.path.join(out, 'door_promise.pdf'))
+    pdf(head + WELCOME.format(icon=ic), os.path.join(ROOT, 'design', 'partner', 'door_welcome.pdf'))
+    print(len(rows), '장 →', os.path.join(out, 'door_promise.pdf'), '· 공통 환영 스티커 → design/partner/door_welcome.pdf')
 
 def sheet(batch):
     """집 프린터용: A4 한 장 = 한 세트(문 1장 + 테이블 10장까지). 이미 발급한 묶음의 codes.csv 로 만든다. → a4_sets.pdf"""
