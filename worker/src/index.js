@@ -1,3 +1,4 @@
+import { TRAVELER_DISHES } from './traveler.js';
 // 혼술혼밥 API (Supabase RPC·뷰 대체). D1 `honbap-db`, R2 `honbap-biz`(비공개)·`honbap-files`(공개).
 // 손님 = 기기 ID(로그인 없음), 사장님 = 이메일 계정(owners·sessions, Authorization: Bearer). 관리 = 헤더 X-Admin-Key(sha256 이 admin_key 와 같아야 함).
 // 대량 적재(가게·키워드·메뉴·폐업·지명)는 M4 도구가 `wrangler d1 execute --file` 로 직접 한다(D1 요청당 쿼리·바인딩 한도 때문).
@@ -313,12 +314,23 @@ async function me(env, what, u) {
 }
 
 async function profile(env, b) {
-  const { p_device: dev, p_gender: g, p_age_band: a } = b;
+  const { p_device: dev, p_gender: g, p_age_band: a, p_country: c } = b;
   if (!DEVICE.test(dev || '')) return err('device');
-  await env.DB.prepare(`INSERT INTO profiles (device_id, gender, age_band) VALUES (?, ?, ?)
-    ON CONFLICT (device_id) DO UPDATE SET gender = excluded.gender, age_band = excluded.age_band, updated_at = datetime('now')`)
-    .bind(dev, ['f', 'm'].includes(g) ? g : null, AGE[a] ? a : null).run();
+  const country = /^[A-Z]{2}$/.test(c || '') ? c : null;
+  await env.DB.prepare(`INSERT INTO profiles (device_id, gender, age_band, country) VALUES (?, ?, ?, ?)
+    ON CONFLICT (device_id) DO UPDATE SET gender = excluded.gender, age_band = excluded.age_band,
+      country = coalesce(excluded.country, profiles.country), updated_at = datetime('now')`)
+    .bind(dev, ['f', 'm'].includes(g) ? g : null, AGE[a] ? a : null, country).run();
   return json(null);
+}
+
+// GET /stores/<id>/ratings/countries: 평가를 국적별로 묶은 수(국적을 고른 사람의 평가만). 개인은 드러나지 않는다.
+async function ratingsByCountry(env, id) {
+  const { results } = await env.DB.prepare(`SELECT p.country AS country, count(*) AS n,
+      sum(r.score = 1) AS n1, sum(r.score = 2) AS n2, sum(r.score = 4) AS n4, sum(r.score = 5) AS n5, round(avg(r.score), 2) AS avg
+    FROM ratings r JOIN profiles p ON p.device_id = r.device_id WHERE r.store_id = ? AND p.country IS NOT NULL
+    GROUP BY p.country ORDER BY n DESC, country LIMIT 30`).bind(id).all();
+  return json(results);
 }
 
 async function nearest(env, u) {
@@ -331,6 +343,10 @@ async function nearest(env, u) {
 }
 
 // 추천: 소비 패턴 3.0 → 거리 2.5 → 평점 2.0 → 간 곳 ±1 → 비슷한 성별·나이대 1.5, 스폰서 먼저. (Supabase honbap_recommend 와 같은 식)
+const _trRe = new Map(), _trReg = new Map();
+const TR_RE = (t) => _trRe.get(t.re) || (_trRe.set(t.re, new RegExp(t.re)), _trRe.get(t.re));
+const TR_REG = (t) => _trReg.get(t.region) || (_trReg.set(t.region, new RegExp(t.region)), _trReg.get(t.region));
+
 async function recommend(env, u) {
   const dev = u.searchParams.get('device') || '';
   const en = isEn(u);
@@ -339,6 +355,7 @@ async function recommend(env, u) {
   const cuisines = (u.searchParams.get('cuisines') || '').split(',').filter(Boolean);
   const kind = u.searchParams.get('kind');
   const surprise = u.searchParams.get('surprise') === 'true';
+  const traveler = u.searchParams.get('traveler') === '1';   // 트래블러 모드: 그 지역 대표 음식 > 블로그에 많이 소개된 한국 음식
   const limit = Math.min(+u.searchParams.get('limit') || 15, 50);
   const cm = mask(CUISINES, cuisines);
 
@@ -358,6 +375,7 @@ async function recommend(env, u) {
   const me_ = prof.results[0] || {};
   const teen = me_.age_band === '10s';   // 10대에게는 혼술 가게·술집을 추천하지 않는다
   const barBit = mask(CUISINES, ['bar']);
+  const TR_SKIP = mask(CUISINES, ['burger_pizza', 'cafe']);
   const pool = cand.results.map((s) => ({ s, d: km(lat, lng, s.lat, s.lng) })).filter((x) => x.d <= 3)
     .filter((x) => !teen || (x.s.kind !== 'honsul' && !(x.s.cuisine_mask & barBit)));
   if (!pool.length) return json([]);
@@ -387,6 +405,24 @@ async function recommend(env, u) {
       1.5 * Math.min(1, Math.log(1 + simN) / Math.log(11)) +
       (surprise ? Math.random() * 2.0 : 0);
     const reasons = [];
+    let tScore = 0, dish = null;
+    if (traveler) {
+      const text = `${s.name} ${s.category || ''}`;
+      for (const t of TRAVELER_DISHES) {
+        if (!TR_RE(t).test(text)) continue;
+        const local = t.region && TR_REG(t).test(s.address || '');
+        if (t.region && !local) continue;
+        const v = local ? 5.0 + 1.5 * t.pop : 2.0 + 2.0 * t.pop;
+        if (v > tScore) { tScore = v; dish = { ...t, local }; }
+      }
+      if (s.cuisine_mask & TR_SKIP) tScore -= 3.0;   // 버거·피자·치킨 체인, 카페는 여행자에게 뒤로
+      if (dish) {
+        reasons.push(dish.local
+          ? (en ? `${dish.area_en} specialty: ${dish.en} — ${dish.why}` : `${dish.area} 대표 음식: ${dish.ko}`)
+          : (en ? `${dish.en} — ${dish.why}` : `한국 대표 음식: ${dish.ko}`));
+        if (dish.pop >= 0.7) reasons.push(en ? 'Often featured on Korean food blogs' : '블로그에 많이 소개된 음식');
+      }
+    }
     if (myPrice != null && s.solo_price != null && Math.abs(s.solo_price - myPrice) / myPrice < 0.25)
       reasons.push(en ? `Around your usual price (${won(myPrice, true)})` : `평소 드시는 가격대(${won(myPrice)})와 비슷해요`);
     if (d < 0.4) { const min = Math.max(1, Math.round((d * 1000) / 70)); reasons.push(en ? `${min} min walk` : `걸어서 ${min}분`); }
@@ -403,7 +439,8 @@ async function recommend(env, u) {
       const g = me_.gender === 'f' ? (en ? 'women' : ' 여성') : me_.gender === 'm' ? (en ? 'men' : ' 남성') : '';
       reasons.push(en ? `Popular with ${g} in their ${AGE_EN[me_.age_band] || ''}` : `${AGE[me_.age_band] || ''}${g}이 자주 가요`);
     }
-    return { ...o, km: Math.round(d * 1000) / 1000, score: Math.round(score * 1000) / 1000, reasons };
+    return { ...o, km: Math.round(d * 1000) / 1000, score: Math.round((score + tScore) * 1000) / 1000, reasons,
+      ...(dish ? { dish: { ko: dish.ko, en: dish.en, local: !!dish.local } } : {}) };
   });
   out.sort((x, y) => (y.is_ad - x.is_ad) || (y.score - x.score));
   return json(out.slice(0, limit));
@@ -564,15 +601,51 @@ a.btn{display:block;text-align:center;background:#F4801C;color:#fff;text-decorat
 a.btn.o{background:#fff;color:#C25E00;border:2px solid #F4801C}.n{font-size:13px;color:#6B7280;margin-top:18px;line-height:1.6}
 </style><div class="c"><div class="k">${bodyHtml}</div><p class="n">혼술혼밥 · Honbap: Table for One — <a href="https://honbob.app/">honbob.app</a></p></div></html>`);
 
+const qrLinkForm = (code, inner) => `<form method="post" action="/q/${esc(code)}/link" style="margin-top:16px;border-top:1px solid #E5E7EB;padding-top:14px">
+<style>label{display:block;font-size:13px;color:#6B7280;margin:10px 0 4px}input,select{width:100%;box-sizing:border-box;font-size:16px;padding:10px;border:1px solid #D1D5DB;border-radius:10px}
+button{width:100%;margin-top:14px;font-size:16px;font-weight:800;color:#fff;background:#1F2937;border:0;border-radius:14px;padding:13px}.r{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #F3F4F6}.r input{width:auto;margin-top:4px}</style>${inner}</form>`;
+const qrUnlinkedPage = (code, msg = '', v = {}) => qrPage('연결 전 스티커', `<span class="b">${esc(code)}</span><h1>아직 가게에 연결되지 않은 스티커입니다</h1>
+<p class="s">사장님: 혼술혼밥 앱 → 사장님 → 내 가게 → 「QR 스티커 연결」에서 이 QR 을 찍어 주세요.</p>
+<p class="s">This sticker is not linked to a store yet.</p><a class="btn" href="https://honbob.app/?r=qr">혼술혼밥 앱 알아보기</a>
+${qrLinkForm(code, `<p class="s"><b>운영자 연결</b>${msg ? ` — <span style="color:#B91C1C">${esc(msg)}</span>` : ''}</p>
+<label>연결 암호</label><input name="pin" type="password" inputmode="numeric" autocomplete="off" value="${esc(v.pin || '')}">
+<label>가게 이름(일부만 넣어도 됩니다)</label><input name="q" value="${esc(v.q || '')}">
+<label>붙인 자리</label><select name="label"><option value="door">문</option>${Array.from({ length: 30 }, (_, i) => `<option value="${i + 1}"${v.label === String(i + 1) ? ' selected' : ''}>테이블 ${i + 1}</option>`).join('')}</select>
+<button>가게 찾기</button>`)}`);
+
+// POST /q/<번호>/link (폼): 운영자가 현장에서 앱 없이 연결. 연결 암호 = D1 config 'qr_pin_hash'(값은 Doppler HONBAP_QR_PIN).
+async function qrWebLink(env, req, code) {
+  if (!QR_CODE.test(code)) return err('code');
+  const f = await req.formData().catch(() => null);
+  if (!f) return err('form');
+  const v = { pin: String(f.get('pin') || ''), q: String(f.get('q') || '').trim().slice(0, 40), label: String(f.get('label') || 'door').slice(0, 12) };
+  const q = await env.DB.prepare('SELECT code, store_id FROM qr_codes WHERE code = ?').bind(code).first();
+  if (!q) return err('등록되지 않은 스티커 번호입니다', 404);
+  if (q.store_id) return Response.redirect(`https://honbob.app/q/${code}`, 303);
+  const want = await cfg(env, 'qr_pin_hash');
+  if (!want || (await sha256(v.pin)) !== want) return qrUnlinkedPage(code, '연결 암호가 맞지 않습니다', { q: v.q, label: v.label });
+  const sid = String(f.get('store_id') || '');
+  if (sid) {
+    const st = await env.DB.prepare(`SELECT id, name, owner_id FROM stores WHERE id = ? AND status != 'closed'`).bind(sid).first();
+    if (!st) return qrUnlinkedPage(code, '가게를 찾지 못했습니다', v);
+    await env.DB.prepare(`UPDATE qr_codes SET store_id = ?, owner_id = ?, label = ?, linked_at = datetime('now') WHERE code = ?`).bind(st.id, st.owner_id || null, v.label, code).run();
+    return qrPage('연결됨', `<span class="b">${esc(code)}</span><h1>연결했습니다</h1><p class="s">${esc(st.name)} · ${v.label === 'door' ? '문' : `테이블 ${esc(v.label)}`}</p>
+<a class="btn" href="/q/${esc(code)}">손님 화면 보기</a>`);
+  }
+  if (v.q.length < 2) return qrUnlinkedPage(code, '가게 이름을 두 글자 이상 넣어 주세요', v);
+  const { results } = await env.DB.prepare(`SELECT id, name, address FROM stores WHERE status = 'published' AND name LIKE ? ORDER BY (tier = 'certified') DESC, name LIMIT 20`).bind(`%${v.q}%`).all();
+  if (!results.length) return qrUnlinkedPage(code, '그 이름의 가게가 없습니다(제휴 승인 뒤에 지도에 올라갑니다)', v);
+  return qrPage('가게 고르기', `<span class="b">${esc(code)}</span><h1>가게를 고르세요</h1>${qrLinkForm(code, `<input type="hidden" name="pin" value="${esc(v.pin)}"><input type="hidden" name="label" value="${esc(v.label)}"><input type="hidden" name="q" value="${esc(v.q)}">
+${results.map((r, i) => `<label class="r"><input type="radio" name="store_id" value="${esc(r.id)}"${i ? '' : ' checked'}><span><b style="color:#1F2937;font-size:15px">${esc(r.name)}</b><br>${esc(r.address || '')}</span></label>`).join('')}
+<button>${v.label === 'door' ? '문' : `테이블 ${esc(v.label)}`} 스티커로 연결</button>`)}`);
+}
+
 // GET /q/<번호>: 손님이 스티커를 찍으면 열리는 화면. 연결된 가게면 가게 소개(외국어 메뉴가 생기면 이 자리), 아니면 안내.
 async function qrOpen(env, code) {
   if (!QR_CODE.test(code)) return Response.redirect('https://honbob.app/', 302);
   const q = await env.DB.prepare('SELECT code, store_id, label FROM qr_codes WHERE code = ?').bind(code).first();
   if (!q) return Response.redirect('https://honbob.app/', 302);
-  if (!q.store_id)
-    return qrPage('연결 전 스티커', `<span class="b">${esc(code)}</span><h1>아직 가게에 연결되지 않은 스티커입니다</h1>
-<p class="s">사장님: 혼술혼밥 앱 → 사장님 → 내 가게 → 「QR 스티커 연결」에서 이 QR 을 찍어 주세요.</p>
-<p class="s">This sticker is not linked to a store yet.</p><a class="btn" href="https://honbob.app/?r=qr">혼술혼밥 앱 알아보기</a>`);
+  if (!q.store_id) return qrUnlinkedPage(code);
   const st = await env.DB.prepare(`SELECT name, category, address, lat, lng, tier FROM stores WHERE id = ? AND status != 'closed'`).bind(q.store_id).first();
   if (!st) return Response.redirect('https://honbob.app/', 302);
   await env.DB.batch([
@@ -593,9 +666,9 @@ async function qrLink(env, own, b) {
   if (!QR_CODE.test(code)) return err('스티커 번호를 읽지 못했습니다');
   const st = await env.DB.prepare(`SELECT id, name FROM stores WHERE id = ? AND owner_id = ? AND status != 'closed'`).bind(String(b.store_id || ''), own.id).first();
   if (!st) return err('내 가게가 아닙니다', 403);
-  const q = await env.DB.prepare('SELECT code, owner_id FROM qr_codes WHERE code = ?').bind(code).first();
+  const q = await env.DB.prepare('SELECT code, owner_id, store_id FROM qr_codes WHERE code = ?').bind(code).first();
   if (!q) return err('등록되지 않은 스티커 번호입니다', 404);
-  if (q.owner_id && q.owner_id !== own.id) return err('이미 다른 가게에 연결된 스티커입니다', 409);
+  if ((q.owner_id && q.owner_id !== own.id) || (!q.owner_id && q.store_id && q.store_id !== st.id)) return err('이미 다른 가게에 연결된 스티커입니다', 409);
   const label = String(b.label || 'door').trim().slice(0, 12) || 'door';
   await env.DB.prepare(`UPDATE qr_codes SET store_id = ?, owner_id = ?, label = ?, linked_at = datetime('now') WHERE code = ?`).bind(st.id, own.id, label, code).run();
   return json({ code, store_id: st.id, store_name: st.name, label });
@@ -893,6 +966,7 @@ export default {
       if (req.method === 'GET') {
         if (p === '/') return json({ ok: true, service: 'honbap-api' });
         if (p === '/stores') return storesBbox(env, u);
+        if (/^\/stores\/[^/]+\/ratings\/countries$/.test(p)) return ratingsByCountry(env, p.split('/')[2]);
         if (p === '/stores/search') return search(env, u);
         if (p === '/geo/search') return geoSearch(env, u);
         let m = p.match(/^\/stores\/([0-9a-f-]{8,40})\/menus$/i);
@@ -934,6 +1008,7 @@ export default {
         }
         if (p === '/auth/logout') return logout(env, req);
         if (p === '/auth/delete') return deleteAccount(env, req);
+        if (/^\/q\/[^/]+\/link$/i.test(p)) return (await limited(env, req, 'qrpin', 40)) ? tooMany() : qrWebLink(env, req, p.split('/')[2].toUpperCase());
         if (p === '/qr/link') {
           const own = await ownerOf(env, req);
           if (!own) return err('login required', 401);

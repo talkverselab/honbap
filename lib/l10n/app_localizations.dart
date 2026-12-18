@@ -1693,6 +1693,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{n} scans · {m} in 30 days'**
   String qrScans(String n, String m);
+
+  /// No description provided for @travelerMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Traveler mode'**
+  String get travelerMode;
+
+  /// No description provided for @travelerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Local specialties first, then Korean dishes most featured on food blogs.'**
+  String get travelerHint;
+
+  /// No description provided for @googleReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Maps reviews'**
+  String get googleReviews;
+
+  /// No description provided for @countryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Where are you from? (optional)'**
+  String get countryLabel;
+
+  /// No description provided for @ratingsByCountry.
+  ///
+  /// In en, this message translates to:
+  /// **'Ratings by nationality'**
+  String get ratingsByCountry;
 }
 
 class _AppLocalizationsDelegate

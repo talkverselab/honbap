@@ -887,4 +887,19 @@ class AppLocalizationsKo extends AppLocalizations {
   String qrScans(String n, String m) {
     return '조회 $n회 · 최근 30일 $m회';
   }
+
+  @override
+  String get travelerMode => '트래블러 모드';
+
+  @override
+  String get travelerHint => '그 지역 대표 음식과 블로그에 많이 소개된 한국 음식을 먼저 보여 줍니다.';
+
+  @override
+  String get googleReviews => '구글 지도 리뷰';
+
+  @override
+  String get countryLabel => '국적 (선택)';
+
+  @override
+  String get ratingsByCountry => '국적별 평가';
 }

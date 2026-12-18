@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 
+import 'package:shared_preferences/shared_preferences.dart';
+
 import '../data/app_settings.dart';
+import '../models/recommendation.dart';
+import '../widgets/country_picker.dart';
 import '../data/store_repository.dart';
 import '../l10n/l10n.dart';
 import '../util/layout.dart';
@@ -16,6 +20,8 @@ class RoleScreen extends StatelessWidget {
 
   Future<void> _customer() async {
     await AppSettings.setRole('customer');
+    final c = (await SharedPreferences.getInstance()).getString('country');
+    if (c != null) repository.setProfile(Profile(country: c)).catchError((_) {});
     onDone();
   }
 
@@ -36,6 +42,7 @@ class RoleScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Align(alignment: Alignment.centerRight, child: LanguageMenu()),
+              if (context.isEn) Padding(padding: const EdgeInsets.only(bottom: 8), child: _CountryField()),
               const Spacer(),
               const Illust(2, wide: true),
               const SizedBox(height: 20),
@@ -110,4 +117,32 @@ class LanguageMenu extends StatelessWidget {
       ),
     );
   }
+}
+
+/// 외국어 화면에서만: 국적 고르기(선택). 고른 값은 기기에 두었다가 손님으로 시작할 때 서버에 보낸다.
+class _CountryField extends StatefulWidget {
+  @override
+  State<_CountryField> createState() => _CountryFieldState();
+}
+
+class _CountryFieldState extends State<_CountryField> {
+  String? _v;
+
+  @override
+  void initState() {
+    super.initState();
+    SharedPreferences.getInstance().then((p) {
+      if (mounted) setState(() => _v = p.getString('country'));
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => CountryPicker(
+        key: ValueKey(_v),
+        value: _v,
+        onChanged: (v) async {
+          (await SharedPreferences.getInstance()).setString('country', v);
+          if (mounted) setState(() => _v = v);
+        },
+      );
 }

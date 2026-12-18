@@ -13,6 +13,8 @@ import '../widgets/principle_tags.dart';
 import '../widgets/rating_view.dart';
 import '../widgets/scene_image.dart';
 import '../widgets/illust.dart';
+import '../models/recommendation.dart';
+import '../util/countries.dart';
 
 class StoreDetailScreen extends StatefulWidget {
   const StoreDetailScreen({
@@ -36,12 +38,17 @@ class _StoreDetailScreenState extends State<StoreDetailScreen> {
   List<MenuItem> _menus = [];
   bool _visited = false;
 
+  List<CountryRating> _byCountry = const [];
+
   @override
   void initState() {
     super.initState();
     widget.repository.myRatings().then((m) {
       if (mounted && m[_store.id] != null) setState(() => _mine = m[_store.id]);
     });
+    widget.repository.ratingsByCountry(_store.id).then((v) {
+      if (mounted) setState(() => _byCountry = v);
+    }).catchError((_) {});
     widget.repository.menus(_store.id).then((m) {
       if (mounted) setState(() => _menus = m);
     });
@@ -121,6 +128,12 @@ class _StoreDetailScreenState extends State<StoreDetailScreen> {
   }
 
   /// 네이버 리뷰는 API 가 없어서 네이버 지도(앱 또는 웹)로 넘긴다.
+  /// 구글 지도에서 이 가게를 연다(영어 화면). 평점·리뷰는 구글 쪽에서 보이고, 리뷰 번역도 구글이 해 준다.
+  Future<void> _openGoogleReviews() async {
+    final q = Uri.encodeComponent('${_store.name} ${_store.address}');
+    await launchUrl(Uri.parse('https://www.google.com/maps/search/?api=1&query=$q'), mode: LaunchMode.externalApplication);
+  }
+
   Future<void> _openNaverReviews() async {
     final id = _store.naverPlaceId;
     final src = _store.sourceUrl;
@@ -249,12 +262,32 @@ class _StoreDetailScreenState extends State<StoreDetailScreen> {
           ),
           const SizedBox(height: 8),
           RatingBreakdown(s.ratings),
+          if (_byCountry.isNotEmpty) ...[
+            const SizedBox(height: 10),
+            Text(l.ratingsByCountry, style: theme.textTheme.bodySmall),
+            const SizedBox(height: 4),
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: [
+                for (final c in _byCountry)
+                  Chip(
+                    visualDensity: VisualDensity.compact,
+                    label: Text('${flagOf(c.country)} ${countryName(c.country, en: context.isEn)} ${c.avg.toStringAsFixed(1)} (${c.n})'),
+                  ),
+              ],
+            ),
+          ],
           const SizedBox(height: 12),
           OutlinedButton.icon(
             onPressed: _openNaverReviews,
             icon: const Icon(Icons.open_in_new),
             label: Text(l.naverReviews),
           ),
+          if (context.isEn) ...[
+            const SizedBox(height: 8),
+            OutlinedButton.icon(onPressed: _openGoogleReviews, icon: const Icon(Icons.open_in_new), label: Text(l.googleReviews)),
+          ],
           const SizedBox(height: 16),
           Text(l.directions, style: theme.textTheme.titleMedium),
           const SizedBox(height: 8),

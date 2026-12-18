@@ -487,5 +487,10 @@
         "type": "String"
       }
     }
-  }
+  },
+  "travelerMode": "Traveler mode",
+  "travelerHint": "Local specialties first, then Korean dishes most featured on food blogs.",
+  "googleReviews": "Google Maps reviews",
+  "countryLabel": "Where are you from? (optional)",
+  "ratingsByCountry": "Ratings by nationality"
 }

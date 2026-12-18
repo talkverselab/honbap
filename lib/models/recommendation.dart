@@ -22,8 +22,9 @@ class Recommendation {
 
 /// 성별·나이대(선택). 비슷한 이용자가 간 곳 추천에만 쓴다.
 class Profile {
-  const Profile({this.gender, this.ageBand});
+  const Profile({this.gender, this.ageBand, this.country});
 
+  final String? country; // ISO 두 글자(선택)
   final String? gender; // 'f' | 'm'
   final String? ageBand; // '10s'..'60s+'
 
@@ -58,4 +59,12 @@ class RegistrationStatus {
         'error' => l.regError,
         _ => l.regPending,
       };
+}
+
+/// 한 가게의 평가를 국적별로 묶은 것.
+class CountryRating {
+  const CountryRating({required this.country, required this.n, required this.avg});
+  final String country;
+  final int n;
+  final double avg;
 }

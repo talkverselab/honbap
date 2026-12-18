@@ -3,6 +3,7 @@ import '../util/en_text.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../data/app_settings.dart';
 import '../data/store_repository.dart';
 import '../l10n/l10n.dart';
 import '../util/layout.dart';
@@ -12,6 +13,7 @@ import '../models/store.dart';
 import '../widgets/principle_tags.dart';
 import 'store_detail_screen.dart';
 import '../widgets/illust.dart';
+import '../widgets/country_picker.dart';
 
 /// "AI 추천" — 지금 위치 근처에서 소비 패턴·거리·평점·간 곳·비슷한 이용자를 점수화해 보여 준다. 스폰서는 맨 위(표시).
 class RecommendScreen extends StatefulWidget {
@@ -43,6 +45,7 @@ class _RecommendScreenState extends State<RecommendScreen> {
     _profile = Profile(
       gender: p.getString('gender'),
       ageBand: p.getString('age_band'),
+      country: p.getString('country'),
     );
     _profileOpen = _profile.gender == null && _profile.ageBand == null;
   }
@@ -51,6 +54,7 @@ class _RecommendScreenState extends State<RecommendScreen> {
     final p = await SharedPreferences.getInstance();
     if (np.gender != null) await p.setString('gender', np.gender!);
     if (np.ageBand != null) await p.setString('age_band', np.ageBand!);
+    if (np.country != null) await p.setString('country', np.country!);
     setState(() => _profile = np);
     await widget.repository.setProfile(np);
     _run();
@@ -73,6 +77,7 @@ class _RecommendScreenState extends State<RecommendScreen> {
         cuisines: _cuisines,
         kind: _kind,
         surprise: _surprise,
+        traveler: context.isEn && AppSettings.traveler.value,
       );
       if (!mounted) return;
       setState(() => _items = items);
@@ -108,6 +113,23 @@ class _RecommendScreenState extends State<RecommendScreen> {
             else
               const Illust(6, wide: true, radius: 16),
             const SizedBox(height: 12),
+            if (context.isEn)
+              ValueListenableBuilder<bool>(
+                valueListenable: AppSettings.traveler,
+                builder: (context, on, _) => Card(
+                  margin: const EdgeInsets.only(bottom: 12),
+                  child: SwitchListTile(
+                    value: on,
+                    onChanged: (v) async {
+                      await AppSettings.setTraveler(v);
+                      _run();
+                    },
+                    secondary: const Icon(Icons.luggage_outlined),
+                    title: Text(l.travelerMode),
+                    subtitle: Text(l.travelerHint),
+                  ),
+                ),
+              ),
             Text(l.recTitle, style: theme.textTheme.titleLarge),
             const SizedBox(height: 4),
             Text(l.recSub, style: theme.textTheme.bodySmall),
@@ -207,13 +229,18 @@ class _RecommendScreenState extends State<RecommendScreen> {
               en ? Profile.gendersEn : Profile.genders,
               _profile.gender,
               (v) =>
-                  _saveProfile(Profile(gender: v, ageBand: _profile.ageBand)),
+                  _saveProfile(Profile(gender: v, ageBand: _profile.ageBand, country: _profile.country)),
             ),
             const SizedBox(height: 6),
             chips(
               en ? Profile.ageBandsEn : Profile.ageBands,
               _profile.ageBand,
-              (v) => _saveProfile(Profile(gender: _profile.gender, ageBand: v)),
+              (v) => _saveProfile(Profile(gender: _profile.gender, ageBand: v, country: _profile.country)),
+            ),
+            const SizedBox(height: 6),
+            CountryPicker(
+              value: _profile.country,
+              onChanged: (v) => _saveProfile(Profile(gender: _profile.gender, ageBand: _profile.ageBand, country: v)),
             ),
           ],
         ),

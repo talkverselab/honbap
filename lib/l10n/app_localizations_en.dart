@@ -915,4 +915,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String qrScans(String n, String m) {
     return '$n scans · $m in 30 days';
   }
+
+  @override
+  String get travelerMode => 'Traveler mode';
+
+  @override
+  String get travelerHint =>
+      'Local specialties first, then Korean dishes most featured on food blogs.';
+
+  @override
+  String get googleReviews => 'Google Maps reviews';
+
+  @override
+  String get countryLabel => 'Where are you from? (optional)';
+
+  @override
+  String get ratingsByCountry => 'Ratings by nationality';
 }

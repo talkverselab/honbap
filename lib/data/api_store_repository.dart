@@ -244,7 +244,7 @@ class ApiStoreRepository implements StoreRepository {
       }) as num).toInt();
 
   @override
-  Future<List<Recommendation>> recommend({required double lat, required double lng, Set<Cuisine> cuisines = const {}, StoreKind? kind, bool surprise = false}) async {
+  Future<List<Recommendation>> recommend({required double lat, required double lng, Set<Cuisine> cuisines = const {}, StoreKind? kind, bool surprise = false, bool traveler = false}) async {
     final rows = await _get('/recommend', {
       'device': Device.id,
       'lat': '$lat',
@@ -253,6 +253,7 @@ class ApiStoreRepository implements StoreRepository {
       if (kind != null) 'kind': kind.name,
       'limit': '15',
       'surprise': '$surprise',
+      if (traveler) 'traveler': '1',
     }) as List;
     return [
       for (final r in rows.cast<Map<String, dynamic>>())
@@ -268,7 +269,16 @@ class ApiStoreRepository implements StoreRepository {
 
   @override
   Future<void> setProfile(Profile profile) =>
-      _post('/profile', {'p_device': Device.id, 'p_gender': profile.gender ?? '', 'p_age_band': profile.ageBand ?? ''});
+      _post('/profile', {'p_device': Device.id, 'p_gender': profile.gender ?? '', 'p_age_band': profile.ageBand ?? '', 'p_country': profile.country ?? ''});
+
+  @override
+  Future<List<CountryRating>> ratingsByCountry(String storeId) async {
+    final rows = await _get('/stores/$storeId/ratings/countries') as List;
+    return [
+      for (final r in rows.cast<Map<String, dynamic>>())
+        CountryRating(country: r['country'] as String, n: (r['n'] as num).toInt(), avg: (r['avg'] as num).toDouble()),
+    ];
+  }
 
   @override
   Future<MyStatus> myStatus() async {

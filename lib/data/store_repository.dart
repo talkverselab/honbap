@@ -46,7 +46,7 @@ abstract class StoreRepository {
   Future<int> report(Store store, ReportReason reason, {String? note});
 
   /// AI 추천(서버 규칙 점수). 3km 안, 광고 → 점수 순. [surprise] = "뭐 먹지?" 모드(상위 중 무작위 섞음).
-  Future<List<Recommendation>> recommend({required double lat, required double lng, Set<Cuisine> cuisines = const {}, StoreKind? kind, bool surprise = false});
+  Future<List<Recommendation>> recommend({required double lat, required double lng, Set<Cuisine> cuisines = const {}, StoreKind? kind, bool surprise = false, bool traveler = false});
 
   /// 반경 안 가장 가까운 가게(방문 감지).
   Future<NearStore?> nearest(double lat, double lng, int meters);
@@ -71,6 +71,9 @@ abstract class StoreRepository {
 
   /// 성별·나이대(선택) 저장.
   Future<void> setProfile(Profile profile);
+
+  /// 이 가게 평가의 국적별 요약(국적을 고른 사람의 평가만).
+  Future<List<CountryRating>> ratingsByCountry(String storeId);
 
   /// 내 포인트·평가 수·방문 수·배지.
   Future<MyStatus> myStatus();
@@ -188,7 +191,7 @@ class SampleStoreRepository implements StoreRepository {
   Future<int> requestAd({String? storeId, required String storeName, required String plan, required int months, required String contact, required String note}) async => 1;
 
   @override
-  Future<List<Recommendation>> recommend({required double lat, required double lng, Set<Cuisine> cuisines = const {}, StoreKind? kind, bool surprise = false}) async {
+  Future<List<Recommendation>> recommend({required double lat, required double lng, Set<Cuisine> cuisines = const {}, StoreKind? kind, bool surprise = false, bool traveler = false}) async {
     final list = await fetchStores();
     return [
       for (final s in list)
@@ -200,6 +203,9 @@ class SampleStoreRepository implements StoreRepository {
 
   @override
   Future<void> setProfile(Profile profile) async {}
+
+  @override
+  Future<List<CountryRating>> ratingsByCountry(String storeId) async => const [];
 
   @override
   Future<MyStatus> myStatus() async =>
