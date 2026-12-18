@@ -20,6 +20,9 @@ def find(no):
     return r[0]
 
 def read(pr, save=False):
+    if not pr.get('biz_doc_key'):   # 등록증을 아직 안 붙인 요청: 적어 준 이름·주소만
+        print('  (사업자등록증 아직 없음 — 가게 이름·주소는 요청에 적힌 것)')
+        return {'name': pr.get('store_name'), 'address': pr.get('address')}, {}
     img = rw.storage_get(pr['biz_doc_key'])
     if save:
         os.makedirs(os.path.join(ROOT, 'data', 'partner'), exist_ok=True)

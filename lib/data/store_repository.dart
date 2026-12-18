@@ -40,7 +40,10 @@ abstract class StoreRepository {
   Future<void> linkQr({required String code, required String storeId, required String label});
 
   /// 제휴 요청(상품·결제 없음, 서류는 사업자등록증 사진 하나). 요청 번호를 돌려준다. 운영자가 직접 승인한다.
-  Future<String> requestPartner({required Uint8List bizDoc, required String phone, required String contactName, required String kind, required String note});
+  Future<String> requestPartner({Uint8List? bizDoc, required String storeName, required String phone, required String contactName, required String kind, required String note});
+
+  /// 요청 뒤에 사업자등록증·메뉴판 사진을 붙인다.
+  Future<void> attachPartner(String no, {Uint8List? bizDoc, List<Uint8List> menus = const []});
   Future<List<Product>> products();
   Future<Order> createOrder({required String productId, String? storeId, int months = 1});
   Future<Order> order(String id);
@@ -160,8 +163,11 @@ class SampleStoreRepository implements StoreRepository {
   Future<void> linkQr({required String code, required String storeId, required String label}) async {}
 
   @override
-  Future<String> requestPartner({required Uint8List bizDoc, required String phone, required String contactName, required String kind, required String note}) async =>
+  Future<String> requestPartner({Uint8List? bizDoc, required String storeName, required String phone, required String contactName, required String kind, required String note}) async =>
       'HB-000000-0000';
+
+  @override
+  Future<void> attachPartner(String no, {Uint8List? bizDoc, List<Uint8List> menus = const []}) async {}
 
   @override
   Future<List<Product>> products() async => const [

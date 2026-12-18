@@ -1,6 +1,7 @@
 import 'partner_request_screen.dart';
 import 'qr_link_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 
 import '../data/app_settings.dart';
 import '../data/auth.dart';
@@ -34,6 +35,28 @@ class _OwnerHomeScreenState extends State<OwnerHomeScreen> {
   void initState() {
     super.initState();
     _load();
+  }
+
+  /// 제휴 요청에 사업자등록증(한 장)이나 메뉴판 사진(여러 장)을 나중에 붙인다.
+  Future<void> _attach(String no, String what) async {
+    final l = context.l10n, m = ScaffoldMessenger.of(context);
+    final picker = ImagePicker();
+    try {
+      if (what == 'biz') {
+        final x = await picker.pickImage(source: ImageSource.camera, imageQuality: 85, maxWidth: 2000);
+        final b = await x?.readAsBytes();
+        if (b == null) return;
+        await widget.repository.attachPartner(no, bizDoc: b);
+      } else {
+        final xs = await picker.pickMultiImage(imageQuality: 85, maxWidth: 2000);
+        if (xs.isEmpty) return;
+        await widget.repository.attachPartner(no, menus: [for (final x in xs.take(6)) await x.readAsBytes()]);
+      }
+      m.showSnackBar(SnackBar(content: Text(l.partnerAttached)));
+      _load();
+    } catch (_) {
+      m.showSnackBar(SnackBar(content: Text(l.partnerFailed)));
+    }
   }
 
   Future<void> _load() async {
@@ -212,6 +235,16 @@ class _OwnerHomeScreenState extends State<OwnerHomeScreen> {
                       'rejected' => l.partnerRejected(r.reason ?? ''),
                       _ => l.partnerPending,
                     }),
+                    trailing: r.status == 'rejected'
+                        ? null
+                        : PopupMenuButton<String>(
+                            icon: Icon(Icons.add_a_photo_outlined, color: r.hasBiz ? theme.colorScheme.outline : theme.colorScheme.primary),
+                            onSelected: (v) => _attach(r.no, v),
+                            itemBuilder: (_) => [
+                              PopupMenuItem(value: 'biz', child: Text(r.hasBiz ? '${l.partnerAddBiz} ✓' : l.partnerAddBiz)),
+                              PopupMenuItem(value: 'menu', child: Text(r.menus > 0 ? '${l.partnerAddMenu} (${r.menus})' : l.partnerAddMenu)),
+                            ],
+                          ),
                   ),
               ],
               if (d.registrations.isNotEmpty) ...[

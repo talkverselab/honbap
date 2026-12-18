@@ -78,7 +78,9 @@ class QrRow {
 
 /// 제휴 요청 한 건(요청 번호 no = HB-YYMMDD-0001, 운영자가 직접 승인).
 class PartnerRow {
-  const PartnerRow({required this.no, required this.storeName, required this.status, this.reason, required this.createdAt});
+  const PartnerRow({required this.no, required this.storeName, required this.status, this.reason, required this.createdAt, this.hasBiz = true, this.menus = 0});
+  final bool hasBiz;
+  final int menus;
   final String no;
   final String storeName;
   final String status; // pending | approved | rejected

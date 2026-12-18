@@ -949,4 +949,24 @@ class AppLocalizationsMy extends AppLocalizations {
   @override
   String get dishGuess =>
       'ဆိုင်အမည်နဲ့ အမျိုးအစားကနေ ခန့်မှန်းထားတာမို့ တကယ့်မီနူးနဲ့ ကွာနိုင်ပါတယ်။';
+
+  @override
+  String get partnerStoreName => 'Store name';
+
+  @override
+  String get partnerBizLater =>
+      'You can skip the certificate now and add it later.';
+
+  @override
+  String get partnerNeedName =>
+      'Please enter the store name and a phone number.';
+
+  @override
+  String get partnerAddBiz => 'Add business certificate';
+
+  @override
+  String get partnerAddMenu => 'Add menu photos';
+
+  @override
+  String get partnerAttached => 'Uploaded.';
 }

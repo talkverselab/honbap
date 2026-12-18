@@ -916,4 +916,22 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get dishGuess => '가게 이름과 업종으로 짐작한 것이라 실제 메뉴와 다를 수 있습니다.';
+
+  @override
+  String get partnerStoreName => '가게 이름';
+
+  @override
+  String get partnerBizLater => '사업자등록증은 지금 없어도 됩니다. 나중에 올릴 수 있습니다.';
+
+  @override
+  String get partnerNeedName => '가게 이름과 연락처를 적어 주세요.';
+
+  @override
+  String get partnerAddBiz => '사업자등록증 올리기';
+
+  @override
+  String get partnerAddMenu => '메뉴판 사진 올리기';
+
+  @override
+  String get partnerAttached => '올렸습니다.';
 }

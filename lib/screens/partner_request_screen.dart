@@ -18,7 +18,7 @@ class PartnerRequestScreen extends StatefulWidget {
 }
 
 class _PartnerRequestScreenState extends State<PartnerRequestScreen> {
-  final _phone = TextEditingController(), _contact = TextEditingController(), _note = TextEditingController();
+  final _name = TextEditingController(), _phone = TextEditingController(), _contact = TextEditingController(), _note = TextEditingController();
   final _picker = ImagePicker();
   Uint8List? _doc;
   final _agree = [false, false, false];
@@ -28,7 +28,7 @@ class _PartnerRequestScreenState extends State<PartnerRequestScreen> {
 
   @override
   void dispose() {
-    for (final c in [_phone, _contact, _note]) {
+    for (final c in [_name, _phone, _contact, _note]) {
       c.dispose();
     }
     super.dispose();
@@ -43,8 +43,8 @@ class _PartnerRequestScreenState extends State<PartnerRequestScreen> {
   Future<void> _submit() async {
     final l = context.l10n, m = ScaffoldMessenger.of(context);
     final doc = _doc;
-    if (doc == null || _phone.text.trim().isEmpty) {
-      m.showSnackBar(SnackBar(content: Text(l.partnerNeedDoc)));
+    if (_name.text.trim().length < 2 || _phone.text.trim().isEmpty) {
+      m.showSnackBar(SnackBar(content: Text(l.partnerNeedName)));
       return;
     }
     if (_agree.contains(false)) {
@@ -55,6 +55,7 @@ class _PartnerRequestScreenState extends State<PartnerRequestScreen> {
     try {
       final no = await widget.repository.requestPartner(
         bizDoc: doc,
+        storeName: _name.text.trim(),
         phone: _phone.text.trim(),
         contactName: _contact.text.trim(),
         kind: _kind.name,
@@ -109,9 +110,13 @@ class _PartnerRequestScreenState extends State<PartnerRequestScreen> {
               title: Text(principles[i], style: theme.textTheme.bodyMedium),
             ),
           const Divider(height: 28),
+          TextField(controller: _name, decoration: InputDecoration(labelText: l.partnerStoreName)),
+          const SizedBox(height: 12),
+          TextField(controller: _phone, decoration: InputDecoration(labelText: l.partnerPhone), keyboardType: TextInputType.phone),
+          const SizedBox(height: 20),
           Text(l.partnerBizDoc, style: theme.textTheme.titleSmall),
           const SizedBox(height: 4),
-          Text(l.partnerBizHint, style: theme.textTheme.bodySmall),
+          Text(l.partnerBizLater, style: theme.textTheme.bodySmall),
           const SizedBox(height: 8),
           if (_doc case final d?)
             ClipRRect(borderRadius: BorderRadius.circular(12), child: Image.memory(d, height: 180, fit: BoxFit.cover)),
@@ -137,8 +142,6 @@ class _PartnerRequestScreenState extends State<PartnerRequestScreen> {
           ),
           const SizedBox(height: 16),
           TextField(controller: _contact, decoration: InputDecoration(labelText: l.partnerContact)),
-          const SizedBox(height: 12),
-          TextField(controller: _phone, decoration: InputDecoration(labelText: l.partnerPhone), keyboardType: TextInputType.phone),
           const SizedBox(height: 16),
           SegmentedButton<StoreKind>(
             segments: [for (final k in StoreKind.values) ButtonSegment(value: k, label: Text(k.lbl(context)))],

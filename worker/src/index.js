@@ -552,7 +552,7 @@ async function deleteAccount(env, req) {
   const own = await ownerOf(env, req);
   if (!own) return err('login required', 401);
   const { results } = await env.DB.prepare('SELECT biz_doc_key, menu_photo_keys FROM registrations WHERE owner_id = ?').bind(own.id).all();
-  const pk = (await env.DB.prepare('SELECT biz_doc_key FROM partner_requests WHERE owner_id = ?').bind(own.id).all()).results.map((r) => r.biz_doc_key);
+  const pk = (await env.DB.prepare('SELECT biz_doc_key, menu_keys FROM partner_requests WHERE owner_id = ?').bind(own.id).all()).results.flatMap((r) => [r.biz_doc_key, ...JSON.parse(r.menu_keys || '[]')]);
   const keys = [...results.flatMap((r) => [r.biz_doc_key, ...JSON.parse(r.menu_photo_keys || '[]')]), ...pk].filter(Boolean);
   for (let i = 0; i < keys.length; i += 500) await env.BIZ.delete(keys.slice(i, i + 500));
   await env.DB.batch([
@@ -574,21 +574,48 @@ async function partnerRequest(env, own, req) {
   const f = await req.formData().catch(() => null);
   if (!f) return err('multipart');
   if (f.get('agreed') !== '1') return err('세 가지 원칙에 동의해 주세요');
-  const biz = f.get('biz');
-  if (!(biz && typeof biz === 'object' && biz.size > 0 && biz.size <= 10 * 1024 * 1024 && /^image\/(jpeg|png|webp)$/.test(biz.type || 'image/jpeg')))
-    return err('사업자등록증 사진(10MB 이하 jpeg/png/webp)');
+  // 사업자등록증은 나중에 붙여도 된다. 없으면 가게 이름이 있어야 한다.
+  const biz = f.get('biz'), hasBiz = biz && typeof biz === 'object' && biz.size > 0;
+  if (hasBiz && !imgOk(biz)) return err('사업자등록증 사진(10MB 이하 jpeg/png/webp)');
+  const storeName = String(f.get('store_name') || '').trim().slice(0, 80);
+  if (!hasBiz && storeName.length < 2) return err('가게 이름을 적어 주세요');
   const open = await env.DB.prepare(`SELECT count(*) AS c FROM partner_requests WHERE owner_id = ? AND status = 'pending'`).bind(own.id).first();
   if (open.c >= 5) return err('확인을 기다리는 요청이 이미 5건 있습니다');
-  const key = `partner/${own.id}/${Date.now()}/biz.jpg`;
-  await env.BIZ.put(key, biz.stream(), { httpMetadata: { contentType: biz.type || 'image/jpeg' } });
+  const key = hasBiz ? `partner/${own.id}/${Date.now()}/biz.jpg` : null;
+  if (hasBiz) await env.BIZ.put(key, biz.stream(), { httpMetadata: { contentType: biz.type || 'image/jpeg' } });
   const kind = ['honbap', 'honsul', 'both'].includes(f.get('kind')) ? f.get('kind') : 'honbap';
   const cut = (k, n) => String(f.get(k) || '').trim().slice(0, n) || null;
   const dev = f.get('device') || '';
-  const r = await env.DB.prepare(`INSERT INTO partner_requests (owner_id, device_id, biz_doc_key, phone, contact_name, kind, note, agreed)
-    VALUES (?, ?, ?, ?, ?, ?, ?, 1) RETURNING id`).bind(own.id, DEVICE.test(dev) ? dev : null, key, cut('phone', 40), cut('contact_name', 40), kind, cut('note', 500)).first();
+  const r = await env.DB.prepare(`INSERT INTO partner_requests (owner_id, device_id, biz_doc_key, store_name, address, phone, contact_name, kind, note, agreed)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1) RETURNING id`).bind(own.id, DEVICE.test(dev) ? dev : null, key, storeName || null, cut('address', 200), cut('phone', 40), cut('contact_name', 40), kind, cut('note', 500)).first();
   const no = `HB-${todayKst().replaceAll('-', '').slice(2)}-${String(r.id).padStart(4, '0')}`;
   await env.DB.prepare('UPDATE partner_requests SET no = ? WHERE id = ?').bind(no, r.id).run();
   return json({ id: r.id, no, status: 'pending' });
+}
+
+const imgOk = (x) => x && typeof x === 'object' && x.size > 0 && x.size <= 10 * 1024 * 1024 && /^image\/(jpeg|png|webp)$/.test(x.type || 'image/jpeg');
+// POST /partner/attach (multipart: no, biz?, menu? 여러 장): 요청 뒤에 사업자등록증·메뉴판 사진을 붙인다.
+async function partnerAttach(env, own, req) {
+  const f = await req.formData().catch(() => null);
+  if (!f) return err('multipart');
+  const pr = await env.DB.prepare('SELECT id, biz_doc_key, menu_keys FROM partner_requests WHERE no = ? AND owner_id = ?').bind(String(f.get('no') || ''), own.id).first();
+  if (!pr) return err('요청을 찾지 못했습니다', 404);
+  const biz = f.get('biz'), menus = f.getAll('menu').filter((x) => x && typeof x === 'object' && x.size > 0);
+  if ((biz && typeof biz === 'object' && biz.size > 0 && !imgOk(biz)) || menus.some((m) => !imgOk(m))) return err('사진은 10MB 이하 jpeg/png/webp');
+  let bizKey = pr.biz_doc_key; const keys = JSON.parse(pr.menu_keys || '[]');
+  if (keys.length + menus.length > 12) return err('메뉴판 사진은 12장까지입니다');
+  if (imgOk(biz)) {
+    if (bizKey) await env.BIZ.delete(bizKey);
+    bizKey = `partner/${own.id}/${Date.now()}/biz.jpg`;
+    await env.BIZ.put(bizKey, biz.stream(), { httpMetadata: { contentType: biz.type || 'image/jpeg' } });
+  }
+  for (const [i, m] of menus.entries()) {
+    const k = `partner/${own.id}/${Date.now()}/menu-${i}.jpg`;
+    await env.BIZ.put(k, m.stream(), { httpMetadata: { contentType: m.type || 'image/jpeg' } });
+    keys.push(k);
+  }
+  await env.DB.prepare('UPDATE partner_requests SET biz_doc_key = ?, menu_keys = ? WHERE id = ?').bind(bizKey, JSON.stringify(keys), pr.id).run();
+  return json({ ok: true, has_biz: !!bizKey, menus: keys.length });
 }
 
 // ---------- 번호 QR 스티커 ----------
@@ -682,7 +709,7 @@ async function ownerMe(env, own) {
     env.DB.prepare('SELECT id, name, status, reject_reason, store_id, created_at FROM registrations WHERE owner_id = ? ORDER BY created_at DESC LIMIT 50').bind(own.id),
     env.DB.prepare(`SELECT o.*, p.name AS product_name, p.name_en AS product_name_en, s.name AS store_name FROM orders o
       JOIN products p ON p.id = o.product_id LEFT JOIN stores s ON s.id = o.store_id WHERE o.owner_id = ? ORDER BY o.created_at DESC LIMIT 50`).bind(own.id),
-    env.DB.prepare('SELECT id, no, store_name, status, reason, created_at, decided_at FROM partner_requests WHERE owner_id = ? ORDER BY created_at DESC LIMIT 50').bind(own.id),
+    env.DB.prepare(`SELECT id, no, store_name, status, reason, created_at, decided_at, biz_doc_key IS NOT NULL AS has_biz, json_array_length(coalesce(menu_keys, '[]')) AS menus FROM partner_requests WHERE owner_id = ? ORDER BY created_at DESC LIMIT 50`).bind(own.id),
     env.DB.prepare(`SELECT q.code, q.store_id, q.label, q.scans, q.linked_at, coalesce((SELECT sum(n) FROM qr_scan_days d WHERE d.code = q.code AND d.day >= date('now', '+9 hours', '-30 days')), 0) AS scans_30
       FROM qr_codes q WHERE q.owner_id = ? ORDER BY q.linked_at`).bind(own.id),
   ]);
@@ -1073,6 +1100,11 @@ export default {
           const own = await ownerOf(env, req);
           if (!own) return err('login required', 401);
           return (await limited(env, req, 'qrlink', 60)) ? tooMany() : qrLink(env, own, await body(req));
+        }
+        if (p === '/partner/attach') {
+          const own = await ownerOf(env, req);
+          if (!own) return err('login required', 401);
+          return (await limited(env, req, 'partner', 30)) ? tooMany() : partnerAttach(env, own, req);
         }
         if (p === '/partner/request') {
           const own = await ownerOf(env, req);

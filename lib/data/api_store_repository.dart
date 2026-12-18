@@ -127,7 +127,8 @@ class ApiStoreRepository implements StoreRepository {
       partners: [
         for (final r in ((j['partners'] ?? const []) as List).cast<Map<String, dynamic>>())
           PartnerRow(no: (r['no'] ?? '') as String, storeName: (r['store_name'] ?? '') as String, status: (r['status'] ?? 'pending') as String,
-              reason: r['reason'] as String?, createdAt: (r['created_at'] ?? '') as String),
+              reason: r['reason'] as String?, createdAt: (r['created_at'] ?? '') as String,
+              hasBiz: (r['has_biz'] ?? 1) != 0, menus: ((r['menus'] ?? 0) as num).toInt()),
       ],
       qrs: [
         for (final r in ((j['qrs'] ?? const []) as List).cast<Map<String, dynamic>>())
@@ -143,14 +144,27 @@ class ApiStoreRepository implements StoreRepository {
   }
 
   @override
-  Future<String> requestPartner({required Uint8List bizDoc, required String phone, required String contactName, required String kind, required String note}) async {
+  Future<String> requestPartner({Uint8List? bizDoc, required String storeName, required String phone, required String contactName, required String kind, required String note}) async {
     final req = http.MultipartRequest('POST', _u('/partner/request'))
       ..headers.addAll(_auth)
-      ..fields.addAll({'device': Device.id, 'phone': phone, 'contact_name': contactName, 'kind': kind, 'note': note, 'agreed': '1'})
-      ..files.add(http.MultipartFile.fromBytes('biz', bizDoc, filename: 'biz.jpg', contentType: _jpeg));
+      ..fields.addAll({'device': Device.id, 'store_name': storeName, 'phone': phone, 'contact_name': contactName, 'kind': kind, 'note': note, 'agreed': '1'});
+    if (bizDoc != null) req.files.add(http.MultipartFile.fromBytes('biz', bizDoc, filename: 'biz.jpg', contentType: _jpeg));
     final r = await http.Response.fromStream(await _http.send(req));
     if (r.statusCode != 200) throw Exception('${r.statusCode} ${r.body}');
     return (jsonDecode(r.body) as Map<String, dynamic>)['no'] as String;
+  }
+
+  @override
+  Future<void> attachPartner(String no, {Uint8List? bizDoc, List<Uint8List> menus = const []}) async {
+    final req = http.MultipartRequest('POST', _u('/partner/attach'))
+      ..headers.addAll(_auth)
+      ..fields['no'] = no;
+    if (bizDoc != null) req.files.add(http.MultipartFile.fromBytes('biz', bizDoc, filename: 'biz.jpg', contentType: _jpeg));
+    for (final m in menus) {
+      req.files.add(http.MultipartFile.fromBytes('menu', m, filename: 'menu.jpg', contentType: _jpeg));
+    }
+    final r = await http.Response.fromStream(await _http.send(req));
+    if (r.statusCode != 200) throw Exception('${r.statusCode} ${r.body}');
   }
 
   @override

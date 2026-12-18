@@ -274,5 +274,11 @@
   "dishFind": "{name} 파는 가게 찾기",
   "dishKnownFor": "대표 음식",
   "dishKoreanName": "한국어 이름",
-  "dishGuess": "가게 이름과 업종으로 짐작한 것이라 실제 메뉴와 다를 수 있습니다."
+  "dishGuess": "가게 이름과 업종으로 짐작한 것이라 실제 메뉴와 다를 수 있습니다.",
+  "partnerStoreName": "가게 이름",
+  "partnerBizLater": "사업자등록증은 지금 없어도 됩니다. 나중에 올릴 수 있습니다.",
+  "partnerNeedName": "가게 이름과 연락처를 적어 주세요.",
+  "partnerAddBiz": "사업자등록증 올리기",
+  "partnerAddMenu": "메뉴판 사진 올리기",
+  "partnerAttached": "올렸습니다."
 }

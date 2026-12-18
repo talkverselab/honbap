@@ -900,6 +900,26 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get dishGuess => '根据店名和类别推测，实际菜单可能不同。';
+
+  @override
+  String get partnerStoreName => 'Store name';
+
+  @override
+  String get partnerBizLater =>
+      'You can skip the certificate now and add it later.';
+
+  @override
+  String get partnerNeedName =>
+      'Please enter the store name and a phone number.';
+
+  @override
+  String get partnerAddBiz => 'Add business certificate';
+
+  @override
+  String get partnerAddMenu => 'Add menu photos';
+
+  @override
+  String get partnerAttached => 'Uploaded.';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).

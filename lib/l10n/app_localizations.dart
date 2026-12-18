@@ -1802,6 +1802,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Guessed from the store name and category, so the actual menu may differ.'**
   String get dishGuess;
+
+  /// No description provided for @partnerStoreName.
+  ///
+  /// In en, this message translates to:
+  /// **'Store name'**
+  String get partnerStoreName;
+
+  /// No description provided for @partnerBizLater.
+  ///
+  /// In en, this message translates to:
+  /// **'You can skip the certificate now and add it later.'**
+  String get partnerBizLater;
+
+  /// No description provided for @partnerNeedName.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter the store name and a phone number.'**
+  String get partnerNeedName;
+
+  /// No description provided for @partnerAddBiz.
+  ///
+  /// In en, this message translates to:
+  /// **'Add business certificate'**
+  String get partnerAddBiz;
+
+  /// No description provided for @partnerAddMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Add menu photos'**
+  String get partnerAddMenu;
+
+  /// No description provided for @partnerAttached.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploaded.'**
+  String get partnerAttached;
 }
 
 class _AppLocalizationsDelegate

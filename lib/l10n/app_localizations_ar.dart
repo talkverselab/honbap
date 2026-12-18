@@ -938,4 +938,24 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get dishGuess =>
       'تقدير مبني على اسم المطعم وفئته، لذا قد تختلف القائمة الفعلية.';
+
+  @override
+  String get partnerStoreName => 'Store name';
+
+  @override
+  String get partnerBizLater =>
+      'You can skip the certificate now and add it later.';
+
+  @override
+  String get partnerNeedName =>
+      'Please enter the store name and a phone number.';
+
+  @override
+  String get partnerAddBiz => 'Add business certificate';
+
+  @override
+  String get partnerAddMenu => 'Add menu photos';
+
+  @override
+  String get partnerAttached => 'Uploaded.';
 }

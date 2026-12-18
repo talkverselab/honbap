@@ -503,5 +503,11 @@
   },
   "dishKnownFor": "Known for",
   "dishKoreanName": "Korean name",
-  "dishGuess": "Guessed from the store name and category, so the actual menu may differ."
+  "dishGuess": "Guessed from the store name and category, so the actual menu may differ.",
+  "partnerStoreName": "Store name",
+  "partnerBizLater": "You can skip the certificate now and add it later.",
+  "partnerNeedName": "Please enter the store name and a phone number.",
+  "partnerAddBiz": "Add business certificate",
+  "partnerAddMenu": "Add menu photos",
+  "partnerAttached": "Uploaded."
 }
