@@ -1,6 +1,7 @@
 #!/usr/bin/python3
 """번호 QR 스티커: 번호 발급 + 인쇄용 PDF.
   /usr/bin/python3 tools/qr.py make <세트 수> [--tables 10] [--batch 이름]   번호를 서버에 발급하고 인쇄 파일을 만든다
+  /usr/bin/python3 tools/qr.py sheet <batch>                                 집 프린터용 A4(한 장 = 한 세트) a4_sets.pdf
   /usr/bin/python3 tools/qr.py list                                          발급된 번호·연결 상태·조회 수
 한 세트 = 문 스티커 1장(100mm) + 테이블 스티커 N장(50mm). 스티커에는 가게·테이블 번호를 찍지 않는다(사장님 앱으로 찍어 연결).
 QR 주소는 대문자(HTTPS://HONBOB.APP/Q/<번호>) — 칸 수 25×25, 오류 복원 Q.
@@ -71,11 +72,32 @@ def make(sets, tables, batch):
     if tab: pdf(head % TABLE_CSS + ''.join(tab), os.path.join(out, 'table.pdf'))
     print('%d세트(문 %d장 · 테이블 %d장) → %s' % (sets, len(door), len(tab), out))
 
+def sheet(batch):
+    """집 프린터용: A4 한 장 = 한 세트(문 1장 + 테이블 10장까지). 이미 발급한 묶음의 codes.csv 로 만든다. → a4_sets.pdf"""
+    out = os.path.join(ROOT, 'design', 'partner', 'print', batch)
+    rows = list(csv.DictReader(open(os.path.join(out, 'codes.csv'), encoding='utf-8-sig')))
+    ic = icon(); year = datetime.date.today().year + (1 if datetime.date.today().month >= 11 else 0)
+    sets = {}
+    for r in rows: sets.setdefault(r['set'], []).append(r)
+    pos = [(110, 0), (110, 56)] + [(c * 58, 112 + r * 58) for r in range(3) for c in range(3)]   # 테이블 자리(mm): 문 옆 2 + 아래 3×3
+    pages = []
+    for k, rs in sets.items():
+        door = [r for r in rs if r['kind'] == 'door'][:1]; tabs = [r for r in rs if r['kind'] == 'table'][:len(pos)]
+        h = ''.join('<div class="a" style="left:0;top:0">%s</div>' % DOOR.format(icon=ic, qr=qr_svg(r['code']), code=r['code'], year=year) for r in door)
+        h += ''.join('<div class="a" style="left:%dmm;top:%dmm">%s</div>' % (x, y, TABLE.format(icon=ic, qr=qr_svg(r['code']), code=r['code'])) for r, (x, y) in zip(tabs, pos))
+        pages.append('<div class="sheet"><div class="in">%s</div><div class="foot">세트 %s · 주황 테두리 안쪽 2mm 에서 자르세요</div></div>' % (h, k))
+    css = DOOR_CSS.split('}', 1)[1].replace('.pg{', '.a .pg:has(.top){').replace('page-break-after:always;', '') + \
+          TABLE_CSS.split('}', 1)[1].replace('.pg{', '.a .pg:not(:has(.top)){').replace('page-break-after:always;', '').replace('.s{', '.pg:not(:has(.top)) .s{').replace('.h{', '.pg:not(:has(.top)) .h{')
+    css = css.replace('.s{width:94.8mm', '.pg:has(.top) .s{width:94.8mm')
+    head = '<!doctype html><meta charset="utf-8"><style>@page{size:A4;margin:0}body{margin:0;font-family:%s;color:#1F2937}.sheet{width:210mm;height:297mm;position:relative;page-break-after:always;overflow:hidden}.in{position:absolute;left:14mm;top:8mm}.a{position:absolute}.foot{position:absolute;left:14mm;bottom:3mm;font-size:2.6mm;color:#9CA3AF}%s</style>' % (FONT, css)
+    pdf(head + ''.join(pages), os.path.join(out, 'a4_sets.pdf')); print(len(pages), '장 →', os.path.join(out, 'a4_sets.pdf'))
+
 def main():
     a = sys.argv[1:]
     if a[:1] == ['make']:
         o = dict(zip(a[2::2], a[3::2]))
         make(int(a[1]), int(o.get('--tables', 10)), o.get('--batch') or datetime.date.today().strftime('%y%m%d'))
+    elif a[:1] == ['sheet']: sheet(a[1])
     elif a[:1] == ['list']:
         rs = d1.admin('qrs', {}); print(len(rs), '장 · 연결', sum(1 for r in rs if r['store_id']), '장')
         for r in rs:
