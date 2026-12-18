@@ -1,0 +1,85 @@
+#!/usr/bin/python3
+"""번호 QR 스티커: 번호 발급 + 인쇄용 PDF.
+  /usr/bin/python3 tools/qr.py make <세트 수> [--tables 10] [--batch 이름]   번호를 서버에 발급하고 인쇄 파일을 만든다
+  /usr/bin/python3 tools/qr.py list                                          발급된 번호·연결 상태·조회 수
+한 세트 = 문 스티커 1장(100mm) + 테이블 스티커 N장(50mm). 스티커에는 가게·테이블 번호를 찍지 않는다(사장님 앱으로 찍어 연결).
+QR 주소는 대문자(HTTPS://HONBOB.APP/Q/<번호>) — 칸 수 25×25, 오류 복원 Q.
+출력 design/partner/print/<batch>/: codes.csv(세트·종류·번호·주소), door.pdf·table.pdf(한 쪽 = 한 장, 사방 재단 여백 2mm, 쪽 순서 = 세트 순).
+필요: segno(`pip install --target <폴더> segno` 뒤 PYTHONPATH), Google Chrome."""
+import sys, os, csv, base64, subprocess, datetime, tempfile
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+import d1
+CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+URL = 'HTTPS://HONBOB.APP/Q/'
+FONT = '"Apple SD Gothic Neo","Noto Sans KR",sans-serif'
+
+def qr_svg(code):
+    import segno, io
+    b = io.BytesIO(); segno.make(URL + code, error='q', boost_error=False).save(b, kind='svg', border=2, dark='#1F2937', xmldecl=False, svgns=True, nl=False, omitsize=True)
+    return 'data:image/svg+xml;base64,' + base64.b64encode(b.getvalue()).decode()
+
+def icon():
+    return 'data:image/png;base64,' + base64.b64encode(open(os.path.join(ROOT, 'design', 'partner', 'icon.png'), 'rb').read()).decode()
+
+# 치수는 mm. 판 = 스티커 + 사방 2mm 재단 여백(바탕 주황이 여백까지 이어진다).
+DOOR = '''<div class="pg"><div class="s"><div class="top"><img src="{icon}"><div class="t"><b>1인 손님</b><br>환영합니다</div></div>
+<div class="e">Solo Diners Welcome</div><div class="lg"><span>欢迎一人用餐</span><span>おひとり様 歓迎</span></div>
+<div class="qr"><img src="{qr}"><div><div class="q1">메뉴 · 가게 정보</div><div class="q2">Menu in English · 中文 · 日本語</div><div class="q3">honbob.app</div></div></div>
+<div class="y"><span>{year}</span>혼술혼밥 인증<i>{code}</i></div></div></div>'''
+DOOR_CSS = '''@page{size:104mm 104mm;margin:0}body{margin:0;font-family:%s;color:#1F2937}
+.pg{width:104mm;height:104mm;background:#F4801C;padding:4.6mm;box-sizing:border-box;page-break-after:always;overflow:hidden}
+.s{width:94.8mm;height:94.8mm;box-sizing:border-box;background:#fff;border-radius:6mm;padding:3.4mm 4.4mm;text-align:center;position:relative}
+.top{display:flex;align-items:center;justify-content:center;gap:3mm;text-align:left}.top img{width:21mm;height:21mm}
+.t{font-size:9.2mm;font-weight:900;letter-spacing:-.3mm;line-height:1.08}.t b{color:#F4801C}
+.e{font-size:6.2mm;font-weight:900;margin-top:1.6mm;font-family:"Avenir Next","Helvetica Neue",sans-serif}
+.lg{display:flex;justify-content:center;gap:2mm;margin-top:1.4mm}.lg span{font-size:5mm;font-weight:800;color:#C25E00;border:.5mm solid #F4801C;border-radius:9mm;padding:.8mm 3.4mm 1mm;white-space:nowrap}
+.qr{display:flex;align-items:center;gap:3.2mm;margin-top:2.6mm;background:#FFE8D2;border-radius:4mm;padding:2.2mm 3.6mm 2.2mm 2.2mm;text-align:left}
+.qr img{width:23.6mm;height:23.6mm;border-radius:1.8mm;background:#fff}
+.q1{font-size:4.6mm;font-weight:900}.q2{font-size:3.1mm;color:#6B7280;margin-top:.6mm}.q3{font-size:4mm;font-weight:800;color:#C25E00;margin-top:1mm}
+.y{position:absolute;bottom:3mm;left:0;right:0;display:flex;justify-content:center;gap:1.8mm;align-items:center;font-size:4mm;font-weight:800;color:#C25E00}
+.y span{background:#F4801C;color:#fff;border-radius:9mm;padding:.8mm 3mm}.y i{font-style:normal;font:2.6mm Menlo,monospace;color:#9CA3AF;letter-spacing:.3mm}''' % FONT
+TABLE = '''<div class="pg"><div class="s"><div class="h"><img src="{icon}"><b><i>MENU</i> 메뉴</b></div><img class="q" src="{qr}">
+<div class="l">English · 中文 · 日本語</div><div class="c">{code}</div></div></div>'''
+TABLE_CSS = '''@page{size:54mm 54mm;margin:0}body{margin:0;font-family:%s;color:#1F2937}
+.pg{width:54mm;height:54mm;background:#F4801C;padding:3.5mm;box-sizing:border-box;page-break-after:always;overflow:hidden}
+.s{width:47mm;height:47mm;box-sizing:border-box;background:#fff;border-radius:3.6mm;padding:1.6mm 2mm;text-align:center;position:relative}
+.h{display:flex;align-items:center;justify-content:center;gap:1.2mm}.h img{width:6.4mm;height:6.4mm}.h b{font-size:4.8mm;font-weight:900}.h b i{font-style:normal;color:#F4801C}
+.q{width:28mm;height:28mm;display:block;margin:.6mm auto 0}.l{font-size:2.9mm;font-weight:800;color:#C25E00;white-space:nowrap}
+.c{position:absolute;bottom:.9mm;left:0;right:0;font:2mm Menlo,monospace;color:#9CA3AF;letter-spacing:.3mm}''' % FONT
+
+def pdf(html, out):
+    with tempfile.TemporaryDirectory() as t:
+        f = os.path.join(t, 'p.html'); open(f, 'w', encoding='utf-8').write(html)
+        subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--user-data-dir=' + os.path.join(t, 'u'), '--no-pdf-header-footer', '--print-to-pdf=' + out, 'file://' + f],
+                       check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+def make(sets, tables, batch):
+    codes = d1.admin('qr_make', {'count': sets * (1 + tables), 'batch': batch})
+    out = os.path.join(ROOT, 'design', 'partner', 'print', batch); os.makedirs(out, exist_ok=True)
+    ic = icon(); year = datetime.date.today().year + (1 if datetime.date.today().month >= 11 else 0)
+    rows, door, tab = [], [], []
+    it = iter(codes)
+    for s in range(1, sets + 1):
+        c = next(it); rows.append((s, 'door', c, URL + c)); door.append(DOOR.format(icon=ic, qr=qr_svg(c), code=c, year=year))
+        for _ in range(tables):
+            c = next(it); rows.append((s, 'table', c, URL + c)); tab.append(TABLE.format(icon=ic, qr=qr_svg(c), code=c))
+    with open(os.path.join(out, 'codes.csv'), 'w', newline='', encoding='utf-8-sig') as f:
+        w = csv.writer(f); w.writerow(['set', 'kind', 'code', 'url']); w.writerows(rows)
+    head = '<!doctype html><meta charset="utf-8"><style>%s</style>'
+    pdf(head % DOOR_CSS + ''.join(door), os.path.join(out, 'door.pdf'))
+    if tab: pdf(head % TABLE_CSS + ''.join(tab), os.path.join(out, 'table.pdf'))
+    print('%d세트(문 %d장 · 테이블 %d장) → %s' % (sets, len(door), len(tab), out))
+
+def main():
+    a = sys.argv[1:]
+    if a[:1] == ['make']:
+        o = dict(zip(a[2::2], a[3::2]))
+        make(int(a[1]), int(o.get('--tables', 10)), o.get('--batch') or datetime.date.today().strftime('%y%m%d'))
+    elif a[:1] == ['list']:
+        rs = d1.admin('qrs', {}); print(len(rs), '장 · 연결', sum(1 for r in rs if r['store_id']), '장')
+        for r in rs:
+            if r['store_id']: print(r['code'], r['store_name'], r['label'], '조회', r['scans'])
+    else: print(__doc__)
+
+if __name__ == '__main__': main()

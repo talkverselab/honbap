@@ -902,7 +902,7 @@ export default {
         if (p === '/nearest') return nearest(env, u);
         if (p === '/recommend') return recommend(env, u);
         if (p === '/places') return places(env, u);
-        if (p.startsWith('/q/')) return qrOpen(env, p.slice(3).toUpperCase());
+        if (/^\/q\//i.test(p)) return qrOpen(env, p.slice(3).toUpperCase());
         if (p === '/admin/biz') return admin(env, req, 'biz', u);
         if (p === '/pay/products') return productsOut(env);
         m = p.match(/^\/pay\/checkout\/([0-9a-f-]{36})$/);
