@@ -98,9 +98,9 @@ def wide(batch):
 PROMISE = '''<div class="pg"><div class="z"><div class="s c"><div class="h"><img src="{icon}"><div><div class="t">혼술혼밥 인증</div><div class="e">Honbap: Table for One</div></div></div>
 <ol><li><i>1</i><div><b>어느 자리든 앉으세요</b><span>Any seat is yours</span></div></li><li><i>2</i><div><b>1인분 주문 됩니다</b><span>Single portions served</span></div></li><li><i>3</i><div><b>눈치·재촉 없습니다</b><span>No rush, same welcome</span></div></li></ol>
 <div class="qr"><img src="{qr}"><div><div class="q1">메뉴 · 가게 정보</div><div class="q2">Menu in English · 中文 · 日本語 +8</div><div class="q3">honbob.app <i>{code}</i></div></div></div></div></div></div>'''
-WELCOME = '''<div class="pg"><div class="z"><div class="s w1"><img src="{icon}"><div class="t"><b>1인 손님</b><br>환영합니다</div>
-<div class="e">Solo Diners Welcome</div><div class="lg"><span>欢迎一人用餐</span><span>おひとり様 歓迎</span><span>Mesa para uno, ¡bienvenido!</span></div>
-<div class="y"><span>{year}</span>혼술혼밥 인증</div></div></div></div>'''
+WELCOME = '''<div class="pg"><div class="z"><div class="s w1"><img src="{icon}"><div class="t"><b>혼술혼밥</b></div>
+<div class="e">Solo Diners<br>Welcome</div><div class="lg"><span>欢迎一人用餐</span><span>おひとり様 歓迎</span><span>Mesa para uno, ¡bienvenido!</span></div>
+<div class="y"><span>{year}</span>1인 손님 환영 가게</div></div></div></div>'''
 PLAIN_CSS = '''@page{size:100mm 100mm;margin:0}body{margin:0;font-family:%s}
 .pg{width:100mm;height:100mm;padding:1.5mm;box-sizing:border-box;page-break-after:always;overflow:hidden}.z{zoom:0.3666}
 .s{width:1000px;height:1000px;border-radius:90px;box-sizing:border-box;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center}
@@ -108,9 +108,9 @@ PLAIN_CSS = '''@page{size:100mm 100mm;margin:0}body{margin:0;font-family:%s}
 .a .t{font-size:118px;font-weight:900;letter-spacing:-3px;margin-top:34px;line-height:1.05}.a .e{font-size:50px;font-weight:700;margin-top:14px;letter-spacing:1px}
 .a .b{position:absolute;bottom:0;left:0;right:0;background:#fff;color:#C25E00;font-size:44px;font-weight:800;padding:26px 0 30px}
 .w1{background:#fff;color:#1F2937;border:24px solid #F4801C;padding:30px 30px 0}.w1 img{width:206px;height:206px}
-.w1 .t{font-size:98px;font-weight:900;letter-spacing:-3px;line-height:1.08;margin-top:8px}.w1 .t b{color:#F4801C}
-.w1 .e{font:900 72px "Avenir Next","Helvetica Neue",sans-serif;margin-top:16px;letter-spacing:-.5px}
-.w1 .lg{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 16px;margin-top:16px}.w1 .lg span{font-size:52px;font-weight:800;color:#C25E00;border:5px solid #F4801C;border-radius:999px;padding:5px 30px 9px;white-space:nowrap}
+.w1 .t{font-size:132px;font-weight:900;letter-spacing:-4px;line-height:1.05;margin-top:4px}.w1 .t b{color:#F4801C}
+.w1 .e{font:900 112px/1.02 "Avenir Next","Helvetica Neue",sans-serif;margin-top:10px;letter-spacing:-2px}
+.w1 .lg{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 14px;margin-top:20px}.w1 .lg span{font-size:46px;font-weight:800;color:#C25E00;border:5px solid #F4801C;border-radius:999px;padding:5px 30px 9px;white-space:nowrap}
 .w1 .y{position:absolute;bottom:26px;left:0;right:0;display:flex;justify-content:center;gap:18px;align-items:center;font-size:40px;font-weight:800;color:#C25E00}.w1 .y span{background:#F4801C;color:#fff;border-radius:999px;padding:6px 30px}
 .c{background:#fff;color:#1F2937;border:10px solid #F4801C}
 .c .h{background:#F4801C;color:#fff;width:100%%;padding:30px 0 26px;display:flex;align-items:center;justify-content:center;gap:28px}
