@@ -99,7 +99,7 @@ PROMISE = '''<div class="pg"><div class="z"><div class="s c"><div class="h"><img
 <ol><li><i>1</i><div><b>어느 자리든 앉으세요</b><span>Any seat is yours</span></div></li><li><i>2</i><div><b>1인분 주문 됩니다</b><span>Single portions served</span></div></li><li><i>3</i><div><b>눈치·재촉 없습니다</b><span>No rush, same welcome</span></div></li></ol>
 <div class="qr"><img src="{qr}"><div><div class="q1">메뉴 · 가게 정보</div><div class="q2">Menu in English · 中文 · 日本語 +8</div><div class="q3">honbob.app <i>{code}</i></div></div></div></div></div></div>'''
 WELCOME = '''<div class="pg"><div class="z"><div class="s w1"><img src="{icon}"><div class="t"><b>혼술혼밥</b></div>
-<div class="e">Solo Diners<br>Welcome</div><div class="bt"><div class="lg"><span>欢迎一人用餐</span><span>おひとり様 歓迎</span><span>other +20</span></div><img class="q" src="{qr}"></div><div class="u">honbob.app</div></div></div></div>'''
+<div class="e">Solo Diners<br>Welcome</div><div class="bt"><div class="lg"><span>欢迎一人用餐</span><span>おひとり様 歓迎</span><span>other +20</span></div></div><div class="u">honbob.app</div></div></div></div>'''
 PLAIN_CSS = '''@page{size:100mm 100mm;margin:0}body{margin:0;font-family:%s}
 .pg{width:100mm;height:100mm;padding:1.5mm;box-sizing:border-box;page-break-after:always;overflow:hidden}.z{zoom:0.3666}
 .s{width:1000px;height:1000px;border-radius:90px;box-sizing:border-box;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center}
@@ -109,9 +109,9 @@ PLAIN_CSS = '''@page{size:100mm 100mm;margin:0}body{margin:0;font-family:%s}
 .w1{background:#fff;color:#1F2937;border:24px solid #F4801C;padding:22px 30px 0}.w1 img{width:190px;height:190px}
 .w1 .t{font-size:132px;font-weight:900;letter-spacing:-4px;line-height:1.05;margin-top:4px}.w1 .t b{color:#F4801C}
 .w1 .e{font:900 112px/1.02 "Avenir Next","Helvetica Neue",sans-serif;margin-top:10px;letter-spacing:-2px}
-.w1 .u{position:absolute;left:0;right:0;bottom:22px;font:800 46px "Avenir Next","Helvetica Neue",sans-serif;color:#C25E00;letter-spacing:1px}
-.w1 .bt{position:absolute;left:54px;right:50px;bottom:92px;display:flex;align-items:flex-end;justify-content:space-between}.w1 .q{width:236px;height:236px;border-radius:0}
-.w1 .lg{display:flex;flex-direction:column;align-items:flex-start;gap:10px}.w1 .lg span{font-size:44px;font-weight:800;color:#C25E00;border:5px solid #F4801C;border-radius:999px;padding:5px 30px 9px;white-space:nowrap}
+.w1 .u{position:absolute;left:0;right:0;bottom:26px;font:800 54px "Avenir Next","Helvetica Neue",sans-serif;color:#C25E00;letter-spacing:1px}
+.w1 .bt{position:absolute;left:30px;right:30px;bottom:112px;display:flex;justify-content:center}.w1 .q{width:236px;height:236px;border-radius:0}
+.w1 .lg{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 16px}.w1 .lg span{font-size:52px;font-weight:800;color:#C25E00;border:5px solid #F4801C;border-radius:999px;padding:5px 30px 9px;white-space:nowrap}
 .w1 .y{position:absolute;bottom:26px;left:0;right:0;display:flex;justify-content:center;gap:18px;align-items:center;font-size:40px;font-weight:800;color:#C25E00}.w1 .y span{background:#F4801C;color:#fff;border-radius:999px;padding:6px 30px}
 .c{background:#fff;color:#1F2937;border:10px solid #F4801C}
 .c .h{background:#F4801C;color:#fff;width:100%%;padding:30px 0 26px;display:flex;align-items:center;justify-content:center;gap:28px}
@@ -131,7 +131,7 @@ def door_roll(batch):
     ic = icon(); head = '<!doctype html><meta charset="utf-8"><style>' + PLAIN_CSS + '</style>'
     t = datetime.date.today(); year = t.year + (1 if t.month >= 11 else 0)
     pdf(head + ''.join(PROMISE.format(icon=ic, qr=qr_svg(r['code']), code=r['code']) for r in rows), os.path.join(out, 'door_promise.pdf'))
-    pdf(head + WELCOME.format(icon=ic, qr=qr_svg('', dark='#C25E00', url='https://honbob.app')), os.path.join(ROOT, 'design', 'partner', 'door_welcome.pdf'))
+    pdf(head + WELCOME.format(icon=ic), os.path.join(ROOT, 'design', 'partner', 'door_welcome.pdf'))
     print(len(rows), '장 →', os.path.join(out, 'door_promise.pdf'), '· 공통 환영 스티커 → design/partner/door_welcome.pdf')
 
 def sheet(batch):
