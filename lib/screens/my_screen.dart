@@ -135,7 +135,18 @@ class _MyScreenState extends State<MyScreen> {
         .toList();
     final others = _stores.where((s) => (_mine[s.id]?.score ?? 0) < 4).toList();
     return Scaffold(
-      appBar: AppBar(title: Text(l.myTitle), actions: const [LanguageMenu()]),
+      appBar: AppBar(
+        title: Text(l.myTitle),
+        actions: [
+          // 손님으로 시작한 사람도 한눈에 사장님 쪽으로 갈 수 있게(맨 아래 단추만으로는 못 찾음)
+          TextButton.icon(
+            onPressed: _ownerLogin,
+            icon: const Icon(Icons.storefront_outlined, size: 18),
+            label: Text(l.tabOwner),
+          ),
+          const LanguageMenu(),
+        ],
+      ),
       body: RefreshIndicator(
         onRefresh: _load,
         child: ListView(
