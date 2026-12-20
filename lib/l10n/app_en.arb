@@ -519,5 +519,18 @@
         "type": "int"
       }
     }
-  }
+  },
+  "continueWith": "Continue with {name}",
+  "@continueWith": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "orEmail": "or use email",
+  "socialAgree": "By continuing you agree to the Terms of Use and Privacy Policy.",
+  "loginCancelled": "Sign-in was cancelled.",
+  "viewAsGuest": "See how guests see it",
+  "ownerAlsoGuest": "Your owner account works as a guest account too — the Find, Picks and My Log tabs are all yours."
 }

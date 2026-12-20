@@ -51,6 +51,7 @@ PRIV_KO = '''<p>혼술혼밥(이하 "앱")은 1인 손님이 편하게 갈 수 �
 <tr><td>손님</td><td>위치(앱을 쓰는 동안만)</td><td>근처 가게 표시와 추천, 가게에 머문 것을 "간 곳"으로 표시. 위치 자체는 기기 밖에 저장하지 않고, 근처 가게를 찾을 때 좌표를 서버에 보내 결과만 받습니다.</td></tr>
 <tr><td>사장님(가입)</td><td>이메일, 비밀번호(복원할 수 없게 변환해 저장), 이름·전화번호(선택)</td><td>로그인, 가게 관리, 연락</td></tr>
 <tr><td>사장님</td><td>사업자등록증 사진과 거기서 읽은 사업자등록번호·상호·대표자·개업일·주소</td><td>실제 사업자인지 확인(국세청 조회). 사진은 공개되지 않는 저장소에 둡니다.</td></tr>
+<tr><td>사장님(구글·애플·네이버·카카오로 로그인한 경우)</td><td>그 회사가 알려 주는 이메일, 이름(별명), 계정 고유번호</td><td>로그인과 계정 구분. 비밀번호는 받지 않으며, 그 회사에 있는 다른 정보(친구 목록·사진 등)는 요청하지 않습니다.</td></tr>
 <tr><td>사장님(제휴 요청)</td><td>가게 이름, 담당자 이름, 전화번호, 남긴 말, 메뉴판 사진(선택)</td><td>제휴 확인과 연락, 메뉴 정보 정리. 사진은 공개되지 않는 저장소에 둡니다.</td></tr>
 <tr><td>카메라(사장님이 쓸 때만)</td><td>QR 스티커 읽기, 사업자등록증 촬영</td><td>QR 을 읽는 영상은 저장하거나 보내지 않습니다. 찍은 사진은 직접 올린 것만 보냅니다.</td></tr>
 <tr><td>사장님</td><td>결제 내역(상품, 금액, 날짜)</td><td>스폰서 노출 기간 적용, 정산. 카드 번호 등 결제 수단 정보는 결제 대행사(토스페이먼츠)가 처리하며 앱은 받지 않습니다.</td></tr></table>
@@ -80,6 +81,7 @@ PRIV_EN = '''<p>Honbap: Table for One (the "app") helps solo diners find places 
 <tr><td>Guests</td><td>Location (only while using the app)</td><td>Showing and recommending nearby places, and marking a place as visited when you stay there. Your location is not stored off the device; coordinates are sent to our server only to look up nearby places.</td></tr>
 <tr><td>Owners (account)</td><td>Email, password (stored as a one-way hash), name and phone number (optional)</td><td>Sign-in, store management, contact</td></tr>
 <tr><td>Owners</td><td>Photo of the business registration certificate and the registration number, business name, representative, opening date and address read from it</td><td>Verifying the business with the National Tax Service. The photo is kept in private storage.</td></tr>
+<tr><td>Owners (signing in with Google, Apple, Naver or Kakao)</td><td>Email, name (nickname) and account identifier provided by that company</td><td>Signing in and telling accounts apart. We never receive your password and request nothing else from that company (no contacts, no photos).</td></tr>
 <tr><td>Owners (partner request)</td><td>Store name, contact name, phone number, message, menu photos (optional)</td><td>Reviewing the request, contacting you and preparing menu information. Photos are kept in private storage.</td></tr>
 <tr><td>Camera (owners, only while in use)</td><td>Reading QR stickers, photographing the certificate</td><td>Video used to read a QR code is never stored or sent. Only photos you choose to upload are sent.</td></tr>
 <tr><td>Owners</td><td>Payment records (product, amount, date)</td><td>Applying sponsored placement and accounting. Card details are handled by the payment processor (Toss Payments) and never reach the app.</td></tr></table>

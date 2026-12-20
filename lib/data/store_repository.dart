@@ -29,6 +29,18 @@ abstract class StoreRepository {
   // ---- 사장님 계정·결제 ----
   Future<(String token, Owner owner)> signup({required String email, required String password, String? name, String? phone});
   Future<(String token, Owner owner)> login({required String email, required String password});
+
+  /// 서버에 키가 들어 있어 쓸 수 있는 로그인 회사(apple·google·kakao·naver).
+  Future<List<String>> authProviders();
+
+  /// 웹 로그인(구글·카카오·네이버)을 시작하는 주소. challenge = 앱이 만든 비밀 값의 SHA-256.
+  String oauthStartUrl(String provider, String challenge);
+
+  /// 웹 로그인 마무리: 돌아온 한 번용 값 + 비밀 값.
+  Future<(String token, Owner owner)> oauthFinish({required String code, required String verifier});
+
+  /// 앱 안에서 받은 ID 토큰으로 로그인(아이폰의 애플 로그인).
+  Future<(String token, Owner owner)> socialLogin({required String provider, required String idToken, String? name});
   Future<void> logout();
   Future<void> deleteAccount();
 
@@ -145,6 +157,18 @@ class SampleStoreRepository implements StoreRepository {
 
   @override
   Future<(String, Owner)> login({required String email, required String password}) async => ('sample-token', _owner);
+
+  @override
+  Future<List<String>> authProviders() async => const [];
+
+  @override
+  String oauthStartUrl(String provider, String challenge) => '';
+
+  @override
+  Future<(String, Owner)> oauthFinish({required String code, required String verifier}) async => ('sample-token', _owner);
+
+  @override
+  Future<(String, Owner)> socialLogin({required String provider, required String idToken, String? name}) async => ('sample-token', _owner);
 
   @override
   Future<void> logout() async {}

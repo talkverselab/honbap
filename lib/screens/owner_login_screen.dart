@@ -1,4 +1,13 @@
+import 'dart:convert';
+import 'dart:io' show Platform;
+import 'dart:math';
+
+import 'package:crypto/crypto.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show PlatformException;
+import 'package:flutter_web_auth_2/flutter_web_auth_2.dart';
+import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../data/api_store_repository.dart';
@@ -28,6 +37,67 @@ class _OwnerLoginScreenState extends State<OwnerLoginScreen> {
   final _pw = TextEditingController();
   final _name = TextEditingController();
   final _phone = TextEditingController();
+
+  List<String> _providers = const [];
+
+  bool get _ios => !kIsWeb && Platform.isIOS;
+
+  @override
+  void initState() {
+    super.initState();
+    widget.repository.authProviders().then((v) {
+      if (mounted) setState(() => _providers = v);
+    }).catchError((_) {});
+  }
+
+  /// 이 기기에 보여 줄 로그인 회사: 아이폰은 애플·구글, 안드로이드는 구글·네이버·카카오(서버에 키가 있는 것만).
+  List<String> get _shown => [
+        for (final p in _ios ? const ['apple', 'google'] : const ['google', 'naver', 'kakao'])
+          if (p == 'apple' || _providers.contains(p)) p,
+      ];
+
+  Future<void> _social(String provider) async {
+    final l = context.l10n;
+    setState(() => _busy = true);
+    try {
+      final (String, dynamic) r;
+      if (provider == 'apple') {
+        final c = await SignInWithApple.getAppleIDCredential(scopes: [AppleIDAuthorizationScopes.email, AppleIDAuthorizationScopes.fullName]);
+        final name = [c.familyName, c.givenName].whereType<String>().join(' ').trim();
+        r = await widget.repository.socialLogin(provider: 'apple', idToken: c.identityToken ?? '', name: name.isEmpty ? null : name);
+      } else {
+        final rnd = Random.secure();
+        final verifier = [for (var i = 0; i < 48; i++) rnd.nextInt(256).toRadixString(16).padLeft(2, '0')].join();
+        final back = await FlutterWebAuth2.authenticate(
+          url: widget.repository.oauthStartUrl(provider, sha256.convert(utf8.encode(verifier)).toString()),
+          callbackUrlScheme: 'honbap',
+        );
+        final code = Uri.parse(back).queryParameters['code'];
+        if (code == null) throw PlatformException(code: 'CANCELED');
+        r = await widget.repository.oauthFinish(code: code, verifier: verifier);
+      }
+      await Auth.save(r.$1, r.$2);
+      await AppSettings.setRole('owner');
+      if (mounted) Navigator.pop(context, true);
+    } on SignInWithAppleAuthorizationException catch (e) {
+      if (mounted && e.code != AuthorizationErrorCode.canceled) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.authFailed(e.message))));
+    } on PlatformException catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.code == 'CANCELED' ? l.loginCancelled : l.authFailed(e.message ?? e.code))));
+    } on ApiException catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.status == 429 ? l.tooMany : l.authFailed(e.message))));
+    } catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.authFailed('$e'))));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  static const _brand = {
+    'apple': ('Apple', Color(0xFF000000), Color(0xFFFFFFFF), Icons.apple),
+    'google': ('Google', Color(0xFFFFFFFF), Color(0xFF1F1F1F), Icons.g_mobiledata),
+    'naver': ('Naver', Color(0xFF03C75A), Color(0xFFFFFFFF), Icons.north_east),
+    'kakao': ('Kakao', Color(0xFFFEE500), Color(0xFF191600), Icons.chat_bubble),
+  };
 
   Future<void> _submit() async {
     final l = context.l10n;
@@ -70,6 +140,28 @@ class _OwnerLoginScreenState extends State<OwnerLoginScreen> {
         children: [
           const Center(child: Illust(12, height: 150, radius: 75)),
           const SizedBox(height: 16),
+          for (final p in _shown)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: FilledButton.icon(
+                style: FilledButton.styleFrom(
+                  backgroundColor: _brand[p]!.$2,
+                  foregroundColor: _brand[p]!.$3,
+                  side: p == 'google' ? BorderSide(color: theme.colorScheme.outlineVariant) : null,
+                  padding: const EdgeInsets.symmetric(vertical: 12),
+                ),
+                onPressed: _busy ? null : () => _social(p),
+                icon: p == 'naver' ? const Text('N', style: TextStyle(fontWeight: FontWeight.w900, fontSize: 18)) : Icon(_brand[p]!.$4, size: p == 'google' ? 28 : 20),
+                label: Text(l.continueWith(context.isEn ? _brand[p]!.$1 : const {'apple': 'Apple', 'google': 'Google', 'naver': '네이버', 'kakao': '카카오'}[p]!)),
+              ),
+            ),
+          if (_shown.isNotEmpty) ...[
+            Text(l.socialAgree, style: theme.textTheme.bodySmall, textAlign: TextAlign.center),
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 12),
+              child: Row(children: [const Expanded(child: Divider()), Padding(padding: const EdgeInsets.symmetric(horizontal: 12), child: Text(l.orEmail, style: theme.textTheme.bodySmall)), const Expanded(child: Divider())]),
+            ),
+          ],
           TextField(
             controller: _email, keyboardType: TextInputType.emailAddress, autocorrect: false,
             decoration: InputDecoration(labelText: l.email, border: const OutlineInputBorder()),

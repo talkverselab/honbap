@@ -96,6 +96,20 @@ class ApiStoreRepository implements StoreRepository {
       _session(await _post('/auth/login', {'email': email, 'password': password}));
 
   @override
+  Future<List<String>> authProviders() async => [for (final x in await _get('/auth/providers') as List) '$x'];
+
+  @override
+  String oauthStartUrl(String provider, String challenge) => '$base/auth/oauth/$provider/start?ch=$challenge';
+
+  @override
+  Future<(String, Owner)> oauthFinish({required String code, required String verifier}) async =>
+      _session(await _post('/auth/oauth/finish', {'code': code, 'verifier': verifier}));
+
+  @override
+  Future<(String, Owner)> socialLogin({required String provider, required String idToken, String? name}) async =>
+      _session(await _post('/auth/social', {'provider': provider, 'id_token': idToken, 'name': name}));
+
+  @override
   Future<void> logout() async {
     try {
       await _post('/auth/logout', {});

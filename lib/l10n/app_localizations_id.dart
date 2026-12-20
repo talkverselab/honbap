@@ -982,4 +982,26 @@ class AppLocalizationsId extends AppLocalizations {
   String showClosed(int n) {
     return 'Also show $n closed places';
   }
+
+  @override
+  String continueWith(String name) {
+    return 'Continue with $name';
+  }
+
+  @override
+  String get orEmail => 'or use email';
+
+  @override
+  String get socialAgree =>
+      'By continuing you agree to the Terms of Use and Privacy Policy.';
+
+  @override
+  String get loginCancelled => 'Sign-in was cancelled.';
+
+  @override
+  String get viewAsGuest => 'See how guests see it';
+
+  @override
+  String get ownerAlsoGuest =>
+      'Your owner account works as a guest account too — the Find, Picks and My Log tabs are all yours.';
 }

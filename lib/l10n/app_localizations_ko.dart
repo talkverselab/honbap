@@ -945,4 +945,25 @@ class AppLocalizationsKo extends AppLocalizations {
   String showClosed(int n) {
     return '영업 끝난 곳 $n곳도 보기';
   }
+
+  @override
+  String continueWith(String name) {
+    return '$name로 계속하기';
+  }
+
+  @override
+  String get orEmail => '또는 이메일로';
+
+  @override
+  String get socialAgree => '계속하면 이용약관과 개인정보 처리방침에 동의한 것으로 봐요.';
+
+  @override
+  String get loginCancelled => '로그인을 취소했어요.';
+
+  @override
+  String get viewAsGuest => '손님에게 보이는 화면 보기';
+
+  @override
+  String get ownerAlsoGuest =>
+      '사장님 계정으로 손님 기능도 그대로 써요. 찾기·추천·내 기록장 탭에서 손님처럼 둘러보세요.';
 }

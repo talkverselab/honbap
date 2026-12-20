@@ -1856,6 +1856,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Also show {n} closed places'**
   String showClosed(int n);
+
+  /// No description provided for @continueWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with {name}'**
+  String continueWith(String name);
+
+  /// No description provided for @orEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'or use email'**
+  String get orEmail;
+
+  /// No description provided for @socialAgree.
+  ///
+  /// In en, this message translates to:
+  /// **'By continuing you agree to the Terms of Use and Privacy Policy.'**
+  String get socialAgree;
+
+  /// No description provided for @loginCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in was cancelled.'**
+  String get loginCancelled;
+
+  /// No description provided for @viewAsGuest.
+  ///
+  /// In en, this message translates to:
+  /// **'See how guests see it'**
+  String get viewAsGuest;
+
+  /// No description provided for @ownerAlsoGuest.
+  ///
+  /// In en, this message translates to:
+  /// **'Your owner account works as a guest account too — the Find, Picks and My Log tabs are all yours.'**
+  String get ownerAlsoGuest;
 }
 
 class _AppLocalizationsDelegate

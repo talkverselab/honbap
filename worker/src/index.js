@@ -547,9 +547,141 @@ async function signup(env, b, req) {
 async function login(env, b, req) {
   const email = (b.email || '').trim().toLowerCase(), pw = b.password || '';
   const own = await env.DB.prepare('SELECT * FROM owners WHERE email = ?').bind(email).first();
-  if (!own || (await pbkdf2(pw, own.salt)) !== own.pw_hash) return err('wrong email or password', 401);
+  if (!own || own.pw_hash === '-' || (await pbkdf2(pw, own.salt)) !== own.pw_hash) return err('wrong email or password', 401);
   const c = countryOf(req);
   if (c) await env.DB.prepare('UPDATE owners SET last_country = ? WHERE id = ?').bind(c, own.id).run();
+  return json({ token: await newSession(env, own.id), owner: ownerOut(own) });
+}
+
+// 구글·애플 로그인: 앱이 받은 ID 토큰(JWT)을 각 회사 공개 키로 검증한다. 받는 쪽(aud)이 우리 앱이 아니면 거절.
+const SOCIAL = {
+  google: { jwks: 'https://www.googleapis.com/oauth2/v3/certs', iss: ['https://accounts.google.com', 'accounts.google.com'], col: 'google_sub' },
+  apple: { jwks: 'https://appleid.apple.com/auth/keys', iss: ['https://appleid.apple.com'], col: 'apple_sub' },
+};
+const jwksCache = {};
+const b64u = (t) => Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
+async function verifyIdToken(env, provider, token) {
+  const cfg = SOCIAL[provider], parts = String(token || '').split('.');
+  if (!cfg || parts.length !== 3) return null;
+  let head, pay;
+  try { head = JSON.parse(new TextDecoder().decode(b64u(parts[0]))); pay = JSON.parse(new TextDecoder().decode(b64u(parts[1]))); } catch { return null; }
+  if (head.alg !== 'RS256') return null;
+  const auds = (provider === 'google' ? env.GOOGLE_CLIENT_IDS : env.APPLE_AUDIENCES || 'com.talkverse.honbap').split(',').map((x) => x.trim()).filter(Boolean);
+  if (!auds.length || !auds.includes(pay.aud) || !cfg.iss.includes(pay.iss)) return null;
+  if (!pay.sub || !(pay.exp * 1000 > Date.now())) return null;
+  let c = jwksCache[provider];
+  if (!c || c.at < Date.now() - 3600e3 || !c.keys.some((k) => k.kid === head.kid)) {
+    const r = await fetch(cfg.jwks);
+    if (!r.ok) return null;
+    c = jwksCache[provider] = { at: Date.now(), keys: (await r.json()).keys };
+  }
+  const jwk = c.keys.find((k) => k.kid === head.kid);
+  if (!jwk) return null;
+  const key = await crypto.subtle.importKey('jwk', jwk, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
+  const ok = await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, b64u(parts[2]), new TextEncoder().encode(parts[0] + '.' + parts[1]));
+  return ok ? pay : null;
+}
+
+// 회사가 알려 준 이용자(sub)로 계정을 찾거나 만든다. 확인된 이메일이 같은 기존 계정이 있으면 거기에 붙인다.
+const SUB_COL = { google: 'google_sub', apple: 'apple_sub', kakao: 'kakao_sub', naver: 'naver_sub' };
+async function ownerFromIdentity(env, req, provider, who) {
+  const col = SUB_COL[provider], sub = String(who.sub);
+  const email = EMAIL.test(who.email || '') ? who.email.toLowerCase() : null;
+  let own = await env.DB.prepare(`SELECT * FROM owners WHERE ${col} = ?`).bind(sub).first();
+  if (!own && email && who.verified) {
+    own = await env.DB.prepare('SELECT * FROM owners WHERE email = ?').bind(email).first();
+    if (own) await env.DB.prepare(`UPDATE owners SET ${col} = ? WHERE id = ?`).bind(sub, own.id).run();
+  }
+  if (!own) {
+    const id = crypto.randomUUID(), name = String(who.name || '').slice(0, 40) || null;
+    // 이메일이 없거나, 확인 안 된 이메일이 이미 다른 계정에 있으면 자리표시 주소를 쓴다(남의 계정에 붙지 않게)
+    const taken = email && (await env.DB.prepare('SELECT 1 FROM owners WHERE email = ?').bind(email).first());
+    const mail = email && !taken ? email : `${provider}-${sub}@login.honbob.app`.toLowerCase();
+    await env.DB.prepare(`INSERT INTO owners (id, email, pw_hash, salt, name, ${col}) VALUES (?, ?, '-', ?, ?, ?)`).bind(id, mail, randomHex(16), name, sub).run();
+    const c0 = countryOf(req);
+    if (c0) await env.DB.prepare('UPDATE owners SET signup_country = ? WHERE id = ?').bind(c0, id).run();
+    own = await env.DB.prepare('SELECT * FROM owners WHERE id = ?').bind(id).first();
+  }
+  const c = countryOf(req);
+  if (c) await env.DB.prepare('UPDATE owners SET last_country = ? WHERE id = ?').bind(c, own.id).run();
+  return own;
+}
+
+// POST /auth/social {provider: 'apple'|'google', id_token, name?} — 앱 안에서 받은 ID 토큰으로 로그인(아이폰의 애플 로그인)
+async function socialLogin(env, b, req) {
+  if (!SOCIAL[b.provider]) return err('provider');
+  const pay = await verifyIdToken(env, b.provider, b.id_token);
+  if (!pay) return err('invalid token', 401);
+  const own = await ownerFromIdentity(env, req, b.provider, { sub: pay.sub, email: pay.email, verified: pay.email_verified === true || pay.email_verified === 'true', name: b.name || pay.name });
+  return json({ token: await newSession(env, own.id), owner: ownerOut(own) });
+}
+
+// ---------- 웹 로그인(구글·카카오·네이버) ----------
+// 앱 → GET /auth/oauth/<회사>/start?ch=<비밀 값의 SHA-256> → 회사 로그인 → /auth/oauth/<회사>/callback → honbap://auth?code=… → 앱이 POST /auth/oauth/finish {code, verifier}
+// 키는 D1 config: <회사>_client_id, <회사>_client_secret (운영자가 /admin/set_config 로 넣음). 없으면 그 회사 단추는 앱에 안 보인다.
+const OAUTH = {
+  google: { auth: 'https://accounts.google.com/o/oauth2/v2/auth', token: 'https://oauth2.googleapis.com/token', me: 'https://openidconnect.googleapis.com/v1/userinfo', scope: 'openid email profile',
+    who: (j) => ({ sub: j.sub, email: j.email, verified: j.email_verified === true, name: j.name }) },
+  kakao: { auth: 'https://kauth.kakao.com/oauth/authorize', token: 'https://kauth.kakao.com/oauth/token', me: 'https://kapi.kakao.com/v2/user/me',
+    who: (j) => ({ sub: j.id, email: j.kakao_account?.email, verified: !!(j.kakao_account?.is_email_valid && j.kakao_account?.is_email_verified), name: j.kakao_account?.profile?.nickname }) },
+  naver: { auth: 'https://nid.naver.com/oauth2.0/authorize', token: 'https://nid.naver.com/oauth2.0/token', me: 'https://openapi.naver.com/v1/nid/me',
+    who: (j) => ({ sub: j.response?.id, email: j.response?.email, verified: false, name: j.response?.name || j.response?.nickname }) },
+};
+const APP_SCHEME = 'honbap';
+const oauthRedirect = (u, provider) => `${/^(localhost|127\.)/.test(u.hostname) ? u.origin : `https://${u.host}`}/auth/oauth/${provider}/callback`;
+const backToApp = (q) => new Response(null, { status: 302, headers: { location: `${APP_SCHEME}://auth?${q}` } });
+
+async function authProviders(env) {
+  const out = ['apple'];
+  for (const k of Object.keys(OAUTH)) if (await cfg(env, `${k}_client_id`)) out.push(k);
+  return json(out);
+}
+
+async function oauthStart(env, u, provider) {
+  const o = OAUTH[provider], ch = u.searchParams.get('ch') || '';
+  if (!o || !/^[0-9a-f]{64}$/.test(ch)) return err('bad input');
+  const id = await cfg(env, `${provider}_client_id`);
+  if (!id) return err('not configured', 503);
+  const state = randomHex(24);
+  await env.DB.batch([
+    env.DB.prepare("DELETE FROM oauth_flow WHERE created_at < datetime('now', '-15 minutes')"),
+    env.DB.prepare("INSERT INTO oauth_flow (k, kind, provider, challenge) VALUES (?, 'state', ?, ?)").bind(state, provider, ch),
+  ]);
+  const q = new URLSearchParams({ response_type: 'code', client_id: id, redirect_uri: oauthRedirect(u, provider), state });
+  if (o.scope) q.set('scope', o.scope);
+  return new Response(null, { status: 302, headers: { location: `${o.auth}?${q}` } });
+}
+
+async function oauthCallback(env, u, provider, req) {
+  const o = OAUTH[provider], state = u.searchParams.get('state') || '', code = u.searchParams.get('code') || '';
+  if (!o) return err('provider');
+  const st = /^[0-9a-f]{48}$/.test(state) ? await env.DB.prepare("DELETE FROM oauth_flow WHERE k = ? AND kind = 'state' AND provider = ? AND created_at > datetime('now', '-15 minutes') RETURNING challenge").bind(state, provider).first() : null;
+  if (!st) return backToApp('error=expired');
+  if (!code) return backToApp('error=cancelled');
+  try {
+    const form = new URLSearchParams({ grant_type: 'authorization_code', code, state, client_id: await cfg(env, `${provider}_client_id`), redirect_uri: oauthRedirect(u, provider) });
+    const secret = await cfg(env, `${provider}_client_secret`);
+    if (secret) form.set('client_secret', secret);
+    const tr = await fetch(o.token, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: form });
+    const tok = await tr.json();
+    if (!tok.access_token) return backToApp('error=token');
+    const who = o.who(await (await fetch(o.me, { headers: { authorization: `Bearer ${tok.access_token}` } })).json());
+    if (!who.sub) return backToApp('error=profile');
+    const own = await ownerFromIdentity(env, req, provider, who);
+    const once = randomHex(24);
+    await env.DB.prepare("INSERT INTO oauth_flow (k, kind, provider, challenge, owner_id) VALUES (?, 'code', ?, ?, ?)").bind(once, provider, st.challenge, own.id).run();
+    return backToApp(`code=${once}`);
+  } catch (e) {
+    return backToApp('error=server');
+  }
+}
+
+async function oauthFinish(env, b) {
+  if (!/^[0-9a-f]{48}$/.test(b.code || '') || typeof b.verifier !== 'string' || b.verifier.length < 32 || b.verifier.length > 128) return err('bad input');
+  const r = await env.DB.prepare("DELETE FROM oauth_flow WHERE k = ? AND kind = 'code' AND created_at > datetime('now', '-5 minutes') RETURNING challenge, owner_id").bind(b.code).first();
+  if (!r || (await sha256(b.verifier)) !== r.challenge) return err('invalid code', 401);
+  const own = await env.DB.prepare('SELECT * FROM owners WHERE id = ?').bind(r.owner_id).first();
+  if (!own) return err('invalid code', 401);
   return json({ token: await newSession(env, own.id), owner: ownerOut(own) });
 }
 
@@ -1087,6 +1219,9 @@ export default {
         if (/^\/q\//i.test(p)) return qrOpen(env, p.slice(3).toUpperCase());
         if (p === '/admin/biz') return admin(env, req, 'biz', u);
         if (p === '/pay/products') return productsOut(env);
+        if (p === '/auth/providers') return authProviders(env);
+        m = p.match(/^\/auth\/oauth\/(google|kakao|naver)\/(start|callback)$/);
+        if (m) return m[2] === 'start' ? ((await limited(env, req, 'login', 20, 'hour')) ? tooMany() : oauthStart(env, u, m[1])) : oauthCallback(env, u, m[1], req);
         m = p.match(/^\/pay\/checkout\/([0-9a-f-]{36})$/);
         if (m) return checkout(env, u, m[1]);
         if (p === '/pay/success') return paySuccess(env, u);
@@ -1114,6 +1249,8 @@ export default {
           if ((await limited(env, req, 'login', 20, 'hour')) || (await limited(env, req, 'loginid', 10, 'hour', String(b.email || '').trim().toLowerCase()))) return tooMany();
           return login(env, b, req);
         }
+        if (p === '/auth/social') return (await limited(env, req, 'login', 20)) ? tooMany() : socialLogin(env, await body(req), req);
+        if (p === '/auth/oauth/finish') return oauthFinish(env, await body(req));
         if (p === '/auth/logout') return logout(env, req);
         if (p === '/auth/delete') return deleteAccount(env, req);
         if (/^\/q\/[^/]+\/link$/i.test(p)) return (await limited(env, req, 'qrpin', 40)) ? tooMany() : qrWebLink(env, req, p.split('/')[2].toUpperCase());

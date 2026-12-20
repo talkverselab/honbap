@@ -1,5 +1,6 @@
 import 'partner_request_screen.dart';
 import 'qr_link_screen.dart';
+import 'store_detail_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 
@@ -216,6 +217,8 @@ class _OwnerHomeScreenState extends State<OwnerHomeScreen> {
             if (d == null && _error == null) const Padding(padding: EdgeInsets.all(32), child: Center(child: CircularProgressIndicator())),
             if (d != null) ...[
               const SizedBox(height: 20),
+              Text(l.ownerAlsoGuest, style: theme.textTheme.bodySmall),
+              const SizedBox(height: 16),
               Text(l.myStores, style: theme.textTheme.titleMedium),
               if (d.stores.isEmpty) Padding(padding: const EdgeInsets.symmetric(vertical: 8), child: Text(l.noStores, style: theme.textTheme.bodySmall)),
               for (final s in d.stores) _storeCard(s, d),
@@ -330,6 +333,14 @@ class _OwnerHomeScreenState extends State<OwnerHomeScreen> {
                 padding: const EdgeInsets.only(top: 2),
                 child: Text('${q.label == 'door' ? l.qrDoor : l.qrTableN(q.label)} · ${l.qrScans('${q.scans}', '${q.scans30}')}', style: theme.textTheme.bodySmall),
               ),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton.icon(
+                onPressed: () => _push(StoreDetailScreen(store: s, repository: widget.repository)),
+                icon: const Icon(Icons.visibility_outlined, size: 18),
+                label: Text(l.viewAsGuest),
+              ),
+            ),
             Align(
               alignment: Alignment.centerLeft,
               child: TextButton.icon(
