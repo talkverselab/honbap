@@ -7,7 +7,7 @@ import os
 PUB = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site', 'public')
 OPERATOR = {'ko': 'TalkverseLab', 'en': 'TalkverseLab'}   # 2026-12-13 사용자 확정
 CONTACT = 'support@honbob.app'   # 2026-12-13 사용자 확정
-DATE = '2026-12-12'
+DATE = '2026-12-20'
 
 CSS = '''*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:#F5F6F8;color:#1F2937;line-height:1.7}
 .top{background:#fff;border-bottom:1px solid #E5E7EB}.wrap{max-width:760px;margin:0 auto;padding:0 20px}.top .wrap{display:flex;align-items:center;gap:10px;height:56px}
@@ -47,14 +47,16 @@ PRIV_KO = '''<p>혼술혼밥(이하 "앱")은 1인 손님이 편하게 갈 수 �
 <table><tr><th>누구</th><th>정보</th><th>쓰는 곳</th></tr>
 <tr><td>손님(가입 없음)</td><td>앱이 만든 임의의 기기 번호, 내가 준 평가·신고, 방문 기록, 포인트</td><td>내 기록장, 가게 평점 집계, 추천</td></tr>
 <tr><td>모든 이용자</td><td>날짜별 앱 사용 시간과 연 횟수(기기 번호 기준), 접속 국가(두 글자 국가 코드)</td><td>이용 현황 통계(합계)에만 쓰고 광고·추적에는 쓰지 않습니다. 사장님 계정으로 로그인한 경우 가입 국가와 최근 접속 국가를 계정과 함께 보관합니다. 접속 국가는 서버가 통신 경로에서 국가만 확인해 남기며, IP 주소·도시·좌표는 이 용도로 저장하지 않습니다.</td></tr>
-<tr><td>손님(선택)</td><td>성별, 나이대</td><td>비슷한 사람이 간 가게 추천. 입력하지 않아도 앱을 쓸 수 있습니다.</td></tr>
+<tr><td>손님(선택)</td><td>성별, 나이대, 국적</td><td>비슷한 사람이 간 가게 추천, 국적별 평가 집계(합계만 표시). 입력하지 않아도 앱을 쓸 수 있습니다.</td></tr>
 <tr><td>손님</td><td>위치(앱을 쓰는 동안만)</td><td>근처 가게 표시와 추천, 가게에 머문 것을 "간 곳"으로 표시. 위치 자체는 기기 밖에 저장하지 않고, 근처 가게를 찾을 때 좌표를 서버에 보내 결과만 받습니다.</td></tr>
 <tr><td>사장님(가입)</td><td>이메일, 비밀번호(복원할 수 없게 변환해 저장), 이름·전화번호(선택)</td><td>로그인, 가게 관리, 연락</td></tr>
 <tr><td>사장님</td><td>사업자등록증 사진과 거기서 읽은 사업자등록번호·상호·대표자·개업일·주소</td><td>실제 사업자인지 확인(국세청 조회). 사진은 공개되지 않는 저장소에 둡니다.</td></tr>
+<tr><td>사장님(제휴 요청)</td><td>가게 이름, 담당자 이름, 전화번호, 남긴 말, 메뉴판 사진(선택)</td><td>제휴 확인과 연락, 메뉴 정보 정리. 사진은 공개되지 않는 저장소에 둡니다.</td></tr>
+<tr><td>카메라(사장님이 쓸 때만)</td><td>QR 스티커 읽기, 사업자등록증 촬영</td><td>QR 을 읽는 영상은 저장하거나 보내지 않습니다. 찍은 사진은 직접 올린 것만 보냅니다.</td></tr>
 <tr><td>사장님</td><td>결제 내역(상품, 금액, 날짜)</td><td>스폰서 노출 기간 적용, 정산. 카드 번호 등 결제 수단 정보는 결제 대행사(토스페이먼츠)가 처리하며 앱은 받지 않습니다.</td></tr></table>
-<p>앱은 이름·전화번호부·사진첩·광고 식별자를 읽지 않고, 광고 추적을 하지 않습니다.</p>
+<p>앱은 전화번호부·광고 식별자를 읽지 않고, 사진첩에서는 직접 고른 사진만 받으며, 광고 추적을 하지 않습니다.</p>
 <h2>2. 보관 기간</h2>
-<ul><li>손님 기록: 앱의 "내 기록장" 맨 아래 "내 기록 모두 삭제"를 누르면 평가·방문 기록·포인트·성별과 나이대가 서버에서 바로 지워집니다. 방문 기록은 하나씩 ✕ 로도 지울 수 있습니다. 앱만 지우면 기기 번호가 사라져 기록이 누구 것인지 연결되지 않지만 서버에는 남으므로, 지우려면 앱을 지우기 전에 위 단추를 눌러 주세요.</li>
+<ul><li>손님 기록: 앱의 "내 기록장" 맨 아래 "내 기록 모두 삭제"를 누르면 평가·방문 기록·포인트·성별·나이대·국적이 서버에서 바로 지워집니다. 방문 기록은 하나씩 ✕ 로도 지울 수 있습니다. 앱만 지우면 기기 번호가 사라져 기록이 누구 것인지 연결되지 않지만 서버에는 남으므로, 지우려면 앱을 지우기 전에 위 단추를 눌러 주세요.</li>
 <li>사장님 계정: 앱의 "사장님" 탭 맨 아래 "계정 삭제"를 누르면 이메일·비밀번호·이름·전화번호, 등록 신청(사업자등록증·메뉴판 사진 포함), 광고 신청 내용이 바로 지워집니다. 승인돼 지도에 올라간 가게는 남지만 계정과의 연결은 끊깁니다.</li>
 <li>결제 내역: 전자상거래법에 따라 5년간 보관합니다.</li>
 <li>사업자등록증 사진: 비공개로 보관해 확인에만 쓰고, 계정을 삭제하면 함께 지워집니다.</li><li>요청 수 제한: 부정 사용을 막으려고 접속 주소를 알아볼 수 없게 바꾼 값(해시)과 요청 횟수를 최대 이틀 동안 보관합니다. 주소 자체는 저장하지 않습니다.</li></ul>
@@ -74,14 +76,16 @@ PRIV_EN = '''<p>Honbap: Table for One (the "app") helps solo diners find places 
 <table><tr><th>Who</th><th>Data</th><th>Purpose</th></tr>
 <tr><td>Guests (no sign-up)</td><td>A random device ID created by the app, your ratings and reports, visit history, points</td><td>Your journal, store rating totals, recommendations</td></tr>
 <tr><td>All users</td><td>Daily time spent in the app and number of opens (by device ID), country of access (two-letter country code)</td><td>Used only for aggregate usage statistics, never for advertising or tracking. For signed-in owner accounts, the sign-up country and latest country of access are kept with the account. The server records only the country seen on the connection; IP address, city and coordinates are not stored for this purpose.</td></tr>
-<tr><td>Guests (optional)</td><td>Gender, age range</td><td>Recommending places people like you visited. The app works without it.</td></tr>
+<tr><td>Guests (optional)</td><td>Gender, age range, nationality</td><td>Recommending places people like you visited, and rating totals by nationality (totals only). The app works without it.</td></tr>
 <tr><td>Guests</td><td>Location (only while using the app)</td><td>Showing and recommending nearby places, and marking a place as visited when you stay there. Your location is not stored off the device; coordinates are sent to our server only to look up nearby places.</td></tr>
 <tr><td>Owners (account)</td><td>Email, password (stored as a one-way hash), name and phone number (optional)</td><td>Sign-in, store management, contact</td></tr>
 <tr><td>Owners</td><td>Photo of the business registration certificate and the registration number, business name, representative, opening date and address read from it</td><td>Verifying the business with the National Tax Service. The photo is kept in private storage.</td></tr>
+<tr><td>Owners (partner request)</td><td>Store name, contact name, phone number, message, menu photos (optional)</td><td>Reviewing the request, contacting you and preparing menu information. Photos are kept in private storage.</td></tr>
+<tr><td>Camera (owners, only while in use)</td><td>Reading QR stickers, photographing the certificate</td><td>Video used to read a QR code is never stored or sent. Only photos you choose to upload are sent.</td></tr>
 <tr><td>Owners</td><td>Payment records (product, amount, date)</td><td>Applying sponsored placement and accounting. Card details are handled by the payment processor (Toss Payments) and never reach the app.</td></tr></table>
-<p>The app does not read your contacts, photo library or advertising identifier, and does not track you for advertising.</p>
+<p>The app does not read your contacts or advertising identifier, receives only the photos you pick, and does not track you for advertising.</p>
 <h2>2. Retention</h2>
-<ul><li>Guest records: tap "Delete all my records" at the bottom of My Log to erase your ratings, visits, points, gender and age band from our server immediately. Single visits can also be removed with ✕. Deleting the app alone removes the device ID, so the records can no longer be linked to you, but they stay on the server — use the button before uninstalling if you want them erased.</li>
+<ul><li>Guest records: tap "Delete all my records" at the bottom of My Log to erase your ratings, visits, points, gender, age band and nationality from our server immediately. Single visits can also be removed with ✕. Deleting the app alone removes the device ID, so the records can no longer be linked to you, but they stay on the server — use the button before uninstalling if you want them erased.</li>
 <li>Owner accounts: tap "Delete account" at the bottom of the Owner tab. Your email, password, name, phone number, registration requests (including business certificate and menu photos) and ad requests are erased immediately. Approved stores stay on the map but are no longer linked to the account.</li>
 <li>Payment records: kept for five years as required by Korean e-commerce law.</li>
 <li>Business certificate photos: stored privately, used only for verification, and deleted together with your account.</li><li>Rate limiting: to prevent abuse we keep an irreversible hash of the connecting address and a request count for up to two days. The address itself is not stored.</li></ul>
