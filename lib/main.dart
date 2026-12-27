@@ -7,6 +7,8 @@ import 'data/app_settings.dart';
 import 'data/auth.dart';
 import 'data/device.dart';
 import 'data/store_repository.dart';
+import 'edition.dart';
+import 'util/languages.dart';
 import 'l10n/l10n.dart';
 import 'util/layout.dart';
 import 'screens/home_screen.dart';
@@ -76,11 +78,11 @@ class _HonbapAppState extends State<HonbapApp> {
       builder: (_, locale, _) => ValueListenableBuilder<String?>(
         valueListenable: AppSettings.role,
         builder: (_, role, _) => MaterialApp(
-          onGenerateTitle: (c) => AppLocalizations.of(c).appTitle,
+          onGenerateTitle: (c) => isTravel ? travelTitle : AppLocalizations.of(c).appTitle,
           theme: honbapTheme(),
           locale: locale,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
+          supportedLocales: editionLocales,
           home: _onboard
               ? OnboardingScreen(onDone: () => setState(() => _onboard = false))
               : role == null

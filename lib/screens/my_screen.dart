@@ -1,3 +1,4 @@
+import '../edition.dart';
 import '../util/en_text.dart';
 
 import 'package:flutter/material.dart';
@@ -139,11 +140,12 @@ class _MyScreenState extends State<MyScreen> {
         title: Text(l.myTitle),
         actions: [
           // 손님으로 시작한 사람도 한눈에 사장님 쪽으로 갈 수 있게(맨 아래 단추만으로는 못 찾음)
-          TextButton.icon(
-            onPressed: _ownerLogin,
-            icon: const Icon(Icons.storefront_outlined, size: 18),
-            label: Text(l.tabOwner),
-          ),
+          if (!isTravel)
+            TextButton.icon(
+              onPressed: _ownerLogin,
+              icon: const Icon(Icons.storefront_outlined, size: 18),
+              label: Text(l.tabOwner),
+            ),
           const LanguageMenu(),
         ],
       ),
@@ -227,15 +229,17 @@ class _MyScreenState extends State<MyScreen> {
                     ),
                   ),
             ],
-            const SizedBox(height: 28),
-            Text(l.areYouOwner, style: theme.textTheme.titleMedium),
-            const SizedBox(height: 6),
-            // 사장님 입구는 여기 한 곳(가게 등록·광고 문의는 로그인 뒤 사장님 탭에서)
-            OutlinedButton.icon(
-              onPressed: _ownerLogin,
-              icon: const Icon(Icons.storefront_outlined, size: 18),
-              label: Text(l.ownerSignIn),
-            ),
+            // 사장님 입구는 여기 한 곳(가게 등록·광고 문의는 로그인 뒤 사장님 탭에서). 여행자용에는 없다.
+            if (!isTravel) ...[
+              const SizedBox(height: 28),
+              Text(l.areYouOwner, style: theme.textTheme.titleMedium),
+              const SizedBox(height: 6),
+              OutlinedButton.icon(
+                onPressed: _ownerLogin,
+                icon: const Icon(Icons.storefront_outlined, size: 18),
+                label: Text(l.ownerSignIn),
+              ),
+            ],
             const SizedBox(height: 20),
             Center(
               child: TextButton(

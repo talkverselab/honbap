@@ -1,3 +1,4 @@
+import '../edition.dart';
 import '../util/en_text.dart';
 
 import 'package:flutter/material.dart';
@@ -77,7 +78,7 @@ class _RecommendScreenState extends State<RecommendScreen> {
         cuisines: _cuisines,
         kind: _kind,
         surprise: _surprise,
-        traveler: context.isEn && AppSettings.traveler.value,
+        traveler: isTravel || (context.isEn && AppSettings.traveler.value),
       );
       if (!mounted) return;
       setState(() => _items = items);
@@ -113,7 +114,7 @@ class _RecommendScreenState extends State<RecommendScreen> {
             else
               const Illust(6, wide: true, radius: 16),
             const SizedBox(height: 12),
-            if (context.isEn)
+            if (context.isEn && !isTravel)
               ValueListenableBuilder<bool>(
                 valueListenable: AppSettings.traveler,
                 builder: (context, on, _) => Card(

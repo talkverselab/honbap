@@ -105,7 +105,7 @@ class LanguageMenu extends StatelessWidget {
       onSelected: (v) => AppSettings.setLocale(v == 'system' ? null : v),
       itemBuilder: (_) => [
         PopupMenuItem(value: 'system', child: Text(l.langSystem)),
-        for (final (c, n) in appLanguages) PopupMenuItem(value: c, child: Text(n)),
+        for (final (c, n) in editionLanguages) PopupMenuItem(value: c, child: Text(n)),
       ],
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),

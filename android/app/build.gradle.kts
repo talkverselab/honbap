@@ -12,6 +12,11 @@ val keyProps = Properties().apply {
     if (f.exists()) f.inputStream().use { load(it) }
 }
 
+// flutter 가 넘겨 주는 --dart-define 목록(base64, 쉼표로 이어짐)에서 판을 읽는다: HONBAP_EDITION=travel 이면 여행자용 "Bap Korea"
+val dartDefines: List<String> = ((project.findProperty("dart-defines") as String?) ?: "")
+    .split(",").filter { it.isNotEmpty() }.map { String(java.util.Base64.getDecoder().decode(it)) }
+val isTravel = dartDefines.contains("HONBAP_EDITION=travel")
+
 android {
     namespace = "com.talkverse.honbap"
     compileSdk = flutter.compileSdkVersion
@@ -24,7 +29,9 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.talkverse.honbap"
+        applicationId = if (isTravel) "com.talkverse.bapkorea" else "com.talkverse.honbap"
+        manifestPlaceholders["appLabel"] = if (isTravel) "Bap" else "@string/app_name"
+        manifestPlaceholders["authScheme"] = if (isTravel) "bapkorea" else "honbap"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

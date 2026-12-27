@@ -1,3 +1,4 @@
+import '../edition.dart';
 import '../util/languages.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -20,9 +21,11 @@ class AppSettings {
   static Future<void> init() async {
     final p = await SharedPreferences.getInstance();
     final lang = p.getString('lang');
-    locale.value = lang == null ? null : localeOfCode(lang);
-    role.value = p.getString('role');
-    traveler.value = p.getBool('traveler') ?? false;
+    // 이 판에 없는 언어가 저장돼 있으면 기기 설정을 따른다
+    locale.value = lang == null || !editionLanguages.any((x) => x.$1 == lang) ? null : localeOfCode(lang);
+    // 여행자용: 손님 화면만(역할 고르기 없음), 트래블러 모드 고정
+    role.value = isTravel ? 'customer' : p.getString('role');
+    traveler.value = isTravel || (p.getBool('traveler') ?? false);
     final t = p.get('start_tab');
     startTab = t is int ? t : int.tryParse('$t');
   }

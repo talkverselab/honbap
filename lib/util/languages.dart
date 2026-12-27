@@ -1,5 +1,7 @@
 import 'package:flutter/widgets.dart';
 
+import '../edition.dart';
+
 /// 앱 화면 언어(코드, 그 언어로 쓴 이름). 홈페이지와 같은 30개.
 const appLanguages = <(String, String)>[
   ('ko', '한국어'), ('en', 'English'), ('ja', '日本語'), ('zh', '简体中文'), ('zh_Hant', '繁體中文'),
@@ -9,6 +11,13 @@ const appLanguages = <(String, String)>[
   ('es', 'Español'), ('pt', 'Português'), ('fr', 'Français'), ('it', 'Italiano'), ('de', 'Deutsch'),
   ('nl', 'Nederlands'), ('pl', 'Polski'), ('hu', 'Magyar'), ('el', 'Ελληνικά'),
 ];
+
+/// 이 판에서 고를 수 있는 화면 언어: 한국인용 = 한국어·영어, 여행자용 = 한국어를 뺀 나머지(영어가 맨 앞 = 기기 언어가 없을 때 기본).
+final editionLanguages = <(String, String)>[
+  for (final x in appLanguages)
+    if (isTravel ? x.$1 != 'ko' : (x.$1 == 'ko' || x.$1 == 'en')) x,
+]..sort((a, b) => isTravel ? (a.$1 == 'en' ? -1 : (b.$1 == 'en' ? 1 : 0)) : 0);
+final editionLocales = [for (final (c, _) in editionLanguages) localeOfCode(c)];
 
 /// 저장해 둔 코드(ja, zh_Hant) → Locale.
 Locale localeOfCode(String code) {

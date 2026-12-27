@@ -1,3 +1,4 @@
+import '../edition.dart';
 import '../data/find_bus.dart';
 import '../util/en_text.dart';
 
@@ -462,7 +463,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final visible = _visible;
     return Scaffold(
       appBar: AppBar(
-        title: Text(l.appShortName),
+        title: Text(isTravel ? travelShortName : l.appShortName),
         actions: [
           const LanguageMenu(),
           // 가게 등록은 로그인한 사장님에게만(손님 화면에는 두지 않는다)
