@@ -97,7 +97,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get roleOwner => 'オーナーのログイン';
 
   @override
-  String get roleOwnerBody => '事業者登録証でお店を登録し、スポンサー枠を購入できます。';
+  String get roleOwnerBody => '事業者登録証でお店を登録し、メニューとQRコードを管理できます。';
 
   @override
   String get ownerLoginTitle => 'オーナーのログイン';

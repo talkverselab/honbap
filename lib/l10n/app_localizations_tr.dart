@@ -101,7 +101,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get roleOwnerBody =>
-      'Mekânınızı vergi levhanızla kaydedin ve sponsorlu yer satın alın.';
+      'Mekânınızı vergi levhanızla kaydedin, menünüzü ve QR kodlarınızı yönetin.';
 
   @override
   String get ownerLoginTitle => 'İşletme sahibi girişi';

@@ -101,7 +101,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get roleOwnerBody =>
-      'Καταχωρίστε το κατάστημά σας με την άδεια επιχείρησης και αγοράστε θέσεις χορηγίας.';
+      'Καταχωρίστε το κατάστημά σας με την άδεια επιχείρησης και διαχειριστείτε το μενού και τους κωδικούς QR.';
 
   @override
   String get ownerLoginTitle => 'Σύνδεση ιδιοκτήτη';

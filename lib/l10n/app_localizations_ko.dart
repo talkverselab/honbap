@@ -98,7 +98,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get roleOwner => '사장님 로그인·가입';
 
   @override
-  String get roleOwnerBody => '사업자등록증으로 가게를 등록하고 스폰서 노출을 결제해요.';
+  String get roleOwnerBody => '사업자등록증으로 가게를 등록하고 메뉴와 QR을 관리해요.';
 
   @override
   String get ownerLoginTitle => '사장님 로그인';

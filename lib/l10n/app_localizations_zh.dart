@@ -95,7 +95,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get roleOwner => '店主登录';
 
   @override
-  String get roleOwnerBody => '用营业执照登记店铺，并购买赞助展示位。';
+  String get roleOwnerBody => '用营业执照登记店铺，并管理菜单和 QR 码。';
 
   @override
   String get ownerLoginTitle => '店主登录';
@@ -1150,7 +1150,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get roleOwner => '店家登入';
 
   @override
-  String get roleOwnerBody => '用營業登記證登錄店家，並購買贊助版位。';
+  String get roleOwnerBody => '用營業登記證登錄店家，並管理菜單和 QR 碼。';
 
   @override
   String get ownerLoginTitle => '店家登入';

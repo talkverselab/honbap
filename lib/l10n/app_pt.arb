@@ -28,7 +28,7 @@
   "roleCustomer": "Sou cliente",
   "roleCustomerBody": "Sem cadastro. Avaliações e visitas ficam no nosso servidor com um ID de dispositivo anônimo, e você pode apagar tudo em Meu diário.",
   "roleOwner": "Entrar como proprietário",
-  "roleOwnerBody": "Cadastre seu estabelecimento com o alvará e compre espaços patrocinados.",
+  "roleOwnerBody": "Cadastre seu estabelecimento com o alvará e gerencie seu cardápio e seus códigos QR.",
   "ownerLoginTitle": "Entrar como proprietário",
   "ownerSignupTitle": "Cadastro de proprietário",
   "email": "E-mail",

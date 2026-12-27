@@ -28,7 +28,7 @@
   "roleCustomer": "Ik ben gast",
   "roleCustomerBody": "Geen account nodig. Beoordelingen en bezoeken worden op onze server bewaard onder een anonieme apparaat-ID. U kunt alles wissen in Mijn logboek.",
   "roleOwner": "Inloggen als eigenaar",
-  "roleOwnerBody": "Registreer uw zaak met uw bedrijfsregistratie en koop gesponsorde plaatsen.",
+  "roleOwnerBody": "Registreer uw zaak met uw bedrijfsregistratie en beheer uw menu en QR-codes.",
   "ownerLoginTitle": "Inloggen als eigenaar",
   "ownerSignupTitle": "Registreren als eigenaar",
   "email": "E-mail",

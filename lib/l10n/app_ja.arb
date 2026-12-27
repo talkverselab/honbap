@@ -28,7 +28,7 @@
   "roleCustomer": "お客さんとして使う",
   "roleCustomerBody": "登録は不要です。評価や記録は匿名の端末IDでサーバーに保存され、マイ記録からすべて削除できます。",
   "roleOwner": "オーナーのログイン",
-  "roleOwnerBody": "事業者登録証でお店を登録し、スポンサー枠を購入できます。",
+  "roleOwnerBody": "事業者登録証でお店を登録し、メニューとQRコードを管理できます。",
   "ownerLoginTitle": "オーナーのログイン",
   "ownerSignupTitle": "オーナーの新規登録",
   "email": "メールアドレス",

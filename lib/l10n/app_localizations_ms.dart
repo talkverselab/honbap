@@ -102,7 +102,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get roleOwnerBody =>
-      'Daftarkan kedai anda dengan lesen perniagaan dan beli slot tajaan.';
+      'Daftarkan kedai anda dengan lesen perniagaan dan urus menu serta kod QR anda.';
 
   @override
   String get ownerLoginTitle => 'Log masuk pemilik';

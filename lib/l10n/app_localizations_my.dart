@@ -101,7 +101,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get roleOwnerBody =>
-      'လုပ်ငန်းလိုင်စင်နဲ့ ဆိုင်ကို မှတ်ပုံတင်ပြီး စပွန်ဆာနေရာ ဝယ်ပါ။';
+      'လုပ်ငန်းလိုင်စင်နဲ့ ဆိုင်ကို မှတ်ပုံတင်ပြီး မီနူးနဲ့ QR ကုဒ်တွေကို စီမံပါ။';
 
   @override
   String get ownerLoginTitle => 'ဆိုင်ပိုင်ရှင် ဝင်ရန်';

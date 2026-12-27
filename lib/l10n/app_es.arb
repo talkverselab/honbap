@@ -28,7 +28,7 @@
   "roleCustomer": "Soy cliente",
   "roleCustomerBody": "Sin registro. Tus valoraciones y visitas se guardan en nuestro servidor con un ID de dispositivo anónimo, y puedes borrarlas todas en Mi diario.",
   "roleOwner": "Acceso para propietarios",
-  "roleOwnerBody": "Registra tu local con tu licencia de actividad y compra espacios patrocinados.",
+  "roleOwnerBody": "Registra tu local con tu licencia de actividad y gestiona tu carta y tus códigos QR.",
   "ownerLoginTitle": "Acceso para propietarios",
   "ownerSignupTitle": "Registro de propietarios",
   "email": "Correo electrónico",

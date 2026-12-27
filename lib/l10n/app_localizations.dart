@@ -324,7 +324,7 @@ abstract class AppLocalizations {
   /// No description provided for @roleOwnerBody.
   ///
   /// In en, this message translates to:
-  /// **'Register your store with your business license and buy sponsored slots.'**
+  /// **'Register your store with your business license and manage your menu and QR codes.'**
   String get roleOwnerBody;
 
   /// No description provided for @ownerLoginTitle.

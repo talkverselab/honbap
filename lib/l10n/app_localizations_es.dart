@@ -101,7 +101,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get roleOwnerBody =>
-      'Registra tu local con tu licencia de actividad y compra espacios patrocinados.';
+      'Registra tu local con tu licencia de actividad y gestiona tu carta y tus códigos QR.';
 
   @override
   String get ownerLoginTitle => 'Acceso para propietarios';

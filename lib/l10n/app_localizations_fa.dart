@@ -101,7 +101,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get roleOwnerBody =>
-      'رستورانتان را با مجوز کسب ثبت کنید و جایگاه اسپانسری بخرید.';
+      'رستورانتان را با مجوز کسب ثبت کنید و منو و کدهای QR را مدیریت کنید.';
 
   @override
   String get ownerLoginTitle => 'ورود مالک';

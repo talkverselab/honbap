@@ -100,7 +100,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get roleOwnerBody =>
-      'سجّل مطعمك بالرخصة التجارية واشترِ أماكن إعلانية مموّلة.';
+      'سجّل مطعمك بالرخصة التجارية وأدِر قائمة الطعام ورموز QR.';
 
   @override
   String get ownerLoginTitle => 'دخول المالك';

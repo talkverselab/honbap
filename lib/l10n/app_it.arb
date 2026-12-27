@@ -28,7 +28,7 @@
   "roleCustomer": "Sono un cliente",
   "roleCustomerBody": "Nessuna registrazione. Valutazioni e visite sono salvate sul nostro server con un ID dispositivo anonimo e puoi eliminarle tutte nel Mio diario.",
   "roleOwner": "Accesso titolari",
-  "roleOwnerBody": "Registra il tuo locale con la licenza commerciale e acquista spazi sponsorizzati.",
+  "roleOwnerBody": "Registra il tuo locale con la licenza commerciale e gestisci menu e codici QR.",
   "ownerLoginTitle": "Accesso titolari",
   "ownerSignupTitle": "Registrazione titolari",
   "email": "Email",

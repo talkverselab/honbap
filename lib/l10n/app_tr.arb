@@ -28,7 +28,7 @@
   "roleCustomer": "Misafirim",
   "roleCustomerBody": "Üyelik gerekmez. Puanlarınız ve ziyaretleriniz sunucumuzda anonim bir cihaz kimliğiyle saklanır; hepsini Günlüğüm'den silebilirsiniz.",
   "roleOwner": "İşletme sahibi girişi",
-  "roleOwnerBody": "Mekânınızı vergi levhanızla kaydedin ve sponsorlu yer satın alın.",
+  "roleOwnerBody": "Mekânınızı vergi levhanızla kaydedin, menünüzü ve QR kodlarınızı yönetin.",
   "ownerLoginTitle": "İşletme sahibi girişi",
   "ownerSignupTitle": "İşletme sahibi kaydı",
   "email": "E-posta",

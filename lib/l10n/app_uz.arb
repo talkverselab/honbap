@@ -28,7 +28,7 @@
   "roleCustomer": "Men mehmonman",
   "roleCustomerBody": "Ro'yxatdan o'tish shart emas. Baholar va tashriflar serverimizda anonim qurilma ID bilan saqlanadi, ularni Daftarimda butunlay o'chirishingiz mumkin.",
   "roleOwner": "Muassasa egasi sifatida kirish",
-  "roleOwnerBody": "Muassasangizni biznes guvohnomasi bilan ro'yxatdan o'tkazing va homiylik o'rnini xarid qiling.",
+  "roleOwnerBody": "Muassasangizni biznes guvohnomasi bilan ro'yxatdan o'tkazing va menyu hamda QR kodlarni boshqaring.",
   "ownerLoginTitle": "Egasi sifatida kirish",
   "ownerSignupTitle": "Egasi sifatida ro'yxatdan o'tish",
   "email": "Email",

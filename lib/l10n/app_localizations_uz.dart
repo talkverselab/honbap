@@ -101,7 +101,7 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get roleOwnerBody =>
-      'Muassasangizni biznes guvohnomasi bilan ro\'yxatdan o\'tkazing va homiylik o\'rnini xarid qiling.';
+      'Muassasangizni biznes guvohnomasi bilan ro\'yxatdan o\'tkazing va menyu hamda QR kodlarni boshqaring.';
 
   @override
   String get ownerLoginTitle => 'Egasi sifatida kirish';

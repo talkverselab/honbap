@@ -28,7 +28,7 @@
   "roleCustomer": "Tôi là thực khách",
   "roleCustomerBody": "Không cần đăng ký. Đánh giá và lượt đến được lưu trên máy chủ bằng mã thiết bị ẩn danh, và bạn có thể xóa hết trong Nhật ký.",
   "roleOwner": "Chủ quán đăng nhập",
-  "roleOwnerBody": "Đăng ký quán bằng giấy phép kinh doanh và mua vị trí tài trợ.",
+  "roleOwnerBody": "Đăng ký quán bằng giấy phép kinh doanh và quản lý thực đơn cùng mã QR.",
   "ownerLoginTitle": "Chủ quán đăng nhập",
   "ownerSignupTitle": "Chủ quán đăng ký",
   "email": "Email",

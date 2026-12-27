@@ -28,7 +28,7 @@
   "roleCustomer": "Ich bin Gast",
   "roleCustomerBody": "Keine Registrierung. Bewertungen und Besuche werden unter einer anonymen Geräte-ID auf unserem Server gespeichert. Sie können alles in „Mein Log“ löschen.",
   "roleOwner": "Anmeldung für Inhaber",
-  "roleOwnerBody": "Registrieren Sie Ihr Lokal mit Ihrer Gewerbeanmeldung und buchen Sie gesponserte Plätze.",
+  "roleOwnerBody": "Registrieren Sie Ihr Lokal mit Ihrer Gewerbeanmeldung und verwalten Sie Speisekarte und QR-Codes.",
   "ownerLoginTitle": "Anmeldung für Inhaber",
   "ownerSignupTitle": "Registrierung für Inhaber",
   "email": "E-Mail",

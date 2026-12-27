@@ -28,7 +28,7 @@
   "roleCustomer": "Customer ako",
   "roleCustomerBody": "Hindi kailangang mag-sign up. Naka-save sa server namin ang mga rating at pagbisita gamit ang anonymous na device ID, at mabubura mo lahat sa Aking Log.",
   "roleOwner": "Mag-sign in bilang may-ari",
-  "roleOwnerBody": "I-register ang kainan mo gamit ang business license at bumili ng sponsored slot.",
+  "roleOwnerBody": "I-register ang kainan mo gamit ang business license at i-manage ang menu at mga QR code mo.",
   "ownerLoginTitle": "Sign in ng may-ari",
   "ownerSignupTitle": "Sign up ng may-ari",
   "email": "Email",

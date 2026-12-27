@@ -28,7 +28,7 @@
   "roleCustomer": "Vendég vagyok",
   "roleCustomerBody": "Nincs regisztráció. Az értékeléseket és látogatásokat a szerverünkön tároljuk egy névtelen eszközazonosítóval, és mindet törölheti a Naplómban.",
   "roleOwner": "Belépés tulajdonosoknak",
-  "roleOwnerBody": "Regisztrálja helyét a vállalkozási igazolással, és vásároljon szponzorált helyet.",
+  "roleOwnerBody": "Regisztrálja helyét a vállalkozási igazolással, és kezelje étlapját és QR-kódjait.",
   "ownerLoginTitle": "Belépés tulajdonosoknak",
   "ownerSignupTitle": "Regisztráció tulajdonosoknak",
   "email": "E-mail",

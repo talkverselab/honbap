@@ -28,7 +28,7 @@
   "roleCustomer": "I'm a diner",
   "roleCustomerBody": "No sign-up. Ratings and visits are stored on our server under an anonymous device ID, and you can delete them all in My Log.",
   "roleOwner": "Store owner sign in",
-  "roleOwnerBody": "Register your store with your business license and buy sponsored slots.",
+  "roleOwnerBody": "Register your store with your business license and manage your menu and QR codes.",
   "ownerLoginTitle": "Owner sign in",
   "ownerSignupTitle": "Owner sign up",
   "email": "Email",

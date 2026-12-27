@@ -100,7 +100,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get roleOwnerBody =>
-      'Đăng ký quán bằng giấy phép kinh doanh và mua vị trí tài trợ.';
+      'Đăng ký quán bằng giấy phép kinh doanh và quản lý thực đơn cùng mã QR.';
 
   @override
   String get ownerLoginTitle => 'Chủ quán đăng nhập';

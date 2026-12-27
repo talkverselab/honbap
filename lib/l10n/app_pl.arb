@@ -28,7 +28,7 @@
   "roleCustomer": "Jestem gościem",
   "roleCustomerBody": "Bez rejestracji. Oceny i wizyty są przechowywane na naszym serwerze pod anonimowym ID urządzenia. Wszystko możesz usunąć w Moim dzienniku.",
   "roleOwner": "Logowanie dla właścicieli",
-  "roleOwnerBody": "Zarejestruj lokal na podstawie zaświadczenia o działalności i kupuj miejsca sponsorowane.",
+  "roleOwnerBody": "Zarejestruj lokal na podstawie zaświadczenia o działalności i zarządzaj menu oraz kodami QR.",
   "ownerLoginTitle": "Logowanie dla właścicieli",
   "ownerSignupTitle": "Rejestracja dla właścicieli",
   "email": "E-mail",

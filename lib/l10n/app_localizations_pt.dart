@@ -101,7 +101,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get roleOwnerBody =>
-      'Cadastre seu estabelecimento com o alvará e compre espaços patrocinados.';
+      'Cadastre seu estabelecimento com o alvará e gerencie seu cardápio e seus códigos QR.';
 
   @override
   String get ownerLoginTitle => 'Entrar como proprietário';

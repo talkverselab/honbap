@@ -28,7 +28,7 @@
   "roleCustomer": "我是食客",
   "roleCustomerBody": "无需注册。评价和记录只以匿名设备 ID 保存在服务器上，可在“我的记录”中全部删除。",
   "roleOwner": "店主登录",
-  "roleOwnerBody": "用营业执照登记店铺，并购买赞助展示位。",
+  "roleOwnerBody": "用营业执照登记店铺，并管理菜单和 QR 码。",
   "ownerLoginTitle": "店主登录",
   "ownerSignupTitle": "店主注册",
   "email": "邮箱",

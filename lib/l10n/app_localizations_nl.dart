@@ -101,7 +101,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get roleOwnerBody =>
-      'Registreer uw zaak met uw bedrijfsregistratie en koop gesponsorde plaatsen.';
+      'Registreer uw zaak met uw bedrijfsregistratie en beheer uw menu en QR-codes.';
 
   @override
   String get ownerLoginTitle => 'Inloggen als eigenaar';

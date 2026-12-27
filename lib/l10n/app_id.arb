@@ -28,7 +28,7 @@
   "roleCustomer": "Saya pelanggan",
   "roleCustomerBody": "Tanpa daftar. Penilaian dan kunjungan disimpan di server kami dengan ID perangkat anonim, dan semuanya bisa dihapus di Catatanku.",
   "roleOwner": "Masuk sebagai pemilik",
-  "roleOwnerBody": "Daftarkan restoran Anda dengan izin usaha dan beli slot sponsor.",
+  "roleOwnerBody": "Daftarkan restoran Anda dengan izin usaha dan kelola menu serta kode QR Anda.",
   "ownerLoginTitle": "Masuk pemilik",
   "ownerSignupTitle": "Daftar pemilik",
   "email": "Email",

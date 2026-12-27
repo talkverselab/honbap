@@ -100,7 +100,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get roleOwnerBody =>
-      'ລົງທະບຽນຮ້ານດ້ວຍໃບອະນຸຍາດທຸລະກິດ ແລະ ຊື້ບ່ອນສະປອນເຊີ.';
+      'ລົງທະບຽນຮ້ານດ້ວຍໃບອະນຸຍາດທຸລະກິດ ແລະ ຈັດການເມນູ ແລະ ລະຫັດ QR.';
 
   @override
   String get ownerLoginTitle => 'ເຈົ້າຂອງຮ້ານ ເຂົ້າສູ່ລະບົບ';

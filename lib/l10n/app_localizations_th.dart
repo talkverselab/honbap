@@ -100,7 +100,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get roleOwnerBody =>
-      'ลงทะเบียนร้านด้วยใบทะเบียนพาณิชย์ และซื้อตำแหน่งสปอนเซอร์';
+      'ลงทะเบียนร้านด้วยใบทะเบียนพาณิชย์ และจัดการเมนูกับ QR โค้ด';
 
   @override
   String get ownerLoginTitle => 'เข้าสู่ระบบเจ้าของร้าน';

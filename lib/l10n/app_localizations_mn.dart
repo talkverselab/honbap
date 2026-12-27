@@ -101,7 +101,7 @@ class AppLocalizationsMn extends AppLocalizations {
 
   @override
   String get roleOwnerBody =>
-      'Газраа бизнесийн гэрчилгээгээр бүртгүүлж, ивээн тэтгэх байрлал худалдаж аваарай.';
+      'Газраа бизнесийн гэрчилгээгээр бүртгүүлж, цэс болон QR кодоо удирдаарай.';
 
   @override
   String get ownerLoginTitle => 'Эзэмшигчээр нэвтрэх';

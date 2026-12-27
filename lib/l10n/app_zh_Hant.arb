@@ -28,7 +28,7 @@
   "roleCustomer": "我是顧客",
   "roleCustomerBody": "不用註冊。評分和紀錄只以匿名裝置 ID 存在伺服器上，可在「我的紀錄」中全部刪除。",
   "roleOwner": "店家登入",
-  "roleOwnerBody": "用營業登記證登錄店家，並購買贊助版位。",
+  "roleOwnerBody": "用營業登記證登錄店家，並管理菜單和 QR 碼。",
   "ownerLoginTitle": "店家登入",
   "ownerSignupTitle": "店家註冊",
   "email": "電子郵件",

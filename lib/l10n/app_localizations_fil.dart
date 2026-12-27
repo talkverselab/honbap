@@ -102,7 +102,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get roleOwnerBody =>
-      'I-register ang kainan mo gamit ang business license at bumili ng sponsored slot.';
+      'I-register ang kainan mo gamit ang business license at i-manage ang menu at mga QR code mo.';
 
   @override
   String get ownerLoginTitle => 'Sign in ng may-ari';

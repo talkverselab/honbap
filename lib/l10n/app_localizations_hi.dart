@@ -101,7 +101,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get roleOwnerBody =>
-      'बिज़नेस लाइसेंस से अपना रेस्टोरेंट रजिस्टर करें और स्पॉन्सर्ड जगह खरीदें।';
+      'बिज़नेस लाइसेंस से अपना रेस्टोरेंट रजिस्टर करें और मेन्यू व QR कोड मैनेज करें।';
 
   @override
   String get ownerLoginTitle => 'मालिक साइन इन';

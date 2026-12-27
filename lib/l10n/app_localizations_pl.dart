@@ -102,7 +102,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get roleOwnerBody =>
-      'Zarejestruj lokal na podstawie zaświadczenia o działalności i kupuj miejsca sponsorowane.';
+      'Zarejestruj lokal na podstawie zaświadczenia o działalności i zarządzaj menu oraz kodami QR.';
 
   @override
   String get ownerLoginTitle => 'Logowanie dla właścicieli';

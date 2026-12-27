@@ -100,7 +100,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get roleOwnerBody =>
-      'Зарегистрируйте заведение по свидетельству о регистрации бизнеса и покупайте спонсорские места.';
+      'Зарегистрируйте заведение по свидетельству о регистрации бизнеса и управляйте меню и QR-кодами.';
 
   @override
   String get ownerLoginTitle => 'Вход для владельца';

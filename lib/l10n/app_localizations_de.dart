@@ -101,7 +101,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get roleOwnerBody =>
-      'Registrieren Sie Ihr Lokal mit Ihrer Gewerbeanmeldung und buchen Sie gesponserte Plätze.';
+      'Registrieren Sie Ihr Lokal mit Ihrer Gewerbeanmeldung und verwalten Sie Speisekarte und QR-Codes.';
 
   @override
   String get ownerLoginTitle => 'Anmeldung für Inhaber';

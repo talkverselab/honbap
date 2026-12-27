@@ -101,7 +101,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get roleOwnerBody =>
-      'Daftarkan restoran Anda dengan izin usaha dan beli slot sponsor.';
+      'Daftarkan restoran Anda dengan izin usaha dan kelola menu serta kode QR Anda.';
 
   @override
   String get ownerLoginTitle => 'Masuk pemilik';

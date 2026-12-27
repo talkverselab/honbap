@@ -28,7 +28,7 @@
   "roleCustomer": "Je suis client",
   "roleCustomerBody": "Sans inscription. Vos notes et visites sont stockées sur notre serveur sous un identifiant d'appareil anonyme, et vous pouvez tout supprimer dans Mon carnet.",
   "roleOwner": "Connexion restaurateur",
-  "roleOwnerBody": "Inscrivez votre établissement avec votre licence commerciale et achetez des emplacements sponsorisés.",
+  "roleOwnerBody": "Inscrivez votre établissement avec votre licence commerciale et gérez votre carte et vos codes QR.",
   "ownerLoginTitle": "Connexion restaurateur",
   "ownerSignupTitle": "Inscription restaurateur",
   "email": "E-mail",

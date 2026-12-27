@@ -102,7 +102,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get roleOwnerBody =>
-      'Regisztrálja helyét a vállalkozási igazolással, és vásároljon szponzorált helyet.';
+      'Regisztrálja helyét a vállalkozási igazolással, és kezelje étlapját és QR-kódjait.';
 
   @override
   String get ownerLoginTitle => 'Belépés tulajdonosoknak';

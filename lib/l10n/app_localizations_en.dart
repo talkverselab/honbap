@@ -100,7 +100,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get roleOwnerBody =>
-      'Register your store with your business license and buy sponsored slots.';
+      'Register your store with your business license and manage your menu and QR codes.';
 
   @override
   String get ownerLoginTitle => 'Owner sign in';

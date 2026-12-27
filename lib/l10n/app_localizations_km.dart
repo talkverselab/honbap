@@ -101,7 +101,7 @@ class AppLocalizationsKm extends AppLocalizations {
 
   @override
   String get roleOwnerBody =>
-      'ចុះឈ្មោះហាងដោយប្រើអាជ្ញាប័ណ្ណអាជីវកម្ម ហើយទិញកន្លែងឧបត្ថម្ភ។';
+      'ចុះឈ្មោះហាងដោយប្រើអាជ្ញាប័ណ្ណអាជីវកម្ម ហើយគ្រប់គ្រងម៉ឺនុយ និងកូដ QR។';
 
   @override
   String get ownerLoginTitle => 'ម្ចាស់ហាង ចូលគណនី';

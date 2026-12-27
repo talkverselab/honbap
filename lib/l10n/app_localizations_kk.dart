@@ -101,7 +101,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get roleOwnerBody =>
-      'Мекемеңізді бизнес куәлігімен тіркеп, демеушілік орынды сатып алыңыз.';
+      'Мекемеңізді бизнес куәлігімен тіркеп, мәзір мен QR кодтарын басқарыңыз.';
 
   @override
   String get ownerLoginTitle => 'Иесі ретінде кіру';

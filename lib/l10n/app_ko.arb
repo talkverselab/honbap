@@ -28,7 +28,7 @@
   "roleCustomer": "손님으로 시작",
   "roleCustomerBody": "가입 없이 바로. 평가·기록은 이름 없이 기기 번호로만 서버에 저장되고, 내 기록장에서 모두 지울 수 있어요.",
   "roleOwner": "사장님 로그인·가입",
-  "roleOwnerBody": "사업자등록증으로 가게를 등록하고 스폰서 노출을 결제해요.",
+  "roleOwnerBody": "사업자등록증으로 가게를 등록하고 메뉴와 QR을 관리해요.",
   "ownerLoginTitle": "사장님 로그인",
   "ownerSignupTitle": "사장님 가입",
   "email": "이메일",
