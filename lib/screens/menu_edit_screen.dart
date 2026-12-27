@@ -9,6 +9,7 @@ import '../models/owner.dart';
 import '../models/store.dart';
 import '../theme.dart';
 import '../util/languages.dart';
+import '../util/layout.dart';
 import 'qr_make_screen.dart';
 
 /// 사장님: 내 가게 메뉴(상품)를 넣고, 손님에게 외국어로 어떻게 보이는지 확인한다.
@@ -177,7 +178,7 @@ class _MenuEditScreenState extends State<MenuEditScreen> {
           ? null
           : SafeArea(
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+                padding: pagePadding(context, 16).copyWith(top: 8, bottom: 12),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -202,7 +203,7 @@ class _MenuEditScreenState extends State<MenuEditScreen> {
           : _failed
               ? Center(child: TextButton.icon(onPressed: _load, icon: const Icon(Icons.refresh), label: Text(l.retry)))
               : ListView(
-                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 96),
+                  padding: pagePadding(context, 16).copyWith(top: 12, bottom: 96),
                   children: [
                     Text(widget.store.name, style: theme.textTheme.titleMedium),
                     const SizedBox(height: 4),

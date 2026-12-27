@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../util/layout.dart';
 import '../data/store_repository.dart';
 import '../l10n/l10n.dart';
 import '../models/owner.dart';
@@ -84,7 +85,7 @@ class _QrMakeScreenState extends State<QrMakeScreen> {
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : ListView(
-              padding: const EdgeInsets.all(16),
+              padding: pagePadding(context, 16),
               children: [
                 Text(widget.store.name, style: theme.textTheme.titleMedium),
                 const SizedBox(height: 4),
