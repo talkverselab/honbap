@@ -949,55 +949,54 @@ class AppLocalizationsVi extends AppLocalizations {
       'Đoán từ tên quán và loại hình, nên thực đơn thật có thể khác.';
 
   @override
-  String get partnerStoreName => 'Store name';
+  String get partnerStoreName => 'Tên quán';
 
   @override
   String get partnerBizLater =>
-      'You can skip the certificate now and add it later.';
+      'Bạn chưa cần tải giấy đăng ký kinh doanh ngay, có thể bổ sung sau.';
 
   @override
-  String get partnerNeedName =>
-      'Please enter the store name and a phone number.';
+  String get partnerNeedName => 'Vui lòng nhập tên quán và số điện thoại.';
 
   @override
-  String get partnerAddBiz => 'Add business certificate';
+  String get partnerAddBiz => 'Tải giấy đăng ký kinh doanh';
 
   @override
-  String get partnerAddMenu => 'Add menu photos';
+  String get partnerAddMenu => 'Tải ảnh thực đơn';
 
   @override
-  String get partnerAttached => 'Uploaded.';
+  String get partnerAttached => 'Đã tải lên.';
 
   @override
-  String get closedNow => 'Closed now';
+  String get closedNow => 'Đã đóng cửa';
 
   @override
-  String get openOnly => 'Show open places only';
+  String get openOnly => 'Chỉ xem quán đang mở';
 
   @override
   String showClosed(int n) {
-    return 'Also show $n closed places';
+    return 'Xem thêm $n quán đã đóng cửa';
   }
 
   @override
   String continueWith(String name) {
-    return 'Continue with $name';
+    return 'Tiếp tục với $name';
   }
 
   @override
-  String get orEmail => 'or use email';
+  String get orEmail => 'hoặc dùng email';
 
   @override
   String get socialAgree =>
-      'By continuing you agree to the Terms of Use and Privacy Policy.';
+      'Tiếp tục nghĩa là bạn đồng ý với Điều khoản sử dụng và Chính sách quyền riêng tư.';
 
   @override
-  String get loginCancelled => 'Sign-in was cancelled.';
+  String get loginCancelled => 'Đã hủy đăng nhập.';
 
   @override
-  String get viewAsGuest => 'See how guests see it';
+  String get viewAsGuest => 'Xem giao diện khách thấy';
 
   @override
   String get ownerAlsoGuest =>
-      'Your owner account works as a guest account too — the Find, Picks and My Log tabs are all yours.';
+      'Tài khoản chủ quán cũng dùng được như tài khoản khách — các tab Tìm kiếm, Gợi ý và Nhật ký của tôi đều dùng được.';
 }

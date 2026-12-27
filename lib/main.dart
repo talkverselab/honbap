@@ -29,6 +29,9 @@ const apiBase = String.fromEnvironment(
   defaultValue: 'https://api.honbob.app',
 );
 
+/// 보조 서버(본 서버가 안 될 때만). 주소가 정해지면 `config/dart_defines.json` 의 HONBAP_API_BACKUP 에 넣는다 — 비어 있으면 쓰지 않음.
+const apiBackup = String.fromEnvironment('HONBAP_API_BACKUP');
+
 /// `--dart-define=USE_SAMPLE=true` 면 가상 가게로 실행(화면 확인용).
 const useSample = bool.fromEnvironment('USE_SAMPLE');
 
@@ -48,7 +51,7 @@ Future<void> main() async {
   if (useSample) {
     repository = SampleStoreRepository();
   } else {
-    repository = ApiStoreRepository(apiBase);
+    repository = ApiStoreRepository(apiBase, backup: apiBackup);
   }
   runApp(HonbapApp(repository: repository, onboard: onboard));
 }

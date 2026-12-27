@@ -947,55 +947,54 @@ class AppLocalizationsHi extends AppLocalizations {
       'यह रेस्टोरेंट के नाम और श्रेणी से अनुमान है, असली मेन्यू अलग हो सकता है।';
 
   @override
-  String get partnerStoreName => 'Store name';
+  String get partnerStoreName => 'दुकान का नाम';
 
   @override
   String get partnerBizLater =>
-      'You can skip the certificate now and add it later.';
+      'बिज़नेस सर्टिफिकेट अभी ज़रूरी नहीं है। आप इसे बाद में अपलोड कर सकते हैं।';
 
   @override
-  String get partnerNeedName =>
-      'Please enter the store name and a phone number.';
+  String get partnerNeedName => 'कृपया दुकान का नाम और फ़ोन नंबर दर्ज करें।';
 
   @override
-  String get partnerAddBiz => 'Add business certificate';
+  String get partnerAddBiz => 'बिज़नेस सर्टिफिकेट अपलोड करें';
 
   @override
-  String get partnerAddMenu => 'Add menu photos';
+  String get partnerAddMenu => 'मेन्यू की फ़ोटो अपलोड करें';
 
   @override
-  String get partnerAttached => 'Uploaded.';
+  String get partnerAttached => 'अपलोड हो गया।';
 
   @override
-  String get closedNow => 'Closed now';
+  String get closedNow => 'अभी बंद है';
 
   @override
-  String get openOnly => 'Show open places only';
+  String get openOnly => 'सिर्फ़ खुली जगहें दिखाएँ';
 
   @override
   String showClosed(int n) {
-    return 'Also show $n closed places';
+    return '$n बंद जगहें भी दिखाएँ';
   }
 
   @override
   String continueWith(String name) {
-    return 'Continue with $name';
+    return '$name से जारी रखें';
   }
 
   @override
-  String get orEmail => 'or use email';
+  String get orEmail => 'या ईमेल से';
 
   @override
   String get socialAgree =>
-      'By continuing you agree to the Terms of Use and Privacy Policy.';
+      'जारी रखने पर आप उपयोग की शर्तों और गोपनीयता नीति से सहमत होते हैं।';
 
   @override
-  String get loginCancelled => 'Sign-in was cancelled.';
+  String get loginCancelled => 'साइन-इन रद्द किया गया।';
 
   @override
-  String get viewAsGuest => 'See how guests see it';
+  String get viewAsGuest => 'देखें ग्राहकों को क्या दिखता है';
 
   @override
   String get ownerAlsoGuest =>
-      'Your owner account works as a guest account too — the Find, Picks and My Log tabs are all yours.';
+      'आपका मालिक खाता ग्राहक खाते की तरह भी चलता है। खोजें, सुझाव और मेरा लॉग टैब ग्राहक की तरह देखें।';
 }

@@ -960,55 +960,55 @@ class AppLocalizationsFr extends AppLocalizations {
       'Déduit du nom et de la catégorie de l\'établissement : le menu réel peut être différent.';
 
   @override
-  String get partnerStoreName => 'Store name';
+  String get partnerStoreName => 'Nom de l\'établissement';
 
   @override
   String get partnerBizLater =>
-      'You can skip the certificate now and add it later.';
+      'Le certificat d\'entreprise n\'est pas nécessaire maintenant. Vous pourrez l\'ajouter plus tard.';
 
   @override
   String get partnerNeedName =>
-      'Please enter the store name and a phone number.';
+      'Saisissez le nom de l\'établissement et un numéro de téléphone.';
 
   @override
-  String get partnerAddBiz => 'Add business certificate';
+  String get partnerAddBiz => 'Ajouter le certificat d\'entreprise';
 
   @override
-  String get partnerAddMenu => 'Add menu photos';
+  String get partnerAddMenu => 'Ajouter des photos du menu';
 
   @override
-  String get partnerAttached => 'Uploaded.';
+  String get partnerAttached => 'Ajouté.';
 
   @override
-  String get closedNow => 'Closed now';
+  String get closedNow => 'Fermé actuellement';
 
   @override
-  String get openOnly => 'Show open places only';
+  String get openOnly => 'Afficher seulement les lieux ouverts';
 
   @override
   String showClosed(int n) {
-    return 'Also show $n closed places';
+    return 'Afficher aussi $n lieux fermés';
   }
 
   @override
   String continueWith(String name) {
-    return 'Continue with $name';
+    return 'Continuer avec $name';
   }
 
   @override
-  String get orEmail => 'or use email';
+  String get orEmail => 'ou par e-mail';
 
   @override
   String get socialAgree =>
-      'By continuing you agree to the Terms of Use and Privacy Policy.';
+      'En continuant, vous acceptez les Conditions d\'utilisation et la Politique de confidentialité.';
 
   @override
-  String get loginCancelled => 'Sign-in was cancelled.';
+  String get loginCancelled => 'Connexion annulée.';
 
   @override
-  String get viewAsGuest => 'See how guests see it';
+  String get viewAsGuest => 'Voir l\'affichage client';
 
   @override
   String get ownerAlsoGuest =>
-      'Your owner account works as a guest account too — the Find, Picks and My Log tabs are all yours.';
+      'Votre compte propriétaire fonctionne aussi comme compte client : parcourez les onglets Chercher, Suggestions et Mon journal.';
 }

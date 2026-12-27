@@ -274,5 +274,20 @@
   "dishFind": "Cari tempat yang menjual {name}",
   "dishKnownFor": "Terkenal dengan",
   "dishKoreanName": "Nama Korea",
-  "dishGuess": "Diteka daripada nama dan kategori kedai, jadi menu sebenar mungkin berbeza."
+  "dishGuess": "Diteka daripada nama dan kategori kedai, jadi menu sebenar mungkin berbeza.",
+  "partnerStoreName": "Nama kedai",
+  "partnerBizLater": "Anda tidak perlu memuat naik sijil perniagaan sekarang; boleh ditambah kemudian.",
+  "partnerNeedName": "Sila masukkan nama kedai dan nombor telefon.",
+  "partnerAddBiz": "Muat naik sijil perniagaan",
+  "partnerAddMenu": "Muat naik foto menu",
+  "partnerAttached": "Berjaya dimuat naik.",
+  "closedNow": "Tutup sekarang",
+  "openOnly": "Papar tempat yang buka sahaja",
+  "showClosed": "Papar juga {n} tempat yang tutup",
+  "continueWith": "Teruskan dengan {name}",
+  "orEmail": "atau guna e-mel",
+  "socialAgree": "Dengan meneruskan, anda bersetuju dengan Terma Penggunaan dan Dasar Privasi.",
+  "loginCancelled": "Log masuk dibatalkan.",
+  "viewAsGuest": "Lihat paparan pelanggan",
+  "ownerAlsoGuest": "Akaun pemilik anda juga boleh digunakan sebagai akaun pelanggan — tab Cari, Cadangan dan Log Saya ada untuk anda."
 }

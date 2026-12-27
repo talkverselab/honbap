@@ -940,55 +940,54 @@ class AppLocalizationsAr extends AppLocalizations {
       'تقدير مبني على اسم المطعم وفئته، لذا قد تختلف القائمة الفعلية.';
 
   @override
-  String get partnerStoreName => 'Store name';
+  String get partnerStoreName => 'اسم المطعم';
 
   @override
   String get partnerBizLater =>
-      'You can skip the certificate now and add it later.';
+      'لا تحتاج إلى السجل التجاري الآن، يمكنك رفعه لاحقًا.';
 
   @override
-  String get partnerNeedName =>
-      'Please enter the store name and a phone number.';
+  String get partnerNeedName => 'يرجى إدخال اسم المطعم ورقم الهاتف.';
 
   @override
-  String get partnerAddBiz => 'Add business certificate';
+  String get partnerAddBiz => 'رفع السجل التجاري';
 
   @override
-  String get partnerAddMenu => 'Add menu photos';
+  String get partnerAddMenu => 'رفع صور القائمة';
 
   @override
-  String get partnerAttached => 'Uploaded.';
+  String get partnerAttached => 'تم الرفع.';
 
   @override
-  String get closedNow => 'Closed now';
+  String get closedNow => 'مغلق الآن';
 
   @override
-  String get openOnly => 'Show open places only';
+  String get openOnly => 'عرض الأماكن المفتوحة فقط';
 
   @override
   String showClosed(int n) {
-    return 'Also show $n closed places';
+    return 'عرض $n أماكن مغلقة أيضًا';
   }
 
   @override
   String continueWith(String name) {
-    return 'Continue with $name';
+    return 'المتابعة عبر $name';
   }
 
   @override
-  String get orEmail => 'or use email';
+  String get orEmail => 'أو استخدم البريد الإلكتروني';
 
   @override
   String get socialAgree =>
-      'By continuing you agree to the Terms of Use and Privacy Policy.';
+      'بالمتابعة فإنك توافق على شروط الاستخدام وسياسة الخصوصية.';
 
   @override
-  String get loginCancelled => 'Sign-in was cancelled.';
+  String get loginCancelled => 'تم إلغاء تسجيل الدخول.';
 
   @override
-  String get viewAsGuest => 'See how guests see it';
+  String get viewAsGuest => 'شاهد ما يراه الزبائن';
 
   @override
   String get ownerAlsoGuest =>
-      'Your owner account works as a guest account too — the Find, Picks and My Log tabs are all yours.';
+      'حساب صاحب المطعم يعمل أيضًا كحساب زبون، فتصفح تبويبات البحث والاقتراحات وسجلي كأي زبون.';
 }

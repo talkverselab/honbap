@@ -74,11 +74,17 @@ def make(sets, tables, batch):
     print('%d세트(문 %d장 · 테이블 %d장) → %s' % (sets, len(door), len(tab), out))
 
 # 가로형 테이블 스티커(100mm 폭 롤 라벨용, 100×50mm — 기계 절단기가 자른 그대로 쓴다). 가장자리 1.5mm 는 비워 둔다.
+# 실제 롤(2026-12-27 잼): 뒷종이 102mm, 스티커 면 100mm, 연속용지. 프린터 패널 용지 감지 = 없음.
+# 드라이버(시험지 3~6 으로 확정): Media Form = Continuous Label, Label width 102, Left & Right Gap 1, Cut (at specified label) Interval 1,
+#   Label length = 문 스티커 97 / 테이블 스티커 47. 크롬 시스템 인쇄 창(Ctrl+Shift+P)으로 찍는다.
+# 위치: 이 설정에서 인쇄가 왼쪽으로 2.5mm쯤 가고, 프린터가 길이 방향으로 위 3·아래 2.5mm 흰 띠를 덧붙여 자른다(잘린 길이 = Label length + 5.5).
+#   그래서 쪽 = 102 x (97|47), 내용 97mm 를 왼쪽 4mm 에서 시작(padding 0 1mm 0 4mm), 위아래 여백은 파일에 두지 않는다
+#   → 스티커 면 기준 좌우 1.5mm쯤, 위 3·아래 2.5mm쯤. 드라이버 값을 바꾸면 다시 잴 것(시험지 = design/partner/print/position_test_*.pdf).
 WIDE = '''<div class="pg"><div class="s"><img class="q" src="{qr}"><div class="r"><div class="h"><img src="{icon}"><b><i>MENU</i> 메뉴</b></div>
 <div class="b">Scan for the menu</div><div class="l"><span>English</span><span>中文</span><span>日本語</span><span>Tiếng Việt</span><span>ไทย</span><span>Español</span><span>Русский</span><span>+4</span></div>
 <div class="c">honbob.app · {code}</div></div></div></div>'''
-WIDE_CSS = '''@page{size:100mm 50mm;margin:0}body{margin:0;font-family:%s;color:#1F2937}
-.pg{width:100mm;height:50mm;padding:1.5mm;box-sizing:border-box;page-break-after:always;overflow:hidden}
+WIDE_CSS = '''@page{size:102mm 47mm;margin:0}body{margin:0;font-family:%s;color:#1F2937}
+.pg{width:102mm;height:47mm;padding:0 1mm 0 4mm;box-sizing:border-box;page-break-after:always;overflow:hidden}
 .s{width:97mm;height:47mm;box-sizing:border-box;border:1.6mm solid #F4801C;border-radius:4.5mm;padding:1.6mm 3mm 1.6mm 1.6mm;display:flex;align-items:center;gap:2.6mm}
 .q{width:40.6mm;height:40.6mm;flex:none}.r{flex:1;min-width:0}
 .h{display:flex;align-items:center;gap:1.8mm}.h img{width:9.4mm;height:9.4mm}.h b{font-size:7mm;font-weight:900;letter-spacing:-.2mm;white-space:nowrap}.h b i{font-style:normal;color:#F4801C}
@@ -100,8 +106,8 @@ PROMISE = '''<div class="pg"><div class="z"><div class="s c"><div class="h"><img
 <div class="qr"><img src="{qr}"><div><div class="q1">메뉴 · 가게 정보</div><div class="q2">Menu in English · 中文 · 日本語 +8</div><div class="q3">honbob.app <i>{code}</i></div></div></div></div></div></div>'''
 WELCOME = '''<div class="pg"><div class="z"><div class="s w1"><img src="{icon}"><div class="t"><b>혼술혼밥</b></div>
 <div class="e">Solo Diners<br>Welcome</div><div class="bt"><div class="lg"><span>欢迎一人用餐</span><span>おひとり様 歓迎</span><span>other +20</span></div></div><div class="u">honbob.app</div></div></div></div>'''
-PLAIN_CSS = '''@page{size:100mm 100mm;margin:0}body{margin:0;font-family:%s}
-.pg{width:100mm;height:100mm;padding:1.5mm;box-sizing:border-box;page-break-after:always;overflow:hidden}.z{zoom:0.3666}
+PLAIN_CSS = '''@page{size:102mm 97mm;margin:0}body{margin:0;font-family:%s}
+.pg{width:102mm;height:97mm;padding:0 1mm 0 4mm;box-sizing:border-box;page-break-after:always;overflow:hidden}.z{zoom:0.3666}
 .s{width:1000px;height:1000px;border-radius:90px;box-sizing:border-box;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center}
 .a{background:#F4801C;color:#fff;padding:70px 60px}.a img{width:400px;height:400px;border-radius:50%%;background:#fff;border:14px solid #fff}
 .a .t{font-size:118px;font-weight:900;letter-spacing:-3px;margin-top:34px;line-height:1.05}.a .e{font-size:50px;font-weight:700;margin-top:14px;letter-spacing:1px}

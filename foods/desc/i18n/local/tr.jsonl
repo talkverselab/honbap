@@ -1,0 +1,201 @@
+{"name": "치킨", "local": "Kore usulü kızarmış tavuk (çikin)"}
+{"name": "국수", "local": "Kore eriştesi (guksu)"}
+{"name": "만두", "local": "Kore mantısı (mandu)"}
+{"name": "손만두", "local": "El yapımı Kore mantısı (son-mandu)"}
+{"name": "수제만두", "local": "El yapımı Kore mantısı"}
+{"name": "왕만두", "local": "Dev Kore mantısı (buharda)"}
+{"name": "군만두", "local": "Kızarmış Kore mantısı"}
+{"name": "물만두", "local": "Haşlanmış Kore mantısı"}
+{"name": "찐만두", "local": "Buharda Kore mantısı"}
+{"name": "야끼만두", "local": "Kızarmış Kore mantısı (yaki-mandu)"}
+{"name": "납작만두", "local": "Yassı Kore mantısı (Daegu usulü)"}
+{"name": "고기만두", "local": "Domuz etli Kore mantısı"}
+{"name": "김치만두", "local": "Kimçili Kore mantısı"}
+{"name": "튀김만두", "local": "Bol yağda kızarmış Kore mantısı"}
+{"name": "만두국", "local": "Mantı çorbası (Kore usulü)"}
+{"name": "떡만둣국", "local": "Mantılı pirinç keki çorbası (Kore)"}
+{"name": "만두전골", "local": "Mantılı güveç (Kore usulü)"}
+{"name": "만두칼국수", "local": "Mantılı kalguksu (erişte çorbası)"}
+{"name": "만두라면", "local": "Mantılı ramen (Kore)"}
+{"name": "만두사리", "local": "Ek mantı"}
+{"name": "편수", "local": "Kare Kore mantısı (pyeonsu)"}
+{"name": "어만두", "local": "Balık filetosuna sarılı mantı (eomandu)"}
+{"name": "교자", "local": "Gyoza (Japon mantısı, tavada)"}
+{"name": "딤섬", "local": "Dim sum (Çin mantısı çeşitleri)"}
+{"name": "샤오롱바오", "local": "Xiaolongbao (sulu Çin mantısı, domuzlu)"}
+{"name": "딤섬 하가우", "local": "Har gow (karidesli Çin mantısı)"}
+{"name": "시우마이", "local": "Siu mai (domuzlu açık Çin mantısı)"}
+{"name": "완탕면", "local": "Wonton çorbası (erişteli)"}
+{"name": "볶음밥", "local": "Kızarmış pilav (bokkeumbap)"}
+{"name": "김치볶음밥", "local": "Kimçili kızarmış pilav"}
+{"name": "치즈볶음밥", "local": "Peynirli kızarmış pilav"}
+{"name": "새우볶음밥", "local": "Karidesli kızarmış pilav"}
+{"name": "삼선볶음밥", "local": "Deniz ürünlü kızarmış pilav (samseon)"}
+{"name": "달걀볶음밥", "local": "Yumurtalı kızarmış pilav"}
+{"name": "낙지볶음밥", "local": "Acılı ahtapotlu kızarmış pilav"}
+{"name": "닭갈비볶음밥", "local": "Acılı tavuklu kızarmış pilav (dak-galbi)"}
+{"name": "불고기볶음밥", "local": "Bulgogili kızarmış pilav (dana)"}
+{"name": "소고기볶음밥", "local": "Dana etli kızarmış pilav"}
+{"name": "참치볶음밥", "local": "Ton balıklı kızarmış pilav"}
+{"name": "해물볶음밥", "local": "Deniz ürünlü kızarmış pilav"}
+{"name": "햄볶음밥", "local": "Domuz jambonlu kızarmış pilav"}
+{"name": "마늘볶음밥", "local": "Sarımsaklı kızarmış pilav"}
+{"name": "꼬치", "local": "Şiş (Kore usulü)"}
+{"name": "꼬치구이", "local": "Karışık şiş ızgara"}
+{"name": "닭꼬치", "local": "Tavuk şiş (Kore usulü)"}
+{"name": "양꼬치", "local": "Kuzu şiş (Çin usulü)"}
+{"name": "양갈비", "local": "Kuzu pirzola"}
+{"name": "양다리구이", "local": "Kuzu but ızgara"}
+{"name": "산적", "local": "Et ve sebze şiş (sanjeok)"}
+{"name": "떡갈비", "local": "Izgara kaburga köftesi (tteok-galbi)"}
+{"name": "동그랑땡", "local": "Etli tofulu tava köftesi (Kore)"}
+{"name": "완자", "local": "Kore köftesi (wanja)"}
+{"name": "난자완스", "local": "Kahverengi soslu köfte (nanjawanseu)"}
+{"name": "함박스테이크", "local": "Hamburg köftesi (Japon usulü, soslu)"}
+{"name": "핫도그", "local": "Kore usulü corn dog (çubukta sosis)"}
+{"name": "김치전", "local": "Kimçili Kore krepi (kimçi jeon)"}
+{"name": "감자전", "local": "Patates mücveri (Kore usulü)"}
+{"name": "파전", "local": "Yeşil soğanlı Kore krepi (pajeon)"}
+{"name": "호떡", "local": "Tatlı dolgulu pişi (hotteok)"}
+{"name": "꽈배기", "local": "Burgu çörek (kkwabaegi)"}
+{"name": "오징어순대", "local": "Kalamar dolması (Kore usulü)"}
+{"name": "고추전", "local": "Kıymalı biber tava (gochu-jeon)"}
+{"name": "우족탕", "local": "Dana paça çorbası (Kore usulü)"}
+{"name": "소머리곰탕", "local": "Dana kelle çorbası (Kore usulü)"}
+{"name": "소머리국밥", "local": "Pilavlı dana kelle çorbası (Kore usulü)"}
+{"name": "꼬리곰탕", "local": "Öküz kuyruğu çorbası (Kore usulü)"}
+{"name": "생선국", "local": "Balık çorbası (Kore usulü)"}
+{"name": "생선구이", "local": "Izgara balık"}
+{"name": "닭구이", "local": "Izgara tavuk"}
+{"name": "닭날개구이", "local": "Izgara tavuk kanadı"}
+{"name": "구이통닭", "local": "Bütün piliç çevirme (Kore usulü)"}
+{"name": "전기구이통닭", "local": "Piliç çevirme (elektrikli şişte)"}
+{"name": "통닭", "local": "Bütün kızarmış tavuk (tongdak)"}
+{"name": "닭똥집", "local": "Tavuk taşlığı"}
+{"name": "닭껍질튀김", "local": "Kızarmış tavuk derisi"}
+{"name": "버섯튀김", "local": "Kızarmış mantar"}
+{"name": "고구마튀김", "local": "Kızarmış tatlı patates"}
+{"name": "두부튀김", "local": "Kızarmış tofu"}
+{"name": "군고구마", "local": "Közlenmiş tatlı patates"}
+{"name": "계란말이", "local": "Rulo omlet (Kore usulü)"}
+{"name": "콘치즈", "local": "Peynirli mısır (Kore usulü)"}
+{"name": "수육", "local": "Suyuk (haşlanmış domuz eti dilimleri)"}
+{"name": "고기국수", "local": "Gogi guksu (domuz etli erişte, Jeju)"}
+{"name": "순대", "local": "Sundae (domuz bağırsağında kan sucuğu)"}
+{"name": "순대국", "local": "Sundaeguk (domuz kan sucuklu çorba)"}
+{"name": "아바이순대", "local": "Abai-sundae (domuz kalın bağırsağında kan sucuğu)"}
+{"name": "카츠", "local": "Katsu (Japon usulü domuz şnitzeli)"}
+{"name": "삼겹김치찜", "local": "Samgyeop-kimchi-jjim (domuz göbek etli kimçi yahnisi)"}
+{"name": "치즈돈까스", "local": "Peynir dolgulu domuz şnitzeli"}
+{"name": "돈까스김밥", "local": "Domuz şnitzelli gimbap"}
+{"name": "햄 샌드위치", "local": "Domuz jambonlu sandviç"}
+{"name": "햄 치즈 샌드위치", "local": "Domuz jambonlu peynirli sandviç"}
+{"name": "하와이안 피자", "local": "Hawaii pizzası (domuz jambonlu, ananaslı)"}
+{"name": "크로크무슈", "local": "Croque monsieur (domuz jambonlu fırın tost)"}
+{"name": "잠봉뵈르", "local": "Jambon-beurre (domuz jambonlu tereyağlı baget)"}
+{"name": "몬테크리스토 샌드위치", "local": "Monte Cristo sandviç (domuz jambonlu, peynirli)"}
+{"name": "햄사리", "local": "Ek domuz jambonu ve sosis"}
+{"name": "곱창떡볶이", "local": "Gopchang-tteokbokki (bağırsaklı acı pirinç keki)"}
+{"name": "곱도리탕", "local": "Gopdori-tang (bağırsaklı acı tavuk yahnisi)"}
+{"name": "어묵탕", "local": "Balık köftesi çorbası (eomuk-tang)"}
+{"name": "오뎅탕", "local": "Balık köftesi çorbası (odeng-tang)"}
+{"name": "물떡", "local": "Mul-tteok (balık köftesi suyunda pirinç keki şiş)"}
+{"name": "어묵볶음", "local": "Balık köftesi sote (eomuk-bokkeum)"}
+{"name": "버섯칼국수", "local": "Beoseot-kalguksu (mantarlı el kesmesi erişte)"}
+{"name": "조개칼국수", "local": "Jogae-kalguksu (midyeli el kesmesi erişte)"}
+{"name": "밀칼국수", "local": "Mil-kalguksu (el kesmesi buğday eriştesi)"}
+{"name": "칼국수", "local": "Kalguksu (el kesmesi erişte çorbası)"}
+{"name": "참치김밥", "local": "Ton balıklı gimbap"}
+{"name": "치즈김밥", "local": "Peynirli gimbap"}
+{"name": "야채김밥", "local": "Sebzeli gimbap"}
+{"name": "소고기김밥", "local": "Dana etli gimbap"}
+{"name": "불고기김밥", "local": "Bulgogili gimbap"}
+{"name": "김치김밥", "local": "Kimçili gimbap"}
+{"name": "땡초김밥", "local": "Acı biberli gimbap"}
+{"name": "멸치김밥", "local": "Hamsili gimbap (kuru hamsi)"}
+{"name": "스팸김밥", "local": "Spam'li gimbap (domuz eti konservesi)"}
+{"name": "계란김밥", "local": "Yumurtalı gimbap"}
+{"name": "누드김밥", "local": "Ters sarılmış gimbap"}
+{"name": "삼각김밥", "local": "Üçgen gimbap (pirinç topu)"}
+{"name": "치즈라면", "local": "Peynirli ramen (Kore)"}
+{"name": "떡라면", "local": "Pirinç kekli ramen (Kore)"}
+{"name": "해물라면", "local": "Deniz ürünlü ramen (Kore)"}
+{"name": "김치라면", "local": "Kimçili ramen (Kore)"}
+{"name": "라면사리", "local": "Ek ramen eriştesi"}
+{"name": "우동사리", "local": "Ek udon eriştesi"}
+{"name": "당면사리", "local": "Ek cam şehriye"}
+{"name": "떡사리", "local": "Ek pirinç keki"}
+{"name": "쫄면사리", "local": "Ek jjolmyeon eriştesi"}
+{"name": "칼국수사리", "local": "Ek kalguksu eriştesi"}
+{"name": "소면사리", "local": "Ek ince erişte"}
+{"name": "감자사리", "local": "Ek patates"}
+{"name": "냉면사리", "local": "Ek naengmyeon eriştesi"}
+{"name": "치즈추가", "local": "Ek peynir"}
+{"name": "쌀밥", "local": "Beyaz pilav (sade)"}
+{"name": "공기밥", "local": "Bir kâse sade pilav"}
+{"name": "흑미밥", "local": "Siyah pirinç pilavı"}
+{"name": "잡곡밥", "local": "Karışık tahıllı pilav"}
+{"name": "콩밥", "local": "Fasulyeli pilav"}
+{"name": "누룽지", "local": "Pilav dibi (nurungji, çıtır)"}
+{"name": "김가루", "local": "Ufalanmış deniz yosunu"}
+{"name": "볶음김치", "local": "Kavrulmuş kimçi"}
+{"name": "쌈채소", "local": "Sarmalık marul ve yeşillikler"}
+{"name": "냉우동", "local": "Soğuk udon"}
+{"name": "유부우동", "local": "Kızarmış tofulu udon"}
+{"name": "병맥주", "local": "Şişe bira"}
+{"name": "음료수", "local": "Meşrubat"}
+{"name": "생수", "local": "Şişe su"}
+{"name": "과일소주", "local": "Meyveli soju"}
+{"name": "메밀차", "local": "Karabuğday çayı"}
+{"name": "보리차", "local": "Arpa çayı (kavrulmuş)"}
+{"name": "옥수수차", "local": "Mısır çayı (kavrulmuş)"}
+{"name": "생강차", "local": "Zencefil çayı"}
+{"name": "유자차", "local": "Yuzu çayı (Kore)"}
+{"name": "매실차", "local": "Yeşil erik çayı"}
+{"name": "대추차", "local": "Hünnap çayı"}
+{"name": "율무차", "local": "Yulmu-cha (gözyaşı otu tohumu içeceği)"}
+{"name": "요구르트", "local": "Tatlı yoğurt içeceği (Yakult tipi)"}
+{"name": "고량주", "local": "Kaoliang (Çin sorgum içkisi)"}
+{"name": "연태고량주", "local": "Yantai kaoliang (Çin sorgum içkisi)"}
+{"name": "이과두주", "local": "Erguotou (Çin sorgum içkisi)"}
+{"name": "공부가주", "local": "Kong Fu Jia (Çin içkisi)"}
+{"name": "마파두부", "local": "Mapo tofu"}
+{"name": "마파두부밥", "local": "Mapo tofulu pilav"}
+{"name": "춘권", "local": "Çin böreği (bahar rulosu)"}
+{"name": "짜 조", "local": "Vietnam böreği (cha gio)"}
+{"name": "룸피아", "local": "Lumpia (Filipin böreği)"}
+{"name": "월남쌈", "local": "Vietnam rulosu (pirinç yufkasında)"}
+{"name": "훠궈", "local": "Hot pot (Çin usulü, huoguo)"}
+{"name": "철판구이", "local": "Teppanyaki (Kore usulü)"}
+{"name": "유부초밥", "local": "İnari suşi"}
+{"name": "회전초밥", "local": "Döner bantta suşi"}
+{"name": "회초밥", "local": "Çiğ balıklı suşi (nigiri)"}
+{"name": "꽃빵", "local": "Buharda Çin ekmeği (çiçek biçimli)"}
+{"name": "만터우", "local": "Mantou (buharda Çin ekmeği)"}
+{"name": "샐러드빵", "local": "Salatalı çörek"}
+{"name": "옥수수빵", "local": "Mısır ekmeği (Kore usulü)"}
+{"name": "식빵", "local": "Tost ekmeği"}
+{"name": "탄두리 치킨", "local": "Tandoori tavuk (Hint usulü)"}
+{"name": "스크램블 에그", "local": "Çırpılmış yumurta"}
+{"name": "나폴리탄 스파게티", "local": "Napolitan spagetti (Japon usulü, ketçaplı)"}
+{"name": "그리스식 요거트와 꿀", "local": "Ballı süzme yoğurt (Yunan usulü)"}
+{"name": "바우르삭", "local": "Kazak pişisi (baursak)"}
+{"name": "피로시키", "local": "Piroşki"}
+{"name": "비프 스트로가노프", "local": "Böf Stroganof"}
+{"name": "올리비에 샐러드", "local": "Rus salatası (Olivier)"}
+{"name": "기로스", "local": "Gyros (Yunan döneri)"}
+{"name": "샥슈카", "local": "Shakshuka (menemen benzeri yumurta)"}
+{"name": "짱뚱어탕", "local": "Jjangttungeo-tang (çamur zıpzıpı balığı çorbası)"}
+{"name": "가지볶음", "local": "Patlıcan sote (Kore usulü)"}
+{"name": "애호박볶음", "local": "Kabak sote (Kore usulü)"}
+{"name": "버섯볶음", "local": "Mantar sote (Kore usulü)"}
+{"name": "오이무침", "local": "Acılı salatalık salatası (Kore)"}
+{"name": "오징어구이", "local": "Izgara kalamar (acılı)"}
+{"name": "고등어구이", "local": "Izgara uskumru"}
+{"name": "조개구이", "local": "Izgara midye ve deniz kabukluları"}
+{"name": "굴구이", "local": "Izgara istiridye"}
+{"name": "홍합탕", "local": "Midye çorbası (Kore usulü)"}
+{"name": "감자볶음", "local": "Patates sote (Kore usulü)"}
+{"name": "양탕", "local": "Yangtang"}
+{"name": "김치말이국수", "local": "Kimchi-mari Guksu (soğuk kimchi sulu erişte)"}
+{"name": "깨찰빵", "local": "Kkae-chalppang (susamlı yapışkan pirinç unu ekmeği)"}

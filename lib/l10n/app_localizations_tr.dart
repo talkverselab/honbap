@@ -956,55 +956,55 @@ class AppLocalizationsTr extends AppLocalizations {
       'Mekân adı ve türüne göre tahmin edildi; gerçek menü farklı olabilir.';
 
   @override
-  String get partnerStoreName => 'Store name';
+  String get partnerStoreName => 'Mekan adı';
 
   @override
   String get partnerBizLater =>
-      'You can skip the certificate now and add it later.';
+      'İşletme belgesini şimdi yüklemeniz şart değil, sonra ekleyebilirsiniz.';
 
   @override
   String get partnerNeedName =>
-      'Please enter the store name and a phone number.';
+      'Lütfen mekan adını ve telefon numarasını girin.';
 
   @override
-  String get partnerAddBiz => 'Add business certificate';
+  String get partnerAddBiz => 'İşletme belgesini yükle';
 
   @override
-  String get partnerAddMenu => 'Add menu photos';
+  String get partnerAddMenu => 'Menü fotoğraflarını yükle';
 
   @override
-  String get partnerAttached => 'Uploaded.';
+  String get partnerAttached => 'Yüklendi.';
 
   @override
-  String get closedNow => 'Closed now';
+  String get closedNow => 'Şu an kapalı';
 
   @override
-  String get openOnly => 'Show open places only';
+  String get openOnly => 'Yalnızca açık yerleri göster';
 
   @override
   String showClosed(int n) {
-    return 'Also show $n closed places';
+    return '$n kapalı yeri de göster';
   }
 
   @override
   String continueWith(String name) {
-    return 'Continue with $name';
+    return '$name ile devam et';
   }
 
   @override
-  String get orEmail => 'or use email';
+  String get orEmail => 'veya e-posta ile';
 
   @override
   String get socialAgree =>
-      'By continuing you agree to the Terms of Use and Privacy Policy.';
+      'Devam ederek Kullanım Şartları\'nı ve Gizlilik Politikası\'nı kabul etmiş olursunuz.';
 
   @override
-  String get loginCancelled => 'Sign-in was cancelled.';
+  String get loginCancelled => 'Giriş iptal edildi.';
 
   @override
-  String get viewAsGuest => 'See how guests see it';
+  String get viewAsGuest => 'Müşterilerin gördüğü ekranı gör';
 
   @override
   String get ownerAlsoGuest =>
-      'Your owner account works as a guest account too — the Find, Picks and My Log tabs are all yours.';
+      'İşletme hesabınız müşteri hesabı olarak da çalışır; Bul, Öneriler ve Günlüğüm sekmeleri sizin.';
 }

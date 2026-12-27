@@ -1,0 +1,370 @@
+{"name": "통닭", "local": "Gà nguyên con (Tongdak)"}
+{"name": "갈비", "local": "Sườn nướng Hàn Quốc (Galbi)"}
+{"name": "튀김", "local": "Đồ chiên tẩm bột Hàn Quốc (Twigim)"}
+{"name": "만두", "local": "Há cảo Hàn Quốc (mandu)"}
+{"name": "순대국", "local": "Canh dồi Hàn Quốc (Sundae-guk)"}
+{"name": "돈가스", "local": "Tonkatsu (thịt heo chiên xù kiểu Hàn)"}
+{"name": "삼겹살", "local": "Thịt ba chỉ nướng (Samgyeopsal)"}
+{"name": "꼬치", "local": "Xiên nướng"}
+{"name": "양꼬치", "local": "Xiên thịt cừu nướng"}
+{"name": "김치찌개", "local": "Canh kimchi (Kimchi jjigae)"}
+{"name": "새우장", "local": "Tôm sống ngâm tương (saeu-jang)"}
+{"name": "도시락", "local": "Cơm hộp Hàn Quốc (dosirak)"}
+{"name": "순대", "local": "Dồi Hàn Quốc (Sundae)"}
+{"name": "샤브샤브", "local": "Lẩu nhúng Nhật (shabu-shabu)"}
+{"name": "고기국", "local": "Canh thịt (Gogi-guk)"}
+{"name": "덮밥", "local": "Cơm phủ đồ xào (deopbap)"}
+{"name": "소갈비", "local": "Sườn bò nướng (So-galbi)"}
+{"name": "어묵", "local": "Chả cá Hàn Quốc (Eomuk)"}
+{"name": "곱창", "local": "Lòng nướng (Gopchang)"}
+{"name": "삼계탕", "local": "Gà hầm sâm (Samgyetang)"}
+{"name": "양갈비", "local": "Sườn cừu nướng"}
+{"name": "육회", "local": "Bò sống trộn Hàn Quốc (Yukhoe)"}
+{"name": "꼬마김밥", "local": "Kimbap mini"}
+{"name": "돼지갈비", "local": "Sườn heo nướng (Dwaeji-galbi)"}
+{"name": "목살", "local": "Thịt nạc vai heo nướng (Moksal)"}
+{"name": "파김치", "local": "Kimchi hành (Pa-kimchi)"}
+{"name": "수육", "local": "Thịt luộc thái lát (Suyuk)"}
+{"name": "갈비탕", "local": "Canh sườn bò (Galbi-tang)"}
+{"name": "손만두", "local": "Há cảo gói tay (son-mandu)"}
+{"name": "갈비찜", "local": "Sườn bò om (Galbi-jjim)"}
+{"name": "족발", "local": "Chân giò heo Hàn Quốc (Jokbal)"}
+{"name": "샐러드빵", "local": "Bánh mì kẹp salad"}
+{"name": "카레", "local": "Cà ri"}
+{"name": "소금빵", "local": "Bánh mì muối"}
+{"name": "막창", "local": "Lòng già nướng (Makchang)"}
+{"name": "게장", "local": "Cua sống ngâm tương (gejang)"}
+{"name": "숯불구이", "local": "Thịt nướng than hoa"}
+{"name": "생선회", "local": "Sashimi kiểu Hàn (hoe)"}
+{"name": "잡채", "local": "Miến trộn Hàn Quốc (Japchae)"}
+{"name": "해물탕", "local": "Lẩu hải sản cay (haemul-tang)"}
+{"name": "미역국", "local": "Canh rong biển (Miyeok-guk)"}
+{"name": "동태탕", "local": "Canh cá minh thái đông lạnh (Dongtae-tang)"}
+{"name": "매운탕", "local": "Lẩu cá cay (maeun-tang)"}
+{"name": "감자빵", "local": "Bánh mì khoai tây"}
+{"name": "묵은지", "local": "Kimchi lâu năm (Mugeunji)"}
+{"name": "닭국수", "local": "Mì gà (kiểu Hàn)"}
+{"name": "겉절이", "local": "Kimchi tươi (Geotjeori)"}
+{"name": "주먹밥", "local": "Cơm nắm Hàn Quốc"}
+{"name": "콩나물국", "local": "Canh giá đỗ"}
+{"name": "계란빵", "local": "Bánh trứng nướng (gyeran-ppang)"}
+{"name": "젓갈", "local": "Mắm hải sản Hàn Quốc (jeotgal)"}
+{"name": "오징어볶음", "local": "Mực xào cay (Ojingeo-bokkeum)"}
+{"name": "닭발", "local": "Chân gà cay (Dakbal)"}
+{"name": "해물찜", "local": "Hải sản om cay (haemul-jjim)"}
+{"name": "대창", "local": "Lòng già bò nướng (Daechang)"}
+{"name": "제육볶음", "local": "Thịt heo xào cay (Jeyuk-bokkeum)"}
+{"name": "식빵", "local": "Bánh mì gối (sandwich)"}
+{"name": "차돌박이", "local": "Ức bò thái mỏng nướng (Chadol-bagi)"}
+{"name": "푸딩", "local": "Pudding (bánh flan)"}
+{"name": "소곱창", "local": "Lòng non bò nướng (So-gopchang)"}
+{"name": "양념게장", "local": "Ghẹ sống ướp sốt cay (gejang)"}
+{"name": "만두칼국수", "local": "Mì cắt dao với há cảo (mandu-kalguksu)"}
+{"name": "왕만두", "local": "Bánh bao Hàn Quốc (wang-mandu)"}
+{"name": "닭꼬치", "local": "Xiên gà nướng (Dak-kkochi)"}
+{"name": "왕돈까스", "local": "Tonkatsu cỡ lớn (thịt heo chiên xù)"}
+{"name": "꼬치구이", "local": "Đồ nướng xiên que (Kkochi-gui)"}
+{"name": "버섯튀김", "local": "Nấm chiên giòn"}
+{"name": "숙성회", "local": "Sashimi cá ủ lạnh (sukseong-hoe)"}
+{"name": "돼지 껍데기", "local": "Da heo nướng (Dwaeji-kkeopdegi)"}
+{"name": "말이김밥", "local": "Kimbap cuộn trứng"}
+{"name": "떡갈비", "local": "Chả sườn nướng Hàn Quốc (Tteok-galbi)"}
+{"name": "보리차", "local": "Trà lúa mạch"}
+{"name": "갈치조림", "local": "Cá hố kho cay"}
+{"name": "낙지볶음", "local": "Bạch tuộc nhỏ xào cay (Nakji-bokkeum)"}
+{"name": "동치미", "local": "Kimchi nước củ cải (Dongchimi)"}
+{"name": "아구찜", "local": "Agu-jjim (cá vây chân om cay)"}
+{"name": "장어구이", "local": "Lươn nướng (Jangeo-gui)"}
+{"name": "생채", "local": "Gỏi củ cải sống (saengchae)"}
+{"name": "생선국", "local": "Canh cá (Saengseon-guk)"}
+{"name": "고구마튀김", "local": "Khoai lang chiên bột"}
+{"name": "찹쌀순대", "local": "Dồi huyết nếp (Chapssal-sundae)"}
+{"name": "옥수수차", "local": "Trà bắp"}
+{"name": "만두국", "local": "Canh há cảo (mandu-guk)"}
+{"name": "계란덮밥", "local": "Cơm phủ trứng (gyeran-deopbap)"}
+{"name": "수제돈까스", "local": "Tonkatsu làm tay (thịt heo chiên xù)"}
+{"name": "전복죽", "local": "Cháo bào ngư"}
+{"name": "쌀밥", "local": "Cơm trắng (cơm gạo)"}
+{"name": "녹두전", "local": "Bánh đậu xanh chiên (Nokdu-jeon / Bindae-tteok)"}
+{"name": "식혜", "local": "Nước gạo ngọt (Sikhye)"}
+{"name": "팥죽", "local": "Cháo đậu đỏ (kiểu Hàn)"}
+{"name": "찐빵", "local": "Bánh bao nhân đậu đỏ (Jjin-ppang)"}
+{"name": "닭죽", "local": "Cháo gà"}
+{"name": "붕어빵", "local": "Bánh cá nhân đậu đỏ (Bungeo-ppang)"}
+{"name": "만두전골", "local": "Lẩu há cảo (Mandu-jeongol)"}
+{"name": "파닭", "local": "Gà rán phủ hành lá (padak)"}
+{"name": "월남쌈", "local": "Gỏi cuốn tự cuốn (kiểu Hàn)"}
+{"name": "유부초밥", "local": "Sushi đậu phụ chiên (inari)"}
+{"name": "유자차", "local": "Trà yuzu Hàn Quốc (yuja-cha)"}
+{"name": "충무김밥", "local": "Kimbap Chungmu (không nhân, ăn kèm mực cay)"}
+{"name": "매실차", "local": "Trà mơ xanh"}
+{"name": "교자", "local": "Há cảo chiên Nhật (gyoza)"}
+{"name": "선지국", "local": "Canh tiết bò (Seonji-guk)"}
+{"name": "숙회", "local": "Hải sản chần (sukhoe)"}
+{"name": "한과", "local": "Bánh kẹo truyền thống Hàn (hangwa)"}
+{"name": "병천순대", "local": "Dồi huyết Byeongcheon (Byeongcheon-sundae)"}
+{"name": "꽈배기", "local": "Bánh quẩy xoắn (kkwabaegi)"}
+{"name": "멘보샤", "local": "Bánh mì chiên tôm (menbosha)"}
+{"name": "양탕", "local": "Yangtang"}
+{"name": "옛날돈까스", "local": "Tonkatsu kiểu xưa (thịt heo chiên xù)"}
+{"name": "염소탕", "local": "Lẩu dê"}
+{"name": "닭곰탕", "local": "Canh gà trong (Dak-gomtang)"}
+{"name": "갈매기살", "local": "Thịt hoành cách mô heo nướng (Galmaegisal)"}
+{"name": "항정살", "local": "Thịt nọng heo nướng (Hangjeongsal)"}
+{"name": "소금구이", "local": "Thịt nướng muối (Sogeum-gui)"}
+{"name": "등심", "local": "Thăn ngoại bò (Deungsim)"}
+{"name": "안심", "local": "Thăn nội bò (Ansim)"}
+{"name": "우삼겹", "local": "Ba chỉ bò thái mỏng (Usamgyeop)"}
+{"name": "오겹살", "local": "Ba chỉ heo nướng cả da (Ogyeopsal)"}
+{"name": "염통", "local": "Tim nướng"}
+{"name": "닭목살", "local": "Thịt cổ gà nướng (Dak-moksal)"}
+{"name": "우설", "local": "Lưỡi bò"}
+{"name": "소막창", "local": "Dạ múi khế bò nướng (So-makchang)"}
+{"name": "돼지막창", "local": "Lòng già heo nướng (Dwaeji-makchang)"}
+{"name": "곱창구이", "local": "Lòng non bò nướng (Gopchang-gui)"}
+{"name": "대창구이", "local": "Lòng già bò nướng (Daechang-gui)"}
+{"name": "양구이", "local": "Dạ dày bò nướng (Yang-gui)"}
+{"name": "닭똥집", "local": "Mề gà"}
+{"name": "오돌뼈", "local": "Sụn heo cay (Odolppyeo)"}
+{"name": "훈제오리", "local": "Vịt xông khói"}
+{"name": "공기밥", "local": "Cơm trắng (chén)"}
+{"name": "라면사리", "local": "Thêm mì gói"}
+{"name": "우동사리", "local": "Thêm mì udon"}
+{"name": "당면사리", "local": "Thêm miến"}
+{"name": "누룽지", "local": "Cơm cháy (Nurungji)"}
+{"name": "쌈채소", "local": "Rau cuốn thịt"}
+{"name": "떡사리", "local": "Thêm bánh gạo"}
+{"name": "소면사리", "local": "Thêm mì sợi nhỏ"}
+{"name": "만두사리", "local": "Thêm há cảo"}
+{"name": "흑미밥", "local": "Cơm gạo đen"}
+{"name": "잡곡밥", "local": "Cơm ngũ cốc hỗn hợp"}
+{"name": "계란말이", "local": "Trứng cuộn"}
+{"name": "콘치즈", "local": "Bắp phô mai"}
+{"name": "양파절임", "local": "Hành tây ngâm nước tương"}
+{"name": "김가루", "local": "Rong biển vụn"}
+{"name": "감자사리", "local": "Thêm khoai tây"}
+{"name": "냉면사리", "local": "Thêm mì lạnh"}
+{"name": "햄사리", "local": "Thêm xúc xích, giăm bông"}
+{"name": "오이소박이", "local": "Kimchi dưa chuột nhồi (Oi-sobagi)"}
+{"name": "콩나물무침", "local": "Giá đậu nành trộn"}
+{"name": "시금치나물", "local": "Rau chân vịt trộn"}
+{"name": "어묵볶음", "local": "Chả cá xào"}
+{"name": "멸치볶음", "local": "Cá cơm khô rim"}
+{"name": "콩자반", "local": "Đậu đen rim tương (Kong-jaban)"}
+{"name": "메추리알장조림", "local": "Trứng cút rim tương"}
+{"name": "두부부침", "local": "Đậu phụ chiên (dubu-buchim)"}
+{"name": "미역줄기볶음", "local": "Cọng rong biển xào"}
+{"name": "오미자차", "local": "Trà ngũ vị tử"}
+{"name": "대추차", "local": "Trà táo đỏ"}
+{"name": "마파두부밥", "local": "Cơm đậu phụ Tứ Xuyên (mapo)"}
+{"name": "마파두부", "local": "Đậu phụ Tứ Xuyên (mapo)"}
+{"name": "양장피", "local": "Gỏi bột lọc thập cẩm sốt mù tạt (yangjangpi)"}
+{"name": "꽃빵", "local": "Bánh bao hoa cuộn"}
+{"name": "군만두", "local": "Há cảo chiên (gun-mandu)"}
+{"name": "물만두", "local": "Sủi cảo luộc (mul-mandu)"}
+{"name": "삼선볶음밥", "local": "Cơm chiên tam tiên (hải sản)"}
+{"name": "동파육", "local": "Thịt kho Đông Pha"}
+{"name": "해파리냉채", "local": "Gỏi sứa"}
+{"name": "춘권", "local": "Chả giò kiểu Hoa (chungwon)"}
+{"name": "오뎅탕", "local": "Canh chả cá (odeng-tang)"}
+{"name": "판모밀", "local": "Mì soba lạnh khay gỗ"}
+{"name": "냉모밀", "local": "Mì soba nước lạnh"}
+{"name": "유부우동", "local": "Udon đậu phụ chiên"}
+{"name": "냉우동", "local": "Udon lạnh"}
+{"name": "떡만둣국", "local": "Canh bánh gạo và há cảo (tteok-mandutguk)"}
+{"name": "굴국밥", "local": "Cơm canh hàu (Gul-gukbap)"}
+{"name": "생태탕", "local": "Canh cá minh thái tươi (Saengtae-tang)"}
+{"name": "연포탕", "local": "Canh bạch tuộc nấu trong (yeonpo-tang)"}
+{"name": "황태국", "local": "Canh cá minh thái khô (Hwangtae-guk)"}
+{"name": "북어국", "local": "Canh cá minh thái khô (Bugeo-guk)"}
+{"name": "무국", "local": "Canh củ cải thịt bò"}
+{"name": "재첩국", "local": "Canh hến nước ngọt (Jaecheop-guk)"}
+{"name": "다슬기해장국", "local": "Canh ốc nước ngọt giải rượu (Daseulgi-haejangguk)"}
+{"name": "고디탕", "local": "Canh ốc nước ngọt (Godi-tang)"}
+{"name": "메기탕", "local": "Lẩu cá trê cay"}
+{"name": "복국", "local": "Canh cá nóc (Bok-guk)"}
+{"name": "도가니탕", "local": "Canh sụn gối bò (Dogani-tang)"}
+{"name": "꼬리곰탕", "local": "Canh đuôi bò (Kkori-gomtang)"}
+{"name": "선지국밥", "local": "Cơm canh tiết bò (Seonji-gukbap)"}
+{"name": "흑염소탕", "local": "Canh thịt dê đen"}
+{"name": "어죽", "local": "Cháo cá cay"}
+{"name": "편수", "local": "Há cảo vuông mùa hè (pyeonsu)"}
+{"name": "어만두", "local": "Há cảo vỏ cá (eomandu)"}
+{"name": "편육", "local": "Thịt luộc ép thái lát (Pyeonyuk)"}
+{"name": "막회", "local": "Sashimi cá thái dày (makhoe)"}
+{"name": "꽃게장", "local": "Ghẹ sống ngâm nước tương (gejang)"}
+{"name": "번데기", "local": "Nhộng tằm luộc"}
+{"name": "장조림", "local": "Thịt bò kho nước tương (Jangjorim)"}
+{"name": "동그랑땡", "local": "Chả thịt đậu phụ chiên (Donggeurang-ttaeng)"}
+{"name": "녹두지짐", "local": "Bánh đậu xanh chiên (Nokdu-jijim)"}
+{"name": "메밀부치기", "local": "Bánh kiều mạch mỏng (memil-buchigi)"}
+{"name": "석쇠구이", "local": "Thịt nướng vỉ"}
+{"name": "장작구이", "local": "Thịt nướng củi"}
+{"name": "양다리구이", "local": "Đùi cừu nướng"}
+{"name": "닭날개구이", "local": "Cánh gà nướng"}
+{"name": "닭껍질튀김", "local": "Da gà chiên"}
+{"name": "숯불양념치킨", "local": "Gà nướng than phết sốt cay ngọt"}
+{"name": "구이통닭", "local": "Gà nướng nguyên con"}
+{"name": "전기구이통닭", "local": "Gà quay nguyên con"}
+{"name": "바베큐통닭", "local": "Gà nguyên con sốt BBQ"}
+{"name": "마늘통닭", "local": "Gà nguyên con sốt tỏi"}
+{"name": "한방통닭", "local": "Gà quay thảo dược"}
+{"name": "대통밥", "local": "Cơm ống tre"}
+{"name": "굴밥", "local": "Cơm hàu"}
+{"name": "아바이순대", "local": "Dồi ruột già kiểu Sokcho (Abai-sundae)"}
+{"name": "백암순대", "local": "Dồi huyết rau kiểu Baegam (Baegam-sundae)"}
+{"name": "호박죽", "local": "Cháo bí đỏ ngọt"}
+{"name": "단팥죽", "local": "Chè đậu đỏ (kiểu Hàn)"}
+{"name": "흑임자죽", "local": "Cháo mè đen"}
+{"name": "잣죽", "local": "Cháo hạt thông"}
+{"name": "증편", "local": "Jeungpyeon (bánh bò men rượu gạo Hàn)"}
+{"name": "약밥", "local": "Xôi ngọt hạt và táo tàu (Yakbap)"}
+{"name": "군고구마", "local": "Khoai lang nướng"}
+{"name": "찹쌀도넛", "local": "Bánh rán nếp nhân đậu đỏ (Chapssal-doneot)"}
+{"name": "꽈배기 도넛", "local": "Bánh quẩy xoắn lăn đường (kkwabaegi)"}
+{"name": "핫바", "local": "Chả cá que chiên (hot bar)"}
+{"name": "탕후루", "local": "Kẹo hồ lô (tanghulu)"}
+{"name": "나베야키우동", "local": "Mì udon nabeyaki (nấu nồi đất)"}
+{"name": "오니기리", "local": "Cơm nắm Nhật (onigiri)"}
+{"name": "야키토리", "local": "Xiên gà nướng"}
+{"name": "타이야키", "local": "Bánh cá nướng nhân ngọt (Taiyaki)"}
+{"name": "단팥빵", "local": "Bánh mì nhân đậu đỏ (Danpat-ppang)"}
+{"name": "어향육사", "local": "Thịt heo xào sợi kiểu ngư hương (yu xiang rou si)"}
+{"name": "똠얌꿍", "local": "Tom yum tôm (canh chua cay Thái)"}
+{"name": "무핑", "local": "Thịt heo xiên nướng Thái (Moo ping)"}
+{"name": "어묵볶음(텃만쁠라)", "local": "Chả cá chiên Thái (Tod man pla)"}
+{"name": "카오카무", "local": "Cơm chân giò kho Thái (Khao kha moo)"}
+{"name": "록락", "local": "Bò xào Campuchia (Lok lak)"}
+{"name": "놈반쪽", "local": "Bún num bo chóc (bún cá Campuchia)"}
+{"name": "바이 삿 쯔룩", "local": "Cơm thịt heo nướng Campuchia (Bai sach chrouk)"}
+{"name": "카오삐악센", "local": "Bánh canh Lào (Khao piak sen)"}
+{"name": "레촌", "local": "Heo quay nguyên con Philippines (Lechon)"}
+{"name": "룸피아", "local": "Chả giò Philippines (Lumpia)"}
+{"name": "판싯", "local": "Mì xào Philippines (Pancit)"}
+{"name": "나시고렝", "local": "Cơm chiên Indonesia (Nasi goreng)"}
+{"name": "미고렝", "local": "Mì xào Indonesia (Mie goreng)"}
+{"name": "사테 아얌", "local": "Gà xiên nướng sate (sate ayam)"}
+{"name": "소토 아얌", "local": "Súp gà nghệ Indonesia (Soto ayam)"}
+{"name": "차퀘테우", "local": "Hủ tiếu xào Malaysia (Char kway teow)"}
+{"name": "첸돌", "local": "Chè bánh lọt Malaysia (cendol)"}
+{"name": "바쿠테", "local": "Canh sườn heo thuốc bắc (Bak kut teh)"}
+{"name": "오르 루악(굴전)", "local": "Hàu chiên trứng Singapore (orh luak)"}
+{"name": "쾨프테", "local": "Thịt viên nướng Thổ Nhĩ Kỳ (Köfte)"}
+{"name": "브라트부어스트", "local": "Xúc xích nướng Đức (Bratwurst)"}
+{"name": "하링(절인 청어)", "local": "Cá trích sống Hà Lan (Haring)"}
+{"name": "키엘바사", "local": "Xúc xích xông khói Ba Lan (Kiełbasa)"}
+{"name": "골롬브키", "local": "Bắp cải cuộn thịt Ba Lan (Gołąbki)"}
+{"name": "콩국", "local": "Canh đậu nành xay (Kongguk)"}
+{"name": "버섯볶음", "local": "Nấm sò xào"}
+{"name": "낙지덮밥", "local": "Cơm bạch tuộc xào cay (nakji-deopbap)"}
+{"name": "달걀볶음밥", "local": "Cơm chiên trứng"}
+{"name": "불고기덮밥", "local": "Cơm bò bulgogi (bulgogi-deopbap)"}
+{"name": "연잎밥", "local": "Cơm gói lá sen"}
+{"name": "오곡밥", "local": "Cơm ngũ cốc"}
+{"name": "오징어덮밥", "local": "Cơm mực xào cay (ojingeo-deopbap)"}
+{"name": "게살죽", "local": "Cháo thịt cua"}
+{"name": "녹두죽", "local": "Cháo đậu xanh"}
+{"name": "바지락죽", "local": "Cháo nghêu"}
+{"name": "백합죽", "local": "Cháo ngao"}
+{"name": "버섯죽", "local": "Cháo nấm"}
+{"name": "보말죽", "local": "Cháo ốc biển"}
+{"name": "소고기버섯죽", "local": "Cháo thịt bò nấm"}
+{"name": "참치죽", "local": "Cháo cá ngừ"}
+{"name": "채소죽", "local": "Cháo rau củ"}
+{"name": "해물죽", "local": "Cháo hải sản"}
+{"name": "오이냉국", "local": "Canh dưa chuột lạnh"}
+{"name": "꽃게탕", "local": "Lẩu ghẹ cay"}
+{"name": "우족탕", "local": "Canh chân bò (Ujok-tang)"}
+{"name": "장어탕", "local": "Canh lươn (jangeo-tang)"}
+{"name": "조개탕", "local": "Canh nghêu nấu trong"}
+{"name": "홍합탕", "local": "Canh vẹm"}
+{"name": "꽃게찜", "local": "Ghẹ hấp"}
+{"name": "대게찜", "local": "Cua tuyết hấp"}
+{"name": "머릿고기", "local": "Thịt đầu lợn luộc ép (Meoritgogi)"}
+{"name": "가지볶음", "local": "Cà tím xào"}
+{"name": "두부김치", "local": "Đậu phụ với kimchi xào thịt lợn (Dubu-kimchi)"}
+{"name": "마늘종볶음", "local": "Ngồng tỏi xào"}
+{"name": "마른새우볶음", "local": "Tôm khô rim"}
+{"name": "소시지야채볶음", "local": "Xúc xích xào rau củ"}
+{"name": "애호박볶음", "local": "Bí ngòi xào"}
+{"name": "감자조림", "local": "Khoai tây rim xì dầu"}
+{"name": "고등어조림", "local": "Cá saba kho cay"}
+{"name": "두부조림", "local": "Đậu phụ rim"}
+{"name": "땅콩조림", "local": "Đậu phộng rim xì dầu ngọt"}
+{"name": "연근조림", "local": "Củ sen rim xì dầu ngọt"}
+{"name": "우엉조림", "local": "Ngưu bàng rim xì dầu ngọt"}
+{"name": "코다리조림", "local": "Cá minh thái nửa khô kho"}
+{"name": "가지나물", "local": "Cà tím hấp trộn"}
+{"name": "고구마순나물", "local": "Cọng khoai lang xào"}
+{"name": "고사리나물", "local": "Dương xỉ xào"}
+{"name": "도라지나물", "local": "Rễ cát cánh xào"}
+{"name": "숙주나물", "local": "Giá đỗ xanh trộn"}
+{"name": "냉채족발", "local": "Chân giò lợn trộn nguội (Naengchae-jokbal)"}
+{"name": "무말랭이무침", "local": "Củ cải khô trộn"}
+{"name": "무생채", "local": "Gỏi củ cải sợi cay (mu-saengchae)"}
+{"name": "오이무침", "local": "Dưa chuột trộn cay"}
+{"name": "버섯전골", "local": "Lẩu nấm"}
+{"name": "갈치구이", "local": "Cá hố nướng"}
+{"name": "고등어구이", "local": "Cá saba nướng"}
+{"name": "굴비구이", "local": "Cá đù vàng khô nướng"}
+{"name": "대하구이", "local": "Tôm he nướng muối"}
+{"name": "삼치구이", "local": "Cá thu nướng"}
+{"name": "오징어구이", "local": "Mực nướng cay (Ojingeo-gui)"}
+{"name": "옥돔구이", "local": "Cá đầu vuông đỏ nướng"}
+{"name": "전복구이", "local": "Bào ngư nướng"}
+{"name": "전어구이", "local": "Cá mòi cờ nướng muối"}
+{"name": "황태구이", "local": "Cá minh thái khô nướng"}
+{"name": "김부각", "local": "Snack rong biển chiên giòn (Gim-bugak)"}
+{"name": "깻잎전", "local": "Lá vừng nhồi thịt áp chảo (Kkaennip-jeon)"}
+{"name": "배추전", "local": "Bánh cải thảo áp chảo (Baechu-jeon)"}
+{"name": "복튀김", "local": "Cá nóc chiên giòn"}
+{"name": "부추전", "local": "Bánh hẹ áp chảo (Buchu-jeon)"}
+{"name": "추어튀김", "local": "Cá chạch chiên giòn"}
+{"name": "연어장", "local": "Cá hồi sống ngâm tương (yeoneo-jang)"}
+{"name": "전복장", "local": "Bào ngư ngâm nước tương (Jeonbok-jang)"}
+{"name": "광어회", "local": "Sashimi cá bơn (gwangeo-hoe)"}
+{"name": "문어숙회", "local": "Bạch tuộc luộc thái lát"}
+{"name": "민어회", "local": "Sashimi cá đù nâu (mineo-hoe)"}
+{"name": "전어회", "local": "Sashimi cá mòi cờ (jeoneo-hoe)"}
+{"name": "갓김치", "local": "Kimchi cải bẹ xanh (Gat-kimchi)"}
+{"name": "부추김치", "local": "Kimchi hẹ (Buchu-kimchi)"}
+{"name": "총각김치", "local": "Kimchi củ cải non nguyên củ (Chonggak-kimchi)"}
+{"name": "감자떡", "local": "Bánh bột khoai tây dẻo (gamja-tteok)"}
+{"name": "곶감", "local": "Hồng khô"}
+{"name": "구기자차", "local": "Trà câu kỷ tử"}
+{"name": "꽃차", "local": "Trà hoa"}
+{"name": "모과차", "local": "Trà mộc qua"}
+{"name": "오미자화채", "local": "Nước ngũ vị tử trái cây (hwachae)"}
+{"name": "인삼차", "local": "Trà nhân sâm"}
+{"name": "홍삼차", "local": "Trà hồng sâm"}
+{"name": "두부찌개", "local": "Canh đậu phụ Hàn Quốc (Dubu-jjigae)"}
+{"name": "꽁치조림", "local": "Cá thu đao kho cay"}
+{"name": "깨찰빵", "local": "Bánh mì nếp mè đen"}
+{"name": "수박화채", "local": "Hwachae dưa hấu (trái cây trộn sữa/soda)"}
+{"name": "콩밥", "local": "Cơm đậu Hàn Quốc"}
+{"name": "율무차", "local": "Trà ý dĩ"}
+{"name": "바지락찜", "local": "Nghêu hấp"}
+{"name": "순대전골", "local": "Lẩu dồi heo cay (Sundae-jeongol)"}
+{"name": "무밥", "local": "Cơm củ cải"}
+{"name": "굴찜", "local": "Hàu hấp"}
+{"name": "김구이", "local": "Rong biển nướng (Gim-gui)"}
+{"name": "온모밀", "local": "Mì soba nước nóng"}
+{"name": "날치알김밥", "local": "Kimbap trứng cá chuồn"}
+{"name": "김치우동", "local": "Mì udon kimchi"}
+{"name": "낙지볶음밥", "local": "Cơm chiên bạch tuộc cay"}
+{"name": "닭갈비볶음밥", "local": "Cơm chiên gà xào cay"}
+{"name": "불고기볶음밥", "local": "Cơm chiên bò bulgogi"}
+{"name": "소고기볶음밥", "local": "Cơm chiên thịt bò"}
+{"name": "참치볶음밥", "local": "Cơm chiên cá ngừ"}
+{"name": "해물볶음밥", "local": "Cơm chiên hải sản"}
+{"name": "햄볶음밥", "local": "Cơm chiên giăm bông thịt heo"}
+{"name": "마늘볶음밥", "local": "Cơm chiên tỏi"}
+{"name": "굴무침", "local": "Hàu sống trộn cay"}
+{"name": "파래무침", "local": "Rong biển xanh trộn chua"}
+{"name": "오이지무침", "local": "Dưa leo muối trộn"}
+{"name": "마늘종장아찌", "local": "Ngồng tỏi ngâm tương"}
+{"name": "산적", "local": "Xiên thịt bò và rau áp chảo (sanjeok)"}
+{"name": "볶음김치", "local": "Kimchi xào (Bokkeum-kimchi)"}
+{"name": "김치말이국수", "local": "Mì nước kimchi lạnh (Kimchi-mari Guksu)"}
+{"name": "김치만두", "local": "Há cảo kimchi (Kimchi-mandu)"}
+{"name": "김치라면", "local": "Mì cay kimchi (Kimchi Ramyeon)"}

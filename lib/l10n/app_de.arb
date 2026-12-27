@@ -274,5 +274,20 @@
   "dishFind": "Lokale mit {name} finden",
   "dishKnownFor": "Bekannt für",
   "dishKoreanName": "Koreanischer Name",
-  "dishGuess": "Anhand von Name und Kategorie des Lokals geschätzt – die tatsächliche Speisekarte kann abweichen."
+  "dishGuess": "Anhand von Name und Kategorie des Lokals geschätzt – die tatsächliche Speisekarte kann abweichen.",
+  "partnerStoreName": "Name des Lokals",
+  "partnerBizLater": "Die Gewerbeanmeldung ist jetzt nicht nötig. Sie können sie später hochladen.",
+  "partnerNeedName": "Bitte Namen des Lokals und Telefonnummer eingeben.",
+  "partnerAddBiz": "Gewerbeschein hochladen",
+  "partnerAddMenu": "Fotos der Speisekarte hochladen",
+  "partnerAttached": "Hochgeladen.",
+  "closedNow": "Jetzt geschlossen",
+  "openOnly": "Nur geöffnete Orte zeigen",
+  "showClosed": "Auch {n} geschlossene Orte zeigen",
+  "continueWith": "Weiter mit {name}",
+  "orEmail": "oder mit E-Mail",
+  "socialAgree": "Mit dem Fortfahren stimmst du den Nutzungsbedingungen und der Datenschutzerklärung zu.",
+  "loginCancelled": "Anmeldung abgebrochen.",
+  "viewAsGuest": "Gästeansicht ansehen",
+  "ownerAlsoGuest": "Dein Inhaberkonto funktioniert auch als Gästekonto – stöbere in den Tabs Suchen, Tipps und Mein Log wie ein Gast."
 }

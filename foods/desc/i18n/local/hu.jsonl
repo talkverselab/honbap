@@ -1,0 +1,406 @@
+{"name": "치킨", "local": "Koreai rántott csirke"}
+{"name": "떡볶이", "local": "Tteokbokki (csípős rizsrudacskák)"}
+{"name": "통닭", "local": "Egészben sült csirke (tongdak)"}
+{"name": "튀김", "local": "Twigim (bundában sült falatok)"}
+{"name": "만두", "local": "Koreai tésztabatyu (mandu)"}
+{"name": "순대국", "local": "Véreshurka-leves (sundae-guk)"}
+{"name": "돈가스", "local": "Koreai rántott sertésszelet (donkkaseu)"}
+{"name": "볶음밥", "local": "Pirított rizs (bokkeum-bap)"}
+{"name": "삼겹살", "local": "Samgyeopsal (grillezett sertéshas)"}
+{"name": "꼬치", "local": "Nyársak (kkochi)"}
+{"name": "양꼬치", "local": "Báránynyárs (yang-kkochi)"}
+{"name": "순대", "local": "Koreai véres hurka (sundae)"}
+{"name": "고기국", "local": "Húsleves (gogi-guk)"}
+{"name": "감자전", "local": "Koreai tócsni (gamja-jeon)"}
+{"name": "어묵", "local": "Halpogácsa (eomuk)"}
+{"name": "새우튀김", "local": "Rántott garnéla (saeu-twigim)"}
+{"name": "양갈비", "local": "Bárányborda (yang-galbi)"}
+{"name": "계란찜", "local": "Párolt tojás (gyeran-jjim)"}
+{"name": "육회", "local": "Koreai tatárbeefsteak (yukhoe)"}
+{"name": "목살", "local": "Sertéstarja (moksal)"}
+{"name": "김치볶음밥", "local": "Kimcsis pirított rizs"}
+{"name": "보리밥", "local": "Árpás rizs (boribap)"}
+{"name": "손만두", "local": "Kézzel készült tésztabatyu (son-mandu)"}
+{"name": "탕수육", "local": "Édes-savanyú sertéshús (tangsuyuk)"}
+{"name": "족발", "local": "Koreai párolt sertéscsülök (jokbal)"}
+{"name": "옛날통닭", "local": "Régimódi egész rántott csirke (yennal-tongdak)"}
+{"name": "소바", "local": "Soba (japán hajdinatészta)"}
+{"name": "샐러드빵", "local": "Salátás zsemle"}
+{"name": "수제비", "local": "Koreai csipetkeleves (sujebi)"}
+{"name": "소금빵", "local": "Sós vajas kifli (shio-pan)"}
+{"name": "생선구이", "local": "Sült hal (saengseon-gui)"}
+{"name": "닭튀김", "local": "Rántott csirkefalatok"}
+{"name": "닭구이", "local": "Grillcsirke (dak-gui)"}
+{"name": "볶음국수", "local": "Pirított tészta (bokkeum-guksu)"}
+{"name": "회초밥", "local": "Nigiri szusi nyers hallal (hoe-chobap)"}
+{"name": "계란탕", "local": "Tojásleves (gyeran-tang)"}
+{"name": "숯불치킨", "local": "Faszénen sült csirke (sutbul-chikin)"}
+{"name": "대패삼겹살", "local": "Daepae-samgyeopsal (hajszálvékony sertéshas-szeletek)"}
+{"name": "오징어튀김", "local": "Rántott tintahal (ojingeo-twigim)"}
+{"name": "튀김우동", "local": "Udon tempurával (twigim-udon)"}
+{"name": "조개구이", "local": "Grillezett kagylók (jogae-gui)"}
+{"name": "식빵", "local": "Toastkenyér"}
+{"name": "탄산음료", "local": "Szénsavas üdítő"}
+{"name": "사이다", "local": "Citrom-lime üdítő (saida)"}
+{"name": "생선튀김", "local": "Rántott hal (saengseon-twigim)"}
+{"name": "만두칼국수", "local": "Mandu-kalguksu (tésztaleves töltött tésztabatyuval)"}
+{"name": "아이스크림 바", "local": "Pálcikás jégkrém"}
+{"name": "왕만두", "local": "Óriás tésztabatyu (wang-mandu)"}
+{"name": "닭꼬치", "local": "Csirkenyárs (dak-kkochi)"}
+{"name": "불냉면", "local": "Bul-naengmyeon (nagyon csípős hideg tészta)"}
+{"name": "왕돈까스", "local": "Óriás rántott sertésszelet (wang-donkkaseu)"}
+{"name": "해물짬뽕", "local": "Haemul-jjamppong (csípős tengeri leveses tészta)"}
+{"name": "감자국", "local": "Gamja-guk (sertésgerinc-leves burgonyával)"}
+{"name": "잔치국수", "local": "Janchi-guksu (ünnepi tésztaleves)"}
+{"name": "꼬치구이", "local": "Grillezett nyársak (kkochi-gui)"}
+{"name": "열무김치", "local": "Yeolmu-kimcsi (fiatal retekleveles kimcsi)"}
+{"name": "버섯튀김", "local": "Rántott gomba (beoseot-twigim)"}
+{"name": "숙성회", "local": "Sukseong-hoe (érlelt nyers hal)"}
+{"name": "돼지 껍데기", "local": "Dwaeji-kkeopdegi (sertésbőr)"}
+{"name": "백숙", "local": "Baeksuk (egészben főtt csirke)"}
+{"name": "생고기", "local": "Saeng-gogi (friss nyers marhahús)"}
+{"name": "떡갈비", "local": "Tteok-galbi (grillezett darált bordahús-pogácsa)"}
+{"name": "순두부찌개", "local": "Sundubu-jjigae (csípős selyemtofu-ragu)"}
+{"name": "삼겹김치찜", "local": "Samgyeop-kimcsi-jjim (párolt kimcsi sertésdagadóval)"}
+{"name": "찬국수", "local": "Chan-guksu (hideg tésztaleves)"}
+{"name": "보리차", "local": "Pörkölt árpatea (bori-cha)"}
+{"name": "갈비김치찜", "local": "Galbi-kimcsi-jjim (párolt kimcsi bordával)"}
+{"name": "갈치조림", "local": "Galchi-jorim (párolt tőrhal)"}
+{"name": "뼈구이", "local": "Ppyeo-gui (grillezett sertéscsont)"}
+{"name": "낙지볶음", "local": "Nakji-bokkeum (pirított kis polip)"}
+{"name": "동치미", "local": "Dongchimi (leveses fehér retek-kimcsi)"}
+{"name": "숯불돼지갈비", "local": "Sutbul-dwaeji-galbi (faszénen sült sertésborda)"}
+{"name": "아구찜", "local": "Agu-jjim (párolt ördöghal)"}
+{"name": "보쌈김치", "local": "Bossam-kimcsi (batyus kimcsi)"}
+{"name": "장어구이", "local": "Grillezett angolna (jangeo-gui)"}
+{"name": "쫄면", "local": "Jjolmyeon (rágós hideg tészta)"}
+{"name": "대구탕", "local": "Daegu-tang (tőkehalleves)"}
+{"name": "생채", "local": "Saengchae (nyers retekköret)"}
+{"name": "곱창전골", "local": "Gopchang-jeongol (marhabél-egytál)"}
+{"name": "초코 우유", "local": "Kakaós tej"}
+{"name": "생선국", "local": "Halleves (saengseon-guk)"}
+{"name": "메밀막국수", "local": "Memil-makguksu (hideg hajdinatészta)"}
+{"name": "육회비빔밥", "local": "Bibimbap nyers marhahússal (yukhoe-bibimbap)"}
+{"name": "손두부", "local": "Házi tofu (son-dubu)"}
+{"name": "고구마튀김", "local": "Rántott édesburgonya (goguma-twigim)"}
+{"name": "딸기 우유", "local": "Epres tej"}
+{"name": "청국장", "local": "Cheonggukjang (erjesztett szójababos ragu)"}
+{"name": "매운갈비찜", "local": "Maeun-galbi-jjim (csípős párolt marhaborda)"}
+{"name": "찹쌀순대", "local": "Véres hurka ragacsos rizzsel (chapssal-sundae)"}
+{"name": "옥수수차", "local": "Pörkölt kukoricatea (oksusu-cha)"}
+{"name": "불닭", "local": "Buldak (tüzes csirke)"}
+{"name": "인절미", "local": "Injeolmi (rizssütemény szójaporban)"}
+{"name": "만두국", "local": "Tésztabatyuleves (mandu-guk)"}
+{"name": "꼼장어", "local": "Kkomjangeo (nyálkahal)"}
+{"name": "수육국밥", "local": "Suyuk-gukbap (sertésleves főtt hússal és rizzsel)"}
+{"name": "계란덮밥", "local": "Gyeran-deopbap (tojásos rizstál)"}
+{"name": "장국", "local": "Jangguk (szójaszószos leves)"}
+{"name": "뼈감자탕", "local": "Ppyeo-gamja-tang (sertésgerinc-ragu burgonyával)"}
+{"name": "맑은술", "local": "Cheongju (tiszta rizsbor)"}
+{"name": "수제돈까스", "local": "Házi rántott sertésszelet (donkkaseu)"}
+{"name": "간장치킨", "local": "Szójaszószos rántott csirke (ganjang)"}
+{"name": "돼지갈비찜", "local": "Dwaeji-galbi-jjim (párolt sertésborda)"}
+{"name": "두루치기", "local": "Duruchigi (csípős pirított sertéshús)"}
+{"name": "전복죽", "local": "Jeonbok-juk (rizskása abalonéval)"}
+{"name": "칡냉면", "local": "Chik-naengmyeon (kudzus hideg tészta)"}
+{"name": "함박스테이크", "local": "Fasírt barna mártással (hamburg steak)"}
+{"name": "손짜장", "local": "Son-jjajang (kézzel húzott tészta fekete szójaszósszal)"}
+{"name": "마늘치킨", "local": "Fokhagymás rántott csirke (maneul)"}
+{"name": "육개장", "local": "Yukgaejang (csípős marhahúsleves)"}
+{"name": "쌀밥", "local": "Főtt fehér rizs"}
+{"name": "육전", "local": "Yuk-jeon (tojásos marhahús-lepény)"}
+{"name": "콩국수", "local": "Kong-guksu (hideg szójaleves tésztával)"}
+{"name": "녹두전", "local": "Nokdu-jeon (mungóbab-palacsinta)"}
+{"name": "조개칼국수", "local": "Jogae-kalguksu (kagylós metélt)"}
+{"name": "푸른차", "local": "Oolong tea (cheongcha)"}
+{"name": "후라이드치킨", "local": "Rántott csirke (fried chicken)"}
+{"name": "한우곱창", "local": "Hanu-gopchang (grillezett hanu marhabél)"}
+{"name": "소맥", "local": "Somaek (szodzsu sörrel)"}
+{"name": "고로케", "local": "Koreai krokett (goroke)"}
+{"name": "쌀피자", "local": "Rizslisztes tésztájú pizza"}
+{"name": "버섯칼국수", "local": "Beoseot-kalguksu (gombás metélt-egytál)"}
+{"name": "순살치킨", "local": "Csont nélküli rántott csirke (sunsal)"}
+{"name": "생삼겹살", "local": "Saeng-samgyeopsal (friss sertéshas grillen)"}
+{"name": "식혜", "local": "Sikhye (édes rizsital)"}
+{"name": "밥버거", "local": "Bap-burger (rizsburger)"}
+{"name": "왕냉면", "local": "Wang-naengmyeon (óriás adag hideg tészta)"}
+{"name": "호떡", "local": "Hotteok (édes töltött lepény)"}
+{"name": "회냉면", "local": "Hoe-naengmyeon (hideg tészta pácolt nyers hallal)"}
+{"name": "삼합", "local": "Samhap (erjesztett rája, sertéshús és kimcsi)"}
+{"name": "즉석떡볶이", "local": "Jeukseok-tteokbokki (asztalon főzött tteokbokki)"}
+{"name": "두부튀김", "local": "Olajban sült tofu (dubu-twigim)"}
+{"name": "옥수수빵", "local": "Kukoricakenyér"}
+{"name": "나주곰탕", "local": "Naju-gomtang (tiszta marhahúsleves Nadzsuból)"}
+{"name": "떡꼬치", "local": "Tteok-kkochi (mázas rizsrudacska-nyárs)"}
+{"name": "수프", "local": "Leves"}
+{"name": "팥죽", "local": "Pat-juk (vörösbab-kása)"}
+{"name": "컵라면", "local": "Poharas ramyeon (instant tészta)"}
+{"name": "오징어짬뽕", "local": "Ojingeo-jjamppong (tintahalas csípős tésztaleves)"}
+{"name": "찐빵", "local": "Gőzgombóc vörösbabbal (jjin-ppang)"}
+{"name": "닭죽", "local": "Dak-juk (csirkés rizskása)"}
+{"name": "붕어빵", "local": "Bungeo-ppang (hal alakú süti)"}
+{"name": "만두전골", "local": "Mandu-jeongol (asztali raguleves tésztabatyuval)"}
+{"name": "파닭", "local": "Rántott csirke újhagymával (padak)"}
+{"name": "수제만두", "local": "Házi tésztabatyu (mandu)"}
+{"name": "부침개", "local": "Buchimgae (koreai lepény)"}
+{"name": "옛날국수", "local": "Yennal-guksu (régimódi tésztaleves)"}
+{"name": "월남쌈", "local": "Vietnámi rizspapírtekercs (wolnam-ssam)"}
+{"name": "유부초밥", "local": "Inari szusi (yubu-chobap)"}
+{"name": "모닝빵", "local": "Puha kerek zsemle (morning bread)"}
+{"name": "유자차", "local": "Yuzutea (yuja-cha)"}
+{"name": "고추장찌개", "local": "Gochujang-jjigae (chilipasztás ragu)"}
+{"name": "메밀차", "local": "Hajdinatea (memil-cha)"}
+{"name": "충무김밥", "local": "Chungmu-gimbap (töltetlen kis gimbap)"}
+{"name": "로제떡볶이", "local": "Rosé tteokbokki (tejszínes, enyhén csípős)"}
+{"name": "매실차", "local": "Zöldszilva-tea (maesil-cha)"}
+{"name": "참숯구이", "local": "Chamsut-gui (tölgyfaszénen sült hús)"}
+{"name": "내장탕", "local": "Naejang-tang (belsőségleves)"}
+{"name": "선지국", "local": "Seonji-guk (alvadt marhavér-leves)"}
+{"name": "숙회", "local": "Sukhoe (blansírozott tenger gyümölcsei)"}
+{"name": "등갈비", "local": "Sertésoldalas (deung-galbi)"}
+{"name": "치즈닭갈비", "local": "Sajtos dak-galbi (csípős pirított csirke sajttal)"}
+{"name": "콩나물해장국", "local": "Kongnamul-haejang-guk (szójacsíra-leves)"}
+{"name": "옛날떡볶이", "local": "Yennal-tteokbokki (régimódi tteokbokki)"}
+{"name": "왕갈비", "local": "Wang-galbi (óriás marhaborda)"}
+{"name": "묵은지찜", "local": "Mugeunji-jjim (párolt érlelt kimcsi)"}
+{"name": "한과", "local": "Hangwa (hagyományos koreai édességek)"}
+{"name": "병천순대", "local": "Byeongcheoni véres hurka (sundae)"}
+{"name": "오징어순대", "local": "Ojingeo-sundae (töltött tintahal)"}
+{"name": "가마솥밥", "local": "Gamasot-bap (öntöttvas edényben főtt rizs)"}
+{"name": "약소주", "local": "Yak-soju (gyógynövényes szodzsu)"}
+{"name": "철판구이", "local": "Teppanyaki (cheolpan-gui)"}
+{"name": "밀칼국수", "local": "Mil-kalguksu (búzametélt)"}
+{"name": "꽈배기", "local": "Cukros csavart fánk (kkwabaegi)"}
+{"name": "한방삼계탕", "local": "Hanbang-samgyetang (gyógynövényes ginzenges csirkeleves)"}
+{"name": "평양냉면", "local": "Pyeongyang-naengmyeon (phenjani hideg hajdinatészta)"}
+{"name": "함흥냉면", "local": "Hamheung-naengmyeon (hamhungi rágós hideg tészta)"}
+{"name": "고추잡채", "local": "Gochu-japchae (csíkozott sertéshús paprikával)"}
+{"name": "곤드레밥", "local": "Gondeure-bap (rizs koreai bogáncslevéllel)"}
+{"name": "부산밀면", "local": "Busan-milmyeon (puszani hideg búzatészta)"}
+{"name": "쟁반짜장", "local": "Jaengban-jjajang (tálcán tálalt feketebab-szószos tészta)"}
+{"name": "멘보샤", "local": "Menbosha (garnélás pirítós)"}
+{"name": "간장 떡볶이", "local": "Ganjang-tteokbokki (szójaszószos tteokbokki)"}
+{"name": "직화구이", "local": "Jikhwa-gui (nyílt lángon sült hús)"}
+{"name": "왕갈비탕", "local": "Wang-galbitang (marhabordaleves óriás bordával)"}
+{"name": "도리탕", "local": "Dak-dori-tang (csípős csirkeragu)"}
+{"name": "산낙지", "local": "San-nakji (élő kis polip)"}
+{"name": "생강차", "local": "Gyömbértea (saenggang-cha)"}
+{"name": "소머리곰탕", "local": "Someori-gomtang (marhafejleves)"}
+{"name": "회덮밥", "local": "Hoe-deopbap (rizstál nyers hallal)"}
+{"name": "울면", "local": "Ulmyeon (tésztaleves sűrű lében, tenger gyümölcseivel)"}
+{"name": "누룽지삼계탕", "local": "Nurungji-samgyetang (ginzenges csirkeleves pirított rizzsel)"}
+{"name": "양탕", "local": "Yangtang"}
+{"name": "옛날돈까스", "local": "Régimódi rántott sertésszelet (yennal-donkkaseu)"}
+{"name": "염소탕", "local": "Yeomso-tang (kecskeragu)"}
+{"name": "닭곰탕", "local": "Dak-gomtang (tiszta csirkeleves)"}
+{"name": "선지해장국", "local": "Seonji-haejangguk (vérleves másnaposságra)"}
+{"name": "쌀떡볶이", "local": "Ssal-tteokbokki (rizslisztes tteokbokki)"}
+{"name": "등심", "local": "Marharostélyos (deungsim)"}
+{"name": "안심", "local": "Marhabélszín (ansim)"}
+{"name": "염통", "local": "Grillezett szív (yeomtong)"}
+{"name": "꽃등심", "local": "Erősen márványozott rostélyos (kkot-deungsim)"}
+{"name": "채끝", "local": "Marhahátszín (chaekkeut)"}
+{"name": "우설", "local": "Marhanyelv (useol)"}
+{"name": "앞다리살", "local": "Sertéslapocka (apdarisal)"}
+{"name": "닭똥집", "local": "Csirkezúza (dak-ttongjip)"}
+{"name": "한우육회", "local": "Tatárbeefsteak koreai marhából (hanu yukhoe)"}
+{"name": "생등심", "local": "Friss marharostélyos (saeng-deungsim)"}
+{"name": "생오리구이", "local": "Grillezett kacsa (ori-gui)"}
+{"name": "훈제오리", "local": "Füstölt kacsa (hunje-ori)"}
+{"name": "공기밥", "local": "Egy tál főtt rizs"}
+{"name": "라면사리", "local": "Extra instant tészta (ramyeon-sari)"}
+{"name": "우동사리", "local": "Extra udon tészta"}
+{"name": "당면사리", "local": "Extra üvegtészta (dangmyeon-sari)"}
+{"name": "떡사리", "local": "Extra rizsrudacskák (tteok-sari)"}
+{"name": "쫄면사리", "local": "Extra rágós tészta (jjolmyeon-sari)"}
+{"name": "칼국수사리", "local": "Extra késsel vágott tészta (kalguksu-sari)"}
+{"name": "소면사리", "local": "Extra vékony búzatészta (somyeon-sari)"}
+{"name": "만두사리", "local": "Extra tésztabatyu (mandu-sari)"}
+{"name": "치즈볶음밥", "local": "Sajtos pirított rizs"}
+{"name": "흑미밥", "local": "Rizs fekete rizzsel (heungmi-bap)"}
+{"name": "잡곡밥", "local": "Többféle gabonás rizs (japgok-bap)"}
+{"name": "계란말이", "local": "Tekert omlett (gyeran-mari)"}
+{"name": "콘치즈", "local": "Sajtos kukorica (corn cheese)"}
+{"name": "감자사리", "local": "Extra burgonya"}
+{"name": "냉면사리", "local": "Extra hideg tészta (naengmyeon-sari)"}
+{"name": "햄사리", "local": "Extra sonka és virsli"}
+{"name": "볶음김치", "local": "Pirított kimcsi (bokkeum-kimchi)"}
+{"name": "오이소박이", "local": "Oi-sobagi (töltött uborka kimcsi)"}
+{"name": "어묵볶음", "local": "Pirított halpogácsa (eomuk-bokkeum)"}
+{"name": "두부부침", "local": "Serpenyőben sült tofu (dubu-buchim)"}
+{"name": "병맥주", "local": "Üveges sör"}
+{"name": "참이슬", "local": "Chamisul (szodzsu)"}
+{"name": "처음처럼", "local": "Chum Churum (szodzsu)"}
+{"name": "진로", "local": "Jinro (szodzsu)"}
+{"name": "새로", "local": "Saero (szodzsu)"}
+{"name": "좋은데이", "local": "Good Day (szodzsu)"}
+{"name": "대선", "local": "Daesun (szodzsu)"}
+{"name": "과일소주", "local": "Gyümölcsös szodzsu"}
+{"name": "매화수", "local": "Maehwasu (szilvavirág-szodzsu)"}
+{"name": "고량주", "local": "Kaoliang (kínai cirokpárlat)"}
+{"name": "연태고량주", "local": "Jantaji kaoliang (cirokpárlat)"}
+{"name": "이과두주", "local": "Erguotou (kínai cirokpárlat)"}
+{"name": "공부가주", "local": "Kong Fu Jia (kínai cirokpárlat)"}
+{"name": "대추차", "local": "Jujubatea (daechu-cha)"}
+{"name": "쌍화차", "local": "Gyógynövénytea (ssanghwa-cha)"}
+{"name": "진저에일", "local": "Gyömbérital (ginger ale)"}
+{"name": "마파두부밥", "local": "Mapo tofu rizzsel"}
+{"name": "마파두부", "local": "Mapo tofu"}
+{"name": "유산슬밥", "local": "Yusanseul-bap (rizs yusanseul raguval)"}
+{"name": "군만두", "local": "Sült tésztabatyu (gun-mandu)"}
+{"name": "물만두", "local": "Főtt tésztabatyu (mul-mandu)"}
+{"name": "찐만두", "local": "Párolt tésztabatyu (jjin-mandu)"}
+{"name": "새우볶음밥", "local": "Garnélás pirított rizs"}
+{"name": "삼선볶음밥", "local": "Koreai-kínai pirított rizs tenger gyümölcseivel (samseon)"}
+{"name": "꿔바로우", "local": "Guo bao rou (ropogós édes-savanyú sertéshús)"}
+{"name": "동파육", "local": "Dongpo sertéshas (párolt, dongpo rou)"}
+{"name": "찹쌀탕수육", "local": "Édes-savanyú sertéshús ragacsos rizses bundában (tangsuyuk)"}
+{"name": "춘권", "local": "Tavaszi tekercs"}
+{"name": "치즈라면", "local": "Sajtos ramyeon"}
+{"name": "떡라면", "local": "Tteok-ramyeon (ramyeon rizskoronggal)"}
+{"name": "만두라면", "local": "Mandu-ramyeon (ramyeon tésztabatyuval)"}
+{"name": "참치김밥", "local": "Tonhalas gimbap"}
+{"name": "치즈김밥", "local": "Sajtos gimbap"}
+{"name": "돈까스김밥", "local": "Rántott sertésszeletes gimbap"}
+{"name": "순대볶음", "local": "Pirított koreai véres hurka (sundae-bokkeum)"}
+{"name": "모둠튀김", "local": "Vegyes rántott falatok (modum-twigim)"}
+{"name": "칼제비", "local": "Kaljebi (leves vágott tésztával és csipetkével)"}
+{"name": "해물라면", "local": "Ramyeon tenger gyümölcseivel"}
+{"name": "야채김밥", "local": "Zöldséges gimbap"}
+{"name": "소고기김밥", "local": "Marhahúsos gimbap"}
+{"name": "김치김밥", "local": "Kimcsis gimbap"}
+{"name": "땡초김밥", "local": "Erős csilis gimbap (ttaengcho)"}
+{"name": "멸치김밥", "local": "Szardellás gimbap"}
+{"name": "계란김밥", "local": "Tojásos gimbap"}
+{"name": "누드김밥", "local": "Kifordított gimbap (nudeu)"}
+{"name": "떡튀순", "local": "Tteok-twi-sun (tteokbokki, rántott falatok és véres hurka egy tálon)"}
+{"name": "어묵탕", "local": "Halpogácsa-leves (eomuk-tang)"}
+{"name": "물떡", "local": "Mul-tteok (rizsrudacska-nyárs halpogácsalében)"}
+{"name": "열무국수", "local": "Yeolmu-guksu (tészta fiatal retekleveles kimcsivel)"}
+{"name": "열무냉면", "local": "Yeolmu-naengmyeon (hideg tészta fiatal retekleveles kimcsivel)"}
+{"name": "김치말이국수", "local": "Kimcsi-mari guksu (tészta hideg kimcsilében)"}
+{"name": "판모밀", "local": "Hideg soba tálcán (pan-momil)"}
+{"name": "냉모밀", "local": "Soba hideg lében (naeng-momil)"}
+{"name": "유부우동", "local": "Udon sült tofuval (yubu-udong)"}
+{"name": "냉우동", "local": "Hideg udon (naeng-udong)"}
+{"name": "야끼만두", "local": "Ropogós sült tésztabatyu (yakki-mandu)"}
+{"name": "납작만두", "local": "Daegui lapos tésztabatyu (napjak-mandu)"}
+{"name": "고기만두", "local": "Húsos tésztabatyu (gogi-mandu)"}
+{"name": "김치만두", "local": "Kimcsis tésztabatyu (kimchi-mandu)"}
+{"name": "튀김만두", "local": "Olajban sült tésztabatyu (twigim-mandu)"}
+{"name": "떡국", "local": "Tteokguk (rizskorongleves)"}
+{"name": "감자수제비", "local": "Burgonyás csipetkeleves (gamja-sujebi)"}
+{"name": "김치수제비", "local": "Kimcsis csipetkeleves (kimchi-sujebi)"}
+{"name": "치즈돈까스", "local": "Sajttal töltött rántott sertésszelet (donkkaseu)"}
+{"name": "김치라면", "local": "Kimcsis ramyeon"}
+{"name": "떡만둣국", "local": "Tteok-mandutguk (leves rizskoronggal és tésztabatyuval)"}
+{"name": "손수제비", "local": "Kézzel tépett csipetkeleves (son-sujebi)"}
+{"name": "병천순대국", "local": "Byeongcheon-sundaeguk (byeongcheoni hurkaleves)"}
+{"name": "몸국", "local": "Momguk (csedzsui sertés-hínárleves)"}
+{"name": "편수", "local": "Pyeonsu (négyszögletes keszongi tésztabatyu)"}
+{"name": "어만두", "local": "Eomandu (halszeletbe csomagolt töltelék)"}
+{"name": "묵은지김치찜", "local": "Mugeunji-kimcsi-jjim (párolt érett kimcsi sertéshússal)"}
+{"name": "등갈비김치찜", "local": "Deunggalbi-kimcsi-jjim (párolt sertésborda érett kimcsivel)"}
+{"name": "완자", "local": "Húsgombócok (wanja)"}
+{"name": "양다리구이", "local": "Sült báránycomb (yangdari-gui)"}
+{"name": "닭날개구이", "local": "Grillezett csirkeszárny"}
+{"name": "닭껍질튀김", "local": "Ropogósra sült csirkebőr"}
+{"name": "숯불양념치킨", "local": "Faszenes csirke édes-csípős mázzal (yangnyeom)"}
+{"name": "구이통닭", "local": "Egész grillcsirke (gui-tongdak)"}
+{"name": "전기구이통닭", "local": "Nyárson sült grillcsirke (jeongigui-tongdak)"}
+{"name": "바베큐통닭", "local": "Barbecue-szószos egész csirke (tongdak)"}
+{"name": "마늘통닭", "local": "Fokhagymás egész csirke (maneul-tongdak)"}
+{"name": "한방통닭", "local": "Gyógynövényes egész csirke (hanbang-tongdak)"}
+{"name": "백암순대", "local": "Baegami véres hurka (sundae)"}
+{"name": "오메기떡", "local": "Omegi-tteok (csedzsui köleses rizssütemény)"}
+{"name": "빙떡", "local": "Bingtteok (csedzsui hajdinás palacsinta retekkel)"}
+{"name": "찹쌀도넛", "local": "Ragacsos rizslisztes fánk (chapssal-doneot)"}
+{"name": "꽈배기 도넛", "local": "Csavart fánk (kkwabaegi)"}
+{"name": "야끼소바", "local": "Yakisoba (japán pirított tészta)"}
+{"name": "즉석우동", "local": "Gyors udonleves (jeukseok-udong)"}
+{"name": "치킨가스", "local": "Rántott csirkeszelet (chicken katsu)"}
+{"name": "케밥", "local": "Kebab"}
+{"name": "반미", "local": "Bánh mì (vietnámi szendvics)"}
+{"name": "짜 조", "local": "Chả giò (vietnámi sült tavaszi tekercs)"}
+{"name": "파운드 케이크", "local": "Vajas kevert sütemény (pound cake)"}
+{"name": "단팥빵", "local": "Vörösbabos zsemle (danpat-ppang)"}
+{"name": "소보로빵", "local": "Morzsás földimogyorós zsemle (soboro)"}
+{"name": "유자 하이볼", "local": "Yuzus highball"}
+{"name": "전통주 하이볼", "local": "Jeontongju highball (koreai hagyományos itallal)"}
+{"name": "유자사와", "local": "Yuzu sour"}
+{"name": "탁주", "local": "Takju (szűretlen rizsbor)"}
+{"name": "약주", "local": "Yakju (tiszta rizsbor)"}
+{"name": "청주", "local": "Cheongju (tiszta rizsbor)"}
+{"name": "증류식 소주", "local": "Jeungnyusik szodzsu (lepárolt szodzsu)"}
+{"name": "과실주", "local": "Gwasilju (gyümölcsbor)"}
+{"name": "이화주", "local": "Ihwaju (sűrű rizsbor)"}
+{"name": "안동소주", "local": "Andongi szodzsu"}
+{"name": "문배주", "local": "Munbaeju"}
+{"name": "이강주", "local": "Igangju"}
+{"name": "죽력고", "local": "Jungnyeokgo"}
+{"name": "한산소곡주", "local": "Hansan sogokju"}
+{"name": "면천두견주", "local": "Myeoncheon dugyeonju"}
+{"name": "진도홍주", "local": "Jindo hongju"}
+{"name": "경주법주", "local": "Gyeongju beopju"}
+{"name": "교동법주", "local": "Gyodong beopju"}
+{"name": "송화백일주", "local": "Songhwa baegilju"}
+{"name": "솔송주", "local": "Solsongju"}
+{"name": "오메기술", "local": "Omegisul"}
+{"name": "고소리술", "local": "Gosorisul"}
+{"name": "복순도가 손막걸리", "local": "Boksoon Doga son-makgeolli"}
+{"name": "밤막걸리", "local": "Bam-makgeolli (gesztenyés makgeolli)"}
+{"name": "옥수수막걸리", "local": "Oksusu-makgeolli (kukoricás makgeolli)"}
+{"name": "잣막걸리", "local": "Jat-makgeolli (fenyőmagos makgeolli)"}
+{"name": "유자막걸리", "local": "Yuzus makgeolli"}
+{"name": "인삼주", "local": "Insamju (ginzengital)"}
+{"name": "오미자주", "local": "Omijaju (omijabogyó-bor)"}
+{"name": "머루주", "local": "Meoruju (vadszőlőbor)"}
+{"name": "서울의 밤", "local": "Seoul-ui Bam (Seoul Night)"}
+{"name": "토끼소주", "local": "Tokki Soju"}
+{"name": "원소주", "local": "Won Soju"}
+{"name": "추사", "local": "Chusa (almapárlat)"}
+{"name": "대통대잎술", "local": "Daetong daeipsul (bambuszleveles rizsbor)"}
+{"name": "금정산성막걸리", "local": "Geumjeongsanseong makgeolli"}
+{"name": "유자슈", "local": "Yuzushu (yuzulikőr)"}
+{"name": "로쿰", "local": "Lokum (szultánkenyér)"}
+{"name": "슈니첼", "local": "Bécsi szelet (Schnitzel)"}
+{"name": "골롬브키", "local": "Lengyel töltött káposzta (gołąbki)"}
+{"name": "올리비에 샐러드", "local": "Olivier-saláta (orosz franciasaláta)"}
+{"name": "굴구이", "local": "Grillezett osztriga (gul-gui)"}
+{"name": "떡강정", "local": "Tteok-gangjeong (sült rizsrudacskák édes-csípős mázban)"}
+{"name": "곱창떡볶이", "local": "Gopchang-tteokbokki (csípős rizsrudacskák béllel)"}
+{"name": "도삭면", "local": "Dao xiao mian (késsel gyalult tészta)"}
+{"name": "달걀볶음밥", "local": "Tojásos pirított rizs"}
+{"name": "멍게비빔밥", "local": "Meongge-bibimbap (bibimbap tengeri zsákállattal)"}
+{"name": "김칫국", "local": "Kimcsi-guk (kimcsileves)"}
+{"name": "오이냉국", "local": "Hideg uborkaleves (oi-naengguk)"}
+{"name": "홍어삼합", "local": "Hongeo-samhap (erjesztett rája sertéshússal és kimcsivel)"}
+{"name": "두부김치", "local": "Dubu-kimcsi (tofu pirított kimcsivel és sertéshússal)"}
+{"name": "냉채족발", "local": "Hideg csülöksaláta (naengchae-jokbal)"}
+{"name": "오이무침", "local": "Csípős uborkasaláta (oi-muchim)"}
+{"name": "김치전골", "local": "Kimcsi-jeongol (kimcsis és sertéshúsos hot pot)"}
+{"name": "고등어구이", "local": "Grillezett makréla (godeungeo-gui)"}
+{"name": "소떡소떡", "local": "Sotteok-sotteok (nyárs sertésvirslivel és rizsrudacskával)"}
+{"name": "갓김치", "local": "Gat-kimcsi (mustárlevél kimcsi)"}
+{"name": "부추김치", "local": "Buchu-kimcsi (metélőhagymás kimcsi)"}
+{"name": "총각김치", "local": "Chonggak-kimcsi (egész fiatal retek kimcsi)"}
+{"name": "구기자차", "local": "Gojibogyó-tea (gugija-cha)"}
+{"name": "꽃차", "local": "Virágtea (kkot-cha)"}
+{"name": "모과차", "local": "Birsalmatea (mogwa-cha)"}
+{"name": "인삼차", "local": "Ginzengtea (insam-cha)"}
+{"name": "홍삼차", "local": "Vörösginzeng-tea (hongsam-cha)"}
+{"name": "콩밥", "local": "Babos rizs (kongbap)"}
+{"name": "치킨무", "local": "Savanyított retek csirke mellé"}
+{"name": "온모밀", "local": "Soba forró levesben (on-momil)"}
+{"name": "날치알김밥", "local": "Repülőhalikrás gimbap"}
+{"name": "김치우동", "local": "Kimcsis udon"}
+{"name": "낙지볶음밥", "local": "Csípős pirított rizs polippal"}
+{"name": "닭갈비볶음밥", "local": "Pirított rizs csípős csirkével (dak-galbi)"}
+{"name": "불고기볶음밥", "local": "Pirított rizs bulgogi marhahússal"}
+{"name": "소고기볶음밥", "local": "Marhahúsos pirított rizs"}
+{"name": "참치볶음밥", "local": "Tonhalas pirított rizs"}
+{"name": "해물볶음밥", "local": "Pirított rizs tenger gyümölcseivel"}
+{"name": "햄볶음밥", "local": "Pirított rizs sertéssonkával"}
+{"name": "마늘볶음밥", "local": "Fokhagymás pirított rizs"}
+{"name": "반반치킨", "local": "Fél-fél rántott csirke"}
+{"name": "깨찰빵", "local": "Kkae-chalppang (szezámos ragacsosrizsliszt-zsemle)"}

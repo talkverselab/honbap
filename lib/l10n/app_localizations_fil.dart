@@ -957,55 +957,55 @@ class AppLocalizationsFil extends AppLocalizations {
       'Hinulaan mula sa pangalan at kategorya ng kainan, kaya puwedeng iba ang totoong menu.';
 
   @override
-  String get partnerStoreName => 'Store name';
+  String get partnerStoreName => 'Pangalan ng tindahan';
 
   @override
   String get partnerBizLater =>
-      'You can skip the certificate now and add it later.';
+      'Hindi mo pa kailangan ang business certificate ngayon. Puwede mo itong i-upload mamaya.';
 
   @override
   String get partnerNeedName =>
-      'Please enter the store name and a phone number.';
+      'Pakilagay ang pangalan ng tindahan at numero ng telepono.';
 
   @override
-  String get partnerAddBiz => 'Add business certificate';
+  String get partnerAddBiz => 'Mag-upload ng business certificate';
 
   @override
-  String get partnerAddMenu => 'Add menu photos';
+  String get partnerAddMenu => 'Mag-upload ng mga larawan ng menu';
 
   @override
-  String get partnerAttached => 'Uploaded.';
+  String get partnerAttached => 'Na-upload na.';
 
   @override
-  String get closedNow => 'Closed now';
+  String get closedNow => 'Sarado ngayon';
 
   @override
-  String get openOnly => 'Show open places only';
+  String get openOnly => 'Bukas lang ang ipakita';
 
   @override
   String showClosed(int n) {
-    return 'Also show $n closed places';
+    return 'Ipakita rin ang $n saradong lugar';
   }
 
   @override
   String continueWith(String name) {
-    return 'Continue with $name';
+    return 'Magpatuloy gamit ang $name';
   }
 
   @override
-  String get orEmail => 'or use email';
+  String get orEmail => 'o gamit ang email';
 
   @override
   String get socialAgree =>
-      'By continuing you agree to the Terms of Use and Privacy Policy.';
+      'Sa pagpapatuloy, sumasang-ayon ka sa Terms of Use at Privacy Policy.';
 
   @override
-  String get loginCancelled => 'Sign-in was cancelled.';
+  String get loginCancelled => 'Nakansela ang pag-sign in.';
 
   @override
-  String get viewAsGuest => 'See how guests see it';
+  String get viewAsGuest => 'Tingnan ang view ng mga bisita';
 
   @override
   String get ownerAlsoGuest =>
-      'Your owner account works as a guest account too — the Find, Picks and My Log tabs are all yours.';
+      'Gumagana rin bilang guest account ang owner account mo. Libutin ang mga tab na Hanapin, Mungkahi, at Aking Log.';
 }

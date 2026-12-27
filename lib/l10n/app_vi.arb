@@ -274,5 +274,20 @@
   "dishFind": "Tìm quán có món {name}",
   "dishKnownFor": "Món nổi bật",
   "dishKoreanName": "Tên tiếng Hàn",
-  "dishGuess": "Đoán từ tên quán và loại hình, nên thực đơn thật có thể khác."
+  "dishGuess": "Đoán từ tên quán và loại hình, nên thực đơn thật có thể khác.",
+  "partnerStoreName": "Tên quán",
+  "partnerBizLater": "Bạn chưa cần tải giấy đăng ký kinh doanh ngay, có thể bổ sung sau.",
+  "partnerNeedName": "Vui lòng nhập tên quán và số điện thoại.",
+  "partnerAddBiz": "Tải giấy đăng ký kinh doanh",
+  "partnerAddMenu": "Tải ảnh thực đơn",
+  "partnerAttached": "Đã tải lên.",
+  "closedNow": "Đã đóng cửa",
+  "openOnly": "Chỉ xem quán đang mở",
+  "showClosed": "Xem thêm {n} quán đã đóng cửa",
+  "continueWith": "Tiếp tục với {name}",
+  "orEmail": "hoặc dùng email",
+  "socialAgree": "Tiếp tục nghĩa là bạn đồng ý với Điều khoản sử dụng và Chính sách quyền riêng tư.",
+  "loginCancelled": "Đã hủy đăng nhập.",
+  "viewAsGuest": "Xem giao diện khách thấy",
+  "ownerAlsoGuest": "Tài khoản chủ quán cũng dùng được như tài khoản khách — các tab Tìm kiếm, Gợi ý và Nhật ký của tôi đều dùng được."
 }

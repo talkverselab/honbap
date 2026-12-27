@@ -945,55 +945,54 @@ class AppLocalizationsFa extends AppLocalizations {
       'از روی نام و دستهٔ رستوران حدس زده شده، پس منوی واقعی ممکن است فرق کند.';
 
   @override
-  String get partnerStoreName => 'Store name';
+  String get partnerStoreName => 'نام رستوران';
 
   @override
   String get partnerBizLater =>
-      'You can skip the certificate now and add it later.';
+      'اکنون نیازی به گواهی کسب‌وکار نیست. می‌توانید بعداً آن را بارگذاری کنید.';
 
   @override
-  String get partnerNeedName =>
-      'Please enter the store name and a phone number.';
+  String get partnerNeedName => 'لطفاً نام رستوران و شماره تلفن را وارد کنید.';
 
   @override
-  String get partnerAddBiz => 'Add business certificate';
+  String get partnerAddBiz => 'بارگذاری گواهی کسب‌وکار';
 
   @override
-  String get partnerAddMenu => 'Add menu photos';
+  String get partnerAddMenu => 'بارگذاری عکس منو';
 
   @override
-  String get partnerAttached => 'Uploaded.';
+  String get partnerAttached => 'بارگذاری شد.';
 
   @override
-  String get closedNow => 'Closed now';
+  String get closedNow => 'اکنون بسته است';
 
   @override
-  String get openOnly => 'Show open places only';
+  String get openOnly => 'فقط جاهای باز';
 
   @override
   String showClosed(int n) {
-    return 'Also show $n closed places';
+    return 'نمایش $n جای بسته هم';
   }
 
   @override
   String continueWith(String name) {
-    return 'Continue with $name';
+    return 'ادامه با $name';
   }
 
   @override
-  String get orEmail => 'or use email';
+  String get orEmail => 'یا با ایمیل';
 
   @override
   String get socialAgree =>
-      'By continuing you agree to the Terms of Use and Privacy Policy.';
+      'با ادامه دادن، شرایط استفاده و سیاست حریم خصوصی را می‌پذیرید.';
 
   @override
-  String get loginCancelled => 'Sign-in was cancelled.';
+  String get loginCancelled => 'ورود لغو شد.';
 
   @override
-  String get viewAsGuest => 'See how guests see it';
+  String get viewAsGuest => 'دیدن نمای مشتریان';
 
   @override
   String get ownerAlsoGuest =>
-      'Your owner account works as a guest account too — the Find, Picks and My Log tabs are all yours.';
+      'حساب صاحب رستوران به‌عنوان حساب مشتری هم کار می‌کند؛ زبانه‌های جستجو، پیشنهادها و دفتر من را مثل مشتری ببینید.';
 }

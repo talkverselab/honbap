@@ -955,55 +955,55 @@ class AppLocalizationsMn extends AppLocalizations {
       'Газрын нэр, төрлөөс таамагласан тул бодит цэс өөр байж болно.';
 
   @override
-  String get partnerStoreName => 'Store name';
+  String get partnerStoreName => 'Заведенийн нэр';
 
   @override
   String get partnerBizLater =>
-      'You can skip the certificate now and add it later.';
+      'Бизнесийн гэрчилгээг одоо оруулахгүй байж болно. Дараа нэмж болно.';
 
   @override
   String get partnerNeedName =>
-      'Please enter the store name and a phone number.';
+      'Заведенийн нэр болон утасны дугаараа оруулна уу.';
 
   @override
-  String get partnerAddBiz => 'Add business certificate';
+  String get partnerAddBiz => 'Бизнесийн гэрчилгээ оруулах';
 
   @override
-  String get partnerAddMenu => 'Add menu photos';
+  String get partnerAddMenu => 'Цэсний зураг оруулах';
 
   @override
-  String get partnerAttached => 'Uploaded.';
+  String get partnerAttached => 'Оруулсан.';
 
   @override
-  String get closedNow => 'Closed now';
+  String get closedNow => 'Одоо хаалттай';
 
   @override
-  String get openOnly => 'Show open places only';
+  String get openOnly => 'Зөвхөн нээлттэй газруудыг харуулах';
 
   @override
   String showClosed(int n) {
-    return 'Also show $n closed places';
+    return 'Хаалттай $n газрыг мөн харуулах';
   }
 
   @override
   String continueWith(String name) {
-    return 'Continue with $name';
+    return '$name-аар үргэлжлүүлэх';
   }
 
   @override
-  String get orEmail => 'or use email';
+  String get orEmail => 'эсвэл имэйлээр';
 
   @override
   String get socialAgree =>
-      'By continuing you agree to the Terms of Use and Privacy Policy.';
+      'Үргэлжлүүлснээр та Үйлчилгээний нөхцөл болон Нууцлалын бодлогыг зөвшөөрнө.';
 
   @override
-  String get loginCancelled => 'Sign-in was cancelled.';
+  String get loginCancelled => 'Нэвтрэлт цуцлагдлаа.';
 
   @override
-  String get viewAsGuest => 'See how guests see it';
+  String get viewAsGuest => 'Үйлчлүүлэгчид харах дэлгэцийг үзэх';
 
   @override
   String get ownerAlsoGuest =>
-      'Your owner account works as a guest account too — the Find, Picks and My Log tabs are all yours.';
+      'Эзэмшигчийн бүртгэл үйлчлүүлэгчийн бүртгэл болж ч ажиллана — Хайх, Санал болгох, Миний тэмдэглэл табуудыг ашиглаарай.';
 }

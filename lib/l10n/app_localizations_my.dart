@@ -951,55 +951,54 @@ class AppLocalizationsMy extends AppLocalizations {
       'ဆိုင်အမည်နဲ့ အမျိုးအစားကနေ ခန့်မှန်းထားတာမို့ တကယ့်မီနူးနဲ့ ကွာနိုင်ပါတယ်။';
 
   @override
-  String get partnerStoreName => 'Store name';
+  String get partnerStoreName => 'ဆိုင်အမည်';
 
   @override
   String get partnerBizLater =>
-      'You can skip the certificate now and add it later.';
+      'လုပ်ငန်းလိုင်စင်ကို အခု မတင်လည်း ရပါသည်။ နောက်မှ ထည့်နိုင်ပါသည်။';
 
   @override
-  String get partnerNeedName =>
-      'Please enter the store name and a phone number.';
+  String get partnerNeedName => 'ဆိုင်အမည်နှင့် ဖုန်းနံပါတ် ဖြည့်ပါ။';
 
   @override
-  String get partnerAddBiz => 'Add business certificate';
+  String get partnerAddBiz => 'လုပ်ငန်းလိုင်စင် တင်ရန်';
 
   @override
-  String get partnerAddMenu => 'Add menu photos';
+  String get partnerAddMenu => 'မီနူးဓာတ်ပုံ တင်ရန်';
 
   @override
-  String get partnerAttached => 'Uploaded.';
+  String get partnerAttached => 'တင်ပြီးပါပြီ။';
 
   @override
-  String get closedNow => 'Closed now';
+  String get closedNow => 'ယခု ပိတ်ထားသည်';
 
   @override
-  String get openOnly => 'Show open places only';
+  String get openOnly => 'ဖွင့်ထားသော ဆိုင်များသာ ပြရန်';
 
   @override
   String showClosed(int n) {
-    return 'Also show $n closed places';
+    return 'ပိတ်ထားသော ဆိုင် $n ခုကိုလည်း ပြရန်';
   }
 
   @override
   String continueWith(String name) {
-    return 'Continue with $name';
+    return '$name ဖြင့် ဆက်လုပ်ရန်';
   }
 
   @override
-  String get orEmail => 'or use email';
+  String get orEmail => 'သို့မဟုတ် အီးမေးလ်ဖြင့်';
 
   @override
   String get socialAgree =>
-      'By continuing you agree to the Terms of Use and Privacy Policy.';
+      'ဆက်လုပ်ပါက အသုံးပြုမှုစည်းမျဉ်းများနှင့် ကိုယ်ရေးအချက်အလက်မူဝါဒကို သဘောတူသည်ဟု မှတ်ယူပါမည်။';
 
   @override
-  String get loginCancelled => 'Sign-in was cancelled.';
+  String get loginCancelled => 'လော့ဂ်အင် ပယ်ဖျက်လိုက်ပါပြီ။';
 
   @override
-  String get viewAsGuest => 'See how guests see it';
+  String get viewAsGuest => 'ဧည့်သည်မြင်ရသော မျက်နှာပြင်ကြည့်ရန်';
 
   @override
   String get ownerAlsoGuest =>
-      'Your owner account works as a guest account too — the Find, Picks and My Log tabs are all yours.';
+      'ဆိုင်ရှင်အကောင့်ကို ဧည့်သည်အကောင့်အဖြစ်လည်း သုံးနိုင်ပါသည်။ ရှာရန်၊ အကြံပြုချက်နှင့် ကျွန်ုပ်၏မှတ်တမ်း တက်ဘ်များကို ကြည့်ရှုနိုင်ပါသည်။';
 }

@@ -958,55 +958,55 @@ class AppLocalizationsDe extends AppLocalizations {
       'Anhand von Name und Kategorie des Lokals geschätzt – die tatsächliche Speisekarte kann abweichen.';
 
   @override
-  String get partnerStoreName => 'Store name';
+  String get partnerStoreName => 'Name des Lokals';
 
   @override
   String get partnerBizLater =>
-      'You can skip the certificate now and add it later.';
+      'Die Gewerbeanmeldung ist jetzt nicht nötig. Sie können sie später hochladen.';
 
   @override
   String get partnerNeedName =>
-      'Please enter the store name and a phone number.';
+      'Bitte Namen des Lokals und Telefonnummer eingeben.';
 
   @override
-  String get partnerAddBiz => 'Add business certificate';
+  String get partnerAddBiz => 'Gewerbeschein hochladen';
 
   @override
-  String get partnerAddMenu => 'Add menu photos';
+  String get partnerAddMenu => 'Fotos der Speisekarte hochladen';
 
   @override
-  String get partnerAttached => 'Uploaded.';
+  String get partnerAttached => 'Hochgeladen.';
 
   @override
-  String get closedNow => 'Closed now';
+  String get closedNow => 'Jetzt geschlossen';
 
   @override
-  String get openOnly => 'Show open places only';
+  String get openOnly => 'Nur geöffnete Orte zeigen';
 
   @override
   String showClosed(int n) {
-    return 'Also show $n closed places';
+    return 'Auch $n geschlossene Orte zeigen';
   }
 
   @override
   String continueWith(String name) {
-    return 'Continue with $name';
+    return 'Weiter mit $name';
   }
 
   @override
-  String get orEmail => 'or use email';
+  String get orEmail => 'oder mit E-Mail';
 
   @override
   String get socialAgree =>
-      'By continuing you agree to the Terms of Use and Privacy Policy.';
+      'Mit dem Fortfahren stimmst du den Nutzungsbedingungen und der Datenschutzerklärung zu.';
 
   @override
-  String get loginCancelled => 'Sign-in was cancelled.';
+  String get loginCancelled => 'Anmeldung abgebrochen.';
 
   @override
-  String get viewAsGuest => 'See how guests see it';
+  String get viewAsGuest => 'Gästeansicht ansehen';
 
   @override
   String get ownerAlsoGuest =>
-      'Your owner account works as a guest account too — the Find, Picks and My Log tabs are all yours.';
+      'Dein Inhaberkonto funktioniert auch als Gästekonto – stöbere in den Tabs Suchen, Tipps und Mein Log wie ein Gast.';
 }

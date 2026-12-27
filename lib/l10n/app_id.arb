@@ -274,5 +274,20 @@
   "dishFind": "Cari tempat yang menjual {name}",
   "dishKnownFor": "Terkenal dengan",
   "dishKoreanName": "Nama Korea",
-  "dishGuess": "Ditebak dari nama dan kategori restoran, jadi menu sebenarnya bisa berbeda."
+  "dishGuess": "Ditebak dari nama dan kategori restoran, jadi menu sebenarnya bisa berbeda.",
+  "partnerStoreName": "Nama toko",
+  "partnerBizLater": "Surat izin usaha belum perlu sekarang. Bisa diunggah nanti.",
+  "partnerNeedName": "Isi nama toko dan nomor telepon.",
+  "partnerAddBiz": "Unggah surat izin usaha",
+  "partnerAddMenu": "Unggah foto menu",
+  "partnerAttached": "Terunggah.",
+  "closedNow": "Tutup sekarang",
+  "openOnly": "Tampilkan yang buka saja",
+  "showClosed": "Tampilkan juga {n} tempat tutup",
+  "continueWith": "Lanjutkan dengan {name}",
+  "orEmail": "atau pakai email",
+  "socialAgree": "Dengan melanjutkan, kamu menyetujui Ketentuan Penggunaan dan Kebijakan Privasi.",
+  "loginCancelled": "Masuk dibatalkan.",
+  "viewAsGuest": "Lihat tampilan tamu",
+  "ownerAlsoGuest": "Akun pemilik juga berfungsi sebagai akun tamu. Jelajahi tab Cari, Rekomendasi, dan Catatanku seperti tamu."
 }

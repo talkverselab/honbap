@@ -1,6 +1,6 @@
+import '../l10n/enum_labels.dart';
 import 'package:flutter/widgets.dart';
 
-import '../l10n/l10n.dart';
 
 /// 평점은 4단계만 둔다. 중간(3점)이 없어 좋다/싫다를 꼭 고르게 한다.
 enum ThumbRating {
@@ -17,8 +17,8 @@ enum ThumbRating {
   final String labelEn;
   final String short;
   final String shortEn;
-  String lbl(BuildContext c) => c.isEn ? labelEn : label;
-  String shortLbl(BuildContext c) => c.isEn ? shortEn : short;
+  String lbl(BuildContext c) => enumLabel(c, 'thumb_$name', label, labelEn);
+  String shortLbl(BuildContext c) => enumLabel(c, 'thumbShort_$name', short, shortEn);
 }
 
 class RatingSummary {

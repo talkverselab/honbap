@@ -274,5 +274,20 @@
   "dishFind": "Maghanap ng kainang may {name}",
   "dishKnownFor": "Kilala sa",
   "dishKoreanName": "Pangalan sa Korean",
-  "dishGuess": "Hinulaan mula sa pangalan at kategorya ng kainan, kaya puwedeng iba ang totoong menu."
+  "dishGuess": "Hinulaan mula sa pangalan at kategorya ng kainan, kaya puwedeng iba ang totoong menu.",
+  "partnerStoreName": "Pangalan ng tindahan",
+  "partnerBizLater": "Hindi mo pa kailangan ang business certificate ngayon. Puwede mo itong i-upload mamaya.",
+  "partnerNeedName": "Pakilagay ang pangalan ng tindahan at numero ng telepono.",
+  "partnerAddBiz": "Mag-upload ng business certificate",
+  "partnerAddMenu": "Mag-upload ng mga larawan ng menu",
+  "partnerAttached": "Na-upload na.",
+  "closedNow": "Sarado ngayon",
+  "openOnly": "Bukas lang ang ipakita",
+  "showClosed": "Ipakita rin ang {n} saradong lugar",
+  "continueWith": "Magpatuloy gamit ang {name}",
+  "orEmail": "o gamit ang email",
+  "socialAgree": "Sa pagpapatuloy, sumasang-ayon ka sa Terms of Use at Privacy Policy.",
+  "loginCancelled": "Nakansela ang pag-sign in.",
+  "viewAsGuest": "Tingnan ang view ng mga bisita",
+  "ownerAlsoGuest": "Gumagana rin bilang guest account ang owner account mo. Libutin ang mga tab na Hanapin, Mungkahi, at Aking Log."
 }

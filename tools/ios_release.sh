@@ -14,9 +14,22 @@ ARCHIVE="build/ios/archive/Runner.xcarchive"
 OUT="build/ios/ipa_appstore"
 
 if [[ " $* " != *" --no-build "* ]]; then
-  flutter build ipa --release --export-method app-store --no-codesign --dart-define-from-file=config/dart_defines.json
+  flutter build ipa --release --no-codesign --dart-define-from-file=config/dart_defines.json
 fi
 [ -d "$ARCHIVE" ] || { echo "아카이브 없음: $ARCHIVE" >&2; exit 1; }
+
+# 서명 없는 아카이브에는 권한(entitlements)이 없어 export 가 'Apple 로 로그인'을 빼고 서명한다(빌드 45 사고).
+# 팀에 등록 기기가 없어 개발용 프로파일로는 아카이브 서명이 안 되므로, 아카이브 안 앱에 임시(ad-hoc) 서명으로
+# 권한만 실어 둔다 — export 가 이 권한을 읽어 App Store 프로파일과 맞춰 다시 서명한다.
+ENT="build/ios/archive_entitlements.plist"
+/usr/bin/python3 - "$ENT" <<PY
+import plistlib, sys
+e = plistlib.load(open("ios/Runner/Runner.entitlements", "rb"))
+e["application-identifier"] = "$TEAM.com.talkverse.$APP"
+e["com.apple.developer.team-identifier"] = "$TEAM"
+plistlib.dump(e, open(sys.argv[1], "wb"))
+PY
+codesign --force --deep --sign - --entitlements "$ENT" "$ARCHIVE/Products/Applications/Runner.app"
 
 plist() {  # $1 = export|upload
   cat <<P
@@ -35,6 +48,11 @@ plist export > build/ios/ExportOptions_export.plist
 xcodebuild -exportArchive -allowProvisioningUpdates -archivePath "$ARCHIVE" \
   -exportOptionsPlist build/ios/ExportOptions_export.plist -exportPath "$OUT" | grep -E "error|EXPORT" || true
 [ -f "$OUT/$APP.ipa" ] || { echo "export 실패" >&2; exit 1; }
+# 권한이 실제로 들어갔는지 확인(없으면 올리지 않는다)
+rm -rf build/ios/ipa_check && mkdir -p build/ios/ipa_check && unzip -q -o "$OUT/$APP.ipa" -d build/ios/ipa_check
+codesign -d --entitlements - build/ios/ipa_check/Payload/Runner.app 2>/dev/null | grep -q "applesignin" \
+  || { echo "export 된 앱에 Apple 로그인 권한이 없음 — 업로드 중단" >&2; exit 1; }
+rm -rf build/ios/ipa_check
 
 VER="$(grep '^version:' pubspec.yaml | awk '{print $2}')"
 REV="$(git rev-parse --short HEAD)"

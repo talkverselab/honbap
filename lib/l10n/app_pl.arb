@@ -274,5 +274,20 @@
   "dishFind": "Znajdź lokale z daniem {name}",
   "dishKnownFor": "Znany z",
   "dishKoreanName": "Nazwa koreańska",
-  "dishGuess": "Ustalone na podstawie nazwy i kategorii lokalu, więc rzeczywiste menu może się różnić."
+  "dishGuess": "Ustalone na podstawie nazwy i kategorii lokalu, więc rzeczywiste menu może się różnić.",
+  "partnerStoreName": "Nazwa lokalu",
+  "partnerBizLater": "Zaświadczenia o działalności nie musisz dodawać teraz — możesz to zrobić później.",
+  "partnerNeedName": "Podaj nazwę lokalu i numer telefonu.",
+  "partnerAddBiz": "Dodaj zaświadczenie o działalności",
+  "partnerAddMenu": "Dodaj zdjęcia menu",
+  "partnerAttached": "Przesłano.",
+  "closedNow": "Zamknięte",
+  "openOnly": "Pokaż tylko otwarte miejsca",
+  "showClosed": "Pokaż też zamknięte miejsca: {n}",
+  "continueWith": "Kontynuuj z {name}",
+  "orEmail": "lub użyj e-maila",
+  "socialAgree": "Kontynuując, akceptujesz Regulamin i Politykę prywatności.",
+  "loginCancelled": "Logowanie zostało anulowane.",
+  "viewAsGuest": "Zobacz widok gościa",
+  "ownerAlsoGuest": "Konto właściciela działa też jako konto gościa — karty Szukaj, Propozycje i Mój dziennik są do Twojej dyspozycji."
 }

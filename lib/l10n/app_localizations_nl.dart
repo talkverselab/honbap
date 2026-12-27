@@ -955,55 +955,55 @@ class AppLocalizationsNl extends AppLocalizations {
       'Geschat op basis van de naam en categorie van de zaak, dus het echte menu kan afwijken.';
 
   @override
-  String get partnerStoreName => 'Store name';
+  String get partnerStoreName => 'Naam van de zaak';
 
   @override
   String get partnerBizLater =>
-      'You can skip the certificate now and add it later.';
+      'Je hoeft het bedrijfscertificaat nu niet te uploaden; je kunt het later toevoegen.';
 
   @override
   String get partnerNeedName =>
-      'Please enter the store name and a phone number.';
+      'Vul de naam van de zaak en een telefoonnummer in.';
 
   @override
-  String get partnerAddBiz => 'Add business certificate';
+  String get partnerAddBiz => 'Bedrijfscertificaat uploaden';
 
   @override
-  String get partnerAddMenu => 'Add menu photos';
+  String get partnerAddMenu => 'Menufoto\'s uploaden';
 
   @override
-  String get partnerAttached => 'Uploaded.';
+  String get partnerAttached => 'Geüpload.';
 
   @override
-  String get closedNow => 'Closed now';
+  String get closedNow => 'Nu gesloten';
 
   @override
-  String get openOnly => 'Show open places only';
+  String get openOnly => 'Alleen open zaken tonen';
 
   @override
   String showClosed(int n) {
-    return 'Also show $n closed places';
+    return 'Toon ook $n gesloten zaken';
   }
 
   @override
   String continueWith(String name) {
-    return 'Continue with $name';
+    return 'Doorgaan met $name';
   }
 
   @override
-  String get orEmail => 'or use email';
+  String get orEmail => 'of gebruik e-mail';
 
   @override
   String get socialAgree =>
-      'By continuing you agree to the Terms of Use and Privacy Policy.';
+      'Door verder te gaan ga je akkoord met de Gebruiksvoorwaarden en het Privacybeleid.';
 
   @override
-  String get loginCancelled => 'Sign-in was cancelled.';
+  String get loginCancelled => 'Inloggen geannuleerd.';
 
   @override
-  String get viewAsGuest => 'See how guests see it';
+  String get viewAsGuest => 'Bekijk wat gasten zien';
 
   @override
   String get ownerAlsoGuest =>
-      'Your owner account works as a guest account too — the Find, Picks and My Log tabs are all yours.';
+      'Je eigenaarsaccount werkt ook als gastaccount: de tabs Zoeken, Tips en Mijn logboek zijn van jou.';
 }

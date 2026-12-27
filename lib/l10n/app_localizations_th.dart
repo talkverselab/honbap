@@ -940,55 +940,54 @@ class AppLocalizationsTh extends AppLocalizations {
   String get dishGuess => 'เดาจากชื่อร้านและประเภทร้าน เมนูจริงอาจต่างออกไป';
 
   @override
-  String get partnerStoreName => 'Store name';
+  String get partnerStoreName => 'ชื่อร้าน';
 
   @override
   String get partnerBizLater =>
-      'You can skip the certificate now and add it later.';
+      'ไม่ต้องอัปโหลดใบทะเบียนพาณิชย์ตอนนี้ก็ได้ เพิ่มภายหลังได้';
 
   @override
-  String get partnerNeedName =>
-      'Please enter the store name and a phone number.';
+  String get partnerNeedName => 'กรุณากรอกชื่อร้านและเบอร์โทรศัพท์';
 
   @override
-  String get partnerAddBiz => 'Add business certificate';
+  String get partnerAddBiz => 'อัปโหลดใบทะเบียนพาณิชย์';
 
   @override
-  String get partnerAddMenu => 'Add menu photos';
+  String get partnerAddMenu => 'อัปโหลดรูปเมนู';
 
   @override
-  String get partnerAttached => 'Uploaded.';
+  String get partnerAttached => 'อัปโหลดแล้ว';
 
   @override
-  String get closedNow => 'Closed now';
+  String get closedNow => 'ปิดแล้ว';
 
   @override
-  String get openOnly => 'Show open places only';
+  String get openOnly => 'แสดงเฉพาะร้านที่เปิดอยู่';
 
   @override
   String showClosed(int n) {
-    return 'Also show $n closed places';
+    return 'แสดงร้านที่ปิดแล้วอีก $n ร้าน';
   }
 
   @override
   String continueWith(String name) {
-    return 'Continue with $name';
+    return 'ดำเนินการต่อด้วย $name';
   }
 
   @override
-  String get orEmail => 'or use email';
+  String get orEmail => 'หรือใช้อีเมล';
 
   @override
   String get socialAgree =>
-      'By continuing you agree to the Terms of Use and Privacy Policy.';
+      'การดำเนินการต่อถือว่าคุณยอมรับข้อกำหนดการใช้งานและนโยบายความเป็นส่วนตัว';
 
   @override
-  String get loginCancelled => 'Sign-in was cancelled.';
+  String get loginCancelled => 'ยกเลิกการเข้าสู่ระบบแล้ว';
 
   @override
-  String get viewAsGuest => 'See how guests see it';
+  String get viewAsGuest => 'ดูหน้าจอที่ลูกค้าเห็น';
 
   @override
   String get ownerAlsoGuest =>
-      'Your owner account works as a guest account too — the Find, Picks and My Log tabs are all yours.';
+      'บัญชีเจ้าของร้านใช้เป็นบัญชีลูกค้าได้ด้วย ลองดูแท็บค้นหา แนะนำ และบันทึกของฉัน';
 }

@@ -957,55 +957,55 @@ class AppLocalizationsEl extends AppLocalizations {
       'Εκτιμάται από το όνομα και την κατηγορία του καταστήματος, οπότε το πραγματικό μενού μπορεί να διαφέρει.';
 
   @override
-  String get partnerStoreName => 'Store name';
+  String get partnerStoreName => 'Όνομα καταστήματος';
 
   @override
   String get partnerBizLater =>
-      'You can skip the certificate now and add it later.';
+      'Δεν χρειάζεται το πιστοποιητικό επιχείρησης τώρα. Μπορείτε να το προσθέσετε αργότερα.';
 
   @override
   String get partnerNeedName =>
-      'Please enter the store name and a phone number.';
+      'Εισάγετε το όνομα του καταστήματος και έναν αριθμό τηλεφώνου.';
 
   @override
-  String get partnerAddBiz => 'Add business certificate';
+  String get partnerAddBiz => 'Ανέβασμα πιστοποιητικού';
 
   @override
-  String get partnerAddMenu => 'Add menu photos';
+  String get partnerAddMenu => 'Ανέβασμα φωτογραφιών μενού';
 
   @override
-  String get partnerAttached => 'Uploaded.';
+  String get partnerAttached => 'Ανέβηκε.';
 
   @override
-  String get closedNow => 'Closed now';
+  String get closedNow => 'Κλειστό τώρα';
 
   @override
-  String get openOnly => 'Show open places only';
+  String get openOnly => 'Μόνο ανοιχτά μέρη';
 
   @override
   String showClosed(int n) {
-    return 'Also show $n closed places';
+    return 'Εμφάνιση και $n κλειστών μερών';
   }
 
   @override
   String continueWith(String name) {
-    return 'Continue with $name';
+    return 'Συνέχεια με $name';
   }
 
   @override
-  String get orEmail => 'or use email';
+  String get orEmail => 'ή με email';
 
   @override
   String get socialAgree =>
-      'By continuing you agree to the Terms of Use and Privacy Policy.';
+      'Συνεχίζοντας αποδέχεστε τους Όρους Χρήσης και την Πολιτική Απορρήτου.';
 
   @override
-  String get loginCancelled => 'Sign-in was cancelled.';
+  String get loginCancelled => 'Η σύνδεση ακυρώθηκε.';
 
   @override
-  String get viewAsGuest => 'See how guests see it';
+  String get viewAsGuest => 'Δείτε την οθόνη των πελατών';
 
   @override
   String get ownerAlsoGuest =>
-      'Your owner account works as a guest account too — the Find, Picks and My Log tabs are all yours.';
+      'Ο λογαριασμός ιδιοκτήτη λειτουργεί και ως λογαριασμός πελάτη. Περιηγηθείτε στις καρτέλες Εύρεση, Προτάσεις και Το ημερολόγιό μου.';
 }

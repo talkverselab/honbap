@@ -274,5 +274,20 @@
   "dishFind": "Zaken met {name} zoeken",
   "dishKnownFor": "Bekend om",
   "dishKoreanName": "Koreaanse naam",
-  "dishGuess": "Geschat op basis van de naam en categorie van de zaak, dus het echte menu kan afwijken."
+  "dishGuess": "Geschat op basis van de naam en categorie van de zaak, dus het echte menu kan afwijken.",
+  "partnerStoreName": "Naam van de zaak",
+  "partnerBizLater": "Je hoeft het bedrijfscertificaat nu niet te uploaden; je kunt het later toevoegen.",
+  "partnerNeedName": "Vul de naam van de zaak en een telefoonnummer in.",
+  "partnerAddBiz": "Bedrijfscertificaat uploaden",
+  "partnerAddMenu": "Menufoto's uploaden",
+  "partnerAttached": "Geüpload.",
+  "closedNow": "Nu gesloten",
+  "openOnly": "Alleen open zaken tonen",
+  "showClosed": "Toon ook {n} gesloten zaken",
+  "continueWith": "Doorgaan met {name}",
+  "orEmail": "of gebruik e-mail",
+  "socialAgree": "Door verder te gaan ga je akkoord met de Gebruiksvoorwaarden en het Privacybeleid.",
+  "loginCancelled": "Inloggen geannuleerd.",
+  "viewAsGuest": "Bekijk wat gasten zien",
+  "ownerAlsoGuest": "Je eigenaarsaccount werkt ook als gastaccount: de tabs Zoeken, Tips en Mijn logboek zijn van jou."
 }

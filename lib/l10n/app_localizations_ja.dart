@@ -462,7 +462,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get myTitle => 'おひとり様ごはん記録';
+  String get myTitle => 'マイ記録';
 
   @override
   String get points => 'ポイント';
@@ -914,55 +914,52 @@ class AppLocalizationsJa extends AppLocalizations {
   String get dishGuess => '店名と業種から推測したものなので、実際のメニューと異なる場合があります。';
 
   @override
-  String get partnerStoreName => 'Store name';
+  String get partnerStoreName => 'お店の名前';
 
   @override
-  String get partnerBizLater =>
-      'You can skip the certificate now and add it later.';
+  String get partnerBizLater => '事業者登録証は今はなくても大丈夫です。あとからアップロードできます。';
 
   @override
-  String get partnerNeedName =>
-      'Please enter the store name and a phone number.';
+  String get partnerNeedName => 'お店の名前と連絡先を入力してください。';
 
   @override
-  String get partnerAddBiz => 'Add business certificate';
+  String get partnerAddBiz => '事業者登録証をアップロード';
 
   @override
-  String get partnerAddMenu => 'Add menu photos';
+  String get partnerAddMenu => 'メニュー写真をアップロード';
 
   @override
-  String get partnerAttached => 'Uploaded.';
+  String get partnerAttached => 'アップロードしました。';
 
   @override
-  String get closedNow => 'Closed now';
+  String get closedNow => '営業時間外';
 
   @override
-  String get openOnly => 'Show open places only';
+  String get openOnly => '営業中のお店のみ表示';
 
   @override
   String showClosed(int n) {
-    return 'Also show $n closed places';
+    return '営業時間外の$n件も表示';
   }
 
   @override
   String continueWith(String name) {
-    return 'Continue with $name';
+    return '$nameで続ける';
   }
 
   @override
-  String get orEmail => 'or use email';
+  String get orEmail => 'またはメールで';
 
   @override
-  String get socialAgree =>
-      'By continuing you agree to the Terms of Use and Privacy Policy.';
+  String get socialAgree => '続けると、利用規約とプライバシーポリシーに同意したものとみなされます。';
 
   @override
-  String get loginCancelled => 'Sign-in was cancelled.';
+  String get loginCancelled => 'ログインをキャンセルしました。';
 
   @override
-  String get viewAsGuest => 'See how guests see it';
+  String get viewAsGuest => 'お客様に見える画面を見る';
 
   @override
   String get ownerAlsoGuest =>
-      'Your owner account works as a guest account too — the Find, Picks and My Log tabs are all yours.';
+      'オーナーアカウントはお客様としても使えます。探す・おすすめ・マイ記録タブをお客様のように見てみましょう。';
 }

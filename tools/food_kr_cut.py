@@ -5,7 +5,7 @@
 import json, os, sys
 from PIL import Image, ImageOps
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-D = os.path.join(ROOT, 'design/grok/food_kr')
+D = os.path.join(ROOT, os.environ.get('FOOD_DIR', 'design/grok/food_kr'))
 
 def gutters(prof, n, size):
     # prof: 줄마다 흰 비율. 1/3, 2/3 근처(±15%)에서 "가장 흰" 줄들이 이어진 가장 긴 구간의 가운데

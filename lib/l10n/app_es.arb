@@ -274,5 +274,20 @@
   "dishFind": "Buscar sitios con {name}",
   "dishKnownFor": "Especialidad",
   "dishKoreanName": "Nombre en coreano",
-  "dishGuess": "Deducido del nombre y la categoría del local, así que el menú real puede ser distinto."
+  "dishGuess": "Deducido del nombre y la categoría del local, así que el menú real puede ser distinto.",
+  "partnerStoreName": "Nombre del local",
+  "partnerBizLater": "No necesitas el certificado ahora. Puedes subirlo más tarde.",
+  "partnerNeedName": "Escribe el nombre del local y un teléfono.",
+  "partnerAddBiz": "Subir certificado de negocio",
+  "partnerAddMenu": "Subir fotos del menú",
+  "partnerAttached": "Subido.",
+  "closedNow": "Cerrado ahora",
+  "openOnly": "Solo lugares abiertos",
+  "showClosed": "Ver también {n} lugares cerrados",
+  "continueWith": "Continuar con {name}",
+  "orEmail": "o usa el correo",
+  "socialAgree": "Al continuar aceptas los Términos de uso y la Política de privacidad.",
+  "loginCancelled": "Inicio de sesión cancelado.",
+  "viewAsGuest": "Ver cómo lo ven los clientes",
+  "ownerAlsoGuest": "Tu cuenta de propietario también funciona como cuenta de cliente: explora las pestañas Buscar, Sugerencias y Mi diario."
 }

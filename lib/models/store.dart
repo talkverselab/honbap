@@ -1,6 +1,6 @@
+import '../l10n/enum_labels.dart';
 import 'package:flutter/widgets.dart';
 
-import '../l10n/l10n.dart';
 import 'rating.dart';
 
 /// 지도에 뜨는 가게의 세 갈래.
@@ -21,7 +21,7 @@ enum StoreTier {
   const StoreTier(this.label, this.labelEn);
   final String label;
   final String labelEn;
-  String lbl(BuildContext c) => c.isEn ? labelEn : label;
+  String lbl(BuildContext c) => enumLabel(c, 'storeTier_$name', label, labelEn);
 }
 
 /// 가게가 고르는 종류. 이용자도 이걸로 걸러 찾는다.
@@ -33,7 +33,7 @@ enum StoreKind {
   const StoreKind(this.label, this.labelEn);
   final String label;
   final String labelEn;
-  String lbl(BuildContext c) => c.isEn ? labelEn : label;
+  String lbl(BuildContext c) => enumLabel(c, 'storeKind_$name', label, labelEn);
 
   bool get hasHonbap => this != honsul;
   bool get hasHonsul => this != honbap;
@@ -62,7 +62,7 @@ enum Cuisine {
   const Cuisine(this.label, this.labelEn);
   final String label;
   final String labelEn;
-  String lbl(BuildContext c) => c.isEn ? labelEn : label;
+  String lbl(BuildContext c) => enumLabel(c, 'cuisine_$name', label, labelEn);
 
   /// DB 의 text[] 값(snake_case).
   String get db => switch (this) {
@@ -91,7 +91,7 @@ enum Drink {
   const Drink(this.label, this.labelEn);
   final String label;
   final String labelEn;
-  String lbl(BuildContext c) => c.isEn ? labelEn : label;
+  String lbl(BuildContext c) => enumLabel(c, 'drink_$name', label, labelEn);
 
   static Drink? fromDb(String v) {
     for (final d in Drink.values) {
@@ -111,7 +111,7 @@ enum ReportReason {
   const ReportReason(this.label, this.labelEn);
   final String label;
   final String labelEn;
-  String lbl(BuildContext c) => c.isEn ? labelEn : label;
+  String lbl(BuildContext c) => enumLabel(c, 'reportReason_$name', label, labelEn);
 
   /// DB 값.
   String get db => this == noSolo ? 'no_solo' : name;
@@ -132,7 +132,7 @@ enum SharePolicy {
   const SharePolicy(this.label, this.labelEn);
   final String label;
   final String labelEn;
-  String lbl(BuildContext c) => c.isEn ? labelEn : label;
+  String lbl(BuildContext c) => enumLabel(c, 'sharePolicy_$name', label, labelEn);
 }
 
 class Store {

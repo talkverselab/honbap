@@ -957,55 +957,55 @@ class AppLocalizationsHu extends AppLocalizations {
       'A hely neve és kategóriája alapján becsültük, így a valódi étlap eltérhet.';
 
   @override
-  String get partnerStoreName => 'Store name';
+  String get partnerStoreName => 'Étterem neve';
 
   @override
   String get partnerBizLater =>
-      'You can skip the certificate now and add it later.';
+      'A vállalkozói igazolvány most nem kötelező. Később is feltöltheted.';
 
   @override
   String get partnerNeedName =>
-      'Please enter the store name and a phone number.';
+      'Add meg az étterem nevét és egy telefonszámot.';
 
   @override
-  String get partnerAddBiz => 'Add business certificate';
+  String get partnerAddBiz => 'Vállalkozói igazolvány feltöltése';
 
   @override
-  String get partnerAddMenu => 'Add menu photos';
+  String get partnerAddMenu => 'Étlapfotók feltöltése';
 
   @override
-  String get partnerAttached => 'Uploaded.';
+  String get partnerAttached => 'Feltöltve.';
 
   @override
-  String get closedNow => 'Closed now';
+  String get closedNow => 'Most zárva';
 
   @override
-  String get openOnly => 'Show open places only';
+  String get openOnly => 'Csak a nyitva lévők';
 
   @override
   String showClosed(int n) {
-    return 'Also show $n closed places';
+    return '$n zárt hely is látszódjon';
   }
 
   @override
   String continueWith(String name) {
-    return 'Continue with $name';
+    return 'Folytatás: $name';
   }
 
   @override
-  String get orEmail => 'or use email';
+  String get orEmail => 'vagy e-mail';
 
   @override
   String get socialAgree =>
-      'By continuing you agree to the Terms of Use and Privacy Policy.';
+      'A folytatással elfogadod a Felhasználási feltételeket és az Adatvédelmi irányelveket.';
 
   @override
-  String get loginCancelled => 'Sign-in was cancelled.';
+  String get loginCancelled => 'A bejelentkezés megszakadt.';
 
   @override
-  String get viewAsGuest => 'See how guests see it';
+  String get viewAsGuest => 'Vendégnézet megtekintése';
 
   @override
   String get ownerAlsoGuest =>
-      'Your owner account works as a guest account too — the Find, Picks and My Log tabs are all yours.';
+      'A tulajdonosi fiókod vendégfiókként is működik: böngészd a Keresés, Ajánlók és Naplóm fület vendégként.';
 }

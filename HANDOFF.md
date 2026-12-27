@@ -2,6 +2,15 @@
 
 규칙·구조·결정은 `CLAUDE.md`, 사용자에게 물을 것은 `QUESTIONS.md`. 이 파일은 "지금 어디까지 왔고 다음에 뭘 하면 되는지".
 
+## 재시작 인계 (2026-12-25, world 계정으로 이전 — 맥미니6 전달문)
+**2026-12-26 lab 계정으로 다시 이전(맥미니6 전달문 `RELAY_stop_lab_20261226.md`)**: 멈출 때 하던 일·하위 에이전트·백그라운드 작업 없음. 재개하면 새로 할 일은 없고 아래 "사용자 답 대기" 세 가지를 기다린다. 빌드·커밋 안 함(작업 트리 그대로).
+"재개" 라고 오면 여기부터. 돌고 있던 하위 에이전트·백그라운드 작업은 없음(모두 끝난 뒤 멈춤).
+- **끝난 것**: ① 서버 문구(추천 이유·배지·장소 종류) 28개 언어 번역 ② 언어별 음식 이름(1,696종 × 29개 언어 점검, 약 6,800개 수정) — D1 올림·서버 배포 완료(버전 1a3861a2), 실제 응답 확인. 방법·파일은 `CLAUDE.md` 맨 끝 두 단락. ③ 영업 동선 아티팩트: 대구 5일 중 1·2·5일차만 "이번에 도는 날"(`sales_routes.py` 의 `GO`), 부산 38일(남포동 먼저), 서울 11일.
+- **앱 코드 고침, 빌드 안 함**: `lib/data/api_store_repository.dart` 가 화면 언어(dl)를 모든 요청에 붙임 → 추천 이유·배지 번역은 새 빌드부터 보임. **빌드는 사용자가 「빌드」라고 할 때만.** 커밋도 안 함(작업 트리에 그대로).
+- klein 451장 비교 끝(12-25): 무작위 24장 중 8장이 음식이 틀리거나 재료가 빠짐 → 앱은 Grok 그림 유지, 기록 GB10 `FOOD4_DONE.txt`.
+- **결정·적용 끝(12-25)**: 한국 음식 이름 = 한국 정부 기준(훈령 제520호 제10조·별표 4·6), 중국어 간체·번체만 중국 기준(김치 = 泡菜). 영어·일본어 대조와 서버 배포 끝.
+- **사용자 답 대기**: 제휴 상품 가격 4가지(`QUESTIONS.md` 34) / 대구에서 뺀 수성못·안지랑·계명대 성서를 보류로 되살릴지 / 부산 해운대·광안리를 앞으로 당길지.
+
 ## 서버 이전 M4 → M6 (2026-12-08)
 - 끝난 것: M4 `~/honbap-server/data` 전체(142개 파일, 3,627,052,065 bytes)를 PC `E:\honbap\data` 로 복사, 폴더별 파일 수·바이트 일치 확인. M6 `~/honbap/data` 에 작업본(최근 수거본·leads.db·centers.json), `bin/vision-ocr` 빌드, M6 에서 `sdsc_sync.py stats`·`leads_build.py stats`·`register_worker.py`·`archive_to_pc.py --keep` 실행 확인.
 - **남은 것**: ① M6 launchd 등록(세션 권한으로 막힘 — 사용자가 `cp ~/honbap/tools/launchd/*.plist ~/Library/LaunchAgents/ && for n in register sync; do launchctl bootstrap gui/501 ~/Library/LaunchAgents/com.talkverse.honbap-$n.plist; done`) ② 그 뒤 M4 쪽 launchd 두 개 내림 + `~/honbap-server` 삭제(M4 세션 몫, 통보함) ③ 다음 일요일 03:00 뒤 `~/logs/honbap/sync.log` 로 M6 첫 동기화·PC 보관 확인.

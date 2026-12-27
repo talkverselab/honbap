@@ -1,0 +1,22 @@
+# 보조 서버(M6) 설정 — `wrangler dev -c wrangler.backup.toml --local` 로만 쓴다. 배포하지 않는다(tools/backup/README.md).
+name = "honbap-api-backup"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "honbap-db"
+database_id = "d429ee96-9c7f-4b0c-bdee-e5514396895d"
+
+[[r2_buckets]]
+binding = "BIZ"
+bucket_name = "honbap-biz"
+
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "honbap-files"
+
+[vars]
+BACKUP = "1"
+NAVER_MAP_CLIENT_ID = "uibop69fom"
+# BACKUP_KEY · PUBLIC_BASE 는 worker/.dev.vars.backup 에(이 기계에서 만든 값, git 제외) — tools/backup/setup.sh 가 만든다.

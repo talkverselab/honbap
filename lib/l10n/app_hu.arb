@@ -274,5 +274,20 @@
   "dishFind": "Helyek, ahol van {name}",
   "dishKnownFor": "Erről ismert",
   "dishKoreanName": "Koreai név",
-  "dishGuess": "A hely neve és kategóriája alapján becsültük, így a valódi étlap eltérhet."
+  "dishGuess": "A hely neve és kategóriája alapján becsültük, így a valódi étlap eltérhet.",
+  "partnerStoreName": "Étterem neve",
+  "partnerBizLater": "A vállalkozói igazolvány most nem kötelező. Később is feltöltheted.",
+  "partnerNeedName": "Add meg az étterem nevét és egy telefonszámot.",
+  "partnerAddBiz": "Vállalkozói igazolvány feltöltése",
+  "partnerAddMenu": "Étlapfotók feltöltése",
+  "partnerAttached": "Feltöltve.",
+  "closedNow": "Most zárva",
+  "openOnly": "Csak a nyitva lévők",
+  "showClosed": "{n} zárt hely is látszódjon",
+  "continueWith": "Folytatás: {name}",
+  "orEmail": "vagy e-mail",
+  "socialAgree": "A folytatással elfogadod a Felhasználási feltételeket és az Adatvédelmi irányelveket.",
+  "loginCancelled": "A bejelentkezés megszakadt.",
+  "viewAsGuest": "Vendégnézet megtekintése",
+  "ownerAlsoGuest": "A tulajdonosi fiókod vendégfiókként is működik: böngészd a Keresés, Ajánlók és Naplóm fület vendégként."
 }

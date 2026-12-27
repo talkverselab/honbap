@@ -1,0 +1,580 @@
+{
+ "ui": {
+  "station": {
+   "en": "Subway station",
+   "ko": "지하철역"
+  },
+  "dong": {
+   "en": "Neighborhood",
+   "ko": "동"
+  },
+  "sigungu": {
+   "en": "District",
+   "ko": "시·군·구"
+  },
+  "sido": {
+   "en": "Region",
+   "ko": "시·도"
+  },
+  "address": {
+   "en": "Address",
+   "ko": "주소"
+  },
+  "area_near": {
+   "en": "{n} restaurants around this address",
+   "ko": "주소에 이 낱말이 들어간 가게 {n}곳 주변"
+  },
+  "badge5": {
+   "en": "Solo Starter",
+   "ko": "혼밥 입문 (리뷰 5건 배지)"
+  },
+  "badge20": {
+   "en": "Solo Regular",
+   "ko": "혼밥 단골 (리뷰 20건 배지)"
+  },
+  "badge50": {
+   "en": "Solo Master",
+   "ko": "혼밥 고수 (리뷰 50건 배지)"
+  },
+  "local_dish": {
+   "en": "{area} specialty: {dish} — {why}",
+   "ko": "{area} 대표 음식: {dish} — {why}"
+  },
+  "blog": {
+   "en": "Often featured on Korean food blogs",
+   "ko": "블로그에 많이 소개된 음식"
+  },
+  "price_near": {
+   "en": "Around your usual price ({price})",
+   "ko": "평소 드시는 가격대({price})와 비슷해요"
+  },
+  "walk": {
+   "en": "{min} min walk",
+   "ko": "걸어서 {min}분"
+  },
+  "solo_price": {
+   "en": "Meal for one about {price}",
+   "ko": "1인 대표 메뉴 약 {price}"
+  },
+  "ratings": {
+   "en": "Ratings: {n}",
+   "ko": "평가 {n}건"
+  },
+  "friend": {
+   "en": "{pct}% would bring a friend",
+   "ko": "친구를 데려올 가게 {pct}%"
+  },
+  "visited": {
+   "en": "You have been here",
+   "ko": "전에 가셨던 곳"
+  },
+  "pop_f": {
+   "en": "Popular with women aged {age}",
+   "ko": "{age}세 여성이 자주 가요"
+  },
+  "pop_m": {
+   "en": "Popular with men aged {age}",
+   "ko": "{age}세 남성이 자주 가요"
+  },
+  "pop_any": {
+   "en": "Popular with people aged {age}",
+   "ko": "{age}세 손님이 자주 가요"
+  }
+ },
+ "why": {
+  "Busan's signature pork and rice soup": {
+   "dish_ko": "돼지국밥",
+   "dish_en": "Dwaeji-gukbap"
+  },
+  "Busan-style cold wheat noodles": {
+   "dish_ko": "밀면",
+   "dish_en": "Milmyeon"
+  },
+  "Spicy octopus, tripe and shrimp hot pot from Busan": {
+   "dish_ko": "낙곱새",
+   "dish_en": "Nakgopsae"
+  },
+  "Grilled hagfish, a Busan specialty": {
+   "dish_ko": "꼼장어",
+   "dish_en": "Kkomjangeo"
+  },
+  "Clear pufferfish soup": {
+   "dish_ko": "복국",
+   "dish_en": "Bokguk"
+  },
+  "Busan fish cake": {
+   "dish_ko": "어묵",
+   "dish_en": "Eomuk"
+  },
+  "Small freshwater clam soup": {
+   "dish_ko": "재첩",
+   "dish_en": "Jaecheop-guk"
+  },
+  "Grilled pork or beef intestine, Daegu's favorite": {
+   "dish_ko": "막창",
+   "dish_en": "Makchang"
+  },
+  "Daegu-style thick-cut raw beef": {
+   "dish_ko": "뭉티기",
+   "dish_en": "Mungtigi"
+  },
+  "Flat pan-fried dumplings from Daegu": {
+   "dish_ko": "납작만두",
+   "dish_en": "Napjak-mandu"
+  },
+  "Daegu's spicy garlic braised short ribs": {
+   "dish_ko": "찜갈비",
+   "dish_en": "Jjim-galbi"
+  },
+  "Daegu beef soup served with rice on the side": {
+   "dish_ko": "따로국밥",
+   "dish_en": "Ttaro-gukbap"
+  },
+  "Milky ox-bone soup, a Seoul classic": {
+   "dish_ko": "설렁탕",
+   "dish_en": "Seolleongtang"
+  },
+  "Whole chicken hot pot from Seoul": {
+   "dish_ko": "닭한마리",
+   "dish_en": "Dak-hanmari"
+  },
+  "Mild buckwheat cold noodles": {
+   "dish_ko": "평양냉면",
+   "dish_en": "Pyeongyang naengmyeon"
+  },
+  "Mung bean pancake": {
+   "dish_ko": "빈대떡",
+   "dish_en": "Bindae-tteok"
+  },
+  "Chewy spicy cold noodles, born in Incheon": {
+   "dish_ko": "쫄면",
+   "dish_en": "Jjolmyeon"
+  },
+  "Sweet crispy fried chicken bites": {
+   "dish_ko": "닭강정",
+   "dish_en": "Dakgangjeong"
+  },
+  "Knife-cut noodle soup, Daejeon's everyday dish": {
+   "dish_ko": "칼국수",
+   "dish_en": "Kalguksu"
+  },
+  "Daejeon's spicy stir-fried tofu": {
+   "dish_ko": "두부두루치기",
+   "dish_en": "Dubu-duruchigi"
+  },
+  "Thin grilled beef patties from Eonyang": {
+   "dish_ko": "언양불고기",
+   "dish_en": "Eonyang bulgogi"
+  },
+  "Jeju pork noodle soup": {
+   "dish_ko": "고기국수",
+   "dish_en": "Gogi-guksu"
+  },
+  "Grilled Jeju black pork": {
+   "dish_ko": "흑돼지",
+   "dish_en": "Jeju black pork"
+  },
+  "Jeju cutlassfish, grilled or braised": {
+   "dish_ko": "갈치",
+   "dish_en": "Galchi"
+  },
+  "Jeju pork and seaweed soup": {
+   "dish_ko": "몸국",
+   "dish_en": "Momguk"
+  },
+  "Jeju abalone porridge or hot pot": {
+   "dish_ko": "전복",
+   "dish_en": "Jeonbok"
+  },
+  "Jeju seafood stew in an earthen pot": {
+   "dish_ko": "해물뚝배기",
+   "dish_en": "Haemul-ttukbaegi"
+  },
+  "Jeju top-shell noodle soup or porridge": {
+   "dish_ko": "보말",
+   "dish_en": "Bomal"
+  },
+  "Bibimbap in its hometown": {
+   "dish_ko": "비빔밥",
+   "dish_en": "Jeonju bibimbap"
+  },
+  "Bean sprout and rice soup": {
+   "dish_ko": "콩나물국밥",
+   "dish_en": "Kongnamul-gukbap"
+  },
+  "Jeonju-style blood sausage": {
+   "dish_ko": "피순대",
+   "dish_en": "Pi-sundae"
+  },
+  "Grilled minced short rib patties": {
+   "dish_ko": "떡갈비",
+   "dish_en": "Tteok-galbi"
+  },
+  "Gwangju duck stew with perilla": {
+   "dish_ko": "오리탕",
+   "dish_en": "Ori-tang"
+  },
+  "Pan-fried beef slices in egg batter": {
+   "dish_ko": "육전",
+   "dish_en": "Yukjeon"
+  },
+  "Fritters wrapped in lettuce, a Gwangju snack": {
+   "dish_ko": "상추튀김",
+   "dish_en": "Sangchu-twigim"
+  },
+  "Cockles, a South Jeolla specialty": {
+   "dish_ko": "꼬막",
+   "dish_en": "Kkomak"
+  },
+  "Fermented skate, a bold local taste": {
+   "dish_ko": "홍어",
+   "dish_en": "Hongeo"
+  },
+  "Mokpo small octopus": {
+   "dish_ko": "낙지",
+   "dish_en": "Nakji"
+  },
+  "Marinated crab, Yeosu style": {
+   "dish_ko": "게장",
+   "dish_en": "Gejang"
+  },
+  "Spicy stir-fried chicken, in its hometown": {
+   "dish_ko": "닭갈비",
+   "dish_en": "Dak-galbi"
+  },
+  "Buckwheat noodles from Gangwon": {
+   "dish_ko": "막국수",
+   "dish_en": "Makguksu"
+  },
+  "Gangneung's soft tofu": {
+   "dish_ko": "순두부",
+   "dish_en": "Chodang sundubu"
+  },
+  "Potato dumpling soup": {
+   "dish_ko": "옹심이",
+   "dish_en": "Gamja-ongsimi"
+  },
+  "Dried pollock soup or grill": {
+   "dish_ko": "황태",
+   "dish_en": "Hwangtae"
+  },
+  "Stuffed squid from Sokcho": {
+   "dish_ko": "오징어순대",
+   "dish_en": "Ojingeo-sundae"
+  },
+  "Rice with thistle greens": {
+   "dish_ko": "곤드레",
+   "dish_en": "Gondre-bap"
+  },
+  "Plain mini rice rolls with spicy squid": {
+   "dish_ko": "충무김밥",
+   "dish_en": "Chungmu-gimbap"
+  },
+  "Tongyeong oysters": {
+   "dish_ko": "굴",
+   "dish_en": "Gul"
+  },
+  "Spicy braised monkfish from Masan": {
+   "dish_ko": "아구찜",
+   "dish_en": "Agu-jjim"
+  },
+  "Jinju-style cold noodles with beef pancake": {
+   "dish_ko": "진주냉면",
+   "dish_en": "Jinju naengmyeon"
+  },
+  "Soy-braised chicken with glass noodles, in its hometown": {
+   "dish_ko": "찜닭",
+   "dish_en": "Andong jjimdak"
+  },
+  "Andong salted mackerel": {
+   "dish_ko": "간고등어",
+   "dish_en": "Gan-godeungeo"
+  },
+  "Cold raw fish soup from Pohang": {
+   "dish_ko": "물회",
+   "dish_en": "Mulhoe"
+  },
+  "Half-dried herring or saury": {
+   "dish_ko": "과메기",
+   "dish_en": "Gwamegi"
+  },
+  "Freshwater fish porridge": {
+   "dish_ko": "어죽",
+   "dish_en": "Eojuk"
+  },
+  "Freshwater snail soup": {
+   "dish_ko": "올갱이",
+   "dish_en": "Olgaengi-guk"
+  },
+  "Pan-fried small river fish in spicy glaze": {
+   "dish_ko": "도리뱅뱅",
+   "dish_en": "Doribaengbaeng"
+  },
+  "Suwon's king-size grilled short ribs": {
+   "dish_ko": "왕갈비",
+   "dish_en": "Suwon wang-galbi"
+  },
+  "Old-style whole fried chicken": {
+   "dish_ko": "통닭",
+   "dish_en": "Tongdak"
+  },
+  "Army base stew, in its hometown": {
+   "dish_ko": "부대찌개",
+   "dish_en": "Budae-jjigae"
+  },
+  "Hot soup with rice": {
+   "dish_ko": "국밥",
+   "dish_en": "Gukbap"
+  },
+  "Blood sausage and pork soup": {
+   "dish_ko": "순대국",
+   "dish_en": "Sundae-guk"
+  },
+  "Hearty \"hangover\" soup": {
+   "dish_ko": "해장국",
+   "dish_en": "Haejang-guk"
+  },
+  "Milky ox-bone soup": {
+   "dish_ko": "설렁탕",
+   "dish_en": "Seolleongtang"
+  },
+  "Clear beef bone soup": {
+   "dish_ko": "곰탕",
+   "dish_en": "Gomtang"
+  },
+  "Beef short rib soup": {
+   "dish_ko": "갈비탕",
+   "dish_en": "Galbi-tang"
+  },
+  "Ginseng chicken soup": {
+   "dish_ko": "삼계탕",
+   "dish_en": "Samgye-tang"
+  },
+  "Pork backbone and potato stew": {
+   "dish_ko": "감자탕",
+   "dish_en": "Gamja-tang"
+  },
+  "Loach soup": {
+   "dish_ko": "추어탕",
+   "dish_en": "Chueo-tang"
+  },
+  "Spicy shredded beef soup": {
+   "dish_ko": "육개장",
+   "dish_en": "Yukgaejang"
+  },
+  "Kimchi stew": {
+   "dish_ko": "김치찌개",
+   "dish_en": "Kimchi-jjigae"
+  },
+  "Soybean paste stew": {
+   "dish_ko": "된장찌개",
+   "dish_en": "Doenjang-jjigae"
+  },
+  "Soft tofu stew": {
+   "dish_ko": "순두부",
+   "dish_en": "Sundubu-jjigae"
+  },
+  "Army base stew": {
+   "dish_ko": "부대찌개",
+   "dish_en": "Budae-jjigae"
+  },
+  "Rice mixed with vegetables and chili paste": {
+   "dish_ko": "비빔밥",
+   "dish_en": "Bibimbap"
+  },
+  "Marinated grilled beef": {
+   "dish_ko": "불고기",
+   "dish_en": "Bulgogi"
+  },
+  "Grilled pork belly": {
+   "dish_ko": "삼겹살",
+   "dish_en": "Samgyeopsal"
+  },
+  "Grilled short ribs": {
+   "dish_ko": "갈비",
+   "dish_en": "Galbi"
+  },
+  "Spicy stir-fried chicken": {
+   "dish_ko": "닭갈비",
+   "dish_en": "Dak-galbi"
+  },
+  "Soy-braised chicken with glass noodles": {
+   "dish_ko": "찜닭",
+   "dish_en": "Jjimdak"
+  },
+  "Boiled pork wraps": {
+   "dish_ko": "보쌈",
+   "dish_en": "Bossam"
+  },
+  "Braised pig's trotters": {
+   "dish_ko": "족발",
+   "dish_en": "Jokbal"
+  },
+  "Grilled intestines": {
+   "dish_ko": "곱창",
+   "dish_en": "Gopchang"
+  },
+  "Cold buckwheat noodles": {
+   "dish_ko": "냉면",
+   "dish_en": "Naengmyeon"
+  },
+  "Knife-cut noodle soup": {
+   "dish_ko": "칼국수",
+   "dish_en": "Kalguksu"
+  },
+  "Hand-torn dough soup": {
+   "dish_ko": "수제비",
+   "dish_en": "Sujebi"
+  },
+  "Cold soy milk noodles": {
+   "dish_ko": "콩국수",
+   "dish_en": "Kong-guksu"
+  },
+  "Korean noodles": {
+   "dish_ko": "국수",
+   "dish_en": "Guksu"
+  },
+  "Korean dumplings": {
+   "dish_ko": "만두",
+   "dish_en": "Mandu"
+  },
+  "Spicy rice cakes": {
+   "dish_ko": "떡볶이",
+   "dish_en": "Tteokbokki"
+  },
+  "Seaweed rice rolls": {
+   "dish_ko": "김밥",
+   "dish_en": "Gimbap"
+  },
+  "Rice porridge": {
+   "dish_ko": "죽",
+   "dish_en": "Juk"
+  },
+  "Rice with leaf wraps": {
+   "dish_ko": "쌈밥",
+   "dish_en": "Ssambap"
+  },
+  "Home-style set meal with side dishes": {
+   "dish_ko": "백반",
+   "dish_en": "Baekban"
+  },
+  "Korean full-course table": {
+   "dish_ko": "한정식",
+   "dish_en": "Hanjeongsik"
+  },
+  "Barley rice with vegetables": {
+   "dish_ko": "보리밥",
+   "dish_en": "Bori-bap"
+  },
+  "Spicy small octopus": {
+   "dish_ko": "낙지",
+   "dish_en": "Nakji"
+  },
+  "Spicy webfoot octopus": {
+   "dish_ko": "쭈꾸미",
+   "dish_en": "Jjukkumi"
+  },
+  "Spicy braised monkfish": {
+   "dish_ko": "아구찜",
+   "dish_en": "Agu-jjim"
+  },
+  "Marinated raw crab": {
+   "dish_ko": "게장",
+   "dish_en": "Gejang"
+  },
+  "Grilled eel": {
+   "dish_ko": "장어",
+   "dish_en": "Jangeo"
+  },
+  "Grilled shellfish": {
+   "dish_ko": "조개구이",
+   "dish_en": "Jogae-gui"
+  },
+  "Whole chicken hot pot": {
+   "dish_ko": "닭한마리",
+   "dish_en": "Dak-hanmari"
+  },
+  "Korean savory pancakes": {
+   "dish_ko": "전집",
+   "dish_en": "Jeon"
+  },
+  "Korean rice wine house": {
+   "dish_ko": "막걸리",
+   "dish_en": "Makgeolli"
+  }
+ },
+ "area": {
+  "Busan": {
+   "ko": "부산"
+  },
+  "Daegu": {
+   "ko": "대구"
+  },
+  "Seoul": {
+   "ko": "서울"
+  },
+  "Incheon": {
+   "ko": "인천"
+  },
+  "Daejeon": {
+   "ko": "대전"
+  },
+  "Ulsan": {
+   "ko": "울산"
+  },
+  "Jeju": {
+   "ko": "제주"
+  },
+  "Jeonju": {
+   "ko": "전주"
+  },
+  "Jeonbuk": {
+   "ko": "전북"
+  },
+  "Gwangju·Jeonnam": {
+   "ko": "광주전남"
+  },
+  "Mokpo": {
+   "ko": "목포"
+  },
+  "Yeosu": {
+   "ko": "여수"
+  },
+  "Chuncheon": {
+   "ko": "춘천"
+  },
+  "Gangwon": {
+   "ko": "강원"
+  },
+  "Gangneung": {
+   "ko": "강릉"
+  },
+  "Sokcho": {
+   "ko": "속초"
+  },
+  "Tongyeong": {
+   "ko": "통영"
+  },
+  "Gyeongnam": {
+   "ko": "경남"
+  },
+  "Andong": {
+   "ko": "안동"
+  },
+  "Pohang": {
+   "ko": "포항"
+  },
+  "Chungnam": {
+   "ko": "충남"
+  },
+  "Chungbuk": {
+   "ko": "충북"
+  },
+  "Suwon": {
+   "ko": "수원"
+  },
+  "Uijeongbu": {
+   "ko": "의정부"
+  }
+ }
+}

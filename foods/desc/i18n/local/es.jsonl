@@ -1,0 +1,195 @@
+{"name": "돈가스", "local": "Tonkatsu coreano (cerdo empanado)"}
+{"name": "왕돈까스", "local": "Tonkatsu gigante (cerdo empanado)"}
+{"name": "수제돈까스", "local": "Tonkatsu casero (cerdo empanado)"}
+{"name": "옛날돈까스", "local": "Tonkatsu coreano a la antigua"}
+{"name": "치즈돈까스", "local": "Tonkatsu relleno de queso"}
+{"name": "돈까스김밥", "local": "Gimbap de tonkatsu (cerdo empanado)"}
+{"name": "수제왕돈까스", "local": "Tonkatsu gigante casero"}
+{"name": "치킨가스", "local": "Milanesa de pollo (chicken katsu)"}
+{"name": "비프가스", "local": "Milanesa de res (beef katsu)"}
+{"name": "카츠카레", "local": "Katsu curry (curry con cerdo empanado)"}
+{"name": "볶음밥", "local": "Arroz frito (estilo coreano)"}
+{"name": "김치볶음밥", "local": "Arroz frito con kimchi"}
+{"name": "새우볶음밥", "local": "Arroz frito con gambas"}
+{"name": "삼선볶음밥", "local": "Arroz frito con marisco (chino-coreano)"}
+{"name": "치즈볶음밥", "local": "Arroz frito con queso"}
+{"name": "달걀볶음밥", "local": "Arroz frito con huevo"}
+{"name": "낙지볶음밥", "local": "Arroz frito picante con pulpito"}
+{"name": "닭갈비볶음밥", "local": "Arroz frito con dak-galbi (pollo picante)"}
+{"name": "불고기볶음밥", "local": "Arroz frito con bulgogi"}
+{"name": "소고기볶음밥", "local": "Arroz frito con carne de res"}
+{"name": "참치볶음밥", "local": "Arroz frito con atún"}
+{"name": "해물볶음밥", "local": "Arroz frito con marisco"}
+{"name": "햄볶음밥", "local": "Arroz frito con jamón"}
+{"name": "마늘볶음밥", "local": "Arroz frito con ajo"}
+{"name": "탕수육", "local": "Cerdo agridulce coreano (tangsuyuk)"}
+{"name": "찹쌀탕수육", "local": "Cerdo agridulce con masa de arroz glutinoso"}
+{"name": "탕짜면", "local": "Cerdo agridulce y jajangmyeon (mitad y mitad)"}
+{"name": "볶짜면", "local": "Arroz frito y jajangmyeon (mitad y mitad)"}
+{"name": "춘권", "local": "Rollitos de primavera"}
+{"name": "월남쌈", "local": "Rollitos vietnamitas frescos (papel de arroz)"}
+{"name": "꽃빵", "local": "Hua juan (panecillos chinos al vapor)"}
+{"name": "멘보샤", "local": "Tostadas de gambas fritas (menbosha)"}
+{"name": "깐쇼새우", "local": "Gambas en salsa de chile (chino-coreanas)"}
+{"name": "마파두부밥", "local": "Mapo tofu con arroz"}
+{"name": "동파육", "local": "Cerdo Dongpo (panceta estofada)"}
+{"name": "중국냉면", "local": "Fideos fríos al estilo chino"}
+{"name": "훠궈", "local": "Hot pot chino (huoguo)"}
+{"name": "고량주", "local": "Kaoliang (licor de sorgo chino)"}
+{"name": "연태고량주", "local": "Yantai kaoliang (licor de sorgo)"}
+{"name": "공부가주", "local": "Kongfu Jiajiu (licor de sorgo)"}
+{"name": "양꼬치", "local": "Brochetas de cordero (estilo chino)"}
+{"name": "양갈비", "local": "Chuletas de cordero a la parrilla"}
+{"name": "양다리구이", "local": "Pierna de cordero asada"}
+{"name": "꼬치", "local": "Brochetas"}
+{"name": "꼬치구이", "local": "Brochetas a la parrilla"}
+{"name": "닭꼬치", "local": "Brochetas de pollo (estilo coreano)"}
+{"name": "볶음국수", "local": "Fideos salteados"}
+{"name": "판모밀", "local": "Zaru soba (soba fría en bandeja)"}
+{"name": "냉모밀", "local": "Soba fría en caldo"}
+{"name": "온모밀", "local": "Soba caliente en caldo"}
+{"name": "튀김우동", "local": "Udon con tempura"}
+{"name": "유부우동", "local": "Kitsune udon (udon con tofu frito)"}
+{"name": "냉우동", "local": "Udon frío"}
+{"name": "즉석우동", "local": "Udon rápido"}
+{"name": "김치우동", "local": "Udon con kimchi"}
+{"name": "삼선우동", "local": "Udon con marisco (chino-coreano)"}
+{"name": "우동사리", "local": "Ración extra de udon"}
+{"name": "오뎅탕", "local": "Oden coreano (sopa de pastel de pescado)"}
+{"name": "철판구이", "local": "Teppanyaki (a la plancha)"}
+{"name": "회초밥", "local": "Nigiri de pescado crudo"}
+{"name": "회전초밥", "local": "Sushi en cinta giratoria"}
+{"name": "유부초밥", "local": "Inari sushi (tofu frito relleno de arroz)"}
+{"name": "고로케", "local": "Croqueta coreana (goroke)"}
+{"name": "새우튀김", "local": "Gambas rebozadas fritas"}
+{"name": "오징어튀김", "local": "Calamares fritos (estilo coreano)"}
+{"name": "생선튀김", "local": "Pescado frito"}
+{"name": "버섯튀김", "local": "Setas rebozadas"}
+{"name": "고구마튀김", "local": "Boniato (camote) rebozado"}
+{"name": "두부튀김", "local": "Tofu frito"}
+{"name": "닭껍질튀김", "local": "Piel de pollo frita"}
+{"name": "후라이드치킨", "local": "Pollo frito clásico (sin salsa)"}
+{"name": "순살치킨", "local": "Pollo frito sin hueso"}
+{"name": "간장치킨", "local": "Pollo frito con salsa de soja"}
+{"name": "마늘치킨", "local": "Pollo frito con ajo"}
+{"name": "파닭", "local": "Pollo frito con cebolleta (padak)"}
+{"name": "숯불치킨", "local": "Pollo al carbón"}
+{"name": "숯불양념치킨", "local": "Pollo al carbón con salsa yangnyeom"}
+{"name": "닭구이", "local": "Pollo a la parrilla"}
+{"name": "닭날개구이", "local": "Alitas de pollo a la parrilla"}
+{"name": "구이통닭", "local": "Pollo entero asado"}
+{"name": "전기구이통닭", "local": "Pollo rostizado al asador"}
+{"name": "바베큐통닭", "local": "Pollo entero a la barbacoa"}
+{"name": "마늘통닭", "local": "Pollo entero al ajo"}
+{"name": "한방통닭", "local": "Pollo entero con hierbas medicinales"}
+{"name": "닭똥집", "local": "Mollejas de pollo (dak-ttongjip)"}
+{"name": "안심", "local": "Solomillo de res (ansim)"}
+{"name": "등심", "local": "Lomo alto de res (deungsim)"}
+{"name": "생등심", "local": "Lomo alto de res fresco"}
+{"name": "꽃등심", "local": "Entrecot de res muy veteado (kkot-deungsim)"}
+{"name": "채끝", "local": "Lomo bajo de res (chaekkeut)"}
+{"name": "안창살", "local": "Entraña fina de res (anchangsal)"}
+{"name": "토시살", "local": "Entraña gruesa de res (tosisal)"}
+{"name": "치마살", "local": "Vacío de res (chimasal)"}
+{"name": "업진살", "local": "Falda de res (eopjinsal)"}
+{"name": "우설", "local": "Lengua de res"}
+{"name": "염통", "local": "Corazón a la parrilla"}
+{"name": "갈매기살", "local": "Entraña de cerdo (galmaegisal)"}
+{"name": "통갈매기살", "local": "Entraña de cerdo entera (tong-galmaegisal)"}
+{"name": "앞다리살", "local": "Paleta delantera de cerdo (apdarisal)"}
+{"name": "훈제오리", "local": "Pato ahumado"}
+{"name": "생오리구이", "local": "Pato a la parrilla"}
+{"name": "생선구이", "local": "Pescado a la parrilla"}
+{"name": "장어구이", "local": "Anguila a la parrilla"}
+{"name": "풍천장어", "local": "Anguila de Pungcheon a la parrilla"}
+{"name": "갈치구이", "local": "Pez sable a la parrilla"}
+{"name": "고등어구이", "local": "Caballa a la parrilla"}
+{"name": "삼치구이", "local": "Sierra (pescado) a la parrilla"}
+{"name": "오징어구이", "local": "Calamar a la parrilla"}
+{"name": "전복구이", "local": "Abulón a la parrilla"}
+{"name": "굴구이", "local": "Ostras a la parrilla"}
+{"name": "조개구이", "local": "Almejas y mariscos a la parrilla"}
+{"name": "대하구이", "local": "Langostinos a la sal"}
+{"name": "바지락찜", "local": "Almejas al vapor"}
+{"name": "굴찜", "local": "Ostras al vapor"}
+{"name": "대게찜", "local": "Cangrejo de las nieves al vapor"}
+{"name": "꽃게찜", "local": "Cangrejo azul al vapor"}
+{"name": "내장탕", "local": "Naejang-tang (sopa de callos / mondongo)"}
+{"name": "모둠구이", "local": "Parrillada mixta de carnes"}
+{"name": "공기밥", "local": "Bol de arroz blanco"}
+{"name": "쌀밥", "local": "Arroz blanco"}
+{"name": "잡곡밥", "local": "Arroz con cereales variados"}
+{"name": "계란탕", "local": "Sopa de huevo"}
+{"name": "계란말이", "local": "Tortilla enrollada coreana"}
+{"name": "콘치즈", "local": "Maíz con queso fundido"}
+{"name": "치즈추가", "local": "Queso extra"}
+{"name": "라면사리", "local": "Ración extra de ramyeon"}
+{"name": "만두사리", "local": "Mandu extra (empanadillas)"}
+{"name": "감자사리", "local": "Patatas extra"}
+{"name": "햄사리", "local": "Jamón y salchicha extra"}
+{"name": "어묵", "local": "Pastel de pescado coreano (eomuk)"}
+{"name": "김구이", "local": "Gim-gui (alga tostada)"}
+{"name": "감자조림", "local": "Patatas estofadas en soja"}
+{"name": "감자볶음", "local": "Patatas salteadas"}
+{"name": "가지볶음", "local": "Berenjena salteada"}
+{"name": "애호박볶음", "local": "Calabacín salteado"}
+{"name": "소시지야채볶음", "local": "Salchichas salteadas con verduras"}
+{"name": "마른새우볶음", "local": "Camarones secos salteados"}
+{"name": "참치김밥", "local": "Gimbap de atún"}
+{"name": "치즈김밥", "local": "Gimbap de queso"}
+{"name": "야채김밥", "local": "Gimbap de verduras"}
+{"name": "소고기김밥", "local": "Gimbap de res"}
+{"name": "불고기김밥", "local": "Gimbap de bulgogi"}
+{"name": "김치김밥", "local": "Gimbap de kimchi"}
+{"name": "땡초김밥", "local": "Gimbap de chile verde muy picante"}
+{"name": "멸치김밥", "local": "Gimbap de anchoas"}
+{"name": "스팸김밥", "local": "Gimbap de Spam"}
+{"name": "계란김밥", "local": "Gimbap de huevo"}
+{"name": "누드김밥", "local": "Gimbap invertido (arroz por fuera)"}
+{"name": "날치알김밥", "local": "Gimbap con huevas de pez volador"}
+{"name": "삼각김밥", "local": "Onigiri coreano (samgak-gimbap)"}
+{"name": "참치비빔밥", "local": "Bibimbap de atún"}
+{"name": "참치마요덮밥", "local": "Bol de arroz con atún y mayonesa"}
+{"name": "불고기덮밥", "local": "Bulgogi sobre arroz"}
+{"name": "치즈라면", "local": "Ramyeon con queso"}
+{"name": "떡라면", "local": "Ramyeon con pastel de arroz"}
+{"name": "만두라면", "local": "Ramyeon con mandu (empanadillas)"}
+{"name": "해물라면", "local": "Ramyeon con marisco"}
+{"name": "김치라면", "local": "Ramyeon con kimchi"}
+{"name": "짬뽕라면", "local": "Ramyeon estilo jjamppong"}
+{"name": "짜장라면", "local": "Ramyeon con salsa de soja negra"}
+{"name": "명란크림파스타", "local": "Pasta cremosa con huevas de abadejo"}
+{"name": "로제파스타", "local": "Pasta con salsa rosa"}
+{"name": "음료수", "local": "Refrescos"}
+{"name": "제로콜라", "local": "Cola sin azúcar"}
+{"name": "생수", "local": "Agua embotellada"}
+{"name": "사이다", "local": "Refresco de lima-limón (saida)"}
+{"name": "병맥주", "local": "Cerveza en botella"}
+{"name": "초코 우유", "local": "Leche con chocolate"}
+{"name": "딸기 우유", "local": "Leche con fresa"}
+{"name": "과일소주", "local": "Soju de frutas"}
+{"name": "생강차", "local": "Té de jengibre"}
+{"name": "인삼차", "local": "Té de ginseng"}
+{"name": "홍삼차", "local": "Té de ginseng rojo"}
+{"name": "꽃차", "local": "Infusión de flores"}
+{"name": "보리차", "local": "Té de cebada (bori-cha)"}
+{"name": "옥수수차", "local": "Té de maíz tostado"}
+{"name": "메밀차", "local": "Té de trigo sarraceno"}
+{"name": "푸른차", "local": "Té oolong verde (cheongcha)"}
+{"name": "아인슈페너", "local": "Café vienés (einspänner)"}
+{"name": "마테차", "local": "Mate"}
+{"name": "옥수수빵", "local": "Pan de maíz"}
+{"name": "군고구마", "local": "Boniato (camote) asado"}
+{"name": "곶감", "local": "Caqui seco (gotgam)"}
+{"name": "크렘 브륄레", "local": "Crème brûlée"}
+{"name": "마들렌", "local": "Madeleine"}
+{"name": "슈크림", "local": "Profiterol de crema"}
+{"name": "서로인 스테이크", "local": "Bistec de lomo (sirloin)"}
+{"name": "레촌", "local": "Lechón asado filipino"}
+{"name": "방우스 튀김", "local": "Bangus frito (sabalote)"}
+{"name": "볶음김치", "local": "Bokkeum-kimchi (kimchi salteado)"}
+{"name": "김치말이국수", "local": "Kimchi-mari Guksu (fideos en caldo frío de kimchi)"}
+{"name": "김치만두", "local": "Kimchi-mandu (empanadillas de kimchi)"}
+{"name": "김치수제비", "local": "Kimchi Sujebi (sopa de masa con kimchi)"}
+{"name": "양탕", "local": "Yangtang"}
+{"name": "깨찰빵", "local": "Kkae-chalppang (pan de sésamo y arroz glutinoso)"}

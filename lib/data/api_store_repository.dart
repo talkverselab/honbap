@@ -16,16 +16,42 @@ import 'store_repository.dart';
 /// 실제 DB = Cloudflare Worker `honbap-api`(D1 `honbap-db`·R2). 2026-10-26 Supabase 에서 이관.
 /// 응답 모양은 예전 Supabase 집계 뷰 `honbap_store_summary` 와 같다.
 class ApiStoreRepository implements StoreRepository {
-  ApiStoreRepository(this.base, {http.Client? client}) : _http = client ?? http.Client();
+  ApiStoreRepository(this.base, {this.backup = '', http.Client? client}) : _http = client ?? http.Client();
 
   final String base;
+
+  /// 보조 서버 주소(M6 사본, tools/backup/README.md). 비어 있으면 쓰지 않는다.
+  final String backup;
+  DateTime? _backupUntil;
+  bool get _onBackup => _backupUntil != null && DateTime.now().isBefore(_backupUntil!);
+  String get _base => _onBackup ? backup : base;
+
+  /// 본 서버가 응답하지 않거나 서버 쪽 오류(500 이상)를 내면 5분 동안 보조 서버로 보낸다.
+  /// 보조 서버는 읽기와 평가·방문·신고만 받는다(로그인·등록은 `backup_readonly` 503).
+  Future<T> _withBackup<T>(Future<T> Function() f) async {
+    if (backup.isEmpty || _onBackup) return f();
+    try {
+      return await f();
+    } on ApiException catch (e) {
+      if (e.status < 500) rethrow;
+    } catch (_) {}
+    _backupUntil = DateTime.now().add(const Duration(minutes: 5));
+    try {
+      return await f();
+    } catch (_) {
+      _backupUntil = null; // 보조 서버도 안 됨(기기가 오프라인일 수 있음) → 다음에는 본 서버부터
+      rethrow;
+    }
+  }
   final http.Client _http;
   String _lang = 'ko';
 
   @override
   set lang(String v) => _lang = v;
 
-  Uri _u(String path, [Map<String, String>? q]) => Uri.parse('$base$path').replace(queryParameters: {'lang': _lang, ...?q});
+  /// 한국어·영어가 아닌 화면이면 화면 언어(dl)도 같이 보낸다 — 서버가 추천 이유·배지·장소 종류를 그 언어로 준다.
+  Uri _u(String path, [Map<String, String>? q]) => Uri.parse('$_base$path').replace(
+      queryParameters: {'lang': _lang, if (_lang != 'ko' && !_dishLang.startsWith('en') && !_dishLang.startsWith('ko')) 'dl': _dishLang, ...?q});
 
   /// 사장님 토큰이 있으면 항상 붙인다(등록·광고 신청에 owner 가 연결됨).
   Map<String, String> get _auth => Auth.token == null ? const {} : {'authorization': 'Bearer ${Auth.token}'};
@@ -33,17 +59,17 @@ class ApiStoreRepository implements StoreRepository {
   /// 통신이 끊겼을 때 화면이 끝없이 기다리지 않게.
   static const _timeout = Duration(seconds: 15);
 
-  Future<dynamic> _get(String path, [Map<String, String>? q]) async {
-    final r = await _http.get(_u(path, q), headers: _auth).timeout(_timeout);
-    if (r.statusCode != 200) throw ApiException(r.statusCode, _msg(r));
-    return jsonDecode(utf8.decode(r.bodyBytes));
-  }
+  Future<dynamic> _get(String path, [Map<String, String>? q]) => _withBackup(() async {
+        final r = await _http.get(_u(path, q), headers: _auth).timeout(_timeout);
+        if (r.statusCode != 200) throw ApiException(r.statusCode, _msg(r));
+        return jsonDecode(utf8.decode(r.bodyBytes));
+      });
 
-  Future<dynamic> _post(String path, Map<String, Object?> body) async {
-    final r = await _http.post(_u(path), headers: {'content-type': 'application/json', ..._auth}, body: jsonEncode(body)).timeout(_timeout);
-    if (r.statusCode != 200) throw ApiException(r.statusCode, _msg(r));
-    return jsonDecode(utf8.decode(r.bodyBytes));
-  }
+  Future<dynamic> _post(String path, Map<String, Object?> body) => _withBackup(() async {
+        final r = await _http.post(_u(path), headers: {'content-type': 'application/json', ..._auth}, body: jsonEncode(body)).timeout(_timeout);
+        if (r.statusCode != 200) throw ApiException(r.statusCode, _msg(r));
+        return jsonDecode(utf8.decode(r.bodyBytes));
+      });
 
   static String _msg(http.Response r) {
     try {

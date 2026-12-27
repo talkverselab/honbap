@@ -274,5 +274,20 @@
   "dishFind": "搜尋有賣{name}的店",
   "dishKnownFor": "招牌菜",
   "dishKoreanName": "韓文名稱",
-  "dishGuess": "這是根據店名和類別推測的，實際菜單可能不同。"
+  "dishGuess": "這是根據店名和類別推測的，實際菜單可能不同。",
+  "partnerStoreName": "店名",
+  "partnerBizLater": "營業登記證現在可以不上傳，之後再補。",
+  "partnerNeedName": "請填寫店名與聯絡電話。",
+  "partnerAddBiz": "上傳營業登記證",
+  "partnerAddMenu": "上傳菜單照片",
+  "partnerAttached": "已上傳。",
+  "closedNow": "已打烊",
+  "openOnly": "只看營業中的店家",
+  "showClosed": "另有{n}家已打烊的店",
+  "continueWith": "使用{name}繼續",
+  "orEmail": "或使用電子郵件",
+  "socialAgree": "繼續即表示你同意《使用條款》與《隱私權政策》。",
+  "loginCancelled": "已取消登入。",
+  "viewAsGuest": "查看顧客看到的畫面",
+  "ownerAlsoGuest": "你的店主帳號也能當作顧客帳號使用，「尋找」「推薦」「我的紀錄」分頁都可以逛。"
 }

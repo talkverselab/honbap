@@ -1,6 +1,7 @@
 import { TRAVELER_DISHES } from './traveler.js';
 import { DISH_KEYS } from './dishes.js';
 import { EATS } from './eats.js';
+import { SRV } from './srv_i18n.js';
 // 혼술혼밥 API (Supabase RPC·뷰 대체). D1 `honbap-db`, R2 `honbap-biz`(비공개)·`honbap-files`(공개).
 // 손님 = 기기 ID(로그인 없음), 사장님 = 이메일 계정(owners·sessions, Authorization: Bearer). 관리 = 헤더 X-Admin-Key(sha256 이 admin_key 와 같아야 함).
 // 대량 적재(가게·키워드·메뉴·폐업·지명)는 M4 도구가 `wrangler d1 execute --file` 로 직접 한다(D1 요청당 쿼리·바인딩 한도 때문).
@@ -33,6 +34,17 @@ const err = (msg, status = 400) => json({ error: msg }, status);
 const todayKst = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
 const DEVICE = /^[0-9a-zA-Z_-]{8,64}$/;
 const isEn = (u) => (u.searchParams.get('lang') || '').startsWith('en');
+// 한국어가 아닌 화면(lang=en)에서 화면 언어(dl)가 같이 오면 서버 문구도 그 언어로(tools/srv_i18n.py). 번역이 없으면 영어 그대로.
+const srvT = (u) => {
+  const S = isEn(u) && u.searchParams.get('dl') ? SRV[dishLang(u)] : null;
+  const t = (k, v, fb) => { const x = S && S.ui[k]; return x ? x.replace(/\{(\w+)\}/g, (m, a) => (v && v[a] != null ? v[a] : m)) : fb; };
+  t.why = (x) => (S && S.why[x]) || x;
+  t.area = (x) => (S && S.area[x]) || x;
+  // 음식 이름은 고른 언어에서 실제로 부르는 이름(만두 → 餃子·饺子)
+  t.dish = (d) => (S && S.dish[d.ko]) || (isEn(u) && SRV.en && SRV.en.dish[d.ko]) || d.en;
+  return t;
+};
+const AGE_N = { '10s': '10–19', '20s': '20–29', '30s': '30–39', '40s': '40–49', '50s': '50–59', '60s+': '60+' };
 
 // 지금(한국 시각) 영업 중인지: hours = 7칸(월~일)의 [[여는 분, 닫는 분]…]. 모르면 null.
 function openNow(hours) {
@@ -177,7 +189,7 @@ const EN_PLACES = { seoul: '서울', busan: '부산', daegu: '대구', incheon: 
 async function geoSearch(env, u) {
   let q = (u.searchParams.get('q') || '').trim().replace(/[%_]/g, '').slice(0, 60);
   if (!q) return json([]);
-  const en = isEn(u);
+  const en = isEn(u), T = srvT(u);
   const out = [];
   const enKey = q.toLowerCase().replace(/\s*(station|-gu|-dong|-si)$/g, '').trim();
   if (EN_PLACES[enKey]) q = EN_PLACES[enKey] + (/station$/i.test(q) ? '역' : '');
@@ -194,14 +206,14 @@ async function geoSearch(env, u) {
     const key = `${r.kind}:${r.name}:${r.sigungu}`;
     if (seen.has(key)) continue;
     seen.add(key);
-    const kindLabel = { station: en ? 'Station' : '지하철역', dong: en ? 'Neighborhood' : '동', sigungu: en ? 'District' : '시·군·구', sido: en ? 'Region' : '시·도' }[r.kind] || r.kind;
+    const kindLabel = { station: en ? T('station', null, 'Station') : '지하철역', dong: en ? T('dong', null, 'Neighborhood') : '동', sigungu: en ? T('sigungu', null, 'District') : '시·군·구', sido: en ? T('sido', null, 'Region') : '시·도' }[r.kind] || r.kind;
     out.push({ kind: r.kind, name: r.kind === 'station' && !/역$/.test(r.name) ? r.name + '역' : r.name,
       sub: [kindLabel, r.line, r.sido, r.sigungu].filter(Boolean).join(' · '), lat: r.lat, lng: r.lng, zoom: r.kind === 'station' ? 15 : r.kind === 'dong' ? 14 : 12 });
     if (out.length >= 8) break;
   }
   if (!out.length) {
     const a = await env.DB.prepare(`SELECT avg(lat) AS lat, avg(lng) AS lng, count(*) AS n FROM stores WHERE status = 'published' AND address LIKE ?`).bind(`%${q}%`).first();
-    if (a && a.n >= 3) out.push({ kind: 'area', name: q, sub: en ? `${a.n} stores near this address` : `주소에 "${q}" 가 들어간 가게 ${a.n}곳 주변`, lat: a.lat, lng: a.lng, zoom: a.n > 200 ? 12 : 14 });
+    if (a && a.n >= 3) out.push({ kind: 'area', name: q, sub: en ? T('area_near', { n: a.n }, `${a.n} stores near this address`) : `주소에 "${q}" 가 들어간 가게 ${a.n}곳 주변`, lat: a.lat, lng: a.lng, zoom: a.n > 200 ? 12 : 14 });
   }
   if (!out.length && env.NAVER_MAP_CLIENT_SECRET && env.NAVER_MAP_CLIENT_ID && /\d/.test(q)) {
     try {
@@ -209,7 +221,7 @@ async function geoSearch(env, u) {
         { headers: { 'x-ncp-apigw-api-key-id': env.NAVER_MAP_CLIENT_ID, 'x-ncp-apigw-api-key': env.NAVER_MAP_CLIENT_SECRET } });
       const d = await r.json();
       for (const a of (d.addresses || []).slice(0, 3))
-        out.push({ kind: 'address', name: a.roadAddress || a.jibunAddress || q, sub: en ? 'Address' : '주소', lat: +a.y, lng: +a.x, zoom: 16 });
+        out.push({ kind: 'address', name: a.roadAddress || a.jibunAddress || q, sub: en ? T('address', null, 'Address') : '주소', lat: +a.y, lng: +a.x, zoom: 16 });
     } catch {}
   }
   return json(out);
@@ -305,7 +317,7 @@ async function usage(env, req, b) {
   return json(null);
 }
 
-const badgeOf = (n, en) => (n >= 50 ? (en ? 'Solo Master' : '혼밥 고수') : n >= 20 ? (en ? 'Solo Regular' : '혼밥 단골') : n >= 5 ? (en ? 'Solo Starter' : '혼밥 입문') : null);
+const badgeOf = (n, en, T = (k, v, fb) => fb) => (n >= 50 ? (en ? T('badge50', null, 'Solo Master') : '혼밥 고수') : n >= 20 ? (en ? T('badge20', null, 'Solo Regular') : '혼밥 단골') : n >= 5 ? (en ? T('badge5', null, 'Solo Starter') : '혼밥 입문') : null);
 
 async function me(env, what, u) {
   const dev = u.searchParams.get('device');
@@ -322,7 +334,7 @@ async function me(env, what, u) {
       env.DB.prepare('SELECT count(*) AS v FROM visits WHERE device_id = ? AND removed = 0').bind(dev),
     ]);
     const n = r.results[0].v;
-    return json({ points: p.results[0].v, ratings: n, visits: v.results[0].v, badge: badgeOf(n, isEn(u)) });
+    return json({ points: p.results[0].v, ratings: n, visits: v.results[0].v, badge: badgeOf(n, isEn(u), srvT(u)) });
   }
   return err('not found', 404);
 }
@@ -363,7 +375,7 @@ const TR_REG = (t) => _trReg.get(t.region) || (_trReg.set(t.region, new RegExp(t
 
 async function recommend(env, u) {
   const dev = u.searchParams.get('device') || '';
-  const en = isEn(u);
+  const en = isEn(u), T = srvT(u);
   const lat = +u.searchParams.get('lat'), lng = +u.searchParams.get('lng');
   if (!isFinite(lat) || !isFinite(lng)) return err('lat,lng');
   const cuisines = (u.searchParams.get('cuisines') || '').split(',').filter(Boolean);
@@ -432,29 +444,30 @@ async function recommend(env, u) {
       if (s.cuisine_mask & TR_SKIP) tScore -= 3.0;   // 버거·피자·치킨 체인, 카페는 여행자에게 뒤로
       if (dish) {
         reasons.push(dish.local
-          ? (en ? `${dish.area_en} specialty: ${dish.en} — ${dish.why}` : `${dish.area} 대표 음식: ${dish.ko}`)
-          : (en ? `${dish.en} — ${dish.why}` : `한국 대표 음식: ${dish.ko}`));
-        if (dish.pop >= 0.7) reasons.push(en ? 'Often featured on Korean food blogs' : '블로그에 많이 소개된 음식');
+          ? (en ? T('local_dish', { area: T.area(dish.area_en), dish: T.dish(dish), why: T.why(dish.why) }, `${dish.area_en} specialty: ${T.dish(dish)} — ${dish.why}`) : `${dish.area} 대표 음식: ${dish.ko}`)
+          : (en ? `${T.dish(dish)} — ${T.why(dish.why)}` : `한국 대표 음식: ${dish.ko}`));
+        if (dish.pop >= 0.7) reasons.push(en ? T('blog', null, 'Often featured on Korean food blogs') : '블로그에 많이 소개된 음식');
       }
     }
     if (myPrice != null && s.solo_price != null && Math.abs(s.solo_price - myPrice) / myPrice < 0.25)
-      reasons.push(en ? `Around your usual price (${won(myPrice, true)})` : `평소 드시는 가격대(${won(myPrice)})와 비슷해요`);
-    if (d < 0.4) { const min = Math.max(1, Math.round((d * 1000) / 70)); reasons.push(en ? `${min} min walk` : `걸어서 ${min}분`); }
+      reasons.push(en ? T('price_near', { price: won(myPrice, true) }, `Around your usual price (${won(myPrice, true)})`) : `평소 드시는 가격대(${won(myPrice)})와 비슷해요`);
+    if (d < 0.4) { const min = Math.max(1, Math.round((d * 1000) / 70)); reasons.push(en ? T('walk', { min }, `${min} min walk`) : `걸어서 ${min}분`); }
     else reasons.push(`${d.toFixed(1)}km`);
     if (s.solo_price != null && !reasons.some((r) => r.includes('₩') || r.includes('원')))
-      reasons.push(en ? `Solo meal about ${won(s.solo_price, true)}` : `1인 대표 메뉴 약 ${won(s.solo_price)}`);
-    if (o.rating_count >= 1 && o.rating_count < 5) reasons.push(en ? `${o.rating_count} rating${o.rating_count > 1 ? 's' : ''}` : `평가 ${o.rating_count}건`);
+      reasons.push(en ? T('solo_price', { price: won(s.solo_price, true) }, `Solo meal about ${won(s.solo_price, true)}`) : `1인 대표 메뉴 약 ${won(s.solo_price)}`);
+    if (o.rating_count >= 1 && o.rating_count < 5) reasons.push(en ? T('ratings', { n: o.rating_count }, `${o.rating_count} rating${o.rating_count > 1 ? 's' : ''}`) : `평가 ${o.rating_count}건`);
     if (o.rating_count >= 5 && o.n_two_up / o.rating_count >= 0.5) {
       const pct = Math.round((100 * o.n_two_up) / o.rating_count);
-      reasons.push(en ? `${pct}% would bring a friend` : `친구를 데려올 가게 ${pct}%`);
+      reasons.push(en ? T('friend', { pct }, `${pct}% would bring a friend`) : `친구를 데려올 가게 ${pct}%`);
     }
-    if (visited.has(s.id)) reasons.push(en ? 'You have been here' : '전에 가셨던 곳');
+    if (visited.has(s.id)) reasons.push(en ? T('visited', null, 'You have been here') : '전에 가셨던 곳');
     if (simN >= 3) {
       const g = me_.gender === 'f' ? (en ? 'women' : ' 여성') : me_.gender === 'm' ? (en ? 'men' : ' 남성') : '';
-      reasons.push(en ? `Popular with ${g} in their ${AGE_EN[me_.age_band] || ''}` : `${AGE[me_.age_band] || ''}${g}이 자주 가요`);
+      const popEn = `Popular with ${g} in their ${AGE_EN[me_.age_band] || ''}`;
+      reasons.push(en ? (AGE_N[me_.age_band] ? T(me_.gender === 'f' ? 'pop_f' : me_.gender === 'm' ? 'pop_m' : 'pop_any', { age: AGE_N[me_.age_band] }, popEn) : popEn) : `${AGE[me_.age_band] || ''}${g}이 자주 가요`);
     }
     return { ...o, km: Math.round(d * 1000) / 1000, score: Math.round((score + tScore) * 1000) / 1000, reasons,
-      ...(dish ? { dish: { ko: dish.ko, en: dish.en, local: !!dish.local } } : {}) };
+      ...(dish ? { dish: { ko: dish.ko, en: en ? T.dish(dish) : dish.en, local: !!dish.local } } : {}) };
   });
   out.sort((x, y) => (y.is_ad - x.is_ad) || (y.score - x.score));
   return json(out.slice(0, limit));
@@ -1130,7 +1143,7 @@ async function admin(env, req, action, u) {
 }
 
 // ───── 음식 사전: 가게 이름·업종에서 음식을 찾아 그림과 설명을 준다(같은 음식의 다른 표기는 대표 이름으로 묶음) ─────
-const DISH_LANGS = ['en', 'zh', 'zh_tw', 'ja', 'vi', 'th', 'id', 'es', 'fr', 'ru', 'ar'];
+const DISH_LANGS = ['en', 'zh', 'zh_tw', 'ja', 'vi', 'th', 'id', 'es', 'fr', 'ru', 'ar', 'ms', 'fil', 'my', 'km', 'lo', 'hi', 'uz', 'kk', 'mn', 'tr', 'fa', 'pt', 'it', 'de', 'nl', 'pl', 'hu', 'el'];
 function dishLang(u) {
   const l = (u.searchParams.get('dl') || u.searchParams.get('lang') || 'en').replace('-', '_').toLowerCase();
   if (l === 'zh_hant' || l === 'zh_tw' || l === 'zh_hk') return 'zh_tw';
@@ -1144,7 +1157,7 @@ function findDishes(text, max, out = []) {
     const i = t.indexOf(k);
     if (i < 0) continue;
     t = t.slice(0, i) + '\u0000'.repeat(k.length) + t.slice(i + k.length);   // 긴 이름이 잡은 자리는 짧은 이름이 다시 못 잡게
-    if (!out.includes(m)) out.push(m);
+    if (m && !out.includes(m)) out.push(m);   // m 이 null = 막는 표기(route_block.txt)
   }
   return out;
 }
@@ -1192,15 +1205,55 @@ async function foodImage(env, no) {
   return new Response(o.body, { headers: { 'content-type': 'image/jpeg', 'cache-control': 'public, max-age=2592000', 'access-control-allow-origin': '*' } });
 }
 
+// ── 보조 서버(M6, Cloudflare 가 안 될 때만 쓰는 사본 — tools/backup/README.md) ──────────────────
+// wrangler.backup.toml 의 BACKUP="1" 일 때만 동작한다. 본 서버(BACKUP 없음)에서는 아무 일도 하지 않는다.
+// 읽기는 전부 그대로, 쓰기는 기기 ID 로 하는 가벼운 것 5가지만 받아 사본 DB 에 넣고 backup_journal 에 적어 둔다
+// (본 서버가 돌아오면 tools/backup/sync.sh 가 그대로 다시 보낸다). 로그인·가입·결제·사진 올리기·관리는 받지 않는다.
+const BACKUP_WRITES = new Set(['/rate', '/report', '/visit', '/usage', '/profile']);
+async function backupGate(req, env, u, p) {
+  const keyOk = env.BACKUP_KEY && req.headers.get('x-backup-key') === env.BACKUP_KEY;
+  if (p.startsWith('/backup/')) {
+    if (!keyOk) return err('not found', 404);
+    if (req.method === 'PUT' && p === '/backup/file') {   // 그림 사본 넣기(sync.sh)
+      const key = u.searchParams.get('key') || '';
+      if (!/^(foods|menus)\/[\w.\/-]{1,200}$/.test(key) || key.includes('..')) return err('bad key', 400);
+      await env.FILES.put(key, await req.arrayBuffer(), { httpMetadata: { contentType: req.headers.get('content-type') || 'image/jpeg' } });
+      return json({ ok: true });
+    }
+    if (req.method === 'GET' && p === '/backup/has') return json({ has: !!(await env.FILES.head(u.searchParams.get('key') || '')) });
+    if (req.method === 'GET' && p === '/backup/journal')
+      return json((await env.DB.prepare('SELECT id, path, body, at FROM backup_journal ORDER BY id LIMIT 500').all()).results);
+    if (req.method === 'POST' && p === '/backup/journal/done') {
+      const b = await body(req);
+      await env.DB.prepare('DELETE FROM backup_journal WHERE id <= ?').bind(Number(b.upto) || 0).run();
+      return json({ ok: true });
+    }
+    return err('not found', 404);
+  }
+  if (p.startsWith('/admin')) return err('not found', 404);
+  if (req.method === 'POST') {
+    if (!BACKUP_WRITES.has(p)) return err('backup_readonly', 503);
+    const text = await req.clone().text();
+    if (text.length > 20000) return err('too large', 413);
+    await env.DB.prepare('CREATE TABLE IF NOT EXISTS backup_journal (id INTEGER PRIMARY KEY AUTOINCREMENT, path TEXT NOT NULL, body TEXT NOT NULL, at TEXT NOT NULL)').run();
+    await env.DB.prepare('INSERT INTO backup_journal (path, body, at) VALUES (?, ?, ?)').bind(p, text, new Date().toISOString()).run();
+  }
+  return null;
+}
+
 export default {
   async fetch(req, env) {
     const u = new URL(req.url);
     const p = u.pathname.replace(/\/+$/, '') || '/';
+    if (env.BACKUP === '1') {
+      if (env.PUBLIC_BASE) { const pb = new URL(env.PUBLIC_BASE); u.protocol = pb.protocol; u.host = pb.host; u.port = pb.port; }   // 그림 주소가 바깥 주소로 나가게
+      try { const r = await backupGate(req, env, u, p); if (r) return r; } catch (e) { return err(String(e && e.message || e), 500); }
+    }
     if (req.method === 'OPTIONS')
       return new Response(null, { headers: { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET,POST', 'access-control-allow-headers': 'content-type,authorization' } });
     try {
       if (req.method === 'GET') {
-        if (p === '/') return json({ ok: true, service: 'honbap-api' });
+        if (p === '/') return json({ ok: true, service: 'honbap-api', ...(env.BACKUP === '1' ? { backup: true } : {}) });
         if (p === '/stores') return storesBbox(env, u);
         if (/^\/stores\/[^/]+\/ratings\/countries$/.test(p)) return ratingsByCountry(env, p.split('/')[2]);
         if (p === '/stores/search') return search(env, u);

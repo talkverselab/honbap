@@ -1,0 +1,179 @@
+{"name": "양탕", "local": "Yangtang"}
+{"name": "꼬치", "local": "Spiesjes (Koreaanse stijl)"}
+{"name": "꼬치구이", "local": "Gemengde gegrilde spiesjes (Koreaanse stijl)"}
+{"name": "양꼬치", "local": "Lamsspiesjes (Chinese stijl)"}
+{"name": "양갈비", "local": "Gegrilde lamskoteletten"}
+{"name": "양다리구이", "local": "Geroosterde lamsbout"}
+{"name": "돈가스", "local": "Tonkatsu (Koreaanse stijl)"}
+{"name": "왕돈까스", "local": "Reuzentonkatsu (Koreaanse stijl)"}
+{"name": "수제돈까스", "local": "Huisgemaakte tonkatsu (Koreaanse stijl)"}
+{"name": "옛날돈까스", "local": "Ouderwetse tonkatsu (Koreaanse stijl)"}
+{"name": "치즈돈까스", "local": "Tonkatsu gevuld met kaas (Koreaanse stijl)"}
+{"name": "수제왕돈까스", "local": "Huisgemaakte reuzentonkatsu (Koreaanse stijl)"}
+{"name": "돈까스김밥", "local": "Gimbap met tonkatsu"}
+{"name": "볶음밥", "local": "Gebakken rijst (Koreaanse stijl)"}
+{"name": "새우볶음밥", "local": "Gebakken rijst met garnalen (Koreaanse stijl)"}
+{"name": "삼선볶음밥", "local": "Gebakken rijst met zeevruchten (Koreaans-Chinees)"}
+{"name": "치즈볶음밥", "local": "Gebakken rijst met kaas (Koreaanse stijl)"}
+{"name": "달걀볶음밥", "local": "Gebakken rijst met ei (Koreaanse stijl)"}
+{"name": "소고기볶음밥", "local": "Gebakken rijst met rundvlees (Koreaanse stijl)"}
+{"name": "불고기볶음밥", "local": "Gebakken rijst met bulgogi"}
+{"name": "참치볶음밥", "local": "Gebakken rijst met tonijn (Koreaanse stijl)"}
+{"name": "해물볶음밥", "local": "Gebakken rijst met zeevruchten (Koreaanse stijl)"}
+{"name": "햄볶음밥", "local": "Gebakken rijst met ham (Koreaanse stijl)"}
+{"name": "마늘볶음밥", "local": "Gebakken knoflookrijst (Koreaanse stijl)"}
+{"name": "낙지볶음밥", "local": "Pittige gebakken rijst met octopus"}
+{"name": "닭갈비볶음밥", "local": "Gebakken rijst met dak-galbi (pittige kip)"}
+{"name": "볶음국수", "local": "Gebakken noedels (Koreaanse stijl)"}
+{"name": "새우튀김", "local": "Gefrituurde garnalen (Koreaanse stijl)"}
+{"name": "오징어튀김", "local": "Gefrituurde inktvis (Koreaanse stijl)"}
+{"name": "생선튀김", "local": "Gefrituurde vis (Koreaanse stijl)"}
+{"name": "버섯튀김", "local": "Gefrituurde paddenstoelen"}
+{"name": "고구마튀김", "local": "Gefrituurde zoete aardappel"}
+{"name": "두부튀김", "local": "Gefrituurde tofu"}
+{"name": "감자튀김", "local": "Friet (patat)"}
+{"name": "생선구이", "local": "Gegrilde vis (Koreaanse stijl)"}
+{"name": "닭구이", "local": "Gegrilde kip (Koreaanse stijl)"}
+{"name": "조개구이", "local": "Gegrilde schelpdieren"}
+{"name": "숯불구이", "local": "Vlees van de houtskoolgrill (Koreaanse stijl)"}
+{"name": "회초밥", "local": "Nigiri sushi (met rauwe vis)"}
+{"name": "회전초밥", "local": "Lopendebandsushi"}
+{"name": "유부초밥", "local": "Inari sushi (Koreaanse stijl)"}
+{"name": "생선회", "local": "Saengseon-hoe (Koreaanse sashimi)"}
+{"name": "육사시미", "local": "Yuk-sashimi (dun gesneden rauw rundvlees)"}
+{"name": "탕수육", "local": "Zoetzuur varkensvlees (tangsuyuk)"}
+{"name": "찹쌀탕수육", "local": "Zoetzuur varkensvlees in kleefrijstbeslag"}
+{"name": "사이다", "local": "Citroen-limoenfrisdrank (type Sprite)"}
+{"name": "레모네이드", "local": "Citroenlimonade"}
+{"name": "자몽에이드", "local": "Grapefruitlimonade"}
+{"name": "청포도에이드", "local": "Limonade van witte druiven"}
+{"name": "음료수", "local": "Frisdranken"}
+{"name": "병맥주", "local": "Flesbier"}
+{"name": "생수", "local": "Water in een flesje"}
+{"name": "카레", "local": "Koreaanse curry"}
+{"name": "식빵", "local": "Witbrood (casinobrood)"}
+{"name": "밀푀유", "local": "Mille-feuille"}
+{"name": "소시지 빵", "local": "Worstenbroodje (Koreaanse stijl)"}
+{"name": "고로케", "local": "Koreaanse kroket (goroke)"}
+{"name": "월남쌈", "local": "Verse Vietnamese loempia's om zelf te rollen"}
+{"name": "훠궈", "local": "Chinese hotpot (huoguo)"}
+{"name": "철판구이", "local": "Teppanyaki (Koreaanse stijl)"}
+{"name": "옥수수빵", "local": "Maïsbrood (Koreaanse stijl)"}
+{"name": "초코 우유", "local": "Chocolademelk"}
+{"name": "딸기 우유", "local": "Aardbeienmelk"}
+{"name": "쌀밥", "local": "Witte rijst"}
+{"name": "공기밥", "local": "Kom witte rijst"}
+{"name": "생강차", "local": "Gemberthee (Koreaanse stijl)"}
+{"name": "단팥빵", "local": "Anpan (broodje met rodebonenpasta)"}
+{"name": "멘보샤", "local": "Garnalentoast (menbosha)"}
+{"name": "갈매기살", "local": "Varkensmiddenrif van de grill (galmaegisal)"}
+{"name": "통갈매기살", "local": "Heel varkensmiddenrif (tong-galmaegisal)"}
+{"name": "안창살", "local": "Runderomloop van de grill (anchangsal)"}
+{"name": "토시살", "local": "Longhaas van het rund (tosisal)"}
+{"name": "등심", "local": "Runderentrecote (deungsim)"}
+{"name": "생등심", "local": "Verse runderentrecote (saeng-deungsim)"}
+{"name": "꽃등심", "local": "Sterk gemarmerde ribeye (kkot-deungsim)"}
+{"name": "안심", "local": "Ossenhaas (ansim)"}
+{"name": "채끝", "local": "Dunne lende (chaekkeut)"}
+{"name": "부채살", "local": "Flat iron steak (buchaesal)"}
+{"name": "치마살", "local": "Bavette (chimasal)"}
+{"name": "우설", "local": "Gegrilde rundertong"}
+{"name": "염통", "local": "Gegrild hart"}
+{"name": "닭똥집", "local": "Kippenmaagjes (dak-ttongjip)"}
+{"name": "앞다리살", "local": "Apdarisal (varkensschouder)"}
+{"name": "훈제오리", "local": "Gerookte eend (Koreaanse stijl)"}
+{"name": "생오리구이", "local": "Gegrilde eend (Koreaanse stijl)"}
+{"name": "라면사리", "local": "Extra portie instantnoedels"}
+{"name": "우동사리", "local": "Extra portie udon"}
+{"name": "당면사리", "local": "Extra portie glasnoedels"}
+{"name": "치즈추가", "local": "Extra kaas"}
+{"name": "떡사리", "local": "Extra portie rijstcakejes (tteok)"}
+{"name": "쫄면사리", "local": "Extra portie jjolmyeon-noedels"}
+{"name": "칼국수사리", "local": "Extra portie kalguksu-noedels"}
+{"name": "소면사리", "local": "Extra portie dunne tarwenoedels"}
+{"name": "만두사리", "local": "Extra portie mandu (dumplings)"}
+{"name": "감자사리", "local": "Extra portie aardappelen"}
+{"name": "냉면사리", "local": "Extra portie naengmyeon-noedels"}
+{"name": "햄사리", "local": "Extra portie ham en worst"}
+{"name": "콘치즈", "local": "Maïs met kaas (Koreaanse stijl)"}
+{"name": "고량주", "local": "Baijiu (Chinese sorghumdrank)"}
+{"name": "연태고량주", "local": "Yantai kaoliang (Chinese sorghumdrank)"}
+{"name": "오뎅탕", "local": "Koreaanse oden (viskoek in bouillon)"}
+{"name": "꽃빵", "local": "Hua juan (gestoomde Chinese broodjes)"}
+{"name": "꿔바로우", "local": "Guobaorou (knapperig zoetzuur varkensvlees)"}
+{"name": "동파육", "local": "Dongpo-varkensbuik (gestoofd)"}
+{"name": "해파리냉채", "local": "Koude kwallensalade"}
+{"name": "오향장육", "local": "Vijfkruidenvarkensvlees"}
+{"name": "치즈라면", "local": "Ramyeon met kaas"}
+{"name": "떡라면", "local": "Ramyeon met rijstcakejes (tteok)"}
+{"name": "만두라면", "local": "Ramyeon met mandu (dumplings)"}
+{"name": "해물라면", "local": "Ramyeon met zeevruchten"}
+{"name": "짬뽕라면", "local": "Ramyeon in jjamppong-stijl"}
+{"name": "짜장라면", "local": "Ramyeon met zwartebonensaus (jjajang)"}
+{"name": "김치라면", "local": "Ramyeon met kimchi"}
+{"name": "참치김밥", "local": "Gimbap met tonijn"}
+{"name": "치즈김밥", "local": "Gimbap met kaas"}
+{"name": "야채김밥", "local": "Gimbap met groenten"}
+{"name": "소고기김밥", "local": "Gimbap met rundvlees"}
+{"name": "불고기김밥", "local": "Gimbap met bulgogi"}
+{"name": "김치김밥", "local": "Gimbap met kimchi"}
+{"name": "땡초김밥", "local": "Gimbap met hete chilipeper"}
+{"name": "멸치김밥", "local": "Gimbap met ansjovis"}
+{"name": "스팸김밥", "local": "Gimbap met Spam"}
+{"name": "계란김밥", "local": "Gimbap met ei"}
+{"name": "누드김밥", "local": "Inside-out gimbap (rijst buitenop)"}
+{"name": "날치알김밥", "local": "Gimbap met kuit van vliegende vis"}
+{"name": "삼각김밥", "local": "Samgak-gimbap (driehoekige Koreaanse onigiri)"}
+{"name": "짜장떡볶이", "local": "Tteokbokki in zwartebonensaus"}
+{"name": "판모밀", "local": "Zaru soba (koud, Koreaanse stijl)"}
+{"name": "냉모밀", "local": "Soba in koude bouillon (Koreaanse stijl)"}
+{"name": "온모밀", "local": "Soba in hete bouillon (Koreaanse stijl)"}
+{"name": "튀김우동", "local": "Tempura-udon (Koreaanse stijl)"}
+{"name": "즉석우동", "local": "Snelle udonsoep (Koreaanse stijl)"}
+{"name": "유부우동", "local": "Kitsune udon (met gefrituurde tofu)"}
+{"name": "냉우동", "local": "Koude udon"}
+{"name": "김치우동", "local": "Kimchi-udon"}
+{"name": "삼선우동", "local": "Udon met zeevruchten (Koreaans-Chinees)"}
+{"name": "동태찌개", "local": "Dongtae-jjigae (pittige stoofpot van ingevroren koolvis)"}
+{"name": "부추전", "local": "Buchu-jeon (knoflookbieslookpannenkoek)"}
+{"name": "닭날개구이", "local": "Gegrilde kippenvleugels"}
+{"name": "구이통닭", "local": "Hele geroosterde kip (Koreaanse stijl)"}
+{"name": "전기구이통닭", "local": "Kip van het spit (Koreaanse stijl)"}
+{"name": "바베큐통닭", "local": "Hele kip met barbecuesaus"}
+{"name": "마늘통닭", "local": "Hele kip met knoflooksaus (Koreaanse stijl)"}
+{"name": "탄두리 치킨", "local": "Kip tandoori"}
+{"name": "참치비빔밥", "local": "Bibimbap met tonijn"}
+{"name": "군고구마", "local": "Geroosterde zoete aardappel"}
+{"name": "완탕면", "local": "Wantanmie (wontonnoedelsoep)"}
+{"name": "시우마이", "local": "Siu mai (gestoomde dumplings)"}
+{"name": "로쿰", "local": "Turks fruit (lokum)"}
+{"name": "브라트부어스트", "local": "Bratwurst (Duitse braadworst)"}
+{"name": "하링(절인 청어)", "local": "Hollandse haring"}
+{"name": "굴구이", "local": "Gegrilde oesters"}
+{"name": "굴찜", "local": "Gestoomde oesters"}
+{"name": "바지락찜", "local": "Gestoomde venusschelpen"}
+{"name": "조개탕", "local": "Heldere schelpdierensoep (Koreaanse stijl)"}
+{"name": "홍합탕", "local": "Mosselsoep (Koreaanse stijl)"}
+{"name": "꽃게찜", "local": "Gestoomde zwemkrab"}
+{"name": "대게찜", "local": "Gestoomde sneeuwkrab"}
+{"name": "꼬리찜", "local": "Gestoofde ossenstaart (Koreaanse stijl)"}
+{"name": "고등어구이", "local": "Gegrilde makreel (Koreaanse stijl)"}
+{"name": "대하구이", "local": "Op zout gegrilde grote garnalen"}
+{"name": "전복구이", "local": "Gegrilde abalone"}
+{"name": "오징어구이", "local": "Gegrilde inktvis (Koreaanse stijl)"}
+{"name": "장어구이", "local": "Gegrilde paling (Koreaanse stijl)"}
+{"name": "문어숙회", "local": "Geblancheerde octopus in plakjes"}
+{"name": "소시지야채볶음", "local": "Gebakken worstjes met groenten (Koreaanse stijl)"}
+{"name": "곶감", "local": "Gedroogde kaki (gotgam)"}
+{"name": "구기자차", "local": "Gojibessenthee"}
+{"name": "꽃차", "local": "Bloesemthee"}
+{"name": "모과차", "local": "Kweeperenthee (Koreaanse stijl)"}
+{"name": "인삼차", "local": "Ginsengthee"}
+{"name": "홍삼차", "local": "Rode ginsengthee"}
+{"name": "김구이", "local": "Gim-gui (geroosterde nori)"}
+{"name": "명란크림파스타", "local": "Romige pasta met koolviskuit (myeongnan)"}
+{"name": "볶음김치", "local": "Bokkeum-kimchi (geroerbakte kimchi)"}
+{"name": "김치말이국수", "local": "Kimchi-mari Guksu (noedels in koude kimchibouillon)"}
+{"name": "김치만두", "local": "Kimchi-mandu (kimchidumplings)"}
+{"name": "김치수제비", "local": "Kimchi Sujebi (kimchisoep met deegvlokken)"}
+{"name": "깨찰빵", "local": "Kkae-chalppang (sesambroodje van kleefrijstmeel)"}

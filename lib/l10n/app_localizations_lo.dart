@@ -943,55 +943,54 @@ class AppLocalizationsLo extends AppLocalizations {
       'ຄາດຄະເນຈາກຊື່ຮ້ານ ແລະ ປະເພດ ສະນັ້ນເມນູແທ້ອາດແຕກຕ່າງ.';
 
   @override
-  String get partnerStoreName => 'Store name';
+  String get partnerStoreName => 'ຊື່ຮ້ານ';
 
   @override
   String get partnerBizLater =>
-      'You can skip the certificate now and add it later.';
+      'ບໍ່ຕ້ອງອັບໂຫຼດໃບທະບຽນທຸລະກິດດຽວນີ້ກໍໄດ້ ເພີ່ມພາຍຫຼັງໄດ້';
 
   @override
-  String get partnerNeedName =>
-      'Please enter the store name and a phone number.';
+  String get partnerNeedName => 'ກະລຸນາໃສ່ຊື່ຮ້ານ ແລະ ເບີໂທລະສັບ';
 
   @override
-  String get partnerAddBiz => 'Add business certificate';
+  String get partnerAddBiz => 'ອັບໂຫຼດໃບທະບຽນທຸລະກິດ';
 
   @override
-  String get partnerAddMenu => 'Add menu photos';
+  String get partnerAddMenu => 'ອັບໂຫຼດຮູບເມນູ';
 
   @override
-  String get partnerAttached => 'Uploaded.';
+  String get partnerAttached => 'ອັບໂຫຼດແລ້ວ';
 
   @override
-  String get closedNow => 'Closed now';
+  String get closedNow => 'ປິດແລ້ວ';
 
   @override
-  String get openOnly => 'Show open places only';
+  String get openOnly => 'ສະແດງສະເພາະຮ້ານທີ່ເປີດຢູ່';
 
   @override
   String showClosed(int n) {
-    return 'Also show $n closed places';
+    return 'ສະແດງຮ້ານທີ່ປິດແລ້ວອີກ $n ຮ້ານ';
   }
 
   @override
   String continueWith(String name) {
-    return 'Continue with $name';
+    return 'ສືບຕໍ່ດ້ວຍ $name';
   }
 
   @override
-  String get orEmail => 'or use email';
+  String get orEmail => 'ຫຼື ໃຊ້ອີເມວ';
 
   @override
   String get socialAgree =>
-      'By continuing you agree to the Terms of Use and Privacy Policy.';
+      'ການສືບຕໍ່ໝາຍຄວາມວ່າທ່ານຍອມຮັບເງື່ອນໄຂການໃຊ້ງານ ແລະ ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວ';
 
   @override
-  String get loginCancelled => 'Sign-in was cancelled.';
+  String get loginCancelled => 'ຍົກເລີກການເຂົ້າສູ່ລະບົບແລ້ວ';
 
   @override
-  String get viewAsGuest => 'See how guests see it';
+  String get viewAsGuest => 'ເບິ່ງໜ້າຈໍທີ່ລູກຄ້າເຫັນ';
 
   @override
   String get ownerAlsoGuest =>
-      'Your owner account works as a guest account too — the Find, Picks and My Log tabs are all yours.';
+      'ບັນຊີເຈົ້າຂອງຮ້ານໃຊ້ເປັນບັນຊີລູກຄ້າໄດ້ຄືກັນ ລອງເບິ່ງແຖບຄົ້ນຫາ, ແນະນຳ ແລະ ບັນທຶກຂອງຂ້ອຍ';
 }

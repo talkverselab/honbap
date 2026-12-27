@@ -955,55 +955,54 @@ class AppLocalizationsKk extends AppLocalizations {
       'Мекеме атауы мен түріне қарап болжанған, нақты мәзір өзгеше болуы мүмкін.';
 
   @override
-  String get partnerStoreName => 'Store name';
+  String get partnerStoreName => 'Дүкен атауы';
 
   @override
   String get partnerBizLater =>
-      'You can skip the certificate now and add it later.';
+      'Кәсіпкерлік куәлігі қазір міндетті емес. Кейін жүктей аласыз.';
 
   @override
-  String get partnerNeedName =>
-      'Please enter the store name and a phone number.';
+  String get partnerNeedName => 'Дүкен атауы мен телефон нөмірін жазыңыз.';
 
   @override
-  String get partnerAddBiz => 'Add business certificate';
+  String get partnerAddBiz => 'Кәсіпкерлік куәлігін жүктеу';
 
   @override
-  String get partnerAddMenu => 'Add menu photos';
+  String get partnerAddMenu => 'Мәзір суреттерін жүктеу';
 
   @override
-  String get partnerAttached => 'Uploaded.';
+  String get partnerAttached => 'Жүктелді.';
 
   @override
-  String get closedNow => 'Closed now';
+  String get closedNow => 'Қазір жабық';
 
   @override
-  String get openOnly => 'Show open places only';
+  String get openOnly => 'Тек ашық орындар';
 
   @override
   String showClosed(int n) {
-    return 'Also show $n closed places';
+    return 'Жабық $n орынды да көрсету';
   }
 
   @override
   String continueWith(String name) {
-    return 'Continue with $name';
+    return '$name арқылы жалғастыру';
   }
 
   @override
-  String get orEmail => 'or use email';
+  String get orEmail => 'немесе электрондық пошта';
 
   @override
   String get socialAgree =>
-      'By continuing you agree to the Terms of Use and Privacy Policy.';
+      'Жалғастыру арқылы Пайдалану шарттары мен Құпиялық саясатына келісесіз.';
 
   @override
-  String get loginCancelled => 'Sign-in was cancelled.';
+  String get loginCancelled => 'Кіру тоқтатылды.';
 
   @override
-  String get viewAsGuest => 'See how guests see it';
+  String get viewAsGuest => 'Қонақтарға көрінетін экранды көру';
 
   @override
   String get ownerAlsoGuest =>
-      'Your owner account works as a guest account too — the Find, Picks and My Log tabs are all yours.';
+      'Иесі аккаунты қонақ аккаунты ретінде де жұмыс істейді. Іздеу, Ұсыныстар және Менің жазбам беттерін қонақ секілді қараңыз.';
 }

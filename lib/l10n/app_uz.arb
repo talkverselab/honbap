@@ -274,5 +274,20 @@
   "dishFind": "{name} bor joylarni topish",
   "dishKnownFor": "Mashhur taomi",
   "dishKoreanName": "Koreyscha nomi",
-  "dishGuess": "Muassasa nomi va turiga qarab taxmin qilingan, haqiqiy menyu farq qilishi mumkin."
+  "dishGuess": "Muassasa nomi va turiga qarab taxmin qilingan, haqiqiy menyu farq qilishi mumkin.",
+  "partnerStoreName": "Joy nomi",
+  "partnerBizLater": "Tadbirkorlik guvohnomasini hozir yuklash shart emas. Keyinroq qo'shishingiz mumkin.",
+  "partnerNeedName": "Joy nomi va telefon raqamini kiriting.",
+  "partnerAddBiz": "Tadbirkorlik guvohnomasini yuklash",
+  "partnerAddMenu": "Menyu suratlarini yuklash",
+  "partnerAttached": "Yuklandi.",
+  "closedNow": "Hozir yopiq",
+  "openOnly": "Faqat ochiq joylarni ko'rsatish",
+  "showClosed": "Yopiq {n} ta joyni ham ko'rsatish",
+  "continueWith": "{name} bilan davom etish",
+  "orEmail": "yoki e-pochta orqali",
+  "socialAgree": "Davom etsangiz, Foydalanish shartlari va Maxfiylik siyosatiga rozilik bildirgan bo'lasiz.",
+  "loginCancelled": "Kirish bekor qilindi.",
+  "viewAsGuest": "Mijozlar ko'radigan ko'rinishni ko'rish",
+  "ownerAlsoGuest": "Egasi hisobingiz mijoz hisobi sifatida ham ishlaydi — Qidiruv, Tavsiyalar va Mening daftarim bo'limlari sizniki."
 }

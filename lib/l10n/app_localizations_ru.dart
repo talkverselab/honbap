@@ -950,55 +950,54 @@ class AppLocalizationsRu extends AppLocalizations {
       'Определено по названию и категории заведения, реальное меню может отличаться.';
 
   @override
-  String get partnerStoreName => 'Store name';
+  String get partnerStoreName => 'Название заведения';
 
   @override
   String get partnerBizLater =>
-      'You can skip the certificate now and add it later.';
+      'Свидетельство о регистрации бизнеса можно не загружать сейчас — добавите позже.';
 
   @override
-  String get partnerNeedName =>
-      'Please enter the store name and a phone number.';
+  String get partnerNeedName => 'Укажите название заведения и номер телефона.';
 
   @override
-  String get partnerAddBiz => 'Add business certificate';
+  String get partnerAddBiz => 'Загрузить свидетельство';
 
   @override
-  String get partnerAddMenu => 'Add menu photos';
+  String get partnerAddMenu => 'Загрузить фото меню';
 
   @override
-  String get partnerAttached => 'Uploaded.';
+  String get partnerAttached => 'Загружено.';
 
   @override
-  String get closedNow => 'Closed now';
+  String get closedNow => 'Сейчас закрыто';
 
   @override
-  String get openOnly => 'Show open places only';
+  String get openOnly => 'Только открытые';
 
   @override
   String showClosed(int n) {
-    return 'Also show $n closed places';
+    return 'Показать ещё $n закрытых';
   }
 
   @override
   String continueWith(String name) {
-    return 'Continue with $name';
+    return 'Продолжить через $name';
   }
 
   @override
-  String get orEmail => 'or use email';
+  String get orEmail => 'или по эл. почте';
 
   @override
   String get socialAgree =>
-      'By continuing you agree to the Terms of Use and Privacy Policy.';
+      'Продолжая, вы принимаете Условия использования и Политику конфиденциальности.';
 
   @override
-  String get loginCancelled => 'Sign-in was cancelled.';
+  String get loginCancelled => 'Вход отменён.';
 
   @override
-  String get viewAsGuest => 'See how guests see it';
+  String get viewAsGuest => 'Как видят гости';
 
   @override
   String get ownerAlsoGuest =>
-      'Your owner account works as a guest account too — the Find, Picks and My Log tabs are all yours.';
+      'Аккаунт владельца работает и как гостевой: вкладки «Поиск», «Подборка» и «Мой дневник» доступны вам.';
 }

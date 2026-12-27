@@ -902,57 +902,53 @@ class AppLocalizationsZh extends AppLocalizations {
   String get dishGuess => '根据店名和类别推测，实际菜单可能不同。';
 
   @override
-  String get partnerStoreName => 'Store name';
+  String get partnerStoreName => '店名';
 
   @override
-  String get partnerBizLater =>
-      'You can skip the certificate now and add it later.';
+  String get partnerBizLater => '营业执照现在可以不传，之后再补充。';
 
   @override
-  String get partnerNeedName =>
-      'Please enter the store name and a phone number.';
+  String get partnerNeedName => '请填写店名和联系电话。';
 
   @override
-  String get partnerAddBiz => 'Add business certificate';
+  String get partnerAddBiz => '上传营业执照';
 
   @override
-  String get partnerAddMenu => 'Add menu photos';
+  String get partnerAddMenu => '上传菜单照片';
 
   @override
-  String get partnerAttached => 'Uploaded.';
+  String get partnerAttached => '已上传。';
 
   @override
-  String get closedNow => 'Closed now';
+  String get closedNow => '已打烊';
 
   @override
-  String get openOnly => 'Show open places only';
+  String get openOnly => '只看营业中的店';
 
   @override
   String showClosed(int n) {
-    return 'Also show $n closed places';
+    return '还有$n家已打烊的店';
   }
 
   @override
   String continueWith(String name) {
-    return 'Continue with $name';
+    return '使用$name继续';
   }
 
   @override
-  String get orEmail => 'or use email';
+  String get orEmail => '或使用邮箱';
 
   @override
-  String get socialAgree =>
-      'By continuing you agree to the Terms of Use and Privacy Policy.';
+  String get socialAgree => '继续即表示你同意《使用条款》和《隐私政策》。';
 
   @override
-  String get loginCancelled => 'Sign-in was cancelled.';
+  String get loginCancelled => '已取消登录。';
 
   @override
-  String get viewAsGuest => 'See how guests see it';
+  String get viewAsGuest => '查看顾客看到的界面';
 
   @override
-  String get ownerAlsoGuest =>
-      'Your owner account works as a guest account too — the Find, Picks and My Log tabs are all yours.';
+  String get ownerAlsoGuest => '你的店主账号也可以当顾客账号使用，“查找”“推荐”“我的记录”标签都可以逛。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -1850,4 +1846,53 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get dishGuess => '這是根據店名和類別推測的，實際菜單可能不同。';
+
+  @override
+  String get partnerStoreName => '店名';
+
+  @override
+  String get partnerBizLater => '營業登記證現在可以不上傳，之後再補。';
+
+  @override
+  String get partnerNeedName => '請填寫店名與聯絡電話。';
+
+  @override
+  String get partnerAddBiz => '上傳營業登記證';
+
+  @override
+  String get partnerAddMenu => '上傳菜單照片';
+
+  @override
+  String get partnerAttached => '已上傳。';
+
+  @override
+  String get closedNow => '已打烊';
+
+  @override
+  String get openOnly => '只看營業中的店家';
+
+  @override
+  String showClosed(int n) {
+    return '另有$n家已打烊的店';
+  }
+
+  @override
+  String continueWith(String name) {
+    return '使用$name繼續';
+  }
+
+  @override
+  String get orEmail => '或使用電子郵件';
+
+  @override
+  String get socialAgree => '繼續即表示你同意《使用條款》與《隱私權政策》。';
+
+  @override
+  String get loginCancelled => '已取消登入。';
+
+  @override
+  String get viewAsGuest => '查看顧客看到的畫面';
+
+  @override
+  String get ownerAlsoGuest => '你的店主帳號也能當作顧客帳號使用，「尋找」「推薦」「我的紀錄」分頁都可以逛。';
 }

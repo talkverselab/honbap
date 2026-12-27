@@ -274,5 +274,20 @@
   "dishFind": "{name} sunan mekânları bul",
   "dishKnownFor": "Meşhur yemeği",
   "dishKoreanName": "Korece adı",
-  "dishGuess": "Mekân adı ve türüne göre tahmin edildi; gerçek menü farklı olabilir."
+  "dishGuess": "Mekân adı ve türüne göre tahmin edildi; gerçek menü farklı olabilir.",
+  "partnerStoreName": "Mekan adı",
+  "partnerBizLater": "İşletme belgesini şimdi yüklemeniz şart değil, sonra ekleyebilirsiniz.",
+  "partnerNeedName": "Lütfen mekan adını ve telefon numarasını girin.",
+  "partnerAddBiz": "İşletme belgesini yükle",
+  "partnerAddMenu": "Menü fotoğraflarını yükle",
+  "partnerAttached": "Yüklendi.",
+  "closedNow": "Şu an kapalı",
+  "openOnly": "Yalnızca açık yerleri göster",
+  "showClosed": "{n} kapalı yeri de göster",
+  "continueWith": "{name} ile devam et",
+  "orEmail": "veya e-posta ile",
+  "socialAgree": "Devam ederek Kullanım Şartları'nı ve Gizlilik Politikası'nı kabul etmiş olursunuz.",
+  "loginCancelled": "Giriş iptal edildi.",
+  "viewAsGuest": "Müşterilerin gördüğü ekranı gör",
+  "ownerAlsoGuest": "İşletme hesabınız müşteri hesabı olarak da çalışır; Bul, Öneriler ve Günlüğüm sekmeleri sizin."
 }

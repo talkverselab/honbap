@@ -953,55 +953,54 @@ class AppLocalizationsMs extends AppLocalizations {
       'Diteka daripada nama dan kategori kedai, jadi menu sebenar mungkin berbeza.';
 
   @override
-  String get partnerStoreName => 'Store name';
+  String get partnerStoreName => 'Nama kedai';
 
   @override
   String get partnerBizLater =>
-      'You can skip the certificate now and add it later.';
+      'Anda tidak perlu memuat naik sijil perniagaan sekarang; boleh ditambah kemudian.';
 
   @override
-  String get partnerNeedName =>
-      'Please enter the store name and a phone number.';
+  String get partnerNeedName => 'Sila masukkan nama kedai dan nombor telefon.';
 
   @override
-  String get partnerAddBiz => 'Add business certificate';
+  String get partnerAddBiz => 'Muat naik sijil perniagaan';
 
   @override
-  String get partnerAddMenu => 'Add menu photos';
+  String get partnerAddMenu => 'Muat naik foto menu';
 
   @override
-  String get partnerAttached => 'Uploaded.';
+  String get partnerAttached => 'Berjaya dimuat naik.';
 
   @override
-  String get closedNow => 'Closed now';
+  String get closedNow => 'Tutup sekarang';
 
   @override
-  String get openOnly => 'Show open places only';
+  String get openOnly => 'Papar tempat yang buka sahaja';
 
   @override
   String showClosed(int n) {
-    return 'Also show $n closed places';
+    return 'Papar juga $n tempat yang tutup';
   }
 
   @override
   String continueWith(String name) {
-    return 'Continue with $name';
+    return 'Teruskan dengan $name';
   }
 
   @override
-  String get orEmail => 'or use email';
+  String get orEmail => 'atau guna e-mel';
 
   @override
   String get socialAgree =>
-      'By continuing you agree to the Terms of Use and Privacy Policy.';
+      'Dengan meneruskan, anda bersetuju dengan Terma Penggunaan dan Dasar Privasi.';
 
   @override
-  String get loginCancelled => 'Sign-in was cancelled.';
+  String get loginCancelled => 'Log masuk dibatalkan.';
 
   @override
-  String get viewAsGuest => 'See how guests see it';
+  String get viewAsGuest => 'Lihat paparan pelanggan';
 
   @override
   String get ownerAlsoGuest =>
-      'Your owner account works as a guest account too — the Find, Picks and My Log tabs are all yours.';
+      'Akaun pemilik anda juga boleh digunakan sebagai akaun pelanggan — tab Cari, Cadangan dan Log Saya ada untuk anda.';
 }

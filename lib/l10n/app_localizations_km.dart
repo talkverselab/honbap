@@ -946,55 +946,54 @@ class AppLocalizationsKm extends AppLocalizations {
       'នេះជាការស្មានពីឈ្មោះហាង និងប្រភេទ ដូច្នេះម៉ឺនុយពិតអាចខុសគ្នា។';
 
   @override
-  String get partnerStoreName => 'Store name';
+  String get partnerStoreName => 'ឈ្មោះហាង';
 
   @override
   String get partnerBizLater =>
-      'You can skip the certificate now and add it later.';
+      'មិនចាំបាច់មានវិញ្ញាបនបត្រអាជីវកម្មឥឡូវនេះទេ។ អ្នកអាចបញ្ចូលនៅពេលក្រោយ។';
 
   @override
-  String get partnerNeedName =>
-      'Please enter the store name and a phone number.';
+  String get partnerNeedName => 'សូមបញ្ចូលឈ្មោះហាង និងលេខទូរស័ព្ទ។';
 
   @override
-  String get partnerAddBiz => 'Add business certificate';
+  String get partnerAddBiz => 'បញ្ចូលវិញ្ញាបនបត្រអាជីវកម្ម';
 
   @override
-  String get partnerAddMenu => 'Add menu photos';
+  String get partnerAddMenu => 'បញ្ចូលរូបថតម៉ឺនុយ';
 
   @override
-  String get partnerAttached => 'Uploaded.';
+  String get partnerAttached => 'បានបញ្ចូលរួចហើយ។';
 
   @override
-  String get closedNow => 'Closed now';
+  String get closedNow => 'បិទឥឡូវនេះ';
 
   @override
-  String get openOnly => 'Show open places only';
+  String get openOnly => 'បង្ហាញតែកន្លែងដែលបើក';
 
   @override
   String showClosed(int n) {
-    return 'Also show $n closed places';
+    return 'បង្ហាញកន្លែងបិទ $n ផងដែរ';
   }
 
   @override
   String continueWith(String name) {
-    return 'Continue with $name';
+    return 'បន្តជាមួយ $name';
   }
 
   @override
-  String get orEmail => 'or use email';
+  String get orEmail => 'ឬប្រើអ៊ីមែល';
 
   @override
   String get socialAgree =>
-      'By continuing you agree to the Terms of Use and Privacy Policy.';
+      'ដោយបន្ត អ្នកយល់ព្រមតាមលក្ខខណ្ឌប្រើប្រាស់ និងគោលការណ៍ឯកជនភាព។';
 
   @override
-  String get loginCancelled => 'Sign-in was cancelled.';
+  String get loginCancelled => 'បានបោះបង់ការចូល។';
 
   @override
-  String get viewAsGuest => 'See how guests see it';
+  String get viewAsGuest => 'មើលអ្វីដែលភ្ញៀវឃើញ';
 
   @override
   String get ownerAlsoGuest =>
-      'Your owner account works as a guest account too — the Find, Picks and My Log tabs are all yours.';
+      'គណនីម្ចាស់ហាងក៏ប្រើជាគណនីភ្ញៀវបានដែរ។ សូមមើលផ្ទាំងស្វែងរក ការណែនាំ និងកំណត់ត្រារបស់ខ្ញុំ ដូចភ្ញៀវ។';
 }

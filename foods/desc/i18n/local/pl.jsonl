@@ -1,0 +1,244 @@
+{"name": "통닭", "local": "Kurczak smażony w całości (tongdak)"}
+{"name": "튀김", "local": "Twigim (przekąski smażone w cieście)"}
+{"name": "만두", "local": "Pierożki koreańskie (mandu)"}
+{"name": "순대국", "local": "Zupa z kaszanką (sundae-guk)"}
+{"name": "돈가스", "local": "Kotlet schabowy po koreańsku (donkkaseu)"}
+{"name": "볶음밥", "local": "Smażony ryż (bokkeum-bap)"}
+{"name": "꼬치", "local": "Szaszłyki (kkochi)"}
+{"name": "양꼬치", "local": "Szaszłyki z jagnięciny (yang-kkochi)"}
+{"name": "도시락", "local": "Dosirak (koreański lunchbox)"}
+{"name": "순대", "local": "Kaszanka koreańska (sundae)"}
+{"name": "감자전", "local": "Placek ziemniaczany po koreańsku (gamja-jeon)"}
+{"name": "어묵", "local": "Placki rybne (eomuk)"}
+{"name": "곱창", "local": "Gopchang (grillowane jelita)"}
+{"name": "새우튀김", "local": "Krewetki smażone w cieście (saeu-twigim)"}
+{"name": "양갈비", "local": "Żeberka jagnięce (yang-galbi)"}
+{"name": "계란찜", "local": "Jajka na parze (gyeran-jjim)"}
+{"name": "육회", "local": "Tatar wołowy po koreańsku (yukhoe)"}
+{"name": "목살", "local": "Karkówka z grilla (moksal)"}
+{"name": "카츠", "local": "Katsu (japoński kotlet panierowany)"}
+{"name": "김치볶음밥", "local": "Smażony ryż z kimchi"}
+{"name": "두부밥", "local": "Dubu-bap (smażone tofu nadziewane ryżem)"}
+{"name": "보리밥", "local": "Ryż z jęczmieniem (boribap)"}
+{"name": "손만두", "local": "Ręcznie lepione pierożki (son-mandu)"}
+{"name": "탕수육", "local": "Wieprzowina w sosie słodko-kwaśnym (tangsuyuk)"}
+{"name": "족발", "local": "Golonka po koreańsku (jokbal)"}
+{"name": "옛날통닭", "local": "Kurczak smażony w całości, po staremu (yennal-tongdak)"}
+{"name": "샐러드빵", "local": "Bułka z sałatką"}
+{"name": "소금빵", "local": "Bułka z solą (shio-pan)"}
+{"name": "생선구이", "local": "Ryba z grilla (saengseon-gui)"}
+{"name": "닭튀김", "local": "Kawałki kurczaka smażone w panierce"}
+{"name": "닭구이", "local": "Kurczak z grilla (dak-gui)"}
+{"name": "볶음국수", "local": "Smażony makaron (bokkeum-guksu)"}
+{"name": "회초밥", "local": "Nigiri sushi z surową rybą (hoe-chobap)"}
+{"name": "계란탕", "local": "Zupa jajeczna (gyeran-tang)"}
+{"name": "계란빵", "local": "Bułeczka z jajkiem (gyeran-ppang)"}
+{"name": "숯불치킨", "local": "Kurczak z grilla węglowego (sutbul-chikin)"}
+{"name": "오징어튀김", "local": "Kalmary smażone w cieście (ojingeo-twigim)"}
+{"name": "튀김우동", "local": "Udon z tempurą (twigim-udon)"}
+{"name": "조개구이", "local": "Małże z grilla (jogae-gui)"}
+{"name": "식빵", "local": "Chleb tostowy"}
+{"name": "사이다", "local": "Napój cytrynowo-limonkowy (saida)"}
+{"name": "생선튀김", "local": "Smażona ryba (saengseon-twigim)"}
+{"name": "왕만두", "local": "Duże pierożki koreańskie (wang-mandu)"}
+{"name": "닭꼬치", "local": "Szaszłyki z kurczaka (dak-kkochi)"}
+{"name": "왕돈까스", "local": "Olbrzymi kotlet schabowy (wang-donkkaseu)"}
+{"name": "도넛", "local": "Donut"}
+{"name": "꼬치구이", "local": "Szaszłyki z grilla (kkochi-gui)"}
+{"name": "버섯튀김", "local": "Grzyby smażone w cieście (beoseot-twigim)"}
+{"name": "보리차", "local": "Herbata jęczmienna (bori-cha)"}
+{"name": "장어구이", "local": "Węgorz z grilla (jangeo-gui)"}
+{"name": "초코 우유", "local": "Mleko czekoladowe"}
+{"name": "생선국", "local": "Zupa rybna (saengseon-guk)"}
+{"name": "육회비빔밥", "local": "Bibimbap z tatarem wołowym (yukhoe-bibimbap)"}
+{"name": "손두부", "local": "Świeże domowe tofu (son-dubu)"}
+{"name": "고구마튀김", "local": "Bataty smażone w cieście (goguma-twigim)"}
+{"name": "딸기 우유", "local": "Mleko truskawkowe"}
+{"name": "찹쌀순대", "local": "Kaszanka z kleistym ryżem (chapssal-sundae)"}
+{"name": "옥수수차", "local": "Herbata z prażonej kukurydzy (oksusu-cha)"}
+{"name": "수제돈까스", "local": "Domowy kotlet schabowy (donkkaseu)"}
+{"name": "간장치킨", "local": "Kurczak smażony w glazurze sojowo-czosnkowej (ganjang)"}
+{"name": "전복죽", "local": "Jeonbok-juk (kleik ryżowy ze słuchotką)"}
+{"name": "함박스테이크", "local": "Kotlet mielony w sosie (hamburg steak)"}
+{"name": "마늘치킨", "local": "Kurczak smażony w sosie czosnkowym (maneul)"}
+{"name": "쌀밥", "local": "Biały ryż"}
+{"name": "고로케", "local": "Krokiet koreański (goroke)"}
+{"name": "순살치킨", "local": "Kurczak smażony bez kości (sunsal)"}
+{"name": "삼합", "local": "Samhap (fermentowana raja, wieprzowina i kimchi)"}
+{"name": "두부튀김", "local": "Tofu smażone w głębokim tłuszczu (dubu-twigim)"}
+{"name": "옥수수빵", "local": "Chleb kukurydziany"}
+{"name": "떡꼬치", "local": "Szaszłyki z klusek ryżowych (tteok-kkochi)"}
+{"name": "회전초밥", "local": "Sushi z taśmy"}
+{"name": "파닭", "local": "Kurczak smażony z dymką (padak)"}
+{"name": "수제만두", "local": "Domowe pierożki koreańskie (mandu)"}
+{"name": "월남쌈", "local": "Wietnamskie rolki z papieru ryżowego (wolnam-ssam)"}
+{"name": "유부초밥", "local": "Inari sushi (yubu-chobap)"}
+{"name": "모닝빵", "local": "Miękka bułeczka (morning bread)"}
+{"name": "유자차", "local": "Herbata z yuzu (yuja-cha)"}
+{"name": "메밀차", "local": "Herbata gryczana (memil-cha)"}
+{"name": "매실차", "local": "Herbata z zielonej śliwki (maesil-cha)"}
+{"name": "등갈비", "local": "Żeberka wieprzowe (deung-galbi)"}
+{"name": "병천순대", "local": "Kaszanka z warzywami z Byeongcheon (sundae)"}
+{"name": "철판구이", "local": "Teppanyaki (cheolpan-gui)"}
+{"name": "꽈배기", "local": "Skręcany pączek w cukrze (kkwabaegi)"}
+{"name": "생강차", "local": "Herbata imbirowa (saenggang-cha)"}
+{"name": "양탕", "local": "Yangtang"}
+{"name": "옛날돈까스", "local": "Kotlet schabowy po staremu (yennal-donkkaseu)"}
+{"name": "등심", "local": "Antrykot wołowy (deungsim)"}
+{"name": "안심", "local": "Polędwica wołowa (ansim)"}
+{"name": "살치살", "local": "Salchisal (marmurkowa wołowina z rozbratla)"}
+{"name": "우삼겹", "local": "Boczek wołowy w cienkich plastrach (usamgyeop)"}
+{"name": "염통", "local": "Grillowane serca (yeomtong)"}
+{"name": "꽃등심", "local": "Antrykot mocno marmurkowy (kkot-deungsim)"}
+{"name": "채끝", "local": "Rostbef wołowy (chaekkeut)"}
+{"name": "부채살", "local": "Łopatka wołowa (buchaesal)"}
+{"name": "치마살", "local": "Łata wołowa (chimasal)"}
+{"name": "우설", "local": "Ozór wołowy (useol)"}
+{"name": "앞다리살", "local": "Łopatka wieprzowa (apdarisal)"}
+{"name": "닭똥집", "local": "Żołądki drobiowe (dak-ttongjip)"}
+{"name": "한우육회", "local": "Tatar z koreańskiej wołowiny (hanu yukhoe)"}
+{"name": "생등심", "local": "Świeży antrykot wołowy (saeng-deungsim)"}
+{"name": "생오리구이", "local": "Kaczka z grilla (ori-gui)"}
+{"name": "훈제오리", "local": "Wędzona kaczka (hunje-ori)"}
+{"name": "공기밥", "local": "Miseczka ryżu"}
+{"name": "라면사리", "local": "Dodatkowy makaron instant (ramyeon-sari)"}
+{"name": "우동사리", "local": "Dodatkowy makaron udon"}
+{"name": "당면사리", "local": "Dodatkowy makaron szklany (dangmyeon-sari)"}
+{"name": "치즈추가", "local": "Dodatkowy ser"}
+{"name": "날치알밥", "local": "Nalchial-bap (ryż z ikrą ryby latającej)"}
+{"name": "쌈채소", "local": "Sałata i liście do zawijania (ssam)"}
+{"name": "떡사리", "local": "Dodatkowe kluski ryżowe (tteok-sari)"}
+{"name": "쫄면사리", "local": "Dodatkowy sprężysty makaron (jjolmyeon-sari)"}
+{"name": "칼국수사리", "local": "Dodatkowy makaron krojony (kalguksu-sari)"}
+{"name": "소면사리", "local": "Dodatkowy cienki makaron pszenny (somyeon-sari)"}
+{"name": "만두사리", "local": "Dodatkowe pierożki (mandu-sari)"}
+{"name": "치즈볶음밥", "local": "Smażony ryż z serem"}
+{"name": "흑미밥", "local": "Ryż z czarnym ryżem (heungmi-bap)"}
+{"name": "잡곡밥", "local": "Ryż wielozbożowy (japgok-bap)"}
+{"name": "계란말이", "local": "Omlet zwijany (gyeran-mari)"}
+{"name": "콘치즈", "local": "Kukurydza z serem (corn cheese)"}
+{"name": "감자사리", "local": "Dodatkowe ziemniaki"}
+{"name": "냉면사리", "local": "Dodatkowy zimny makaron (naengmyeon-sari)"}
+{"name": "햄사리", "local": "Dodatkowa szynka i kiełbaski"}
+{"name": "시금치나물", "local": "Szpinak przyprawiony po koreańsku (sigeumchi-namul)"}
+{"name": "어묵볶음", "local": "Smażone placki rybne (eomuk-bokkeum)"}
+{"name": "메추리알장조림", "local": "Jajka przepiórcze w sosie sojowym (jangjorim)"}
+{"name": "두부부침", "local": "Smażone tofu (dubu-buchim)"}
+{"name": "병맥주", "local": "Piwo butelkowe"}
+{"name": "음료수", "local": "Napój bezalkoholowy"}
+{"name": "생수", "local": "Woda butelkowana"}
+{"name": "과일소주", "local": "Soju owocowe"}
+{"name": "고량주", "local": "Kaoliang (wódka z sorgo)"}
+{"name": "연태고량주", "local": "Kaoliang z Yantai (wódka z sorgo)"}
+{"name": "오미자차", "local": "Herbata z cytryńca (omija-cha)"}
+{"name": "대추차", "local": "Herbata z głożyny (daechu-cha)"}
+{"name": "쌍화차", "local": "Herbata ziołowa (ssanghwa-cha)"}
+{"name": "꽃빵", "local": "Bułeczki na parze w kształcie kwiatu (kkot-ppang)"}
+{"name": "군만두", "local": "Pierożki smażone (gun-mandu)"}
+{"name": "물만두", "local": "Pierożki gotowane (mul-mandu)"}
+{"name": "찐만두", "local": "Pierożki na parze (jjin-mandu)"}
+{"name": "중국냉면", "local": "Zimny makaron po koreańsko-chińsku (jungguk naengmyeon)"}
+{"name": "새우볶음밥", "local": "Smażony ryż z krewetkami"}
+{"name": "삼선볶음밥", "local": "Smażony ryż z owocami morza po koreańsko-chińsku (samseon)"}
+{"name": "꿔바로우", "local": "Guo bao rou (chrupiąca wieprzowina w sosie słodko-kwaśnym)"}
+{"name": "동파육", "local": "Boczek Dongpo (duszony, dongpo rou)"}
+{"name": "찹쌀탕수육", "local": "Wieprzowina w cieście z kleistego ryżu, sos słodko-kwaśny (tangsuyuk)"}
+{"name": "치즈라면", "local": "Ramyeon z serem"}
+{"name": "떡라면", "local": "Ramyeon z kluskami ryżowymi (tteok-ramyeon)"}
+{"name": "만두라면", "local": "Ramyeon z pierożkami (mandu-ramyeon)"}
+{"name": "참치김밥", "local": "Gimbap z tuńczykiem"}
+{"name": "치즈김밥", "local": "Gimbap z serem"}
+{"name": "돈까스김밥", "local": "Gimbap z kotletem schabowym"}
+{"name": "순대볶음", "local": "Smażona kaszanka koreańska (sundae-bokkeum)"}
+{"name": "모둠튀김", "local": "Mieszanka przekąsek w cieście (modum-twigim)"}
+{"name": "해물라면", "local": "Ramyeon z owocami morza"}
+{"name": "야채김밥", "local": "Gimbap warzywny"}
+{"name": "소고기김밥", "local": "Gimbap z wołowiną"}
+{"name": "불고기김밥", "local": "Gimbap z bulgogi"}
+{"name": "김치김밥", "local": "Gimbap z kimchi"}
+{"name": "땡초김밥", "local": "Gimbap z ostrym chili (ttaengcho)"}
+{"name": "멸치김밥", "local": "Gimbap z anchois"}
+{"name": "스팸김밥", "local": "Gimbap ze Spamem"}
+{"name": "계란김밥", "local": "Gimbap z jajkiem"}
+{"name": "누드김밥", "local": "Gimbap odwrócony (nudeu)"}
+{"name": "삼각김밥", "local": "Samgak gimbap (trójkąt ryżowy w wodorostach)"}
+{"name": "떡튀순", "local": "Tteok-twi-sun (zestaw: tteokbokki, smażone przekąski i kaszanka)"}
+{"name": "오뎅탕", "local": "Odeng-tang (zupa z plackami rybnymi)"}
+{"name": "어묵탕", "local": "Zupa z plackami rybnymi (eomuk-tang)"}
+{"name": "판모밀", "local": "Zimna soba na tacce (pan-momil)"}
+{"name": "냉모밀", "local": "Soba w zimnym bulionie (naeng-momil)"}
+{"name": "유부우동", "local": "Udon ze smażonym tofu (yubu-udong)"}
+{"name": "냉우동", "local": "Zimny udon (naeng-udong)"}
+{"name": "야끼만두", "local": "Chrupiące smażone pierożki (yakki-mandu)"}
+{"name": "납작만두", "local": "Płaskie pierożki z Daegu (napjak-mandu)"}
+{"name": "고기만두", "local": "Pierożki z mięsem (gogi-mandu)"}
+{"name": "김치만두", "local": "Pierożki z kimchi (kimchi-mandu)"}
+{"name": "튀김만두", "local": "Pierożki smażone w głębokim tłuszczu (twigim-mandu)"}
+{"name": "치즈돈까스", "local": "Kotlet schabowy z serem (donkkaseu)"}
+{"name": "김치라면", "local": "Ramyeon z kimchi"}
+{"name": "전복삼계탕", "local": "Jeonbok-samgyetang (rosół z żeń-szeniem i słuchotką)"}
+{"name": "춘천막국수", "local": "Chuncheon-makguksu (makaron gryczany z Chuncheon)"}
+{"name": "평양 온반", "local": "Pyeongyang-onban (zupa z kurczakiem i ryżem po pjongjańsku)"}
+{"name": "양다리구이", "local": "Pieczony udziec jagnięcy (yangdari-gui)"}
+{"name": "닭날개구이", "local": "Grillowane skrzydełka kurczaka"}
+{"name": "닭껍질튀김", "local": "Smażona skórka z kurczaka"}
+{"name": "숯불양념치킨", "local": "Kurczak z grilla węglowego w ostrej glazurze (yangnyeom)"}
+{"name": "구이통닭", "local": "Kurczak pieczony w całości (gui-tongdak)"}
+{"name": "전기구이통닭", "local": "Kurczak z rożna (jeongigui-tongdak)"}
+{"name": "바베큐통닭", "local": "Cały kurczak barbecue (tongdak)"}
+{"name": "마늘통닭", "local": "Cały kurczak w sosie czosnkowym (maneul-tongdak)"}
+{"name": "한방통닭", "local": "Cały kurczak z ziołami (hanbang-tongdak)"}
+{"name": "전주비빔밥", "local": "Jeonju-bibimbap (bibimbap z Jeonju)"}
+{"name": "진주비빔밥", "local": "Jinju-bibimbap (bibimbap z Jinju)"}
+{"name": "백암순대", "local": "Kaszanka z Baegam (sundae)"}
+{"name": "호두과자", "local": "Ciasteczka z orzechem włoskim (hodu-gwaja)"}
+{"name": "찹쌀도넛", "local": "Pączek z mąki z kleistego ryżu (chapssal-doneot)"}
+{"name": "꽈배기 도넛", "local": "Skręcany donut (kkwabaegi)"}
+{"name": "핫바", "local": "Hot bar (placek rybny na patyku)"}
+{"name": "즉석우동", "local": "Szybki udon (jeukseok-udong)"}
+{"name": "단팥빵", "local": "Bułka z pastą z czerwonej fasoli (danpat-ppang)"}
+{"name": "소보로빵", "local": "Bułka z kruszonką orzechową (soboro)"}
+{"name": "소라빵", "local": "Rożek z kremem (sora-ppang)"}
+{"name": "캐러멜 푸딩", "local": "Flan karmelowy (pudding)"}
+{"name": "로쿰", "local": "Rachatłukum (lokum)"}
+{"name": "치르케 파프리카시", "local": "Paprykarz z kurczaka po węgiersku"}
+{"name": "퀴르퇴슈 칼라치(굴뚝빵)", "local": "Kurtoszkołacz (węgierski kołacz kominowy)"}
+{"name": "비프 스트로가노프", "local": "Boeuf Strogonow"}
+{"name": "피로시키", "local": "Pirożki (rosyjskie pieczone lub smażone pierożki)"}
+{"name": "솔랸카", "local": "Solanka (rosyjska zupa)"}
+{"name": "굴구이", "local": "Ostrygi z grilla (gul-gui)"}
+{"name": "도삭면", "local": "Dao xiao mian (makaron strugany nożem)"}
+{"name": "달걀볶음밥", "local": "Smażony ryż z jajkiem"}
+{"name": "멍게비빔밥", "local": "Meongge-bibimbap (bibimbap z żachwą)"}
+{"name": "오이냉국", "local": "Chłodnik ogórkowy po koreańsku (oi-naengguk)"}
+{"name": "가지볶음", "local": "Smażony bakłażan (gaji-bokkeum)"}
+{"name": "애호박볶음", "local": "Smażona cukinia (aehobak-bokkeum)"}
+{"name": "감자조림", "local": "Ziemniaki duszone w sosie sojowym (gamja-jorim)"}
+{"name": "냉채족발", "local": "Sałatka z zimnej golonki (naengchae-jokbal)"}
+{"name": "고등어구이", "local": "Makrela z grilla (godeungeo-gui)"}
+{"name": "전복구이", "local": "Słuchotki z grilla (jeonbok-gui)"}
+{"name": "전복장", "local": "Jeonbok-jang (słuchotki w sosie sojowym)"}
+{"name": "구기자차", "local": "Herbata z owoców goji (gugija-cha)"}
+{"name": "꽃차", "local": "Herbata kwiatowa (kkot-cha)"}
+{"name": "모과차", "local": "Herbata z pigwy (mogwa-cha)"}
+{"name": "인삼차", "local": "Herbata z żeń-szenia (insam-cha)"}
+{"name": "홍삼차", "local": "Herbata z czerwonego żeń-szenia (hongsam-cha)"}
+{"name": "꿀차", "local": "Herbata z miodem"}
+{"name": "콩밥", "local": "Ryż z fasolą (kongbap)"}
+{"name": "치킨무", "local": "Marynowana rzodkiew do kurczaka"}
+{"name": "온모밀", "local": "Soba w gorącym bulionie (on-momil)"}
+{"name": "날치알김밥", "local": "Gimbap z ikrą ryby latającej"}
+{"name": "김치우동", "local": "Udon z kimchi"}
+{"name": "명란크림파스타", "local": "Makaron w sosie śmietanowym z ikrą mintaja (myeongnan)"}
+{"name": "낙지볶음밥", "local": "Ostry smażony ryż z ośmiorniczką"}
+{"name": "닭갈비볶음밥", "local": "Smażony ryż z ostrym kurczakiem (dak-galbi)"}
+{"name": "불고기볶음밥", "local": "Smażony ryż z wołowiną bulgogi"}
+{"name": "소고기볶음밥", "local": "Smażony ryż z wołowiną"}
+{"name": "참치볶음밥", "local": "Smażony ryż z tuńczykiem"}
+{"name": "해물볶음밥", "local": "Smażony ryż z owocami morza"}
+{"name": "햄볶음밥", "local": "Smażony ryż z szynką wieprzową"}
+{"name": "마늘볶음밥", "local": "Smażony ryż z czosnkiem"}
+{"name": "볶음김치", "local": "Bokkeum-kimchi (smażone kimchi)"}
+{"name": "김치말이국수", "local": "Kimchi-mari Guksu (makaron w zimnym bulionie z kimchi)"}
+{"name": "김치수제비", "local": "Kimchi Sujebi (zupa z rwanymi kluskami na kimchi)"}
+{"name": "깨찰빵", "local": "Kkae-chalppang (bułka sezamowa z mąki z ryżu kleistego)"}

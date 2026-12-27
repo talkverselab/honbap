@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>Label</key><string>com.talkverse.honbap-backup</string>
+  <key>ProgramArguments</key><array><string>/bin/zsh</string><string>/Users/talkverse/honbap/tools/backup/serve.sh</string></array>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>ThrottleInterval</key><integer>20</integer>
+  <key>StandardOutPath</key><string>/Users/talkverse/logs/honbap/backup-serve.log</string>
+  <key>StandardErrorPath</key><string>/Users/talkverse/logs/honbap/backup-serve.log</string>
+</dict></plist>

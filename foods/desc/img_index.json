@@ -4193,5 +4193,10598 @@
 "same": [],
 "image": "foods/500.jpg",
 "source": "grok-style-i-2026-12-15"
+},
+{
+"no": 501,
+"name": "가쿠 하이볼",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/501.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 502,
+"name": "간바레 오토상",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/502.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 503,
+"name": "감홍로",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/503.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 504,
+"name": "경주법주",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/504.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 505,
+"name": "고구마소주",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/505.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 506,
+"name": "고소리술",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/506.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 507,
+"name": "과실주",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/507.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 508,
+"name": "교동법주",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/508.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 509,
+"name": "국순당 막걸리",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/509.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 510,
+"name": "금정산성막걸리",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/510.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 511,
+"name": "기쿠마사무네",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/511.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 512,
+"name": "긴조",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/512.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 513,
+"name": "나마자케",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/513.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 514,
+"name": "느린마을 막걸리",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/514.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 515,
+"name": "니고리자케",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/515.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 516,
+"name": "다이긴조",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/516.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 517,
+"name": "닷사이",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/517.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 518,
+"name": "대통대잎술",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/518.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 519,
+"name": "도쿠리",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/519.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 520,
+"name": "라임 하이볼",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/520.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 521,
+"name": "레몬 하이볼",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/521.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 522,
+"name": "리큐르",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/522.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 523,
+"name": "마루",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/523.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 524,
+"name": "말차 하이볼",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/524.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 525,
+"name": "매실 하이볼",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/525.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 526,
+"name": "머루주",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/526.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 527,
+"name": "면천두견주",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/527.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 528,
+"name": "문경바람",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/528.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 529,
+"name": "문배주",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/529.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 530,
+"name": "밤막걸리",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/530.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 531,
+"name": "보리소주",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/531.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 532,
+"name": "복순도가 손막걸리",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/532.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 533,
+"name": "복숭아 하이볼",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/533.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 534,
+"name": "불로막걸리",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/534.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 535,
+"name": "산토리 하이볼",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/535.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 536,
+"name": "생탁",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/536.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 537,
+"name": "서울의 밤",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/537.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 538,
+"name": "소주 하이볼",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/538.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 539,
+"name": "솔송주",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/539.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 540,
+"name": "송화백일주",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/540.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 541,
+"name": "쇼치쿠바이",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/541.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 542,
+"name": "스이게이",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/542.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 543,
+"name": "스파클링 사케",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/543.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 544,
+"name": "아츠캉",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/544.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 545,
+"name": "안동소주",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/545.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 546,
+"name": "알밤막걸리",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/546.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 547,
+"name": "약주",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/547.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 548,
+"name": "얼그레이 하이볼",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/548.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 549,
+"name": "오니고로시",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/549.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 550,
+"name": "오메기술",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/550.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 551,
+"name": "오미로제",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/551.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 552,
+"name": "오미자주",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/552.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 553,
+"name": "옥수수막걸리",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/553.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 554,
+"name": "우롱하이",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/554.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 555,
+"name": "우메사와",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/555.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 556,
+"name": "우메슈",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/556.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 557,
+"name": "원소주",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/557.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 558,
+"name": "월계관",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/558.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 559,
+"name": "유자 하이볼",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/559.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 560,
+"name": "유자막걸리",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/560.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 561,
+"name": "유자사와",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/561.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 562,
+"name": "유자슈",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/562.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 563,
+"name": "이강주",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/563.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 564,
+"name": "이동막걸리",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/564.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 565,
+"name": "이화주",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/565.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 566,
+"name": "인삼주",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/566.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 567,
+"name": "일본 위스키",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/567.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 568,
+"name": "일품진로",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/568.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 569,
+"name": "자몽 하이볼",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/569.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 570,
+"name": "자몽사와",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/570.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 571,
+"name": "잔사케",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/571.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 572,
+"name": "잣막걸리",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/572.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 573,
+"name": "장수막걸리",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/573.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 574,
+"name": "잭다니엘 하이볼",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/574.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 575,
+"name": "잭콕",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/575.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 576,
+"name": "전통주 하이볼",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/576.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 577,
+"name": "제임슨 하이볼",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/577.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 578,
+"name": "조니워커 하이볼",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/578.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 579,
+"name": "죠젠미즈노고토시",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/579.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 580,
+"name": "죽력고",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/580.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 581,
+"name": "준마이",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/581.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 582,
+"name": "준마이긴조",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/582.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 583,
+"name": "준마이다이긴조",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/583.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 584,
+"name": "증류식 소주",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/584.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 585,
+"name": "지평막걸리",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/585.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 586,
+"name": "진도홍주",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/586.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 587,
+"name": "진저 하이볼",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/587.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 588,
+"name": "짐빔 하이볼",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/588.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 589,
+"name": "청주",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/589.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 590,
+"name": "청포도 하이볼",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/590.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 591,
+"name": "추사",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/591.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 592,
+"name": "츄하이",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/592.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 593,
+"name": "칼피스사와",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/593.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 594,
+"name": "콜라 하이볼",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/594.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 595,
+"name": "쿠보타",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/595.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 596,
+"name": "탁주",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/596.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 597,
+"name": "토끼소주",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/597.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 598,
+"name": "토닉 하이볼",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/598.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 599,
+"name": "팩사케",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/599.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 600,
+"name": "하쿠츠루",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/600.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 601,
+"name": "한산소곡주",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/601.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 602,
+"name": "핫카이산",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/602.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 603,
+"name": "해창막걸리",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/603.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 604,
+"name": "혼조조",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/604.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 605,
+"name": "화요",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/605.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 606,
+"name": "히레사케",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/606.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 607,
+"name": "LA갈비",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/607.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 608,
+"name": "가브리살",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/608.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 609,
+"name": "간짜장",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/609.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 610,
+"name": "갈매기살",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/610.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 611,
+"name": "갈비본살",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/611.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 612,
+"name": "감자사리",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/612.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 613,
+"name": "감자수제비",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/613.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 614,
+"name": "감자옹심이",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/614.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 615,
+"name": "계란김밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/615.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 616,
+"name": "계란말이",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/616.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 617,
+"name": "고기만두",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/617.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 618,
+"name": "고량주",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/618.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 619,
+"name": "고추잡채밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/619.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 620,
+"name": "고추장삼겹살",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/620.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 621,
+"name": "고추짬뽕",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/621.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 622,
+"name": "곱도리탕",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/622.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 623,
+"name": "곱창구이",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/623.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 624,
+"name": "공기밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/624.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 625,
+"name": "공부가주",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/625.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 626,
+"name": "과일소주",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/626.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 627,
+"name": "군만두",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/627.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 628,
+"name": "굴국밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/628.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 629,
+"name": "굴짬뽕",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/629.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 630,
+"name": "궁중떡볶이",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/630.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 631,
+"name": "기스면",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/631.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 632,
+"name": "김가루",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/632.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 633,
+"name": "김말이",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/633.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 634,
+"name": "김치김밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/634.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 635,
+"name": "김치라면",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/635.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 636,
+"name": "김치만두",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/636.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 638,
+"name": "김치수제비",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/638.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 639,
+"name": "깐쇼새우",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/639.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 640,
+"name": "깐풍기",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/640.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 641,
+"name": "깐풍육",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/641.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 642,
+"name": "꼬리곰탕",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/642.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 643,
+"name": "꽃등심",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/643.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 644,
+"name": "꽃빵",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/644.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 645,
+"name": "꿔바로우",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/645.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 646,
+"name": "난자완스",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/646.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 647,
+"name": "납작만두",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/647.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 648,
+"name": "냉동삼겹살",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/648.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 649,
+"name": "냉면사리",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/649.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 650,
+"name": "냉모밀",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/650.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 651,
+"name": "냉우동",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/651.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 652,
+"name": "누드김밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/652.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 653,
+"name": "누룽지",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/653.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 654,
+"name": "누룽지탕",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/654.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 655,
+"name": "다슬기해장국",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/655.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 656,
+"name": "닭똥집",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/656.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 657,
+"name": "닭목살",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/657.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 658,
+"name": "당면사리",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/658.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 659,
+"name": "대창구이",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/659.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 660,
+"name": "대추차",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/660.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 661,
+"name": "도가니탕",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/661.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 662,
+"name": "도토리묵",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/662.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 663,
+"name": "돈까스김밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/663.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 664,
+"name": "동동주",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/664.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 665,
+"name": "동태찌개",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/665.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 666,
+"name": "동파육",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/666.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 667,
+"name": "돼지갈비살",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/667.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 669,
+"name": "돼지모둠",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/669.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 670,
+"name": "돼지불고기",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/670.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 671,
+"name": "돼지생갈비",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/671.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 672,
+"name": "두부부침",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/672.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 673,
+"name": "들기름막국수",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/673.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 674,
+"name": "들깨칼국수",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/674.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 675,
+"name": "등심",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/675.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 676,
+"name": "땡초김밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/676.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 677,
+"name": "떡국",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/677.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 678,
+"name": "떡라면",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/678.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 679,
+"name": "떡만둣국",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/679.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 680,
+"name": "떡사리",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/680.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 681,
+"name": "떡튀순",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/681.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 682,
+"name": "뚝배기계란찜",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/682.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 683,
+"name": "라면사리",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/683.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 684,
+"name": "라볶이",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/684.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 685,
+"name": "라조기",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/685.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 686,
+"name": "레모네이드",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/686.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 687,
+"name": "레몬사워",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/687.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 688,
+"name": "마파두부",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/688.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 689,
+"name": "마파두부밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/689.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 690,
+"name": "만두라면",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/690.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 691,
+"name": "만두사리",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/691.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 692,
+"name": "맛탕",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/692.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 693,
+"name": "매실주",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/693.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 694,
+"name": "매화수",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/694.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 695,
+"name": "메기탕",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/695.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 696,
+"name": "메추리알장조림",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/696.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 697,
+"name": "멸치김밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/697.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 698,
+"name": "멸치볶음",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/698.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 699,
+"name": "명이나물",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/699.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 700,
+"name": "모둠구이",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/700.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 701,
+"name": "모둠튀김",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/701.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 702,
+"name": "목전지",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/702.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 703,
+"name": "무국",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/703.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 704,
+"name": "무알콜맥주",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/704.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 705,
+"name": "묵사발",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/705.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 706,
+"name": "물떡",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/706.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 707,
+"name": "물막국수",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/707.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 708,
+"name": "물만두",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/708.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 709,
+"name": "물쫄면",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/709.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 710,
+"name": "뭉티기",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/710.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 711,
+"name": "미숫가루",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/711.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 712,
+"name": "미역줄기볶음",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/712.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 713,
+"name": "바닐라라떼",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/713.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 714,
+"name": "백세주",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/714.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 715,
+"name": "백짬뽕",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/715.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 717,
+"name": "병맥주",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/717.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 718,
+"name": "복국",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/718.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 719,
+"name": "복분자주",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/719.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 720,
+"name": "볶음김치",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/720.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 721,
+"name": "볶음짬뽕",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/721.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 722,
+"name": "볶짜면",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/722.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 723,
+"name": "부채살",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/723.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 724,
+"name": "부추잡채",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/724.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 725,
+"name": "북어국",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/725.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 726,
+"name": "불고기김밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/726.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 727,
+"name": "비빔당면",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/727.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 728,
+"name": "비빔막국수",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/728.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 729,
+"name": "비빔쫄면",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/729.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 730,
+"name": "뼈다귀해장국",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/730.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 731,
+"name": "사천짜장",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/731.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 732,
+"name": "산사춘",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/732.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 733,
+"name": "살치살",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/733.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 734,
+"name": "삼각김밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/734.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 735,
+"name": "삼선볶음밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/735.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 736,
+"name": "삼선짜장",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/736.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 737,
+"name": "삼선짬뽕",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/737.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 738,
+"name": "새우볶음밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/738.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 739,
+"name": "생갈비",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/739.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 740,
+"name": "생등심",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/740.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 741,
+"name": "생막걸리",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/741.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 742,
+"name": "생오리구이",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/742.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 743,
+"name": "생태찌개",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/743.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 744,
+"name": "선지국밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/744.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 745,
+"name": "소갈비살",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/745.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 746,
+"name": "소고기김밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/746.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 747,
+"name": "소금구이",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/747.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 749,
+"name": "소면사리",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/749.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 750,
+"name": "송이덮밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/750.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 751,
+"name": "수정과",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/751.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 752,
+"name": "순대볶음",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/752.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 753,
+"name": "숯불닭갈비",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/753.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 754,
+"name": "스팸김밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/754.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 755,
+"name": "시금치나물",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/755.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 756,
+"name": "쌈무",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/756.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 757,
+"name": "쌈장",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/757.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 758,
+"name": "쌈채소",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/758.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 759,
+"name": "쌍화차",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/759.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 760,
+"name": "쑥국",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/760.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 761,
+"name": "아구탕",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/761.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 762,
+"name": "아이스 아메리카노",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/762.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 763,
+"name": "안심",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/763.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 764,
+"name": "안창살",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/764.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 765,
+"name": "알탕",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/765.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 766,
+"name": "앞다리살",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/766.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 767,
+"name": "야채김밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/767.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 769,
+"name": "양념갈비",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/769.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 770,
+"name": "양념막창",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/770.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 771,
+"name": "양념삼겹살",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/771.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 772,
+"name": "양념소갈비살",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/772.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 773,
+"name": "양장피",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/773.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 774,
+"name": "양파절임",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/774.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 775,
+"name": "어묵볶음",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/775.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 776,
+"name": "어묵탕",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/776.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 777,
+"name": "얼큰칼국수",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/777.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 778,
+"name": "업진살",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/778.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 779,
+"name": "연태고량주",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/779.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 780,
+"name": "연포탕",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/780.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 781,
+"name": "열무국수",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/781.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 782,
+"name": "열무냉면",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/782.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 783,
+"name": "염통",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/783.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 784,
+"name": "오겹살",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/784.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 785,
+"name": "오돌뼈",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/785.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 786,
+"name": "오리주물럭",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/786.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 787,
+"name": "오미자차",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/787.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 788,
+"name": "오이소박이",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/788.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 789,
+"name": "오향장육",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/789.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 790,
+"name": "우동사리",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/790.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 791,
+"name": "우삼겹",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/791.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 792,
+"name": "우설",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/792.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 793,
+"name": "유니짜장",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/793.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 794,
+"name": "유린기",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/794.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 795,
+"name": "유부우동",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/795.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 796,
+"name": "유산슬",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/796.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 797,
+"name": "유산슬밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/797.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 798,
+"name": "육사시미",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/798.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 799,
+"name": "음료수",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/799.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 800,
+"name": "이과두주",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/800.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 801,
+"name": "자몽에이드",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/801.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 802,
+"name": "잡곡밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/802.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 803,
+"name": "잡채밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/803.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 804,
+"name": "잡탕밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/804.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 805,
+"name": "재첩국",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/805.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 806,
+"name": "전가복",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/806.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 807,
+"name": "제로콜라",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/807.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 809,
+"name": "제육덮밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/809.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 810,
+"name": "주물럭",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/810.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 811,
+"name": "중국냉면",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/811.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 813,
+"name": "진저에일",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/813.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 814,
+"name": "진토닉",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/814.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 815,
+"name": "짜글이",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/815.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 816,
+"name": "짜장떡볶이",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/816.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 817,
+"name": "짜장라면",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/817.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 818,
+"name": "짜장밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/818.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 819,
+"name": "짬뽕라면",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/819.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 820,
+"name": "짬뽕밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/820.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 821,
+"name": "짬뽕순두부",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/821.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 822,
+"name": "짬짜면",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/822.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 823,
+"name": "쫄면사리",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/823.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 824,
+"name": "쫄볶이",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/824.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 825,
+"name": "찐만두",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/825.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 826,
+"name": "차돌짬뽕",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/826.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 827,
+"name": "참치김밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/827.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 828,
+"name": "참치마요덮밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/828.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 829,
+"name": "찹쌀탕수육",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/829.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 830,
+"name": "채끝",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/830.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 831,
+"name": "청포도에이드",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/831.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 832,
+"name": "청하",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/832.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 833,
+"name": "춘권",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/833.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 834,
+"name": "치마살",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/834.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 835,
+"name": "치즈김밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/835.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 836,
+"name": "치즈돈까스",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/836.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 837,
+"name": "치즈라면",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/837.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 838,
+"name": "치즈볶음밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/838.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 839,
+"name": "치즈추가",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/839.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 840,
+"name": "카페라떼",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/840.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 841,
+"name": "카푸치노",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/841.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 842,
+"name": "칼국수사리",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/842.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 843,
+"name": "칼제비",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/843.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 844,
+"name": "콘치즈",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/844.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 845,
+"name": "콩나물무침",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/845.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 846,
+"name": "콩자반",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/846.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 847,
+"name": "탕짜면",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/847.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 848,
+"name": "토닉워터",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/848.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 849,
+"name": "토시살",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/849.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 850,
+"name": "통갈매기살",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/850.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 851,
+"name": "통삼겹",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/851.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 852,
+"name": "튀김만두",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/852.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 853,
+"name": "특수부위",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/853.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 854,
+"name": "파절이",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/854.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 855,
+"name": "판모밀",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/855.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 856,
+"name": "팔보채",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/856.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 857,
+"name": "팥칼국수",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/857.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 858,
+"name": "폭탄계란찜",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/858.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 859,
+"name": "피처",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/859.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 860,
+"name": "한우모둠",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/860.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 861,
+"name": "한우육회",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/861.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 862,
+"name": "항정살",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/862.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 863,
+"name": "해물라면",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/863.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 864,
+"name": "해파리냉채",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/864.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 865,
+"name": "햄사리",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/865.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 866,
+"name": "황태해장국",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/866.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 867,
+"name": "후식냉면",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/867.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 868,
+"name": "훈제오리",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/868.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 869,
+"name": "흑미밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/869.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 870,
+"name": "대선",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/870.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 871,
+"name": "새로",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/871.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 872,
+"name": "생수",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/872.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 873,
+"name": "아사히",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/873.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 874,
+"name": "좋은데이",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/874.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 875,
+"name": "진로",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/875.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 876,
+"name": "참이슬",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/876.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 877,
+"name": "처음처럼",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/877.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 878,
+"name": "칭따오",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/878.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 879,
+"name": "카스",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/879.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 880,
+"name": "켈리",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/880.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 881,
+"name": "클라우드",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/881.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 882,
+"name": "테라",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/882.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 883,
+"name": "하이네켄",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/883.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 884,
+"name": "하이트",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/884.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 885,
+"name": "환타",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/885.jpg",
+"source": "grok-style-i-food_more"
+},
+{
+"no": 886,
+"name": "야마자키",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/886.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 887,
+"name": "이이치코",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/887.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 888,
+"name": "쿠로키리시마",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/888.jpg",
+"source": "grok-style-i-food_drink"
+},
+{
+"no": 889,
+"name": "가츠동",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/889.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 890,
+"name": "갈레트",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/890.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 891,
+"name": "감자 샐러드(독일식)",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/891.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 892,
+"name": "고르메 사브지",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/892.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 893,
+"name": "골롬브키",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/893.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 894,
+"name": "과바오",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/894.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 895,
+"name": "과카몰레",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/895.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 896,
+"name": "궁보계정",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/896.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 897,
+"name": "규동",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/897.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 898,
+"name": "그리스식 요거트와 꿀",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/898.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 899,
+"name": "그릭 샐러드",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/899.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 900,
+"name": "그린커리",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/900.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 901,
+"name": "기로스",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/901.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 902,
+"name": "꾸이띠유",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/902.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 903,
+"name": "나시 파당",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/903.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 904,
+"name": "나시고렝",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/904.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 905,
+"name": "나쵸",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/905.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 906,
+"name": "난",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/906.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 907,
+"name": "논(화덕빵)",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/907.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 908,
+"name": "놈반쪽",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/908.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 909,
+"name": "뉴욕 치즈케이크",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/909.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 910,
+"name": "니수아즈 샐러드",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/910.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 911,
+"name": "단빙",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/911.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 912,
+"name": "당고",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/912.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 913,
+"name": "대만식 도시락(볜당)",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/913.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 914,
+"name": "대만식 소금 닭튀김(옌수지)",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/914.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 915,
+"name": "도라야키",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/915.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 916,
+"name": "독일 맥주(바이스비어)",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/916.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 917,
+"name": "돈코츠라멘",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/917.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 918,
+"name": "돌마데스",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/918.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 919,
+"name": "딤섬 창펀",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/919.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 920,
+"name": "딤섬 하가우",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/920.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 921,
+"name": "딴짜이면",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/921.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 922,
+"name": "땀막훙",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/922.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 923,
+"name": "똠얌꿍",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/923.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 924,
+"name": "라그만",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/924.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 925,
+"name": "라씨",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/925.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 926,
+"name": "라자냐",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/926.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 927,
+"name": "라펫또(찻잎 샐러드)",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/927.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 928,
+"name": "라흐마준",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/928.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 929,
+"name": "랍",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/929.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 930,
+"name": "랑고시",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/930.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 931,
+"name": "래밍턴",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/931.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 932,
+"name": "레촌",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/932.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 933,
+"name": "로간조쉬",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/933.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 934,
+"name": "로띠",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/934.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 935,
+"name": "로스트구스",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/935.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 936,
+"name": "로쿰",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/936.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 937,
+"name": "록락",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/937.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 938,
+"name": "룸피아",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/938.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 939,
+"name": "리조또 알라 밀라네세",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/939.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 940,
+"name": "마끌루바",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/940.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 941,
+"name": "마르게리타 피자",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/941.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 942,
+"name": "마르타박",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/942.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 943,
+"name": "마살라 도사",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/943.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 944,
+"name": "마살라 차이",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/944.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 945,
+"name": "만사프",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/945.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 946,
+"name": "만터우",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/946.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 947,
+"name": "말차 파르페",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/947.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 948,
+"name": "망고빙수",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/948.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 949,
+"name": "맥앤치즈",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/949.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 950,
+"name": "멘테멘",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/950.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 951,
+"name": "모케카",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/951.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 952,
+"name": "모힝가",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/952.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 953,
+"name": "무사카",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/953.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 954,
+"name": "무타발(바바가누쉬)",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/954.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 955,
+"name": "무핑",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/955.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 956,
+"name": "미 고렝 마막",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/956.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 957,
+"name": "미고렝",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/957.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 958,
+"name": "미소시루",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/958.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 959,
+"name": "미얀마 카레 정식",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/959.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 960,
+"name": "미트로프",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/960.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 961,
+"name": "미트파이",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/961.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 962,
+"name": "바게트 샌드위치",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/962.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 963,
+"name": "바라문디 구이",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/963.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 964,
+"name": "바비큐 브리스킷",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/964.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 965,
+"name": "바우르삭",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/965.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 966,
+"name": "바이 삿 쯔룩",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/966.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 967,
+"name": "바칼라우 아 브라스",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/967.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 968,
+"name": "바쿠테",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/968.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 969,
+"name": "반짱느엉",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/969.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 970,
+"name": "방우스 튀김",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/970.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 971,
+"name": "버블티",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/971.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 972,
+"name": "버터 치킨 커리",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/972.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 973,
+"name": "베쉬바르막",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/973.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 974,
+"name": "베지마이트 토스트",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/974.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 975,
+"name": "보즈(몽골 찐만두)",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/975.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 976,
+"name": "봉골레 파스타",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/976.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 977,
+"name": "부리또",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/977.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 978,
+"name": "분리에우",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/978.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 979,
+"name": "브라트부어스트",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/979.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 980,
+"name": "브리가데이루",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/980.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 981,
+"name": "블리니",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/981.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 982,
+"name": "비고스",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/982.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 983,
+"name": "비테르발렌",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/983.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 984,
+"name": "비프 스트로가노프",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/984.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 985,
+"name": "빈스 온 토스트",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/985.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 986,
+"name": "빠에야 발렌시아나",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/986.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 987,
+"name": "사모사",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/987.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 988,
+"name": "사테 비훈",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/988.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 989,
+"name": "사테 아얌",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/989.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 990,
+"name": "삼사(화덕 만두)",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/990.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 991,
+"name": "상그리아",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/991.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 992,
+"name": "샤슬릭",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/992.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 993,
+"name": "샤오롱바오",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/993.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 994,
+"name": "샤와르마",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/994.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 995,
+"name": "샤프란 아이스크림",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/995.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 996,
+"name": "선데이 로스트",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/996.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 997,
+"name": "소시지 앤 매시",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/997.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 998,
+"name": "소시지(샹창)",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/998.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 999,
+"name": "소토 아얌",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/999.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1000,
+"name": "솔랸카",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1000.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1001,
+"name": "쇼르바",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1001.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1002,
+"name": "수블라키",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1002.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1003,
+"name": "수테차(밀크티)",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1003.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1004,
+"name": "슈니첼",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1004.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1005,
+"name": "슈바르츠발트 케이크",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1005.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1006,
+"name": "스콘과 크림티",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1006.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1007,
+"name": "스키야키",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1007.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1008,
+"name": "스테이크 프리트",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1008.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1009,
+"name": "스트롭와플",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1009.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1010,
+"name": "스파나코피타",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1010.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1011,
+"name": "시니강",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1011.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1012,
+"name": "시르니키",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1012.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1013,
+"name": "시미트",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1013.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1014,
+"name": "시시그",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1014.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1015,
+"name": "시우마이",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1015.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1016,
+"name": "실로그",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1016.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1017,
+"name": "쏸라펀",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1017.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1018,
+"name": "아도보",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1018.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1019,
+"name": "아랍 커피와 대추야자",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1019.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1020,
+"name": "아목",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1020.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1021,
+"name": "아사이 볼",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1021.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1022,
+"name": "아쉬 레쉬테",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1022.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1023,
+"name": "아얌 고렝",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1023.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1024,
+"name": "아이란",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1024.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1025,
+"name": "아인토프",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1025.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1026,
+"name": "아펠슈트루델",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1026.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1027,
+"name": "애플파이",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1027.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1028,
+"name": "야키토리",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1028.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1029,
+"name": "어향육사",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1029.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1030,
+"name": "에그와플(까이단자이)",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1030.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1031,
+"name": "에그타르트(홍콩식)",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1031.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1032,
+"name": "에르텐수프",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1032.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1033,
+"name": "에클레어",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1033.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1034,
+"name": "엔칠라다",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1034.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1035,
+"name": "오노카우쉐",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1035.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1036,
+"name": "오니기리",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1036.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1037,
+"name": "오람",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1037.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1038,
+"name": "오르 루악(굴전)",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1038.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1039,
+"name": "오소부코",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1039.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1040,
+"name": "오쉬(플롭)",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1040.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1041,
+"name": "오야코동",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1041.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1042,
+"name": "올리비에 샐러드",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1042.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1043,
+"name": "완탕면",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1043.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1044,
+"name": "요우티아오와 또우장",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1044.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1045,
+"name": "우나기동",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1045.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1046,
+"name": "우육면(란저우 라멘)",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1046.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1047,
+"name": "월병",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1047.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1048,
+"name": "이들리",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1048.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1049,
+"name": "이스켄데르 케밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1049.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1050,
+"name": "일본식 아침 정식",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1050.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1051,
+"name": "잉글리시 브렉퍼스트",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1051.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1052,
+"name": "자우어크라우트와 소시지",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1052.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1053,
+"name": "자장면(중국식)",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1053.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1054,
+"name": "정어리 구이",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1054.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1055,
+"name": "조제 케밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1055.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1056,
+"name": "주레크",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1056.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1057,
+"name": "지엔빙",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1057.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1058,
+"name": "차나마살라",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1058.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1059,
+"name": "차슈판",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1059.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1060,
+"name": "차지키",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1060.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1061,
+"name": "차퀘테우",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1061.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1062,
+"name": "첸돌",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1062.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1063,
+"name": "첼로 케밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1063.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1064,
+"name": "초이왕",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1064.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1065,
+"name": "촘방",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1065.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1066,
+"name": "치킨 윙",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1066.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1067,
+"name": "칠레스 엔 노가다",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1067.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1068,
+"name": "칠리크랩",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1068.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1069,
+"name": "카놀리",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1069.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1070,
+"name": "카레카레",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1070.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1071,
+"name": "카야토스트",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1071.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1072,
+"name": "카오니여우(찹쌀밥)",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1072.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1073,
+"name": "카오삐악센",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1073.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1074,
+"name": "카오팟",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1074.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1075,
+"name": "카우두 베르드",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1075.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1076,
+"name": "카프레세",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1076.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1077,
+"name": "캅사",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1077.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1078,
+"name": "커리부어스트",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1078.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1079,
+"name": "케밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1079.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1080,
+"name": "코브 샐러드",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1080.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1081,
+"name": "코시냐",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1081.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1082,
+"name": "코티지 파이",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1082.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1083,
+"name": "콘지(죽)",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1083.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1084,
+"name": "쾨프테",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1084.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1085,
+"name": "쿠나파",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1085.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1086,
+"name": "쿠미스",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1086.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1087,
+"name": "쿠이르닥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1087.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1088,
+"name": "퀘사디아",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1088.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1089,
+"name": "크레페",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1089.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1090,
+"name": "크렘 브륄레",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1090.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1091,
+"name": "크로케타",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1091.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1092,
+"name": "크로크무슈",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1092.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1093,
+"name": "클레이팟 라이스",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1093.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1094,
+"name": "키슈 로렌",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1094.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1095,
+"name": "키엘바사",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1095.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1096,
+"name": "타딕",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1096.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1097,
+"name": "타르트 타탱",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1097.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1098,
+"name": "타말레",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1098.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1099,
+"name": "타불레",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1099.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1100,
+"name": "타코 알 파스토르",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1100.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1101,
+"name": "타파스 모둠",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1101.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1102,
+"name": "탄두리 치킨",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1102.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1103,
+"name": "탈리",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1103.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1104,
+"name": "태국식 밀크티",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1104.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1105,
+"name": "테 타릭",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1105.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1106,
+"name": "토마토 달걀볶음",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1106.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1107,
+"name": "튀르키예 아침상",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1107.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1108,
+"name": "튀르키예 홍차",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1108.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1109,
+"name": "파니니",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1109.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1110,
+"name": "파니르 티카",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1110.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1111,
+"name": "파블로바",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1111.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1112,
+"name": "파인애플번",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1112.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1113,
+"name": "파인애플케이크",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1113.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1114,
+"name": "파타타스 브라바스",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1114.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1115,
+"name": "판싯",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1115.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1116,
+"name": "팔라펠",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1116.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1117,
+"name": "팟씨유",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1117.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1118,
+"name": "팟카파오무쌉",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1118.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1119,
+"name": "팟타이",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1119.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1120,
+"name": "팡 지 케이주",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1120.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1121,
+"name": "페센전",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1121.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1122,
+"name": "페이조아다",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1122.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1123,
+"name": "포모도로 파스타",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1123.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1124,
+"name": "포솔레",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1124.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1125,
+"name": "포페르체스",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1125.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1126,
+"name": "폴란드 도넛(퐁치키)",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1126.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1127,
+"name": "프라이드 호키엔미",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1127.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1128,
+"name": "프란세지냐",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1128.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1129,
+"name": "프레츨",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1129.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1130,
+"name": "플랫화이트",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1130.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1131,
+"name": "피로시키",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1131.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1132,
+"name": "피쉬앤칩스",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1132.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1133,
+"name": "피자 알 타글리오",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1133.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1134,
+"name": "피칸냐",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1134.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1135,
+"name": "하링(절인 청어)",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1135.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1136,
+"name": "하몽 보카디요",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1136.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1137,
+"name": "하이난 치킨라이스",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1137.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1138,
+"name": "할로할로",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1138.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1139,
+"name": "핫도그(뉴욕)",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1139.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1140,
+"name": "허르헉",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1140.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1141,
+"name": "호쇼르(튀긴 만두)",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1141.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1142,
+"name": "홍소육",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1142.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1143,
+"name": "홍콩식 밀크티",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1143.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1144,
+"name": "훔무스",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1144.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1145,
+"name": "훠궈 꼬치(촨촨샹)",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1145.jpg",
+"source": "grok-style-i-food_world"
+},
+{
+"no": 1146,
+"name": "감자떡",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1146.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1147,
+"name": "건진국수",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1147.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1148,
+"name": "게국지",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1148.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1149,
+"name": "경단",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1149.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1150,
+"name": "경주빵",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1150.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1151,
+"name": "곱창떡볶이",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1151.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1152,
+"name": "곱창볶음",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1152.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1153,
+"name": "곶감",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1153.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1154,
+"name": "과메기",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1154.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1155,
+"name": "구절판",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1155.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1156,
+"name": "국화빵",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1156.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1157,
+"name": "까페 쓰어다",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1157.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1158,
+"name": "꼬리찜",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1158.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1159,
+"name": "낙곱새",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1159.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1160,
+"name": "냉채족발",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1160.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1161,
+"name": "노가리",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1161.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1162,
+"name": "다식",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1162.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1163,
+"name": "대통밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1163.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1164,
+"name": "도리뱅뱅",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1164.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1165,
+"name": "도삭면",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1165.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1166,
+"name": "돼지막창",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1166.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1167,
+"name": "떡강정",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1167.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1168,
+"name": "레초",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1168.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1169,
+"name": "망고 찹쌀밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1169.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1170,
+"name": "머릿고기",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1170.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1171,
+"name": "메밀부치기",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1171.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1172,
+"name": "모리국수",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1172.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1173,
+"name": "몸국",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1173.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1174,
+"name": "무지개떡",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1174.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1175,
+"name": "미꽝",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1175.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1176,
+"name": "바람떡",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1176.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1177,
+"name": "반꾸온",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1177.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1178,
+"name": "반미",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1178.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1179,
+"name": "백순대",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1179.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1180,
+"name": "백암순대",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1180.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1181,
+"name": "번데기",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1181.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1182,
+"name": "벌집양",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1182.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1183,
+"name": "부꾸미",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1183.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1184,
+"name": "분보남보",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1184.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1185,
+"name": "분짜",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1185.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1186,
+"name": "빙떡",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1186.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1187,
+"name": "샨 국수",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1187.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1188,
+"name": "소떡소떡",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1188.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1189,
+"name": "소막창",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1189.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1190,
+"name": "수구레국밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1190.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1191,
+"name": "신선로",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1191.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1192,
+"name": "아바이순대",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1192.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1193,
+"name": "알곤이찜",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1193.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1194,
+"name": "약과",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1194.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1195,
+"name": "양구이",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1195.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1196,
+"name": "어만두",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1196.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1197,
+"name": "어묵볶음(텃만쁠라)",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1197.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1198,
+"name": "연잎밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1198.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1199,
+"name": "오메기떡",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1199.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1200,
+"name": "올챙이국수",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1200.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1201,
+"name": "용봉탕",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1201.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1202,
+"name": "유과",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1202.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1203,
+"name": "쟁반국수",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1203.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1204,
+"name": "제비추리",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1204.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1205,
+"name": "족편",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1205.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1206,
+"name": "증편",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1206.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1207,
+"name": "짚불구이",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1207.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1208,
+"name": "짜 조",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1208.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1209,
+"name": "쫀드기",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1209.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1210,
+"name": "찰보리빵",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1210.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1211,
+"name": "치르케 파프리카시",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1211.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1212,
+"name": "치즈도그",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1212.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1213,
+"name": "카오카무",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1213.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1214,
+"name": "콘도그",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1214.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1215,
+"name": "콧등치기국수",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1215.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1216,
+"name": "쿰피르",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1216.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1217,
+"name": "퀴르퇴슈 칼라치(굴뚝빵)",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1217.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1218,
+"name": "타이야키",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1218.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1219,
+"name": "탕평채",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1219.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1220,
+"name": "탕후루",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1220.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1221,
+"name": "파투쉬",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1221.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1222,
+"name": "편수",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1222.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1223,
+"name": "편육",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1223.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1224,
+"name": "핫바",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1224.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1225,
+"name": "해신탕",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1225.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1226,
+"name": "헛제삿밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1226.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1227,
+"name": "호두과자",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1227.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1228,
+"name": "홍어삼합",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1228.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1229,
+"name": "홍어찜",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1229.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1230,
+"name": "홍어회",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1230.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1231,
+"name": "홍탁삼합",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1231.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1232,
+"name": "화전",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1232.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1233,
+"name": "회오리감자",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1233.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1234,
+"name": "히비키",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1234.jpg",
+"source": "grok-hard-2026-12-21"
+},
+{
+"no": 1235,
+"name": "가지나물",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1235.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1236,
+"name": "가지볶음",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1236.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1237,
+"name": "갈낙탕",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1237.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1238,
+"name": "감자조림",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1238.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1239,
+"name": "갓김치",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1239.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1240,
+"name": "강된장",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1240.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1241,
+"name": "게살죽",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1241.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1242,
+"name": "고구마 샐러드",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1242.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1243,
+"name": "고구마순나물",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1243.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1244,
+"name": "고등어구이",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1244.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1245,
+"name": "고등어조림",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1245.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1246,
+"name": "고사리나물",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1246.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1247,
+"name": "고추전",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1247.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1248,
+"name": "골뱅이무침",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1248.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1249,
+"name": "곰국시",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1249.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1250,
+"name": "곰칫국",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1250.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1251,
+"name": "광양불고기",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1251.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1252,
+"name": "광어회",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1252.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1253,
+"name": "구기자차",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1253.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1254,
+"name": "구이통닭",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1254.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1255,
+"name": "군고구마",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1255.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1256,
+"name": "굴구이",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1256.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1257,
+"name": "굴밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1257.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1258,
+"name": "굴보쌈",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1258.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1259,
+"name": "굴비구이",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1259.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1260,
+"name": "굴전",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1260.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1261,
+"name": "굴찜",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1261.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1262,
+"name": "귤차",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1262.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1263,
+"name": "그라탱",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1263.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1264,
+"name": "길거리 토스트",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1264.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1265,
+"name": "김구이",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1265.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1266,
+"name": "김부각",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1266.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1267,
+"name": "김치말이국수",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1267.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1268,
+"name": "김치버거",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1268.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1269,
+"name": "김치우동",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1269.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1270,
+"name": "김치전골",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1270.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1271,
+"name": "김칫국",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1271.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1272,
+"name": "까눌레",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1272.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1273,
+"name": "까르보나라떡볶이",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1273.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1274,
+"name": "깨찰빵",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1274.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1275,
+"name": "깻잎전",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1275.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1276,
+"name": "꼬리수육",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1276.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1277,
+"name": "꼬막무침",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1277.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1278,
+"name": "꼬막비빔밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1278.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1279,
+"name": "꼬막찜",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1279.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1280,
+"name": "꽁치조림",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1280.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1281,
+"name": "꽃게장",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1281.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1282,
+"name": "꽃게찜",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1282.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1283,
+"name": "꽃게탕",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1283.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1284,
+"name": "꽃차",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1284.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1285,
+"name": "꿀떡",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1285.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1286,
+"name": "꿀차",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1286.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1287,
+"name": "나베야키우동",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1287.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1288,
+"name": "나폴리 피자",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1288.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1289,
+"name": "나폴리탄 스파게티",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1289.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1290,
+"name": "낙지덮밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1290.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1291,
+"name": "낙지볶음밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1291.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1292,
+"name": "낙지삼겹살볶음",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1292.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1293,
+"name": "낙지찜",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1293.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1294,
+"name": "날치알김밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1294.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1295,
+"name": "냉라멘",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1295.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1296,
+"name": "너비아니",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1296.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1297,
+"name": "녹두죽",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1297.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1298,
+"name": "녹차 아이스크림",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1298.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1299,
+"name": "뇨키",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1299.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1300,
+"name": "누룽지통닭",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1300.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1301,
+"name": "다쿠아즈",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1301.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1302,
+"name": "단팥빵",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1302.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1303,
+"name": "단팥죽",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1303.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1304,
+"name": "단호박 샐러드",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1304.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1305,
+"name": "단호박수프",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1305.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1306,
+"name": "달걀볶음밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1306.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1307,
+"name": "닭갈비볶음밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1307.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1308,
+"name": "닭개장",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1308.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1309,
+"name": "닭껍질튀김",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1309.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1310,
+"name": "닭날개구이",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1310.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1311,
+"name": "대게찜",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1311.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1312,
+"name": "대하구이",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1312.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1313,
+"name": "더덕구이",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1313.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1314,
+"name": "데리야키버거",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1314.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1315,
+"name": "덴뿌라",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1315.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1316,
+"name": "도다리쑥국",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1316.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1317,
+"name": "도라지나물",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1317.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1318,
+"name": "돌솥비빔밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1318.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1319,
+"name": "동그랑땡",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1319.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1320,
+"name": "동치미막국수",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1320.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1321,
+"name": "동태전",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1321.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1322,
+"name": "동태찜",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1322.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1323,
+"name": "두부김치",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1323.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1324,
+"name": "두부두루치기",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1324.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1325,
+"name": "두부조림",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1325.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1326,
+"name": "두부찌개",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1326.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1327,
+"name": "들깨수제비",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1327.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1328,
+"name": "등갈비김치찜",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1328.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1329,
+"name": "등갈비찜",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1329.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1330,
+"name": "등뼈찜",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1330.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1331,
+"name": "따로국밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1331.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1332,
+"name": "땅콩조림",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1332.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1333,
+"name": "뚝배기불고기",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1333.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1334,
+"name": "라이스버거",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1334.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1335,
+"name": "레드 벨벳 케이크",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1335.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1336,
+"name": "레몬차",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1336.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1337,
+"name": "로스트치킨",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1337.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1338,
+"name": "로제파스타",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1338.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1339,
+"name": "리에주 와플",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1339.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1340,
+"name": "리코타 샐러드",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1340.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1341,
+"name": "마늘볶음밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1341.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1342,
+"name": "마늘종볶음",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1342.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1343,
+"name": "마늘종장아찌",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1343.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1344,
+"name": "마늘통닭",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1344.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1345,
+"name": "마라떡볶이",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1345.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1346,
+"name": "마른새우볶음",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1346.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1347,
+"name": "마약계란",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1347.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1348,
+"name": "마카로니 샐러드",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1348.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1349,
+"name": "마테차",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1349.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1350,
+"name": "막회",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1350.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1351,
+"name": "망고 푸딩",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1351.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1352,
+"name": "매생이굴국",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1352.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1353,
+"name": "매생이굴칼국수",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1353.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1354,
+"name": "매쉬드 포테이토",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1354.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1355,
+"name": "맥적",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1355.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1356,
+"name": "머핀",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1356.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1357,
+"name": "먹태",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1357.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1358,
+"name": "멍게비빔밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1358.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1359,
+"name": "메론빵",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1359.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1360,
+"name": "메밀전병",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1360.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1361,
+"name": "멘치카츠",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1361.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1362,
+"name": "멸치쌈밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1362.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1363,
+"name": "명란크림파스타",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1363.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1364,
+"name": "모과차",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1364.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1365,
+"name": "모나카",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1365.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1366,
+"name": "모둠전",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1366.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1367,
+"name": "모찌 아이스크림",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1367.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1368,
+"name": "모카빵",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1368.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1369,
+"name": "몬테크리스토 샌드위치",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1369.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1370,
+"name": "몽블랑",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1370.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1371,
+"name": "무말랭이무침",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1371.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1372,
+"name": "무밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1372.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1373,
+"name": "무생채",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1373.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1374,
+"name": "묵밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1374.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1375,
+"name": "문어숙회",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1375.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1376,
+"name": "미소라멘",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1376.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1377,
+"name": "미트볼 스파게티",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1377.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1378,
+"name": "민어찜",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1378.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1379,
+"name": "민어탕",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1379.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1380,
+"name": "민어회",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1380.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1381,
+"name": "밀양돼지국밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1381.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1382,
+"name": "밀크레이프",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1382.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1383,
+"name": "밀크셰이크",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1383.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1384,
+"name": "밀푀유",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1384.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1385,
+"name": "밀푀유나베",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1385.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1386,
+"name": "바베큐통닭",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1386.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1387,
+"name": "바싹불고기",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1387.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1388,
+"name": "바지락죽",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1388.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1389,
+"name": "바지락찜",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1389.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1390,
+"name": "반계탕",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1390.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1391,
+"name": "반반치킨",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1391.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1392,
+"name": "배추전",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1392.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1393,
+"name": "백설기",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1393.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1394,
+"name": "백합죽",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1394.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1395,
+"name": "뱅쇼",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1395.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1396,
+"name": "버섯볶음",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1396.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1397,
+"name": "버섯전골",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1397.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1398,
+"name": "버섯죽",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1398.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1399,
+"name": "베이컨 샌드위치",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1399.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1400,
+"name": "벨기에 와플",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1400.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1401,
+"name": "보리굴비",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1401.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1402,
+"name": "보말죽",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1402.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1403,
+"name": "복튀김",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1403.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1404,
+"name": "볶음우동",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1404.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1405,
+"name": "볼카츠",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1405.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1406,
+"name": "부추김치",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1406.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1407,
+"name": "부추전",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1407.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1408,
+"name": "부타돈",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1408.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1409,
+"name": "북어강정",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1409.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1410,
+"name": "불고기덮밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1410.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1411,
+"name": "불고기버거",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1411.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1412,
+"name": "불고기볶음밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1412.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1413,
+"name": "불고기전골",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1413.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1414,
+"name": "불낙전골",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1414.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1415,
+"name": "브루스케타",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1415.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1416,
+"name": "브리오슈",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1416.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1417,
+"name": "비프가스",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1417.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1418,
+"name": "비프스테이크",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1418.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1419,
+"name": "뺑오쇼콜라",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1419.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1420,
+"name": "뽈찜",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1420.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1421,
+"name": "사골순대국",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1421.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1422,
+"name": "사태찜",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1422.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1423,
+"name": "산적",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1423.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1424,
+"name": "산채 정식",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1424.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1425,
+"name": "산채비빔밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1425.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1426,
+"name": "삶은달걀",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1426.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1427,
+"name": "삼선우동",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1427.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1428,
+"name": "삼치구이",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1428.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1429,
+"name": "상황버섯삼계탕",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1429.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1430,
+"name": "새싹비빔밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1430.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1431,
+"name": "새우튀김롤",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1431.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1432,
+"name": "생선가스",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1432.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1433,
+"name": "생선전",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1433.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1434,
+"name": "샥슈카",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1434.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1435,
+"name": "서더리매운탕",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1435.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1436,
+"name": "서로인 스테이크",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1436.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1437,
+"name": "석쇠구이",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1437.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1438,
+"name": "섞박지",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1438.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1439,
+"name": "섞어찌개",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1439.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1440,
+"name": "섭국",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1440.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1441,
+"name": "소고기버거",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1441.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1442,
+"name": "소고기버섯죽",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1442.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1443,
+"name": "소고기볶음밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1443.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1444,
+"name": "소라빵",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1444.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1445,
+"name": "소르베",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1445.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1446,
+"name": "소보로빵",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1446.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1447,
+"name": "소시지 빵",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1447.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1448,
+"name": "소시지야채볶음",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1448.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1449,
+"name": "소프트 아이스크림",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1449.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1450,
+"name": "송편",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1450.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1451,
+"name": "쇼유라멘",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1451.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1452,
+"name": "쇼트케이크",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1452.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1453,
+"name": "수란",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1453.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1454,
+"name": "수박화채",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1454.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1455,
+"name": "수제왕돈까스",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1455.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1456,
+"name": "수플레",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1456.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1457,
+"name": "수플레 치즈케이크",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1457.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1458,
+"name": "숙주나물",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1458.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1459,
+"name": "순대전골",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1459.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1460,
+"name": "숯불양념치킨",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1460.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1461,
+"name": "쉬폰 케이크",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1461.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1462,
+"name": "슈크림",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1462.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1463,
+"name": "스매시 버거",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1463.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1464,
+"name": "스크램블 에그",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1464.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1465,
+"name": "스튜",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1465.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1466,
+"name": "스팸 무스비",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1466.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1467,
+"name": "시나몬 롤",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1467.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1468,
+"name": "시락국밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1468.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1469,
+"name": "시루떡",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1469.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1470,
+"name": "시오라멘",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1470.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1471,
+"name": "시저 샐러드",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1471.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1472,
+"name": "시카고 피자",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1472.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1473,
+"name": "쑥떡",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1473.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1474,
+"name": "아게다시도후",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1474.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1475,
+"name": "아라비아타",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1475.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1476,
+"name": "아포가토",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1476.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1477,
+"name": "안동국밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1477.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1478,
+"name": "안동국시",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1478.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1479,
+"name": "알리오 올리오",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1479.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1480,
+"name": "애호박볶음",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1480.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1481,
+"name": "애호박찌개",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1481.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1482,
+"name": "야끼소바",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1482.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1483,
+"name": "야키니쿠",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1483.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1484,
+"name": "약밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1484.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1485,
+"name": "양갱",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1485.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1486,
+"name": "양다리구이",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1486.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1487,
+"name": "어니언 링",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1487.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1488,
+"name": "어복쟁반",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1488.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1489,
+"name": "어죽",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1489.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1490,
+"name": "어탕국수",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1490.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1491,
+"name": "언양불고기",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1491.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1492,
+"name": "얼큰순대국",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1492.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1493,
+"name": "에그 베네딕트",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1493.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1494,
+"name": "에그 샌드위치",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1494.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1495,
+"name": "연근전",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1495.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1496,
+"name": "연근조림",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1496.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1497,
+"name": "연어구이",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1497.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1498,
+"name": "연어롤",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1498.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1499,
+"name": "연어장",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1499.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1500,
+"name": "열무비빔밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1500.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1501,
+"name": "영양돌솥밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1501.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1502,
+"name": "오곡밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1502.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1503,
+"name": "오리백숙",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1503.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1504,
+"name": "오미자화채",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1504.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1505,
+"name": "오분자기돌솥밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1505.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1506,
+"name": "오븐스파게티",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1506.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1507,
+"name": "오븐치킨",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1507.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1508,
+"name": "오삼불고기",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1508.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1509,
+"name": "오이냉국",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1509.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1510,
+"name": "오이무침",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1510.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1511,
+"name": "오이지무침",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1511.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1512,
+"name": "오징어구이",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1512.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1513,
+"name": "오징어덮밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1513.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1514,
+"name": "오징어무침",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1514.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1515,
+"name": "오징어채볶음",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1515.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1516,
+"name": "오차즈케",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1516.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1517,
+"name": "오코노미야끼",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1517.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1518,
+"name": "옥돔구이",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1518.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1519,
+"name": "온면",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1519.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1520,
+"name": "온모밀",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1520.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1521,
+"name": "완자",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1521.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1522,
+"name": "우거지해장국",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1522.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1523,
+"name": "우렁쌈밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1523.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1524,
+"name": "우렁추어탕",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1524.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1525,
+"name": "우롱차",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1525.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1526,
+"name": "우신탕",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1526.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1527,
+"name": "우엉조림",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1527.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1528,
+"name": "우족탕",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1528.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1529,
+"name": "웨지감자",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1529.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1530,
+"name": "유황오리",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1530.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1531,
+"name": "육개장칼국수",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1531.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1532,
+"name": "율무차",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1532.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1533,
+"name": "인삼차",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1533.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1534,
+"name": "자몽차",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1534.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1535,
+"name": "자몽홍차",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1535.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1536,
+"name": "잠봉뵈르",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1536.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1537,
+"name": "잣죽",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1537.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1538,
+"name": "장국밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1538.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1539,
+"name": "장어탕",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1539.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1540,
+"name": "장작구이",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1540.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1541,
+"name": "장조림",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1541.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1542,
+"name": "전기구이통닭",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1542.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1543,
+"name": "전복구이",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1543.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1544,
+"name": "전복돌솥밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1544.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1545,
+"name": "전복삼계탕",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1545.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1546,
+"name": "전복장",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1546.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1547,
+"name": "전어구이",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1547.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1548,
+"name": "전어회",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1548.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1549,
+"name": "전주비빔밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1549.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1550,
+"name": "절편",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1550.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1551,
+"name": "조개탕",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1551.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1552,
+"name": "주꾸미삼겹살",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1552.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1553,
+"name": "중식우동",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1553.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1554,
+"name": "중화비빔밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1554.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1555,
+"name": "즉석우동",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1555.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1556,
+"name": "지라시즈시",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1556.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1557,
+"name": "진주냉면",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1557.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1558,
+"name": "진주비빔밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1558.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1559,
+"name": "징기스칸",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1559.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1560,
+"name": "짱뚱어탕",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1560.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1561,
+"name": "찐감자",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1561.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1562,
+"name": "찐고구마",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1562.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1563,
+"name": "찐옥수수",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1563.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1564,
+"name": "참게매운탕",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1564.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1565,
+"name": "참치 샌드위치",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1565.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1566,
+"name": "참치마요",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1566.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1567,
+"name": "참치볶음밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1567.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1568,
+"name": "참치비빔밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1568.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1569,
+"name": "참치죽",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1569.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1570,
+"name": "찹쌀도넛",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1570.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1571,
+"name": "채소죽",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1571.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1572,
+"name": "철렵국",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1572.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1573,
+"name": "초계국수",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1573.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1574,
+"name": "초계탕",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1574.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1575,
+"name": "초당순두부",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1575.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1576,
+"name": "초코 칩 쿠키",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1576.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1577,
+"name": "초콜릿 브라우니",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1577.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1578,
+"name": "총각김치",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1578.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1579,
+"name": "추어튀김",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1579.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1580,
+"name": "춘천막국수",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1580.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1581,
+"name": "취나물",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1581.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1582,
+"name": "츠쿠네",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1582.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1583,
+"name": "치즈볼",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1583.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1584,
+"name": "치킨 너겟",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1584.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1585,
+"name": "치킨 샐러드",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1585.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1586,
+"name": "치킨 커리",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1586.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1587,
+"name": "치킨 텐더",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1587.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1588,
+"name": "치킨 티카 마살라",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1588.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1589,
+"name": "치킨가스",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1589.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1590,
+"name": "치킨난반",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1590.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1591,
+"name": "치킨데리야끼",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1591.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1592,
+"name": "치킨마요덮밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1592.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1593,
+"name": "치킨스테이크",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1593.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1594,
+"name": "카나페",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1594.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1595,
+"name": "카레빵",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1595.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1596,
+"name": "카르파초",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1596.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1597,
+"name": "카스텔라",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1597.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1598,
+"name": "카이센동",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1598.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1599,
+"name": "카츠카레",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1599.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1600,
+"name": "캐러멜 푸딩",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1600.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1601,
+"name": "캘리포니아 롤",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1601.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1602,
+"name": "컵밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1602.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1603,
+"name": "코다리냉면",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1603.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1604,
+"name": "코다리조림",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1604.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1605,
+"name": "코다리찜",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1605.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1606,
+"name": "콘 수프",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1606.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1607,
+"name": "콘샐러드",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1607.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1608,
+"name": "콜슬로",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1608.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1609,
+"name": "콤부차",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1609.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1610,
+"name": "콩국",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1610.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1611,
+"name": "콩나물불고기",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1611.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1612,
+"name": "콩밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1612.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1613,
+"name": "콩비지찌개",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1613.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1614,
+"name": "콰트로 치즈 피자",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1614.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1615,
+"name": "쿠시야키",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1615.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1616,
+"name": "쿠시카츠",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1616.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1617,
+"name": "퀴냐만",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1617.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1618,
+"name": "큐브 스테이크",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1618.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1619,
+"name": "크러핀",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1619.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1620,
+"name": "크림 수프",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1620.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1621,
+"name": "크림파스타",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1621.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1622,
+"name": "클램 차우더",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1622.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1623,
+"name": "클럽 샌드위치",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1623.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1624,
+"name": "타코와사비",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1624.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1625,
+"name": "탄탄면",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1625.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1626,
+"name": "탕국",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1626.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1627,
+"name": "토마토 수프",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1627.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1628,
+"name": "토마토파스타",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1628.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1629,
+"name": "톳밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1629.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1630,
+"name": "투움바 파스타",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1630.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1631,
+"name": "티본 스테이크",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1631.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1632,
+"name": "파래무침",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1632.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1633,
+"name": "파르페",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1633.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1634,
+"name": "파운드 케이크",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1634.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1635,
+"name": "파히타",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1635.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1636,
+"name": "판나 코타",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1636.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1637,
+"name": "팝콘 치킨",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1637.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1638,
+"name": "팬 피자",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1638.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1639,
+"name": "편백찜",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1639.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1640,
+"name": "평양 온반",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1640.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1641,
+"name": "포카치아",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1641.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1642,
+"name": "포케",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1642.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1643,
+"name": "포터하우스",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1643.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1644,
+"name": "폭립",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1644.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1645,
+"name": "풀드 포크",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1645.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1646,
+"name": "풋고추된장무침",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1646.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1647,
+"name": "풍천장어",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1647.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1648,
+"name": "프로즌 요거트",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1648.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1649,
+"name": "피자빵",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1649.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1650,
+"name": "피칸 파이",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1650.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1651,
+"name": "하와이안 피자",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1651.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1652,
+"name": "하이라이스",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1652.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1653,
+"name": "하카타 라멘",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1653.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1654,
+"name": "한방통닭",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1654.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1655,
+"name": "해물 피자",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1655.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1656,
+"name": "해물뚝배기",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1656.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1657,
+"name": "해물볶음밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1657.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1658,
+"name": "해물죽",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1658.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1659,
+"name": "해시 브라운",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1659.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1660,
+"name": "햄 치즈 샌드위치",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1660.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1661,
+"name": "햄구이",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1661.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1662,
+"name": "햄볶음밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1662.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1663,
+"name": "허니 토스트",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1663.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1664,
+"name": "현미밥",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1664.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1665,
+"name": "호밀빵",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1665.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1666,
+"name": "호박전",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1666.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1667,
+"name": "호박죽",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1667.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1668,
+"name": "홍삼차",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1668.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1669,
+"name": "홍합탕",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1669.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1670,
+"name": "화과자",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1670.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1671,
+"name": "황태구이",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1671.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1672,
+"name": "훈제치킨",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1672.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1673,
+"name": "휘낭시에",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1673.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1674,
+"name": "흑염소탕",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1674.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1675,
+"name": "흑임자죽",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1675.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1676,
+"name": "흰죽",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1676.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1677,
+"name": "히츠마부시",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1677.jpg",
+"source": "grok_rest"
+},
+{
+"no": 1678,
+"name": "갈치구이",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1678.jpg",
+"source": "grok_fix"
+},
+{
+"no": 1679,
+"name": "굴무침",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1679.jpg",
+"source": "grok_fix"
+},
+{
+"no": 1680,
+"name": "뚱카롱",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1680.jpg",
+"source": "grok_fix"
+},
+{
+"no": 1681,
+"name": "병천순대국",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1681.jpg",
+"source": "grok_fix"
+},
+{
+"no": 1682,
+"name": "알찜",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1682.jpg",
+"source": "grok_fix"
+},
+{
+"no": 1683,
+"name": "치킨무",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1683.jpg",
+"source": "grok_fix"
+},
+{
+"no": 1684,
+"name": "컬리 프라이",
+"name_en": "",
+"kind": "dish",
+"same": [],
+"image": "foods/1684.jpg",
+"source": "grok_fix"
 }
 ]

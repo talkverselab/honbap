@@ -1,0 +1,143 @@
+{"name": "국수", "local": "Kuksi (koreyscha ugra)"}
+{"name": "떡볶이", "local": "Tokpokki (achchiq sousli guruch kleskalari)"}
+{"name": "돈가스", "local": "Koreyscha tonkatsu (choʻchqa goʻshti kotleti)"}
+{"name": "볶음밥", "local": "Qovurilgan guruch (pokkumbap)"}
+{"name": "꼬치", "local": "Shashliklar (kochi)"}
+{"name": "양꼬치", "local": "Qoʻy goʻshtidan shashlik (yangkochi)"}
+{"name": "곱창", "local": "Gopchang (panjarada pishirilgan ichak)"}
+{"name": "새우튀김", "local": "Krevetka tempurasi (seu-tvigim)"}
+{"name": "찰떡", "local": "Chaltok, chartak (yopishqoq guruch pishirigʻi)"}
+{"name": "파이", "local": "Pirog"}
+{"name": "막창", "local": "Makchang (panjarada pishirilgan yoʻgʻon ichak)"}
+{"name": "배추김치", "local": "Pekin karamidan kimchi (chimcha)"}
+{"name": "회초밥", "local": "Xom baliqli sushi (nigiri)"}
+{"name": "무침회", "local": "Xe (xom dengiz mahsulotlaridan achchiq salat)"}
+{"name": "왕만두", "local": "Pigodi (bugʻda pishgan katta bulochka, vang-mandu)"}
+{"name": "닭꼬치", "local": "Tovuq shashligi (dak-kkochi)"}
+{"name": "불냉면", "local": "Bul-nengmyon (achchiq sovuq ugra)"}
+{"name": "왕돈까스", "local": "Koreyscha katta tonkatsu (choʻchqa goʻshti)"}
+{"name": "해물짬뽕", "local": "Hemul-jjamppong (dengiz mahsulotli achchiq ugra shoʻrvasi)"}
+{"name": "잔치국수", "local": "Janchi-guksu (shoʻrvali ugra)"}
+{"name": "꼬치구이", "local": "Panjarada pishirilgan shashliklar (kkochi-gui)"}
+{"name": "국수 샐러드", "local": "Ugra salati"}
+{"name": "말이김밥", "local": "Mari-kimbap (omletga oʻralgan kimbap)"}
+{"name": "찬국수", "local": "Chan-guksu (sovuq ugra)"}
+{"name": "갈치조림", "local": "Galchi-jorim (dimlangan qilichbaliq)"}
+{"name": "쫄면", "local": "Jjolmyon (choʻziluvchan sovuq ugra)"}
+{"name": "초코 우유", "local": "Shokoladli sut"}
+{"name": "메밀막국수", "local": "Memil-makguksu (sovuq grechka ugrasi)"}
+{"name": "육회비빔밥", "local": "Yukhve-pibimpap (xom mol goʻshtli pibimpap)"}
+{"name": "딸기 우유", "local": "Qulupnayli sut"}
+{"name": "찹쌀순대", "local": "Chapssal-sunde (koreyscha qon kolbasasi)"}
+{"name": "수제돈까스", "local": "Qoʻlda tayyorlangan koreyscha tonkatsu (choʻchqa goʻshti)"}
+{"name": "칡냉면", "local": "Chik-nengmyon (kudzu ugrasi)"}
+{"name": "함박스테이크", "local": "Qiyma bifshteks (hambagu)"}
+{"name": "손짜장", "local": "Son-jjajang (qoʻlda choʻzilgan ugrali jajangmyon)"}
+{"name": "쌀밥", "local": "Oq guruch (ssal-bap)"}
+{"name": "콩국수", "local": "Kong-guksu (sovuq soya shoʻrvali ugra)"}
+{"name": "조개칼국수", "local": "Jogae-kalguksu (chigʻanoqli kesma ugra)"}
+{"name": "버섯칼국수", "local": "Boson-kalguksu (qoʻziqorinli kesma ugra)"}
+{"name": "왕냉면", "local": "Van-nengmyon (katta sovuq ugra)"}
+{"name": "호떡", "local": "Hottok (shirin quymoq)"}
+{"name": "회냉면", "local": "Hve-nengmyon (xom baliqli sovuq ugra)"}
+{"name": "즉석떡볶이", "local": "Jeukseok-tokpokki (stolda pishiriladigan tokpokki)"}
+{"name": "옥수수빵", "local": "Makkajoʻxori noni"}
+{"name": "오징어짬뽕", "local": "Ojingo-jjamppong (kalmarli achchiq ugra shoʻrvasi)"}
+{"name": "회전초밥", "local": "Konveyerli sushi"}
+{"name": "옛날국수", "local": "Yennal-guksu (eskicha ugra)"}
+{"name": "유부초밥", "local": "Inari sushi (yubu-chobap)"}
+{"name": "충무김밥", "local": "Chungmu-kimbap (ichsiz kichik kimbap)"}
+{"name": "로제떡볶이", "local": "Roze-tokpokki (qaymoqli tokpokki)"}
+{"name": "옛날떡볶이", "local": "Yennal-tokpokki (eskicha tokpokki)"}
+{"name": "우육면", "local": "Mol goʻshtli ugra shoʻrvasi (nyu rou myan)"}
+{"name": "병천순대", "local": "Byongchon-sunde (Byongchon qon kolbasasi)"}
+{"name": "오징어순대", "local": "Ojingo-sunde (toʻldirilgan kalmar)"}
+{"name": "철판구이", "local": "Teppanyaki (temir plitada qovurish)"}
+{"name": "밀칼국수", "local": "Mil-kalguksu (bugʻdoy kesma ugrasi)"}
+{"name": "평양냉면", "local": "Pxenyan-nengmyon (Pxenyan sovuq ugrasi)"}
+{"name": "함흥냉면", "local": "Hamhing-nengmyon (Hamhing sovuq ugrasi)"}
+{"name": "부산밀면", "local": "Busan-milmyon (Pusan sovuq ugrasi)"}
+{"name": "간장 떡볶이", "local": "Ganjang-tokpokki (soya sousli tokpokki)"}
+{"name": "울면", "local": "Ulmyon (quyuq shoʻrvali ugra)"}
+{"name": "누룽지삼계탕", "local": "Nurungji-samgyetang (guruch qazmogʻili jenshenli tovuq shoʻrvasi)"}
+{"name": "옛날돈까스", "local": "Eskicha koreys tonkatsusi (choʻchqa goʻshti)"}
+{"name": "쌀떡볶이", "local": "Ssal-tokpokki (guruch tteokli tokpokki)"}
+{"name": "돼지불고기", "local": "Tveji-pulgogi (cho'chqa go'shtidan pulgogi)"}
+{"name": "소불고기", "local": "So-pulgogi (mol go'shtidan pulgogi)"}
+{"name": "공기밥", "local": "Bir kosa guruch (gonggi-bap)"}
+{"name": "치즈추가", "local": "Qoʻshimcha pishloq"}
+{"name": "누룽지", "local": "Nurungji (guruch qazmogʻi)"}
+{"name": "치즈볶음밥", "local": "Pishloqli qovurilgan guruch"}
+{"name": "어묵볶음", "local": "Omuk-pokkim (qovurilgan baliq kotletlari)"}
+{"name": "병맥주", "local": "Shishadagi pivo"}
+{"name": "음료수", "local": "Alkogolsiz ichimlik"}
+{"name": "생수", "local": "Shishadagi suv"}
+{"name": "과일소주", "local": "Mevali soju"}
+{"name": "고량주", "local": "Gaolyan (xitoycha joʻxori arogʻi)"}
+{"name": "연태고량주", "local": "Yantay gaolyani (xitoycha joʻxori arogʻi)"}
+{"name": "이과두주", "local": "Ergotou (xitoycha aroq)"}
+{"name": "공부가주", "local": "Kong Fu Jia (xitoycha aroq)"}
+{"name": "진저에일", "local": "Zanjabil el (jinjer el)"}
+{"name": "마파두부밥", "local": "Mapo tofu guruch bilan"}
+{"name": "마파두부", "local": "Mapo tofu"}
+{"name": "꽃빵", "local": "Xuaszyuan (gulsimon bugʻda pishgan non)"}
+{"name": "누룽지탕", "local": "Nurungji-tang (guruch qazmogʻi va dengiz mahsulotli sous)"}
+{"name": "새우볶음밥", "local": "Krevetkali qovurilgan guruch"}
+{"name": "삼선볶음밥", "local": "Dengiz mahsulotli qovurilgan guruch"}
+{"name": "꿔바로우", "local": "Gobaojou (shirin-nordon sousli qarsildoq choʻchqa goʻshti)"}
+{"name": "동파육", "local": "Dunpo jou (dimlangan choʻchqa qorin goʻshti)"}
+{"name": "춘권", "local": "Spring-rollar"}
+{"name": "치즈라면", "local": "Pishloqli ramyon"}
+{"name": "치즈김밥", "local": "Pishloqli kimbap"}
+{"name": "돈까스김밥", "local": "Tonkatsuli kimbap (choʻchqa goʻshti)"}
+{"name": "라볶이", "local": "Rapokki (ramenli tokpokki)"}
+{"name": "쫄볶이", "local": "Jjolpokki (jjolmyonli tokpokki)"}
+{"name": "짜장떡볶이", "local": "Jjajang tokpokki"}
+{"name": "궁중떡볶이", "local": "Gungjung tokpokki (saroy tokpokkisi)"}
+{"name": "떡튀순", "local": "Ttok-tvi-sun (tokpokki, qovurma va sunde)"}
+{"name": "오뎅탕", "local": "Odeng-tang (baliq kotletlari shoʻrvasi)"}
+{"name": "어묵탕", "local": "Omuk-tang (baliq kotletlari shoʻrvasi)"}
+{"name": "유부우동", "local": "Qovurilgan tofuli udon"}
+{"name": "냉우동", "local": "Sovuq udon"}
+{"name": "치즈돈까스", "local": "Pishloqli tonkatsu (choʻchqa goʻshti)"}
+{"name": "누룽지통닭", "local": "Nurungji-tongdak (guruch qazmogʻi ustida pishgan butun tovuq)"}
+{"name": "증편", "local": "Jungpyon, chimpeni (makkolli bilan oshirilgan, bugʻda pishgan guruch pishirigʻi)"}
+{"name": "알리오 올리오", "local": "Alio-olio pastasi (sarimsoqli spagetti)"}
+{"name": "풀드 포크", "local": "Titilgan choʻchqa goʻshti (pulled pork)"}
+{"name": "피쉬앤칩스", "local": "Fish-end-chips (baliq va kartoshka fri)"}
+{"name": "짜 조", "local": "Nem (cha zo, vyetnamcha qovurilgan rulletlar)"}
+{"name": "매실 하이볼", "local": "Mesil xaybol (yashil olxoʻri)"}
+{"name": "우메슈", "local": "Umeshu (yapon olxoʻrisi likyori)"}
+{"name": "궁보계정", "local": "Gunbao tovuq"}
+{"name": "과바오", "local": "Bao (guabao, ichiga masalliq solingan bugʻ noni)"}
+{"name": "타딕", "local": "Tahdig (guruch qazmogʻi)"}
+{"name": "돌마데스", "local": "Doʻlma (grekcha)"}
+{"name": "골롬브키", "local": "Golubtsi (polyakcha karam doʻlma)"}
+{"name": "곱창떡볶이", "local": "Gopchang-tokpokki (ichak qo'shilgan achchiq guruch tteoklari)"}
+{"name": "꼬막비빔밥", "local": "Kkomak-pibimpap (kokl mollyuskali pibimpap)"}
+{"name": "달걀볶음밥", "local": "Tuxumli qovurilgan guruch"}
+{"name": "멍게비빔밥", "local": "Meongge-pibimpap (dengiz ananasli pibimpap)"}
+{"name": "불고기덮밥", "local": "Pulgogi-deopbap (guruch ustida pulgogi)"}
+{"name": "산채비빔밥", "local": "Sanchae-pibimpap (yovvoyi tog' ko'katli pibimpap)"}
+{"name": "새싹비빔밥", "local": "Saessak-pibimpap (o'simtali pibimpap)"}
+{"name": "열무비빔밥", "local": "Yeolmu-pibimpap (yosh turp kimchili pibimpap)"}
+{"name": "뚝배기불고기", "local": "Ttukbaegi-pulgogi (sopol qozonda pulgogi)"}
+{"name": "고사리나물", "local": "Koreyscha paporotnik (gosari-namul)"}
+{"name": "불낙전골", "local": "Bullak-jeongol (pulgogi va sakkizoyoqli qozon)"}
+{"name": "광양불고기", "local": "Gwangyang-pulgogi (ko'mirda pishirilgan Gvanyan uslubidagi mol go'shti pulgogisi)"}
+{"name": "바싹불고기", "local": "Bassak-pulgogi (yupqa qarsildoq pulgogi)"}
+{"name": "언양불고기", "local": "Eonyang-pulgogi (Eonyang uslubidagi mol goʻshti pulgogi)"}
+{"name": "불고기전골", "local": "Pulgogi-jongol (pulgogi mol go'shtli qozon)"}
+{"name": "밀크셰이크", "local": "Sutli kokteyl"}
+{"name": "온모밀", "local": "On-momil (issiq shoʻrvali grechka ugrasi)"}
+{"name": "날치알김밥", "local": "Nalchial-kimbap (uchar baliq ikrali kimbap)"}
+{"name": "명란크림파스타", "local": "Mintay ikrali qaymoqli pasta"}
+{"name": "불고기볶음밥", "local": "Pulgogi-bokkeumbap (mol go'shtli pulgogi qovurma guruchi)"}
+{"name": "소고기볶음밥", "local": "Mol goʻshtli qovurilgan guruch"}
+{"name": "참치볶음밥", "local": "Tunetsli qovurilgan guruch"}
+{"name": "햄볶음밥", "local": "Vetchinali qovurilgan guruch (choʻchqa goʻshti)"}
+{"name": "마늘볶음밥", "local": "Sarimsoqli qovurilgan guruch"}
+{"name": "참치비빔밥", "local": "Chamchi-pibimpap (tunesli pibimpap)"}
+{"name": "까르보나라떡볶이", "local": "Karbonara tokpokki"}
+{"name": "마라떡볶이", "local": "Mala tokpokki"}
+{"name": "양탕", "local": "Yangtang"}

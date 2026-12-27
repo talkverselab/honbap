@@ -1,4 +1,5 @@
 {
   "NAVER_MAP_CLIENT_ID": "uibop69fom",
-  "HONBAP_API_BASE": "https://api.honbob.app"
+  "HONBAP_API_BASE": "https://api.honbob.app",
+  "HONBAP_API_BACKUP": "https://talkverse-m6.taile78775.ts.net"
 }

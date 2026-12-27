@@ -74,6 +74,16 @@ def admin(action, payload=None, keys=None, method='POST', params=''):
     return r.read() if action == 'biz' else json.load(r)
 
 
+# 개고기 가게는 앱에 내보내지 않는다(사용자 2026-12-21 "그냥 없애버려 … 가게도 안나오게 해"). status = 'banned'.
+import re as _re
+DOG = _re.compile(r'보신탕|영양탕|사철탕|개고기|개장국|멍멍|보양탕|개수육|개소주')
+GOAT_OK = _re.compile(r'염소|오리|장어|닭|자라')
+def is_dog(name):
+    n = name or ''
+    if _re.search(r'개장국', n) and _re.search(r'육개장국', n): n = n.replace('육개장국', '')
+    return bool(DOG.search(n)) and not GOAT_OK.search(n)
+
+
 # ---------- Supabase 관리 액션과 같은 이름의 대량 작업 ----------
 def upsert_stores(rows, insert_only=False):
     """rows: sdsc_id, name, category, address, lat, lng, tier, kind, cuisines, drinks?, brand?, source_url?"""
@@ -84,14 +94,14 @@ def upsert_stores(rows, insert_only=False):
             " lat = excluded.lat, lng = excluded.lng, brand = excluded.brand, kind = excluded.kind, cuisines = excluded.cuisines,"
             " cuisine_mask = excluded.cuisine_mask, drinks = excluded.drinks, drink_mask = excluded.drink_mask,"
             " source_url = coalesce(excluded.source_url, stores.source_url), sdsc_seen_at = excluded.sdsc_seen_at,"
-            " status = CASE WHEN stores.status = 'closed' THEN 'published' ELSE stores.status END,"
+            " status = CASE WHEN excluded.status = 'banned' THEN 'banned' WHEN stores.status = 'closed' THEN 'published' ELSE stores.status END,"
             " closed_at = CASE WHEN stores.status = 'closed' THEN NULL ELSE stores.closed_at END, updated_at = datetime('now')")
     stmts = []
     for r in rows:
         cu, dr = r.get('cuisines') or [], r.get('drinks') or []
         vals = [str(uuid.uuid4()), r['sdsc_id'], r['name'], r.get('category'), r.get('address'), r.get('lat'), r.get('lng'),
                 r.get('tier', 'franchise'), r.get('kind', 'honbap'), json.dumps(cu, ensure_ascii=False), mask(CUISINES, cu),
-                json.dumps(dr, ensure_ascii=False), mask(DRINKS, dr), r.get('brand'), r.get('source_url'), 'published', today]
+                json.dumps(dr, ensure_ascii=False), mask(DRINKS, dr), r.get('brand'), r.get('source_url'), 'banned' if is_dog(r['name']) else 'published', today]
         stmts.append(f'INSERT INTO stores ({cols}) VALUES ({", ".join(lit(v) for v in vals)}){tail}')
     execute(stmts)
     return {'upserted': len(stmts)}

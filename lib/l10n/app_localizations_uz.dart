@@ -956,55 +956,54 @@ class AppLocalizationsUz extends AppLocalizations {
       'Muassasa nomi va turiga qarab taxmin qilingan, haqiqiy menyu farq qilishi mumkin.';
 
   @override
-  String get partnerStoreName => 'Store name';
+  String get partnerStoreName => 'Joy nomi';
 
   @override
   String get partnerBizLater =>
-      'You can skip the certificate now and add it later.';
+      'Tadbirkorlik guvohnomasini hozir yuklash shart emas. Keyinroq qo\'shishingiz mumkin.';
 
   @override
-  String get partnerNeedName =>
-      'Please enter the store name and a phone number.';
+  String get partnerNeedName => 'Joy nomi va telefon raqamini kiriting.';
 
   @override
-  String get partnerAddBiz => 'Add business certificate';
+  String get partnerAddBiz => 'Tadbirkorlik guvohnomasini yuklash';
 
   @override
-  String get partnerAddMenu => 'Add menu photos';
+  String get partnerAddMenu => 'Menyu suratlarini yuklash';
 
   @override
-  String get partnerAttached => 'Uploaded.';
+  String get partnerAttached => 'Yuklandi.';
 
   @override
-  String get closedNow => 'Closed now';
+  String get closedNow => 'Hozir yopiq';
 
   @override
-  String get openOnly => 'Show open places only';
+  String get openOnly => 'Faqat ochiq joylarni ko\'rsatish';
 
   @override
   String showClosed(int n) {
-    return 'Also show $n closed places';
+    return 'Yopiq $n ta joyni ham ko\'rsatish';
   }
 
   @override
   String continueWith(String name) {
-    return 'Continue with $name';
+    return '$name bilan davom etish';
   }
 
   @override
-  String get orEmail => 'or use email';
+  String get orEmail => 'yoki e-pochta orqali';
 
   @override
   String get socialAgree =>
-      'By continuing you agree to the Terms of Use and Privacy Policy.';
+      'Davom etsangiz, Foydalanish shartlari va Maxfiylik siyosatiga rozilik bildirgan bo\'lasiz.';
 
   @override
-  String get loginCancelled => 'Sign-in was cancelled.';
+  String get loginCancelled => 'Kirish bekor qilindi.';
 
   @override
-  String get viewAsGuest => 'See how guests see it';
+  String get viewAsGuest => 'Mijozlar ko\'radigan ko\'rinishni ko\'rish';
 
   @override
   String get ownerAlsoGuest =>
-      'Your owner account works as a guest account too — the Find, Picks and My Log tabs are all yours.';
+      'Egasi hisobingiz mijoz hisobi sifatida ham ishlaydi — Qidiruv, Tavsiyalar va Mening daftarim bo\'limlari sizniki.';
 }

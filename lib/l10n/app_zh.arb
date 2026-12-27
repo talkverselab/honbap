@@ -274,5 +274,20 @@
   "dishFind": "查找有{name}的店",
   "dishKnownFor": "招牌菜",
   "dishKoreanName": "韩语名称",
-  "dishGuess": "根据店名和类别推测，实际菜单可能不同。"
+  "dishGuess": "根据店名和类别推测，实际菜单可能不同。",
+  "partnerStoreName": "店名",
+  "partnerBizLater": "营业执照现在可以不传，之后再补充。",
+  "partnerNeedName": "请填写店名和联系电话。",
+  "partnerAddBiz": "上传营业执照",
+  "partnerAddMenu": "上传菜单照片",
+  "partnerAttached": "已上传。",
+  "closedNow": "已打烊",
+  "openOnly": "只看营业中的店",
+  "showClosed": "还有{n}家已打烊的店",
+  "continueWith": "使用{name}继续",
+  "orEmail": "或使用邮箱",
+  "socialAgree": "继续即表示你同意《使用条款》和《隐私政策》。",
+  "loginCancelled": "已取消登录。",
+  "viewAsGuest": "查看顾客看到的界面",
+  "ownerAlsoGuest": "你的店主账号也可以当顾客账号使用，“查找”“推荐”“我的记录”标签都可以逛。"
 }

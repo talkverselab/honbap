@@ -1,0 +1,197 @@
+{"name": "만두", "local": "Mandu (dumpling Korea)"}
+{"name": "돈가스", "local": "Tonkatsu babi (gaya Korea)"}
+{"name": "볶음밥", "local": "Nasi goreng (gaya Korea)"}
+{"name": "양꼬치", "local": "Sate kambing gaya Cina (yang rou chuan)"}
+{"name": "새우튀김", "local": "Udang goreng tepung"}
+{"name": "전골", "local": "Jeongol (hot pot Korea)"}
+{"name": "김치볶음밥", "local": "Nasi goreng kimchi"}
+{"name": "보리밥", "local": "Nasi barli (boribap)"}
+{"name": "손만두", "local": "Son-mandu (dumpling buatan tangan)"}
+{"name": "샐러드빵", "local": "Roti salad"}
+{"name": "생선구이", "local": "Ikan panggang (gaya Korea)"}
+{"name": "닭구이", "local": "Ayam panggang (gaya Korea)"}
+{"name": "볶음국수", "local": "Mi goreng (gaya Korea)"}
+{"name": "회초밥", "local": "Sushi nigiri"}
+{"name": "볶음라면", "local": "Ramyeon goreng"}
+{"name": "해물탕", "local": "Haemul-tang (hot pot makanan laut)"}
+{"name": "오징어튀김", "local": "Sotong goreng tepung"}
+{"name": "튀김우동", "local": "Udon tempura"}
+{"name": "식빵", "local": "Roti putih"}
+{"name": "생선튀김", "local": "Ikan goreng tepung"}
+{"name": "만두칼국수", "local": "Mandu-kalguksu (mi potong pisau dengan dumpling)"}
+{"name": "왕만두", "local": "Pau besar Korea (wang-mandu)"}
+{"name": "바지락칼국수", "local": "Bajirak-kalguksu (mi potong pisau lala)"}
+{"name": "왕돈까스", "local": "Tonkatsu babi besar (gaya Korea)"}
+{"name": "버섯튀김", "local": "Cendawan goreng tepung"}
+{"name": "보리차", "local": "Teh barli"}
+{"name": "갈치조림", "local": "Galchi-jorim (ikan selayur masak pedas)"}
+{"name": "아구찜", "local": "Agu-jjim (monkfish reneh pedas)"}
+{"name": "훠궈", "local": "Steamboat Cina (hot pot)"}
+{"name": "장어구이", "local": "Belut bakar"}
+{"name": "곱창전골", "local": "Gopchang-jeongol (hot pot usus lembu)"}
+{"name": "초코 우유", "local": "Susu coklat"}
+{"name": "고구마튀김", "local": "Keledek goreng tepung"}
+{"name": "딸기 우유", "local": "Susu strawberi"}
+{"name": "옥수수차", "local": "Teh jagung (oksusu-cha)"}
+{"name": "만두국", "local": "Mandu-guk (sup dumpling)"}
+{"name": "수제돈까스", "local": "Tonkatsu babi buatan sendiri"}
+{"name": "전복죽", "local": "Bubur abalone"}
+{"name": "쌀밥", "local": "Nasi putih"}
+{"name": "고로케", "local": "Kroket Korea"}
+{"name": "버섯칼국수", "local": "Beoseot-kalguksu (hot pot cendawan dengan mi)"}
+{"name": "두부튀김", "local": "Tauhu goreng"}
+{"name": "옥수수빵", "local": "Roti jagung (gaya Korea)"}
+{"name": "수프", "local": "Sup"}
+{"name": "찐빵", "local": "Pau kacang merah (jjin-ppang)"}
+{"name": "닭죽", "local": "Bubur ayam (gaya Korea)"}
+{"name": "만두전골", "local": "Mandu-jeongol (hot pot dumpling)"}
+{"name": "회전초밥", "local": "Sushi tali sawat (conveyor belt)"}
+{"name": "수제만두", "local": "Dumpling buatan tangan"}
+{"name": "월남쌈", "local": "Popia basah Vietnam (gaya Korea)"}
+{"name": "유부초밥", "local": "Sushi inari"}
+{"name": "유자차", "local": "Teh yuzu (yuja-cha)"}
+{"name": "메밀차", "local": "Teh soba (memil-cha)"}
+{"name": "매실차", "local": "Teh plum hijau (maesil-cha)"}
+{"name": "철판구이", "local": "Teppanyaki"}
+{"name": "멘보샤", "local": "Roti udang goreng (menbosha)"}
+{"name": "생강차", "local": "Teh halia"}
+{"name": "옛날돈까스", "local": "Tonkatsu babi gaya lama Korea"}
+{"name": "염소탕", "local": "Sup kambing Korea (yeomso-tang)"}
+{"name": "우설", "local": "Lidah lembu (useol)"}
+{"name": "닭똥집", "local": "Hempedal ayam (dak-ttongjip)"}
+{"name": "공기밥", "local": "Nasi putih (semangkuk)"}
+{"name": "우동사리", "local": "Tambahan mi udon"}
+{"name": "치즈추가", "local": "Tambah keju"}
+{"name": "누룽지", "local": "Kerak nasi (nurungji)"}
+{"name": "만두사리", "local": "Mandu-sari (tambahan dumpling)"}
+{"name": "치즈볶음밥", "local": "Nasi goreng keju"}
+{"name": "흑미밥", "local": "Nasi beras hitam"}
+{"name": "콘치즈", "local": "Jagung keju (corn cheese)"}
+{"name": "시금치나물", "local": "Bayam gaul bijan (sigeumchi-namul)"}
+{"name": "멸치볶음", "local": "Ikan bilis goreng manis (myeolchi-bokkeum)"}
+{"name": "병맥주", "local": "Bir botol"}
+{"name": "음료수", "local": "Minuman ringan"}
+{"name": "제로콜라", "local": "Kola tanpa gula"}
+{"name": "환타", "local": "Fanta"}
+{"name": "생수", "local": "Air mineral"}
+{"name": "고량주", "local": "Kaoliang (arak sorgum China)"}
+{"name": "연태고량주", "local": "Kaoliang Yantai (arak sorgum)"}
+{"name": "이과두주", "local": "Erguotou (arak sorgum China)"}
+{"name": "공부가주", "local": "Kong Fu Jia Jiu (arak sorgum China)"}
+{"name": "대추차", "local": "Teh kurma merah (daechu-cha)"}
+{"name": "마파두부밥", "local": "Nasi mapo tofu"}
+{"name": "마파두부", "local": "Mapo tofu"}
+{"name": "꽃빵", "local": "Pau bunga (hua juan)"}
+{"name": "군만두", "local": "Dumpling goreng (gun-mandu)"}
+{"name": "물만두", "local": "Dumpling rebus (mul-mandu)"}
+{"name": "찐만두", "local": "Dumpling kukus (jjin-mandu)"}
+{"name": "중국냉면", "local": "Mi sejuk gaya Cina-Korea"}
+{"name": "새우볶음밥", "local": "Nasi goreng udang"}
+{"name": "삼선볶음밥", "local": "Nasi goreng makanan laut (gaya Cina-Korea)"}
+{"name": "꿔바로우", "local": "Guo bao rou (babi goreng masam manis)"}
+{"name": "동파육", "local": "Dongpo rou (perut babi masak kicap)"}
+{"name": "해파리냉채", "local": "Salad obor-obor sejuk"}
+{"name": "오향장육", "local": "Babi lima rempah (gaya Cina-Korea)"}
+{"name": "춘권", "local": "Popia goreng"}
+{"name": "치즈라면", "local": "Ramyeon keju"}
+{"name": "만두라면", "local": "Mandu-ramyeon (ramyeon dumpling)"}
+{"name": "참치김밥", "local": "Gimbap tuna"}
+{"name": "치즈김밥", "local": "Gimbap keju"}
+{"name": "돈까스김밥", "local": "Gimbap tonkatsu babi"}
+{"name": "야채김밥", "local": "Gimbap sayur"}
+{"name": "소고기김밥", "local": "Gimbap daging lembu"}
+{"name": "불고기김밥", "local": "Gimbap bulgogi"}
+{"name": "김치김밥", "local": "Gimbap kimchi"}
+{"name": "멸치김밥", "local": "Gimbap ikan bilis"}
+{"name": "스팸김밥", "local": "Gimbap Spam"}
+{"name": "계란김밥", "local": "Gimbap telur"}
+{"name": "삼각김밥", "local": "Nasi kepal segi tiga (samgak gimbap)"}
+{"name": "판모밀", "local": "Zaru soba (soba sejuk atas dulang)"}
+{"name": "냉모밀", "local": "Soba sejuk berkuah"}
+{"name": "유부우동", "local": "Udon tauhu goreng (kitsune udon)"}
+{"name": "냉우동", "local": "Udon sejuk"}
+{"name": "야끼만두", "local": "Dumpling goreng gerai snek (yakki-mandu)"}
+{"name": "납작만두", "local": "Napjak-mandu (dumpling leper Daegu)"}
+{"name": "고기만두", "local": "Dumpling daging (gogi-mandu)"}
+{"name": "김치만두", "local": "Dumpling kimchi"}
+{"name": "튀김만두", "local": "Dumpling goreng celup (twigim-mandu)"}
+{"name": "치즈돈까스", "local": "Tonkatsu babi berinti keju"}
+{"name": "김치라면", "local": "Ramyeon kimchi"}
+{"name": "떡만둣국", "local": "Tteok-mandutguk (sup kek beras dan dumpling)"}
+{"name": "아구탕", "local": "Agu-tang (sup monkfish pedas)"}
+{"name": "꼬리곰탕", "local": "Sup ekor lembu Korea (kkori-gomtang)"}
+{"name": "흑염소탕", "local": "Sup kambing hitam Korea (heugyeomso-tang)"}
+{"name": "편수", "local": "Pyeonsu (dumpling segi empat gaya Kaesong)"}
+{"name": "어만두", "local": "Eomandu (dumpling berkulit ikan)"}
+{"name": "꽃게장", "local": "Kkotgejang (ketam renjung mentah perap kicap)"}
+{"name": "신선로", "local": "Sinseollo (hot pot diraja)"}
+{"name": "닭날개구이", "local": "Kepak ayam bakar"}
+{"name": "닭껍질튀김", "local": "Kulit ayam goreng"}
+{"name": "카츠카레", "local": "Kari katsu"}
+{"name": "호박죽", "local": "Bubur labu Korea (hobak-juk)"}
+{"name": "단팥죽", "local": "Bubur kacang merah manis"}
+{"name": "흑임자죽", "local": "Bubur bijan hitam"}
+{"name": "군고구마", "local": "Keledek bakar"}
+{"name": "찹쌀도넛", "local": "Donat pulut (gaya Korea)"}
+{"name": "즉석우동", "local": "Udon segera gaya Korea"}
+{"name": "수제왕돈까스", "local": "Tonkatsu babi besar buatan tangan"}
+{"name": "치킨가스", "local": "Katsu ayam (chicken cutlet)"}
+{"name": "비프가스", "local": "Katsu daging lembu (beef cutlet)"}
+{"name": "단팥빵", "local": "Roti kacang merah"}
+{"name": "소보로빵", "local": "Roti soboro (bertabur serbuk kacang)"}
+{"name": "딤섬 하가우", "local": "Har gow (dumpling udang)"}
+{"name": "요우티아오와 또우장", "local": "Cakoi dan air soya"}
+{"name": "버블티", "local": "Bubble tea (teh boba)"}
+{"name": "카오팟", "local": "Nasi goreng Thai (khao pad)"}
+{"name": "오르 루악(굴전)", "local": "Oh chien (telur goreng tiram)"}
+{"name": "마살라 도사", "local": "Tosai masala"}
+{"name": "보즈(몽골 찐만두)", "local": "Buuz (dumpling kukus Mongolia)"}
+{"name": "촘방", "local": "Bansh (dumpling kecil Mongolia)"}
+{"name": "바라문디 구이", "local": "Ikan siakap panggang (barramundi)"}
+{"name": "달걀볶음밥", "local": "Nasi goreng telur"}
+{"name": "멍게비빔밥", "local": "Meongge-bibimbap (bibimbap sea squirt)"}
+{"name": "새싹비빔밥", "local": "Saessak-bibimbap (bibimbap pucuk sayur)"}
+{"name": "게살죽", "local": "Bubur nasi isi ketam"}
+{"name": "녹두죽", "local": "Nokdu-juk (bubur nasi kacang hijau)"}
+{"name": "바지락죽", "local": "Bubur nasi lala"}
+{"name": "백합죽", "local": "Bubur nasi kepah (baekhap-juk)"}
+{"name": "버섯죽", "local": "Bubur nasi cendawan"}
+{"name": "보말죽", "local": "Bubur nasi siput laut (bomal-juk)"}
+{"name": "소고기버섯죽", "local": "Bubur nasi daging lembu dan cendawan"}
+{"name": "참치죽", "local": "Bubur nasi tuna"}
+{"name": "채소죽", "local": "Bubur nasi sayur"}
+{"name": "해물죽", "local": "Bubur nasi makanan laut"}
+{"name": "콧등치기국수", "local": "Kotdeungchigi-guksu (mi soba dengan dumpling kentang)"}
+{"name": "꽃게찜", "local": "Kkotge-jjim (ketam renjung kukus)"}
+{"name": "김치전골", "local": "Kimchi-jeongol (hot pot kimchi dan daging babi)"}
+{"name": "낙곱새", "local": "Nakgopsae (hot pot sotong kurita, usus lembu dan udang)"}
+{"name": "버섯전골", "local": "Beoseot-jeongol (hot pot cendawan)"}
+{"name": "불낙전골", "local": "Bullak-jeongol (hot pot bulgogi dan sotong kurita)"}
+{"name": "고등어구이", "local": "Ikan makerel panggang (godeungeo-gui)"}
+{"name": "삼치구이", "local": "Ikan tenggiri panggang (samchi-gui)"}
+{"name": "구기자차", "local": "Teh goji"}
+{"name": "꽃차", "local": "Teh bunga"}
+{"name": "모과차", "local": "Teh buah quince (mogwa-cha)"}
+{"name": "인삼차", "local": "Teh ginseng"}
+{"name": "홍삼차", "local": "Teh ginseng merah"}
+{"name": "불고기전골", "local": "Bulgogi-jeongol (hot pot daging bulgogi)"}
+{"name": "밀푀유나베", "local": "Mille-feuille nabe (hot pot kubis dan daging berlapis)"}
+{"name": "바지락찜", "local": "Lala kukus (bajirak-jjim)"}
+{"name": "순대전골", "local": "Sundae-jeongol (hot pot sosej darah babi)"}
+{"name": "온모밀", "local": "Soba panas berkuah"}
+{"name": "김치우동", "local": "Udon kimchi"}
+{"name": "삼선우동", "local": "Udon makanan laut (gaya Cina-Korea)"}
+{"name": "낙지볶음밥", "local": "Nasi goreng sotong kurita pedas"}
+{"name": "닭갈비볶음밥", "local": "Nasi goreng dak-galbi (ayam pedas)"}
+{"name": "불고기볶음밥", "local": "Nasi goreng bulgogi"}
+{"name": "소고기볶음밥", "local": "Nasi goreng daging lembu"}
+{"name": "참치볶음밥", "local": "Nasi goreng tuna"}
+{"name": "해물볶음밥", "local": "Nasi goreng makanan laut"}
+{"name": "햄볶음밥", "local": "Nasi goreng ham babi"}
+{"name": "마늘볶음밥", "local": "Nasi goreng bawang putih"}
+{"name": "수란", "local": "Telur poach (suran)"}
+{"name": "양탕", "local": "Yangtang"}
+{"name": "볶음김치", "local": "Bokkeum-kimchi (kimchi goreng)"}
+{"name": "김치말이국수", "local": "Kimchi-mari Guksu (mi dalam kuah kimchi sejuk)"}
+{"name": "김치수제비", "local": "Kimchi Sujebi (sujebi kimchi)"}
+{"name": "깨찰빵", "local": "Kkae-chalppang (roti bijan tepung pulut)"}

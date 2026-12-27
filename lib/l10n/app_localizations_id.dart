@@ -953,55 +953,54 @@ class AppLocalizationsId extends AppLocalizations {
       'Ditebak dari nama dan kategori restoran, jadi menu sebenarnya bisa berbeda.';
 
   @override
-  String get partnerStoreName => 'Store name';
+  String get partnerStoreName => 'Nama toko';
 
   @override
   String get partnerBizLater =>
-      'You can skip the certificate now and add it later.';
+      'Surat izin usaha belum perlu sekarang. Bisa diunggah nanti.';
 
   @override
-  String get partnerNeedName =>
-      'Please enter the store name and a phone number.';
+  String get partnerNeedName => 'Isi nama toko dan nomor telepon.';
 
   @override
-  String get partnerAddBiz => 'Add business certificate';
+  String get partnerAddBiz => 'Unggah surat izin usaha';
 
   @override
-  String get partnerAddMenu => 'Add menu photos';
+  String get partnerAddMenu => 'Unggah foto menu';
 
   @override
-  String get partnerAttached => 'Uploaded.';
+  String get partnerAttached => 'Terunggah.';
 
   @override
-  String get closedNow => 'Closed now';
+  String get closedNow => 'Tutup sekarang';
 
   @override
-  String get openOnly => 'Show open places only';
+  String get openOnly => 'Tampilkan yang buka saja';
 
   @override
   String showClosed(int n) {
-    return 'Also show $n closed places';
+    return 'Tampilkan juga $n tempat tutup';
   }
 
   @override
   String continueWith(String name) {
-    return 'Continue with $name';
+    return 'Lanjutkan dengan $name';
   }
 
   @override
-  String get orEmail => 'or use email';
+  String get orEmail => 'atau pakai email';
 
   @override
   String get socialAgree =>
-      'By continuing you agree to the Terms of Use and Privacy Policy.';
+      'Dengan melanjutkan, kamu menyetujui Ketentuan Penggunaan dan Kebijakan Privasi.';
 
   @override
-  String get loginCancelled => 'Sign-in was cancelled.';
+  String get loginCancelled => 'Masuk dibatalkan.';
 
   @override
-  String get viewAsGuest => 'See how guests see it';
+  String get viewAsGuest => 'Lihat tampilan tamu';
 
   @override
   String get ownerAlsoGuest =>
-      'Your owner account works as a guest account too — the Find, Picks and My Log tabs are all yours.';
+      'Akun pemilik juga berfungsi sebagai akun tamu. Jelajahi tab Cari, Rekomendasi, dan Catatanku seperti tamu.';
 }

@@ -1,0 +1,159 @@
+{"name": "갈비", "local": "Galbi (marinated na tadyang)"}
+{"name": "돈가스", "local": "Tonkatsu (Korean style)"}
+{"name": "볶음밥", "local": "Fried rice (Korean style)"}
+{"name": "김치찜", "local": "Kimchi-jjim (nilagang kimchi)"}
+{"name": "어묵", "local": "Korean fish cake (eomuk)"}
+{"name": "새우튀김", "local": "Shrimp tempura (Korean style)"}
+{"name": "돼지갈비", "local": "Dwaeji-galbi (marinated na tadyang ng baboy)"}
+{"name": "김치볶음밥", "local": "Kimchi fried rice"}
+{"name": "단무지", "local": "Danmuji (dilaw na atsarang labanos)"}
+{"name": "탕수육", "local": "Sweet and sour pork (tangsuyuk)"}
+{"name": "조림", "local": "Jorim (nilaga sa toyo hanggang lumapot ang sarsa)"}
+{"name": "샐러드빵", "local": "Salad bread"}
+{"name": "게장", "local": "Gejang (hilaw na alimasag na ibinabad sa toyo)"}
+{"name": "생선구이", "local": "Inihaw na isda (Korean style)"}
+{"name": "닭구이", "local": "Inihaw na manok (Korean style)"}
+{"name": "볶음국수", "local": "Ginisang noodles (Korean style)"}
+{"name": "회초밥", "local": "Nigiri sushi"}
+{"name": "샤브칼국수", "local": "Shabu-shabu na may kalguksu noodles"}
+{"name": "오징어튀김", "local": "Calamares (Korean style)"}
+{"name": "튀김우동", "local": "Tempura udon"}
+{"name": "식빵", "local": "Loaf bread"}
+{"name": "양념게장", "local": "Yangnyeom-gejang (hilaw na alimasag sa maanghang na sarsa)"}
+{"name": "생선튀김", "local": "Pritong fish fillet"}
+{"name": "왕만두", "local": "Malaking siopao na Koreano (wang-mandu)"}
+{"name": "닭꼬치", "local": "Chicken barbecue sa stick (Korean style)"}
+{"name": "왕돈까스", "local": "Malaking tonkatsu (Korean style)"}
+{"name": "버섯튀김", "local": "Pritong kabute"}
+{"name": "숙성회", "local": "Sukseong-hoe (aged na hilaw na isda)"}
+{"name": "보리차", "local": "Barley tea"}
+{"name": "훠궈", "local": "Chinese hot pot"}
+{"name": "장어구이", "local": "Inihaw na igat (jangeo-gui)"}
+{"name": "초코 우유", "local": "Chocolate milk"}
+{"name": "고구마튀김", "local": "Pritong kamote (Korean tempura)"}
+{"name": "딸기 우유", "local": "Strawberry milk"}
+{"name": "옥수수차", "local": "Corn tea (oksusu-cha)"}
+{"name": "수제돈까스", "local": "Gawang-bahay na tonkatsu"}
+{"name": "전복죽", "local": "Lugaw na may abalone"}
+{"name": "쌀밥", "local": "Kanin"}
+{"name": "삼합", "local": "Samhap (tatlong sangkap na sabay kinakain, Jeolla)"}
+{"name": "두부튀김", "local": "Pritong tokwa"}
+{"name": "찐빵", "local": "Siopao na may red bean (jjin-ppang)"}
+{"name": "닭죽", "local": "Lugaw na may manok (Korean style)"}
+{"name": "수제만두", "local": "Handmade dumplings (mandu)"}
+{"name": "월남쌈", "local": "Vietnamese fresh spring rolls (Korean style)"}
+{"name": "유부초밥", "local": "Inari sushi"}
+{"name": "묵은지찜", "local": "Mugeunji-jjim (nilagang matagal nang kimchi)"}
+{"name": "오징어순대", "local": "Rellenong pusit (Korean style)"}
+{"name": "멘보샤", "local": "Shrimp toast (menbosha)"}
+{"name": "생강차", "local": "Salabat (Korean ginger tea)"}
+{"name": "옛날돈까스", "local": "Makalumang tonkatsu (Korean style)"}
+{"name": "규카츠", "local": "Gyukatsu (Japanese beef cutlet)"}
+{"name": "우설", "local": "Dila ng baka"}
+{"name": "닭똥집", "local": "Balunbalunan ng manok"}
+{"name": "공기밥", "local": "Kanin (isang mangkok)"}
+{"name": "우동사리", "local": "Dagdag na udon"}
+{"name": "치즈추가", "local": "Extra cheese"}
+{"name": "누룽지", "local": "Tutong (nurungji)"}
+{"name": "치즈볶음밥", "local": "Cheese fried rice"}
+{"name": "콘치즈", "local": "Corn cheese"}
+{"name": "멸치볶음", "local": "Ginisang dilis (myeolchi-bokkeum)"}
+{"name": "두부부침", "local": "Pritong tokwa sa kawali (dubu-buchim)"}
+{"name": "병맥주", "local": "Beer sa bote"}
+{"name": "음료수", "local": "Softdrinks at iba pang inumin"}
+{"name": "제로콜라", "local": "Zero cola"}
+{"name": "환타", "local": "Fanta"}
+{"name": "생수", "local": "Bottled water"}
+{"name": "고량주", "local": "Kaoliang (Chinese sorghum liquor)"}
+{"name": "연태고량주", "local": "Yantai kaoliang (sorghum liquor)"}
+{"name": "이과두주", "local": "Erguotou (Chinese sorghum liquor)"}
+{"name": "공부가주", "local": "Kong Fu Jia Jiu (Chinese sorghum liquor)"}
+{"name": "대추차", "local": "Jujube tea (daechu-cha)"}
+{"name": "마파두부밥", "local": "Mapo tofu rice"}
+{"name": "마파두부", "local": "Mapo tofu"}
+{"name": "꽃빵", "local": "Flower bun (hua juan)"}
+{"name": "군만두", "local": "Pritong dumplings (gun-mandu)"}
+{"name": "물만두", "local": "Boiled dumplings (mul-mandu)"}
+{"name": "찐만두", "local": "Steamed dumplings (jjin-mandu)"}
+{"name": "중국냉면", "local": "Malamig na noodles (Korean-Chinese)"}
+{"name": "새우볶음밥", "local": "Shrimp fried rice"}
+{"name": "삼선볶음밥", "local": "Seafood fried rice (Korean-Chinese)"}
+{"name": "꿔바로우", "local": "Guo bao rou (sweet and sour pork)"}
+{"name": "동파육", "local": "Dongpo pork"}
+{"name": "해파리냉채", "local": "Malamig na jellyfish salad"}
+{"name": "오향장육", "local": "Five-spice pork (Korean-Chinese)"}
+{"name": "춘권", "local": "Lumpiang prito (Chinese style)"}
+{"name": "치즈라면", "local": "Cheese ramyeon"}
+{"name": "참치김밥", "local": "Tuna gimbap"}
+{"name": "치즈김밥", "local": "Cheese gimbap"}
+{"name": "돈까스김밥", "local": "Tonkatsu gimbap"}
+{"name": "야채김밥", "local": "Vegetable gimbap"}
+{"name": "소고기김밥", "local": "Beef gimbap"}
+{"name": "불고기김밥", "local": "Bulgogi gimbap"}
+{"name": "김치김밥", "local": "Kimchi gimbap"}
+{"name": "스팸김밥", "local": "Spam gimbap"}
+{"name": "계란김밥", "local": "Egg gimbap"}
+{"name": "판모밀", "local": "Zaru soba (malamig na soba)"}
+{"name": "냉모밀", "local": "Soba sa malamig na sabaw"}
+{"name": "유부우동", "local": "Udon na may pritong tofu (kitsune udon)"}
+{"name": "냉우동", "local": "Malamig na udon"}
+{"name": "고기만두", "local": "Dumplings na may karne (gogi-mandu)"}
+{"name": "김치만두", "local": "Kimchi dumplings"}
+{"name": "튀김만두", "local": "Deep-fried dumplings (twigim-mandu)"}
+{"name": "치즈돈까스", "local": "Cheese tonkatsu"}
+{"name": "김치라면", "local": "Kimchi ramyeon"}
+{"name": "닭날개구이", "local": "Inihaw na pakpak ng manok"}
+{"name": "닭껍질튀김", "local": "Chicken skin (chicharong manok)"}
+{"name": "호박죽", "local": "Lugaw na kalabasa (hobak-juk)"}
+{"name": "흑임자죽", "local": "Lugaw na itim na linga"}
+{"name": "군고구마", "local": "Inihaw na kamote"}
+{"name": "찹쌀도넛", "local": "Donut na malagkit (Korean style)"}
+{"name": "즉석우동", "local": "Instant udon (Korean style)"}
+{"name": "수제왕돈까스", "local": "Handmade na malaking tonkatsu"}
+{"name": "단팥빵", "local": "Red bean bun"}
+{"name": "소보로빵", "local": "Soboro bread (may crumble na mani)"}
+{"name": "탁주", "local": "Takju (rice wine na hindi sinala)"}
+{"name": "샤오롱바오", "local": "Xiao long bao"}
+{"name": "딤섬 하가우", "local": "Hakaw"}
+{"name": "만터우", "local": "Plain na siopao (mantou)"}
+{"name": "요우티아오와 또우장", "local": "Bicho-bicho at soy milk (youtiao)"}
+{"name": "과바오", "local": "Cuapao (gua bao)"}
+{"name": "완탕면", "local": "Wanton mami"}
+{"name": "콘지(죽)", "local": "Congee (lugaw na Cantonese)"}
+{"name": "카오팟", "local": "Thai fried rice (khao pad)"}
+{"name": "바라문디 구이", "local": "Inihaw na apahap (barramundi)"}
+{"name": "달걀볶음밥", "local": "Egg fried rice"}
+{"name": "게살죽", "local": "Lugaw na may laman ng alimango"}
+{"name": "녹두죽", "local": "Lugaw na may munggo"}
+{"name": "바지락죽", "local": "Lugaw na may halaan"}
+{"name": "백합죽", "local": "Lugaw na may hard clam (baekhap-juk)"}
+{"name": "버섯죽", "local": "Lugaw na may kabute"}
+{"name": "보말죽", "local": "Lugaw na may top shell (bomal-juk)"}
+{"name": "소고기버섯죽", "local": "Lugaw na may baka at kabute"}
+{"name": "참치죽", "local": "Lugaw na may tuna"}
+{"name": "채소죽", "local": "Lugaw na may gulay"}
+{"name": "해물죽", "local": "Lugaw na may seafood"}
+{"name": "고등어구이", "local": "Inihaw na mackerel"}
+{"name": "삼치구이", "local": "Inihaw na tanigue (samchi-gui)"}
+{"name": "구기자차", "local": "Goji berry tea"}
+{"name": "꽃차", "local": "Flower tea"}
+{"name": "모과차", "local": "Quince tea (mogwa-cha)"}
+{"name": "인삼차", "local": "Ginseng tea"}
+{"name": "홍삼차", "local": "Red ginseng tea"}
+{"name": "생선가스", "local": "Breaded fish fillet"}
+{"name": "온모밀", "local": "Mainit na soba"}
+{"name": "김치우동", "local": "Kimchi udon"}
+{"name": "삼선우동", "local": "Seafood udon (Korean-Chinese)"}
+{"name": "낙지볶음밥", "local": "Maanghang na fried rice na may pugita"}
+{"name": "닭갈비볶음밥", "local": "Dak-galbi fried rice (maanghang na manok)"}
+{"name": "불고기볶음밥", "local": "Bulgogi fried rice"}
+{"name": "소고기볶음밥", "local": "Beef fried rice"}
+{"name": "참치볶음밥", "local": "Tuna fried rice"}
+{"name": "해물볶음밥", "local": "Seafood fried rice"}
+{"name": "햄볶음밥", "local": "Ham fried rice"}
+{"name": "마늘볶음밥", "local": "Sinangag (garlic fried rice)"}
+{"name": "양탕", "local": "Yangtang"}
+{"name": "볶음김치", "local": "Bokkeum-kimchi (ginisang kimchi)"}
+{"name": "김치말이국수", "local": "Kimchi-mari Guksu (noodles sa malamig na sabaw ng kimchi)"}
+{"name": "김치수제비", "local": "Kimchi Sujebi (sujebi sa kimchi broth)"}
+{"name": "깨찰빵", "local": "Kkae-chalppang (makunat na tinapay na may linga)"}
