@@ -1009,4 +1009,119 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get ownerAlsoGuest =>
       'Dein Inhaberkonto funktioniert auch als Gästekonto – stöbere in den Tabs Suchen, Tipps und Mein Log wie ein Gast.';
+
+  @override
+  String get menuManage => 'Speisekarte & Übersetzung';
+
+  @override
+  String get menuIntro =>
+      'Fügen Sie Ihre Gerichte und Preise hinzu. Wir schlagen jeden Namen in unserem Speisenwörterbuch nach und zeigen ihn Gästen in 30 Sprachen.';
+
+  @override
+  String get menuAdd => 'Gericht hinzufügen';
+
+  @override
+  String get menuEdit => 'Gericht bearbeiten';
+
+  @override
+  String get menuName => 'Name (auf Koreanisch)';
+
+  @override
+  String get menuPrice => 'Preis (Won)';
+
+  @override
+  String get menuEnName => 'Englischer Name (optional)';
+
+  @override
+  String get menuEnHint =>
+      'Ausfüllen, wenn die Übersetzung falsch ist oder fehlt.';
+
+  @override
+  String get menuSolo => 'Für eine Person OK';
+
+  @override
+  String get menuSide => 'Beilage oder Getränk';
+
+  @override
+  String get menuSave => 'Speichern und übersetzen';
+
+  @override
+  String get menuSaved => 'Gespeichert.';
+
+  @override
+  String get menuUnsaved => 'Sie haben noch nicht gespeicherte Änderungen.';
+
+  @override
+  String get menuEmpty => 'Noch keine Gerichte. Fügen Sie Ihr erstes hinzu.';
+
+  @override
+  String get menuPreviewLang => 'Vorschausprache';
+
+  @override
+  String get menuHowDict => 'Wörterbuch';
+
+  @override
+  String get menuHowPart => 'Bitte prüfen';
+
+  @override
+  String get menuHowOwner => 'Ihr Text';
+
+  @override
+  String get menuHowRoman => 'Nur Lautschrift';
+
+  @override
+  String get menuHowHelp =>
+      'Gerichte mit „Bitte prüfen“ oder „Nur Lautschrift“ wurden im Wörterbuch nicht genau gefunden. Tippen Sie auf das Gericht und fügen Sie einen englischen Namen hinzu.';
+
+  @override
+  String get menuOpenGuest => 'Gästekarte';
+
+  @override
+  String get menuOpenPrint => 'Karte drucken (PDF)';
+
+  @override
+  String get menuNeedQr =>
+      'Erstellen Sie zuerst einen QR – die Karte öffnet sich über seinen Link.';
+
+  @override
+  String get menuBadInput => 'Geben Sie einen Namen und einen Preis ein.';
+
+  @override
+  String menuSaveFail(String reason) {
+    return 'Speichern fehlgeschlagen. $reason';
+  }
+
+  @override
+  String get menuDelete => 'Löschen';
+
+  @override
+  String get menuDone => 'Fertig';
+
+  @override
+  String get qrMake => 'QR erstellen';
+
+  @override
+  String get qrMakeIntro =>
+      'Erstellen Sie einen QR für die Tür oder für jeden Tisch und drucken Sie ihn selbst. Gäste scannen ihn und lesen Ihre Karte in ihrer Sprache.';
+
+  @override
+  String qrMakeButton(String where) {
+    return 'QR für $where erstellen';
+  }
+
+  @override
+  String get qrMadeNone => 'Noch kein QR.';
+
+  @override
+  String get qrOpenImage => 'QR-Bild öffnen';
+
+  @override
+  String get qrCopy => 'Link kopieren';
+
+  @override
+  String get qrCopied => 'Kopiert.';
+
+  @override
+  String get qrMakeFail =>
+      'QR konnte nicht erstellt werden. Bitte versuchen Sie es erneut.';
 }

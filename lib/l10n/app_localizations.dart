@@ -1892,6 +1892,216 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your owner account works as a guest account too — the Find, Picks and My Log tabs are all yours.'**
   String get ownerAlsoGuest;
+
+  /// No description provided for @menuManage.
+  ///
+  /// In en, this message translates to:
+  /// **'Menu & translation'**
+  String get menuManage;
+
+  /// No description provided for @menuIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your dishes and prices. We look each name up in our food dictionary and show it to guests in 30 languages.'**
+  String get menuIntro;
+
+  /// No description provided for @menuAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add item'**
+  String get menuAdd;
+
+  /// No description provided for @menuEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit item'**
+  String get menuEdit;
+
+  /// No description provided for @menuName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name (in Korean)'**
+  String get menuName;
+
+  /// No description provided for @menuPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Price (won)'**
+  String get menuPrice;
+
+  /// No description provided for @menuEnName.
+  ///
+  /// In en, this message translates to:
+  /// **'English name (optional)'**
+  String get menuEnName;
+
+  /// No description provided for @menuEnHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill this in if the translation looks wrong or is missing.'**
+  String get menuEnHint;
+
+  /// No description provided for @menuSolo.
+  ///
+  /// In en, this message translates to:
+  /// **'OK for one'**
+  String get menuSolo;
+
+  /// No description provided for @menuSide.
+  ///
+  /// In en, this message translates to:
+  /// **'Side or drink'**
+  String get menuSide;
+
+  /// No description provided for @menuSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save and translate'**
+  String get menuSave;
+
+  /// No description provided for @menuSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved.'**
+  String get menuSaved;
+
+  /// No description provided for @menuUnsaved.
+  ///
+  /// In en, this message translates to:
+  /// **'You have changes that are not saved yet.'**
+  String get menuUnsaved;
+
+  /// No description provided for @menuEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No items yet. Add your first dish.'**
+  String get menuEmpty;
+
+  /// No description provided for @menuPreviewLang.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview language'**
+  String get menuPreviewLang;
+
+  /// No description provided for @menuHowDict.
+  ///
+  /// In en, this message translates to:
+  /// **'Dictionary'**
+  String get menuHowDict;
+
+  /// No description provided for @menuHowPart.
+  ///
+  /// In en, this message translates to:
+  /// **'Please check'**
+  String get menuHowPart;
+
+  /// No description provided for @menuHowOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Your wording'**
+  String get menuHowOwner;
+
+  /// No description provided for @menuHowRoman.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound only'**
+  String get menuHowRoman;
+
+  /// No description provided for @menuHowHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Items marked “Please check” or “Sound only” were not found exactly in the dictionary. Tap the item and add an English name.'**
+  String get menuHowHelp;
+
+  /// No description provided for @menuOpenGuest.
+  ///
+  /// In en, this message translates to:
+  /// **'Guest menu'**
+  String get menuOpenGuest;
+
+  /// No description provided for @menuOpenPrint.
+  ///
+  /// In en, this message translates to:
+  /// **'Print menu (PDF)'**
+  String get menuOpenPrint;
+
+  /// No description provided for @menuNeedQr.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a QR first — the menu opens from its link.'**
+  String get menuNeedQr;
+
+  /// No description provided for @menuBadInput.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name and a price.'**
+  String get menuBadInput;
+
+  /// No description provided for @menuSaveFail.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save. {reason}'**
+  String menuSaveFail(String reason);
+
+  /// No description provided for @menuDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get menuDelete;
+
+  /// No description provided for @menuDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get menuDone;
+
+  /// No description provided for @qrMake.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a QR'**
+  String get qrMake;
+
+  /// No description provided for @qrMakeIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a QR for the door or for each table and print it yourself. Guests scan it to read your menu in their own language.'**
+  String get qrMakeIntro;
+
+  /// No description provided for @qrMakeButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a QR for {where}'**
+  String qrMakeButton(String where);
+
+  /// No description provided for @qrMadeNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No QR yet.'**
+  String get qrMadeNone;
+
+  /// No description provided for @qrOpenImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Open QR image'**
+  String get qrOpenImage;
+
+  /// No description provided for @qrCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy link'**
+  String get qrCopy;
+
+  /// No description provided for @qrCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied.'**
+  String get qrCopied;
+
+  /// No description provided for @qrMakeFail.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not make a QR. Please try again.'**
+  String get qrMakeFail;
 }
 
 class _AppLocalizationsDelegate

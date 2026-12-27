@@ -1008,4 +1008,118 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get ownerAlsoGuest =>
       'Ο λογαριασμός ιδιοκτήτη λειτουργεί και ως λογαριασμός πελάτη. Περιηγηθείτε στις καρτέλες Εύρεση, Προτάσεις και Το ημερολόγιό μου.';
+
+  @override
+  String get menuManage => 'Μενού και μετάφραση';
+
+  @override
+  String get menuIntro =>
+      'Προσθέστε τα πιάτα και τις τιμές σας. Αναζητούμε κάθε όνομα στο λεξικό φαγητών μας και το δείχνουμε στους πελάτες σε 30 γλώσσες.';
+
+  @override
+  String get menuAdd => 'Προσθήκη πιάτου';
+
+  @override
+  String get menuEdit => 'Επεξεργασία πιάτου';
+
+  @override
+  String get menuName => 'Όνομα (στα κορεατικά)';
+
+  @override
+  String get menuPrice => 'Τιμή (γουόν)';
+
+  @override
+  String get menuEnName => 'Αγγλικό όνομα (προαιρετικό)';
+
+  @override
+  String get menuEnHint =>
+      'Συμπληρώστε το αν η μετάφραση είναι λάθος ή λείπει.';
+
+  @override
+  String get menuSolo => 'ΟΚ για έναν';
+
+  @override
+  String get menuSide => 'Συνοδευτικό ή ποτό';
+
+  @override
+  String get menuSave => 'Αποθήκευση και μετάφραση';
+
+  @override
+  String get menuSaved => 'Αποθηκεύτηκε.';
+
+  @override
+  String get menuUnsaved => 'Έχετε αλλαγές που δεν αποθηκεύτηκαν ακόμη.';
+
+  @override
+  String get menuEmpty => 'Δεν υπάρχουν πιάτα ακόμη. Προσθέστε το πρώτο σας.';
+
+  @override
+  String get menuPreviewLang => 'Γλώσσα προεπισκόπησης';
+
+  @override
+  String get menuHowDict => 'Λεξικό';
+
+  @override
+  String get menuHowPart => 'Ελέγξτε το';
+
+  @override
+  String get menuHowOwner => 'Δικό σας κείμενο';
+
+  @override
+  String get menuHowRoman => 'Μόνο ήχος';
+
+  @override
+  String get menuHowHelp =>
+      'Τα πιάτα με την ένδειξη «Ελέγξτε το» ή «Μόνο ήχος» δεν βρέθηκαν ακριβώς στο λεξικό. Πατήστε το πιάτο και προσθέστε αγγλικό όνομα.';
+
+  @override
+  String get menuOpenGuest => 'Μενού πελατών';
+
+  @override
+  String get menuOpenPrint => 'Εκτύπωση μενού (PDF)';
+
+  @override
+  String get menuNeedQr =>
+      'Φτιάξτε πρώτα ένα QR — το μενού ανοίγει από τον σύνδεσμό του.';
+
+  @override
+  String get menuBadInput => 'Εισαγάγετε όνομα και τιμή.';
+
+  @override
+  String menuSaveFail(String reason) {
+    return 'Δεν ήταν δυνατή η αποθήκευση. $reason';
+  }
+
+  @override
+  String get menuDelete => 'Διαγραφή';
+
+  @override
+  String get menuDone => 'Τέλος';
+
+  @override
+  String get qrMake => 'Δημιουργία QR';
+
+  @override
+  String get qrMakeIntro =>
+      'Φτιάξτε ένα QR για την πόρτα ή για κάθε τραπέζι και εκτυπώστε το μόνοι σας. Οι πελάτες το σκανάρουν για να διαβάσουν το μενού στη γλώσσα τους.';
+
+  @override
+  String qrMakeButton(String where) {
+    return 'Δημιουργία QR για $where';
+  }
+
+  @override
+  String get qrMadeNone => 'Δεν υπάρχει QR ακόμη.';
+
+  @override
+  String get qrOpenImage => 'Άνοιγμα εικόνας QR';
+
+  @override
+  String get qrCopy => 'Αντιγραφή συνδέσμου';
+
+  @override
+  String get qrCopied => 'Αντιγράφηκε.';
+
+  @override
+  String get qrMakeFail => 'Δεν ήταν δυνατή η δημιουργία QR. Δοκιμάστε ξανά.';
 }

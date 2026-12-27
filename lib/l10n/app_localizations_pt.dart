@@ -1005,4 +1005,117 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get ownerAlsoGuest =>
       'Sua conta de proprietário também funciona como conta de cliente — as abas Buscar, Sugestões e Meu diário são suas.';
+
+  @override
+  String get menuManage => 'Cardápio e tradução';
+
+  @override
+  String get menuIntro =>
+      'Adicione seus pratos e preços. Buscamos cada nome no nosso dicionário de comidas e mostramos aos clientes em 30 idiomas.';
+
+  @override
+  String get menuAdd => 'Adicionar item';
+
+  @override
+  String get menuEdit => 'Editar item';
+
+  @override
+  String get menuName => 'Nome (em coreano)';
+
+  @override
+  String get menuPrice => 'Preço (wons)';
+
+  @override
+  String get menuEnName => 'Nome em inglês (opcional)';
+
+  @override
+  String get menuEnHint => 'Preencha se a tradução estiver errada ou faltando.';
+
+  @override
+  String get menuSolo => 'Serve para um';
+
+  @override
+  String get menuSide => 'Acompanhamento ou bebida';
+
+  @override
+  String get menuSave => 'Salvar e traduzir';
+
+  @override
+  String get menuSaved => 'Salvo.';
+
+  @override
+  String get menuUnsaved => 'Você tem alterações não salvas.';
+
+  @override
+  String get menuEmpty => 'Nenhum item ainda. Adicione seu primeiro prato.';
+
+  @override
+  String get menuPreviewLang => 'Idioma da prévia';
+
+  @override
+  String get menuHowDict => 'Dicionário';
+
+  @override
+  String get menuHowPart => 'Verifique';
+
+  @override
+  String get menuHowOwner => 'Seu texto';
+
+  @override
+  String get menuHowRoman => 'Só o som';
+
+  @override
+  String get menuHowHelp =>
+      'Os itens marcados com “Verifique” ou “Só o som” não foram encontrados exatamente no dicionário. Toque no item e adicione um nome em inglês.';
+
+  @override
+  String get menuOpenGuest => 'Cardápio do cliente';
+
+  @override
+  String get menuOpenPrint => 'Imprimir cardápio (PDF)';
+
+  @override
+  String get menuNeedQr =>
+      'Crie um QR primeiro — o cardápio abre pelo link dele.';
+
+  @override
+  String get menuBadInput => 'Informe um nome e um preço.';
+
+  @override
+  String menuSaveFail(String reason) {
+    return 'Não foi possível salvar. $reason';
+  }
+
+  @override
+  String get menuDelete => 'Excluir';
+
+  @override
+  String get menuDone => 'Concluir';
+
+  @override
+  String get qrMake => 'Criar um QR';
+
+  @override
+  String get qrMakeIntro =>
+      'Crie um QR para a porta ou para cada mesa e imprima você mesmo. Os clientes escaneiam para ler seu cardápio no idioma deles.';
+
+  @override
+  String qrMakeButton(String where) {
+    return 'Criar QR para $where';
+  }
+
+  @override
+  String get qrMadeNone => 'Nenhum QR ainda.';
+
+  @override
+  String get qrOpenImage => 'Abrir imagem do QR';
+
+  @override
+  String get qrCopy => 'Copiar link';
+
+  @override
+  String get qrCopied => 'Copiado.';
+
+  @override
+  String get qrMakeFail => 'Não foi possível criar o QR. Tente novamente.';
 }

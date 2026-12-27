@@ -995,4 +995,117 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get ownerAlsoGuest =>
       'حساب صاحب رستوران به‌عنوان حساب مشتری هم کار می‌کند؛ زبانه‌های جستجو، پیشنهادها و دفتر من را مثل مشتری ببینید.';
+
+  @override
+  String get menuManage => 'منو و ترجمه';
+
+  @override
+  String get menuIntro =>
+      'غذاها و قیمت‌هایتان را اضافه کنید. هر نام را در فرهنگ غذای خود پیدا می‌کنیم و به ۳۰ زبان به مهمان‌ها نشان می‌دهیم.';
+
+  @override
+  String get menuAdd => 'افزودن مورد';
+
+  @override
+  String get menuEdit => 'ویرایش مورد';
+
+  @override
+  String get menuName => 'نام (به کره‌ای)';
+
+  @override
+  String get menuPrice => 'قیمت (وون)';
+
+  @override
+  String get menuEnName => 'نام انگلیسی (اختیاری)';
+
+  @override
+  String get menuEnHint =>
+      'اگر ترجمه نادرست است یا وجود ندارد، این را پر کنید.';
+
+  @override
+  String get menuSolo => 'مناسب یک نفر';
+
+  @override
+  String get menuSide => 'پیش‌غذا یا نوشیدنی';
+
+  @override
+  String get menuSave => 'ذخیره و ترجمه';
+
+  @override
+  String get menuSaved => 'ذخیره شد.';
+
+  @override
+  String get menuUnsaved => 'تغییراتی دارید که هنوز ذخیره نشده است.';
+
+  @override
+  String get menuEmpty => 'هنوز موردی نیست. اولین غذایتان را اضافه کنید.';
+
+  @override
+  String get menuPreviewLang => 'زبان پیش‌نمایش';
+
+  @override
+  String get menuHowDict => 'فرهنگ';
+
+  @override
+  String get menuHowPart => 'لطفاً بررسی کنید';
+
+  @override
+  String get menuHowOwner => 'نوشتهٔ شما';
+
+  @override
+  String get menuHowRoman => 'فقط تلفظ';
+
+  @override
+  String get menuHowHelp =>
+      'مواردی که «لطفاً بررسی کنید» یا «فقط تلفظ» دارند، دقیقاً در فرهنگ پیدا نشدند. روی مورد بزنید و نام انگلیسی اضافه کنید.';
+
+  @override
+  String get menuOpenGuest => 'منوی مهمان';
+
+  @override
+  String get menuOpenPrint => 'چاپ منو (PDF)';
+
+  @override
+  String get menuNeedQr => 'اول یک QR بسازید؛ منو از پیوند آن باز می‌شود.';
+
+  @override
+  String get menuBadInput => 'نام و قیمت را وارد کنید.';
+
+  @override
+  String menuSaveFail(String reason) {
+    return 'ذخیره نشد. $reason';
+  }
+
+  @override
+  String get menuDelete => 'حذف';
+
+  @override
+  String get menuDone => 'تمام';
+
+  @override
+  String get qrMake => 'ساخت QR';
+
+  @override
+  String get qrMakeIntro =>
+      'برای در یا هر میز یک QR بسازید و خودتان چاپ کنید. مهمان‌ها آن را اسکن می‌کنند تا منو را به زبان خودشان بخوانند.';
+
+  @override
+  String qrMakeButton(String where) {
+    return 'ساخت QR برای $where';
+  }
+
+  @override
+  String get qrMadeNone => 'هنوز QR ندارید.';
+
+  @override
+  String get qrOpenImage => 'باز کردن تصویر QR';
+
+  @override
+  String get qrCopy => 'کپی پیوند';
+
+  @override
+  String get qrCopied => 'کپی شد.';
+
+  @override
+  String get qrMakeFail => 'QR ساخته نشد. لطفاً دوباره امتحان کنید.';
 }

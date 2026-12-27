@@ -2,6 +2,7 @@ import { TRAVELER_DISHES } from './traveler.js';
 import { DISH_KEYS } from './dishes.js';
 import { EATS } from './eats.js';
 import { SRV } from './srv_i18n.js';
+import qrcode from './vendor/qrcode.js';
 // 혼술혼밥 API (Supabase RPC·뷰 대체). D1 `honbap-db`, R2 `honbap-biz`(비공개)·`honbap-files`(공개).
 // 손님 = 기기 ID(로그인 없음), 사장님 = 이메일 계정(owners·sessions, Authorization: Bearer). 관리 = 헤더 X-Admin-Key(sha256 이 admin_key 와 같아야 함).
 // 대량 적재(가게·키워드·메뉴·폐업·지명)는 M4 도구가 `wrangler d1 execute --file` 로 직접 한다(D1 요청당 쿼리·바인딩 한도 때문).
@@ -827,17 +828,22 @@ ${results.map((r, i) => `<label class="r"><input type="radio" name="store_id" va
 }
 
 // GET /q/<번호>: 손님이 스티커를 찍으면 열리는 화면. 연결된 가게면 가게 소개(외국어 메뉴가 생기면 이 자리), 아니면 안내.
-async function qrOpen(env, code) {
+async function qrOpen(env, code, req, u) {
   if (!QR_CODE.test(code)) return Response.redirect('https://honbob.app/', 302);
   const q = await env.DB.prepare('SELECT code, store_id, label FROM qr_codes WHERE code = ?').bind(code).first();
   if (!q) return Response.redirect('https://honbob.app/', 302);
   if (!q.store_id) return qrUnlinkedPage(code);
-  const st = await env.DB.prepare(`SELECT name, category, address, lat, lng, tier FROM stores WHERE id = ? AND status != 'closed'`).bind(q.store_id).first();
+  const st = await env.DB.prepare(`SELECT id, name, category, address, lat, lng, tier FROM stores WHERE id = ? AND status != 'closed'`).bind(q.store_id).first();
   if (!st) return Response.redirect('https://honbob.app/', 302);
   await env.DB.batch([
     env.DB.prepare('UPDATE qr_codes SET scans = scans + 1 WHERE code = ?').bind(code),
     env.DB.prepare('INSERT INTO qr_scan_days (code, day, n) VALUES (?, ?, 1) ON CONFLICT(code, day) DO UPDATE SET n = n + 1').bind(code, todayKst()),
   ]);
+  if (req && u) {
+    const lang = menuReqLangs(req, u)[0];
+    const items = await menuView(env, pubOrigin(env, u), st.id, [lang]);
+    if (items.length) return menuPage(code, st, q.label, items, lang);
+  }
   const map = `https://map.naver.com/p/search/${encodeURIComponent(st.name)}?c=${st.lng},${st.lat},17,0,0,0,dh`;
   return qrPage(st.name, `${st.tier === 'certified' ? '<span class="b">1인 손님 환영 · Solo diners welcome</span>' : ''}<h1>${esc(st.name)}</h1>
 ${q.label && q.label !== 'door' ? `<p class="s"><b>테이블 ${esc(q.label)} · Table ${esc(q.label)}</b></p>` : ''}<p class="s">${esc(st.category || '')}</p><p class="s">${esc(st.address || '')}</p>
@@ -858,6 +864,217 @@ async function qrLink(env, own, b) {
   const label = String(b.label || 'door').trim().slice(0, 12) || 'door';
   await env.DB.prepare(`UPDATE qr_codes SET store_id = ?, owner_id = ?, label = ?, linked_at = datetime('now') WHERE code = ?`).bind(st.id, own.id, label, code).run();
   return json({ code, store_id: st.id, store_name: st.name, label });
+}
+
+// ---------- 사장님 메뉴(상품)·외국어 메뉴판 ----------
+// 메뉴 이름 → 음식 사전(foods)에서 찾아 30개 언어 이름·설명·그림을 붙인다. 사전에 없으면 사장님이 넣은 영어 이름, 그것도 없으면 로마자 표기.
+// 재료·알레르기·할랄 같은 말은 만들어 내지 않는다(사전 설명만 그대로).
+const MENU_LANG_NAMES = { ko: '한국어', en: 'English', zh: '简体中文', zh_tw: '繁體中文', ja: '日本語', vi: 'Tiếng Việt', th: 'ไทย', id: 'Bahasa Indonesia', es: 'Español', fr: 'Français', ru: 'Русский', ar: 'العربية', ms: 'Bahasa Melayu', fil: 'Filipino', my: 'မြန်မာ', km: 'ខ្មែរ', lo: 'ລາວ', hi: 'हिन्दी', uz: 'Oʻzbekcha', kk: 'Қазақша', mn: 'Монгол', tr: 'Türkçe', fa: 'فارسی', pt: 'Português', it: 'Italiano', de: 'Deutsch', nl: 'Nederlands', pl: 'Polski', hu: 'Magyar', el: 'Ελληνικά' };
+const MENU_WORD = { ko: '메뉴', en: 'Menu', zh: '菜单', zh_tw: '菜單', ja: 'メニュー', vi: 'Thực đơn', th: 'เมนู', id: 'Menu', es: 'Menú', fr: 'Menu', ru: 'Меню', ar: 'قائمة الطعام', ms: 'Menu', fil: 'Menu', my: 'မီနူး', km: 'ម៉ឺនុយ', lo: 'ເມນູ', hi: 'मेन्यू', uz: 'Menyu', kk: 'Мәзір', mn: 'Цэс', tr: 'Menü', fa: 'منو', pt: 'Menu', it: 'Menù', de: 'Speisekarte', nl: 'Menu', pl: 'Menu', hu: 'Étlap', el: 'Μενού' };
+const MENU_BAN = /보신탕|개고기|영양탕|사철탕|개소주|멍멍탕/;   // 앱에 올리지 않는 음식
+const MENU_MAX = 150, QR_PER_STORE = 60;
+const RR_L = ['g', 'kk', 'n', 'd', 'tt', 'r', 'm', 'b', 'pp', 's', 'ss', '', 'j', 'jj', 'ch', 'k', 't', 'p', 'h'];
+const RR_V = ['a', 'ae', 'ya', 'yae', 'eo', 'e', 'yeo', 'ye', 'o', 'wa', 'wae', 'oe', 'yo', 'u', 'wo', 'we', 'wi', 'yu', 'eu', 'ui', 'i'];
+const RR_T = ['', 'k', 'k', 'k', 'n', 'n', 'n', 't', 'l', 'k', 'm', 'l', 'l', 'l', 'p', 'l', 'm', 'p', 'p', 't', 't', 'ng', 't', 't', 'k', 't', 'p', 't'];
+// 글자마다 옮기는 간단한 로마자 표기(소리 바뀜 규칙 없음) — 사전에 없는 메뉴의 마지막 수단
+function menuRoman(s) {
+  let o = '';
+  for (const ch of String(s)) {
+    const c = ch.charCodeAt(0) - 0xAC00;
+    o += c < 0 || c > 11171 ? ch : RR_L[Math.floor(c / 588)] + RR_V[Math.floor((c % 588) / 28)] + RR_T[c % 28];
+  }
+  return o.replace(/(^|[\s(])([a-z])/g, (m, a, b) => a + b.toUpperCase());
+}
+const menuKey = (s) => String(s || '').replace(/\s+/g, '').slice(0, 40);
+const menuLangOf = (v) => {
+  const l = String(v || '').replace('-', '_').toLowerCase();
+  if (l === 'zh_hant' || l === 'zh_tw' || l === 'zh_hk' || l === 'zh_mo') return 'zh_tw';
+  const b = l.split('_')[0];
+  return b === 'ko' ? 'ko' : (DISH_LANGS.includes(b) ? b : null);
+};
+// 메뉴 이름들 → {이름: [사전 음식, 'dict'|'part']}
+async function menuMatch(env, names) {
+  const keys = [...new Set(names.map(menuKey).filter(Boolean))], exact = {};
+  for (let i = 0; i < keys.length; i += 80) {
+    const part = keys.slice(i, i + 80);
+    const { results } = await env.DB.prepare(`SELECT key, main FROM foods WHERE key IN (${part.map(() => '?').join(',')})`).bind(...part).all();
+    for (const r of results) exact[r.key] = r.main;
+  }
+  const out = {};
+  for (const n of names) {
+    const k = menuKey(n);
+    if (exact[k]) out[n] = [exact[k], 'dict'];
+    else { const f = findDishes(k, 1)[0]; out[n] = f ? [f, 'part'] : [null, null]; }
+  }
+  return out;
+}
+// 가게 메뉴 + 언어별 이름. langs[0] 이 주 언어(설명·how 기준)
+async function menuView(env, origin, storeId, langs) {
+  const { results } = await env.DB.prepare('SELECT id, name, price, is_solo_main, is_side, source, names, dish, how, note FROM menus WHERE store_id = ? ORDER BY sort, id').bind(storeId).all();
+  const dn = [...new Set(results.map((r) => r.dish).filter(Boolean))], food = {};
+  for (let i = 0; i < dn.length; i += 80) {
+    const part = dn.slice(i, i + 80);
+    const q = await env.DB.prepare(`SELECT name, img, data FROM foods WHERE name IN (${part.map(() => '?').join(',')})`).bind(...part).all();
+    for (const r of q.results) if (r.data) food[r.name] = { img: r.img, d: JSON.parse(r.data) };
+  }
+  return results.map((r) => {
+    let own = {};
+    try { own = JSON.parse(r.names || '{}') || {}; } catch {}
+    const f = r.dish ? food[r.dish] : null, local = {};
+    let how = 'roman';
+    langs.forEach((l, i) => {
+      let v, h;
+      if (l === 'ko') { v = r.name; h = 'ko'; }
+      else if (own[l]) { v = own[l]; h = 'owner'; }
+      else if (f && r.how === 'dict') { v = f.d.names[l] || f.d.names.en; h = 'dict'; }
+      else if (own.en) { v = own.en; h = 'owner'; }
+      else if (f) { v = f.d.names[l] || f.d.names.en; h = 'part'; }
+      else { v = menuRoman(r.name); h = 'roman'; }
+      local[l] = v;
+      if (!i) how = h;
+    });
+    const l0 = langs[0];
+    return {
+      id: r.id, name: r.name, price: r.price, is_solo_main: !!r.is_solo_main, is_side: !!r.is_side, source: r.source, names: own, note: r.note || null,
+      dish: r.dish || null, how, local,
+      summary: f && l0 !== 'ko' && (r.how === 'dict' || how === 'part') ? (f.d.sums[l0] || f.d.sums.en || null) : null,
+      img: f && f.img ? `${origin}/foods/img/${f.img}.jpg` : null,
+    };
+  });
+}
+// honbob.app 이 서비스 연결로 넘긴 요청은 주소가 honbap-api 로 보인다 → 그림 주소는 바깥 주소로
+const pubOrigin = (env, u) => (u.hostname === 'honbap-api' ? new URL(env.FILES_BASE).origin : u.origin);
+const ownStore = (env, own, id) => env.DB.prepare(`SELECT id, name FROM stores WHERE id = ? AND owner_id = ? AND status != 'closed'`).bind(String(id || ''), own.id).first();
+
+// GET /owner/menus?store=<id>&dl=<언어>: 내 가게 메뉴 + 그 언어로 어떻게 보이는지 + 이 가게의 QR 번호
+async function ownerMenus(env, own, u) {
+  const st = await ownStore(env, own, u.searchParams.get('store'));
+  if (!st) return err('내 가게가 아닙니다', 403);
+  const l = menuLangOf(u.searchParams.get('dl')) || 'en';
+  const { results: codes } = await env.DB.prepare('SELECT code, label, scans FROM qr_codes WHERE store_id = ? ORDER BY linked_at').bind(st.id).all();
+  return json({ store_id: st.id, lang: l, items: await menuView(env, u.origin, st.id, [l === 'ko' ? 'en' : l]), codes });
+}
+// POST /owner/menus {store_id, items:[{name, price, is_solo_main, is_side, names:{en}, note}]}: 가게 메뉴를 이 목록으로 바꾼다(순서 = 보낸 순서)
+async function ownerMenusSave(env, own, b, u) {
+  const st = await ownStore(env, own, b.store_id);
+  if (!st) return err('내 가게가 아닙니다', 403);
+  if (!Array.isArray(b.items) || b.items.length > MENU_MAX) return err(`메뉴는 ${MENU_MAX}개까지 넣을 수 있습니다`);
+  const items = [];
+  for (const x of b.items) {
+    const name = String((x && x.name) || '').replace(/\s+/g, ' ').trim().slice(0, 40);
+    const price = Math.round(Number(x && x.price));
+    if (!name) continue;
+    if (MENU_BAN.test(menuKey(name))) return err(`등록할 수 없는 메뉴입니다: ${name}`);
+    if (!Number.isFinite(price) || price < 0 || price > 10000000) return err(`가격을 확인해 주세요: ${name}`);
+    const names = {};
+    for (const [k, v] of Object.entries((x.names && typeof x.names === 'object' && x.names) || {})) {
+      const l = menuLangOf(k), t = String(v || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+      if (l && l !== 'ko' && t) names[l] = t;
+    }
+    items.push({ name, price, solo: x.is_solo_main ? 1 : 0, side: x.is_side ? 1 : 0, names, note: String(x.note || '').replace(/\s+/g, ' ').trim().slice(0, 80) || null });
+  }
+  const match = await menuMatch(env, items.map((i) => i.name));
+  const stmts = [env.DB.prepare('DELETE FROM menus WHERE store_id = ?').bind(st.id)];
+  items.forEach((it, i) => stmts.push(env.DB.prepare(`INSERT INTO menus (store_id, name, price, is_solo_main, is_side, source, names, dish, how, sort, note) VALUES (?, ?, ?, ?, ?, 'owner', ?, ?, ?, ?, ?)`)
+    .bind(st.id, it.name, it.price, it.solo, it.side, Object.keys(it.names).length ? JSON.stringify(it.names) : null, match[it.name][0], match[it.name][1], i, it.note)));
+  const mains = items.filter((i) => i.solo && !i.side).map((i) => i.price).sort((a, c) => a - c);
+  if (mains.length) stmts.push(env.DB.prepare('UPDATE stores SET solo_price = ? WHERE id = ?').bind(mains[Math.floor((mains.length - 1) / 2)], st.id));
+  await env.DB.batch(stmts);
+  u.searchParams.set('store', st.id);
+  if (b.dl) u.searchParams.set('dl', String(b.dl));
+  return ownerMenus(env, own, u);
+}
+// POST /qr/create {store_id, label}: 스티커 없이 내 가게 QR 번호를 새로 만든다(사장님이 직접 인쇄)
+async function qrCreate(env, own, b) {
+  const st = await ownStore(env, own, b.store_id);
+  if (!st) return err('내 가게가 아닙니다', 403);
+  const label = String(b.label || 'door').trim().slice(0, 12) || 'door';
+  const n = await env.DB.prepare('SELECT count(*) AS n FROM qr_codes WHERE store_id = ?').bind(st.id).first();
+  if (n.n >= QR_PER_STORE) return err(`QR 은 가게마다 ${QR_PER_STORE}개까지 만들 수 있습니다`);
+  const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  for (let t = 0; t < 6; t++) {
+    const r = crypto.getRandomValues(new Uint8Array(6)), code = [...r].map((x) => A[x % A.length]).join('');
+    const ins = await env.DB.prepare(`INSERT OR IGNORE INTO qr_codes (code, batch, store_id, owner_id, label, linked_at) VALUES (?, 'owner', ?, ?, ?, datetime('now'))`).bind(code, st.id, own.id, label).run();
+    if (ins.meta.changes) return json({ code, store_id: st.id, store_name: st.name, label, url: `https://honbob.app/q/${code}` });
+  }
+  return err('잠시 뒤 다시 해 주세요', 503);
+}
+function qrSvg(text) {
+  const q = qrcode(0, 'M');
+  q.addData(text); q.make();
+  return q.createSvgTag({ cellSize: 8, margin: 16, scalable: true });
+}
+const menuWon = (n) => `₩${Number(n || 0).toLocaleString('en-US')}`;
+// 요청 언어: ?l= → Accept-Language → 영어
+function menuReqLangs(req, u) {
+  const asked = u.searchParams.getAll('l').flatMap((x) => x.split(',')).map(menuLangOf).filter(Boolean);
+  if (asked.length) return [...new Set(asked)];
+  for (const part of (req.headers.get('accept-language') || '').split(',')) {
+    const l = menuLangOf(part.split(';')[0].trim());
+    if (l) return [l];
+  }
+  return ['en'];
+}
+// 손님 화면: 외국어 메뉴판
+function menuPage(code, st, label, items, lang) {
+  const rtl = lang === 'ar' || lang === 'fa';
+  const row = (m) => `<div class="m">${m.img ? `<img src="${esc(m.img)}" alt="" loading="lazy">` : ''}<div class="t"><div class="l">${esc(m.local[lang])}${m.is_solo_main ? ' <span class="so">1인 OK</span>' : ''}</div>
+${lang === 'ko' ? '' : `<div class="ko">${esc(m.name)}</div>`}${m.summary ? `<div class="d">${esc(m.summary)}</div>` : (lang === 'ko' && m.note ? `<div class="d">${esc(m.note)}</div>` : '')}</div><div class="p">${m.price ? menuWon(m.price) : ''}</div></div>`;
+  const mains = items.filter((m) => !m.is_side), sides = items.filter((m) => m.is_side);
+  const map = `https://map.naver.com/p/search/${encodeURIComponent(st.name)}?c=${st.lng},${st.lat},17,0,0,0,dh`;
+  return html(`<!doctype html><html lang="${esc(lang.replace('_tw', '-Hant'))}"${rtl ? ' dir="rtl"' : ''}><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>${esc(st.name)} · ${esc(MENU_WORD[lang])}</title><style>
+body{margin:0;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans",sans-serif;background:#F5F6F8;color:#1F2937}
+.c{max-width:560px;margin:0 auto;padding:20px 16px 40px}.h{background:#fff;border:1px solid #E5E7EB;border-radius:18px;padding:18px}
+h1{font-size:22px;margin:0 0 4px}.s{color:#6B7280;font-size:13px;margin:2px 0}.b{display:inline-block;background:#F4801C;color:#fff;border-radius:999px;padding:3px 11px;font-size:12px;font-weight:700;margin-bottom:8px}
+select{font-size:16px;padding:9px 10px;border:1px solid #D1D5DB;border-radius:10px;background:#fff;margin-top:12px;width:100%}
+h2{font-size:15px;color:#6B7280;margin:22px 4px 8px}.k{background:#fff;border:1px solid #E5E7EB;border-radius:18px;padding:4px 14px}
+.m{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px solid #F3F4F6}.m:last-child{border-bottom:0}
+.m img{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:none}.t{flex:1;min-width:0}.l{font-size:16px;font-weight:700;line-height:1.3}
+.ko{font-size:13px;color:#6B7280;margin-top:2px}.d{font-size:13px;color:#4B5563;margin-top:5px;line-height:1.45}.p{font-weight:800;white-space:nowrap;font-size:15px}
+.so{display:inline-block;font-size:11px;font-weight:700;color:#C25E00;border:1px solid #F4801C;border-radius:999px;padding:0 7px;vertical-align:middle}
+.n{font-size:12px;color:#6B7280;margin-top:18px;line-height:1.6}.a{display:flex;gap:8px;margin-top:14px}.a a{flex:1;text-align:center;text-decoration:none;font-weight:800;border-radius:12px;padding:11px;font-size:14px;background:#fff;color:#C25E00;border:2px solid #F4801C}
+</style><div class="c"><div class="h">${st.tier === 'certified' ? '<span class="b">1인 손님 환영 · Solo diners welcome</span>' : ''}<h1>${esc(st.name)}</h1>
+${label && label !== 'door' ? `<p class="s"><b>테이블 ${esc(label)} · Table ${esc(label)}</b></p>` : ''}<p class="s">${esc(st.address || '')}</p>
+<form method="get"><select name="l" onchange="this.form.submit()" aria-label="Language">${Object.entries(MENU_LANG_NAMES).map(([k, v]) => `<option value="${k}"${k === lang ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select></form></div>
+<h2>${esc(MENU_WORD[lang])}</h2><div class="k">${mains.map(row).join('')}</div>
+${sides.length ? `<h2>+</h2><div class="k">${sides.map(row).join('')}</div>` : ''}
+<div class="a"><a href="${map}">지도 · Map</a><a href="https://honbob.app/?r=qr">혼술혼밥 · App</a></div>
+<p class="n">Menu names are translated for reference. Please ask the staff about ingredients. · 번역은 참고용입니다. 재료는 직원에게 물어봐 주세요.<br>혼술혼밥 · Honbap: Table for One — <a href="https://honbob.app/">honbob.app</a></p></div></html>`);
+}
+// 인쇄용 메뉴판(A4, 한국어 + 고른 언어 3개까지) — 브라우저 인쇄에서 PDF 로 저장한다
+function menuPrintPage(code, st, items, langs) {
+  const ls = langs.filter((l) => l !== 'ko').slice(0, 3);
+  const row = (m) => `<tr><td><div class="ko">${esc(m.name)}${m.is_solo_main ? ' <span class="so">1인 OK</span>' : ''}</div>${ls.filter((l, i) => ls.findIndex((x) => m.local[x] === m.local[l]) === i).map((l) => `<div class="f"${l === 'ar' || l === 'fa' ? ' dir="rtl"' : ''}>${esc(m.local[l])}</div>`).join('')}</td><td class="p">${m.price ? menuWon(m.price) : ''}</td></tr>`;
+  const mains = items.filter((m) => !m.is_side), sides = items.filter((m) => m.is_side);
+  return html(`<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>${esc(st.name)} 메뉴판</title><style>
+@page{size:A4;margin:14mm}body{margin:0;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans",sans-serif;color:#111}
+.w{max-width:182mm;margin:0 auto;padding:12px}.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-bottom:3px solid #F4801C;padding-bottom:10px}
+h1{font-size:30px;margin:0}.sub{color:#555;font-size:13px;margin-top:6px}.qr{width:30mm;text-align:center;font-size:10px;color:#555;flex:none}.qr svg{width:30mm;height:30mm}
+table{width:100%;border-collapse:collapse;margin-top:8px}td{padding:9px 2px;border-bottom:1px solid #ddd;vertical-align:top}tr{break-inside:avoid}
+.ko{font-size:18px;font-weight:800}.f{font-size:13px;color:#333;margin-top:2px}.p{text-align:right;font-size:17px;font-weight:800;white-space:nowrap;width:28mm}
+.so{font-size:10px;font-weight:700;color:#C25E00;border:1px solid #F4801C;border-radius:999px;padding:0 6px;vertical-align:middle}h2{font-size:13px;color:#777;margin:16px 0 0}
+.foot{font-size:10px;color:#777;margin-top:12px}.bar{background:#1F2937;color:#fff;padding:10px 14px;display:flex;gap:10px;align-items:center;font-size:14px}
+.bar button{font-size:15px;font-weight:800;border:0;border-radius:10px;padding:9px 16px;background:#F4801C;color:#fff}@media print{.bar{display:none}.w{padding:0}}
+</style><div class="bar"><button onclick="window.print()">인쇄 · PDF로 저장</button><span>인쇄 창에서 “PDF로 저장”을 고르면 파일로 받을 수 있습니다.</span></div>
+<div class="w"><div class="top"><div><h1>${esc(st.name)}</h1><div class="sub">${esc(['한국어', ...ls.map((l) => MENU_LANG_NAMES[l])].join(' · '))}</div></div>
+<div class="qr">${qrSvg(`https://honbob.app/q/${code}`)}More languages</div></div>
+<table>${mains.map(row).join('')}</table>${sides.length ? `<h2>+</h2><table>${sides.map(row).join('')}</table>` : ''}
+<div class="foot">Menu names are translated for reference. Please ask the staff about ingredients. · honbob.app/q/${esc(code)}</div></div></html>`);
+}
+// GET /q/<번호>/qr.svg · /q/<번호>/print
+async function qrSub(env, req, u, code, sub) {
+  if (!QR_CODE.test(code)) return err('not found', 404);
+  const q = await env.DB.prepare('SELECT code, store_id, label FROM qr_codes WHERE code = ?').bind(code).first();
+  if (!q) return err('not found', 404);
+  if (sub === 'qr.svg') return new Response(qrSvg(`https://honbob.app/q/${code}`), { headers: { 'content-type': 'image/svg+xml', 'cache-control': 'public, max-age=86400', 'access-control-allow-origin': '*' } });
+  if (sub !== 'print' || !q.store_id) return err('not found', 404);
+  const st = await env.DB.prepare(`SELECT id, name FROM stores WHERE id = ? AND status != 'closed'`).bind(q.store_id).first();
+  if (!st) return err('not found', 404);
+  const asked = menuReqLangs(req, u).filter((l) => l !== 'ko');
+  const langs = asked.length && u.searchParams.has('l') ? asked : ['en', 'zh', 'ja'];
+  return menuPrintPage(code, st, await menuView(env, pubOrigin(env, u), st.id, langs), langs);
 }
 
 // 내 가게·등록 요청·주문 한 번에
@@ -1269,7 +1486,9 @@ export default {
         if (p === '/nearest') return nearest(env, u);
         if (p === '/recommend') return recommend(env, u);
         if (p === '/places') return places(env, u);
-        if (/^\/q\//i.test(p)) return qrOpen(env, p.slice(3).toUpperCase());
+        m = p.match(/^\/q\/([^/]+)\/(qr\.svg|print)$/i);
+        if (m) return qrSub(env, req, u, m[1].toUpperCase(), m[2].toLowerCase());
+        if (/^\/q\//i.test(p)) return qrOpen(env, p.slice(3).replace(/\/$/, '').toUpperCase(), req, u);
         if (p === '/admin/biz') return admin(env, req, 'biz', u);
         if (p === '/pay/products') return productsOut(env);
         if (p === '/auth/providers') return authProviders(env);
@@ -1279,10 +1498,11 @@ export default {
         if (m) return checkout(env, u, m[1]);
         if (p === '/pay/success') return paySuccess(env, u);
         if (p === '/pay/fail') return payFail(env, u);
-        if (p === '/auth/me' || p.startsWith('/pay/order/')) {
+        if (p === '/auth/me' || p === '/owner/menus' || p.startsWith('/pay/order/')) {
           const own = await ownerOf(env, req);
           if (!own) return err('login required', 401);
           if (p === '/auth/me') return ownerMe(env, own);
+          if (p === '/owner/menus') return ownerMenus(env, own, u);
           m = p.match(/^\/pay\/order\/([0-9a-f-]{36})$/);
           if (m) return orderOut(env, own, m[1]);
         }
@@ -1311,6 +1531,12 @@ export default {
           const own = await ownerOf(env, req);
           if (!own) return err('login required', 401);
           return (await limited(env, req, 'qrlink', 60)) ? tooMany() : qrLink(env, own, await body(req));
+        }
+        if (p === '/qr/create' || p === '/owner/menus') {
+          const own = await ownerOf(env, req);
+          if (!own) return err('login required', 401);
+          if (p === '/qr/create') return (await limited(env, req, 'qrmake', 60)) ? tooMany() : qrCreate(env, own, await body(req));
+          return (await limited(env, req, 'menusave', 200)) ? tooMany() : ownerMenusSave(env, own, await body(req), u);
         }
         if (p === '/partner/attach') {
           const own = await ownerOf(env, req);

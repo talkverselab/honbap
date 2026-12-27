@@ -1006,4 +1006,118 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get ownerAlsoGuest =>
       'Je eigenaarsaccount werkt ook als gastaccount: de tabs Zoeken, Tips en Mijn logboek zijn van jou.';
+
+  @override
+  String get menuManage => 'Menu & vertaling';
+
+  @override
+  String get menuIntro =>
+      'Voeg uw gerechten en prijzen toe. We zoeken elke naam op in ons voedselwoordenboek en tonen die aan gasten in 30 talen.';
+
+  @override
+  String get menuAdd => 'Gerecht toevoegen';
+
+  @override
+  String get menuEdit => 'Gerecht bewerken';
+
+  @override
+  String get menuName => 'Naam (in het Koreaans)';
+
+  @override
+  String get menuPrice => 'Prijs (won)';
+
+  @override
+  String get menuEnName => 'Engelse naam (optioneel)';
+
+  @override
+  String get menuEnHint =>
+      'Vul dit in als de vertaling niet klopt of ontbreekt.';
+
+  @override
+  String get menuSolo => 'Oké voor één';
+
+  @override
+  String get menuSide => 'Bijgerecht of drankje';
+
+  @override
+  String get menuSave => 'Opslaan en vertalen';
+
+  @override
+  String get menuSaved => 'Opgeslagen.';
+
+  @override
+  String get menuUnsaved => 'U hebt wijzigingen die nog niet zijn opgeslagen.';
+
+  @override
+  String get menuEmpty => 'Nog geen gerechten. Voeg uw eerste toe.';
+
+  @override
+  String get menuPreviewLang => 'Voorbeeldtaal';
+
+  @override
+  String get menuHowDict => 'Woordenboek';
+
+  @override
+  String get menuHowPart => 'Controleer';
+
+  @override
+  String get menuHowOwner => 'Uw tekst';
+
+  @override
+  String get menuHowRoman => 'Alleen klank';
+
+  @override
+  String get menuHowHelp =>
+      'Gerechten met ‘Controleer’ of ‘Alleen klank’ zijn niet precies in het woordenboek gevonden. Tik op het gerecht en voeg een Engelse naam toe.';
+
+  @override
+  String get menuOpenGuest => 'Gastenmenu';
+
+  @override
+  String get menuOpenPrint => 'Menu afdrukken (PDF)';
+
+  @override
+  String get menuNeedQr =>
+      'Maak eerst een QR – het menu opent via de link ervan.';
+
+  @override
+  String get menuBadInput => 'Vul een naam en een prijs in.';
+
+  @override
+  String menuSaveFail(String reason) {
+    return 'Opslaan mislukt. $reason';
+  }
+
+  @override
+  String get menuDelete => 'Verwijderen';
+
+  @override
+  String get menuDone => 'Klaar';
+
+  @override
+  String get qrMake => 'QR maken';
+
+  @override
+  String get qrMakeIntro =>
+      'Maak een QR voor de deur of voor elke tafel en druk hem zelf af. Gasten scannen hem om uw menu in hun eigen taal te lezen.';
+
+  @override
+  String qrMakeButton(String where) {
+    return 'QR maken voor $where';
+  }
+
+  @override
+  String get qrMadeNone => 'Nog geen QR.';
+
+  @override
+  String get qrOpenImage => 'QR-afbeelding openen';
+
+  @override
+  String get qrCopy => 'Link kopiëren';
+
+  @override
+  String get qrCopied => 'Gekopieerd.';
+
+  @override
+  String get qrMakeFail => 'QR maken mislukt. Probeer het opnieuw.';
 }

@@ -1001,4 +1001,117 @@ class AppLocalizationsMy extends AppLocalizations {
   @override
   String get ownerAlsoGuest =>
       'ဆိုင်ရှင်အကောင့်ကို ဧည့်သည်အကောင့်အဖြစ်လည်း သုံးနိုင်ပါသည်။ ရှာရန်၊ အကြံပြုချက်နှင့် ကျွန်ုပ်၏မှတ်တမ်း တက်ဘ်များကို ကြည့်ရှုနိုင်ပါသည်။';
+
+  @override
+  String get menuManage => 'မီနူးနှင့် ဘာသာပြန်';
+
+  @override
+  String get menuIntro =>
+      'ဟင်းလျာများနှင့် ဈေးနှုန်းများ ထည့်ပါ။ အမည်တစ်ခုစီကို အစားအစာအဘိဓာန်တွင် ရှာပြီး ဧည့်သည်များကို ဘာသာစကား ၃၀ ဖြင့် ပြပေးပါမည်။';
+
+  @override
+  String get menuAdd => 'မီနူးထည့်ရန်';
+
+  @override
+  String get menuEdit => 'မီနူးပြင်ရန်';
+
+  @override
+  String get menuName => 'အမည် (ကိုရီးယားဘာသာ)';
+
+  @override
+  String get menuPrice => 'ဈေးနှုန်း (ဝမ်)';
+
+  @override
+  String get menuEnName => 'အင်္ဂလိပ်အမည် (မဖြစ်မနေမဟုတ်)';
+
+  @override
+  String get menuEnHint => 'ဘာသာပြန် မှားနေလျှင် သို့မဟုတ် မရှိလျှင် ဖြည့်ပါ။';
+
+  @override
+  String get menuSolo => 'တစ်ယောက်တည်း မှာနိုင်';
+
+  @override
+  String get menuSide => 'အရံဟင်း သို့မဟုတ် အဖျော်ယမကာ';
+
+  @override
+  String get menuSave => 'သိမ်းပြီး ဘာသာပြန်ရန်';
+
+  @override
+  String get menuSaved => 'သိမ်းပြီးပါပြီ။';
+
+  @override
+  String get menuUnsaved => 'မသိမ်းရသေးသော ပြောင်းလဲမှုများ ရှိသည်။';
+
+  @override
+  String get menuEmpty => 'မီနူး မရှိသေးပါ။ ပထမဆုံး ဟင်းလျာကို ထည့်ပါ။';
+
+  @override
+  String get menuPreviewLang => 'အစမ်းကြည့်မည့် ဘာသာစကား';
+
+  @override
+  String get menuHowDict => 'အဘိဓာန်';
+
+  @override
+  String get menuHowPart => 'စစ်ဆေးပါ';
+
+  @override
+  String get menuHowOwner => 'သင်ရေးထားသည်';
+
+  @override
+  String get menuHowRoman => 'အသံထွက်သာ';
+
+  @override
+  String get menuHowHelp =>
+      '“စစ်ဆေးပါ” သို့မဟုတ် “အသံထွက်သာ” ဟု ပြထားသော မီနူးများကို အဘိဓာန်တွင် အတိအကျ မတွေ့ပါ။ ထိုမီနူးကို နှိပ်ပြီး အင်္ဂလိပ်အမည် ထည့်ပါ။';
+
+  @override
+  String get menuOpenGuest => 'ဧည့်သည်မီနူး';
+
+  @override
+  String get menuOpenPrint => 'မီနူးပုံနှိပ်ရန် (PDF)';
+
+  @override
+  String get menuNeedQr =>
+      'QR ကို အရင်ပြုလုပ်ပါ — မီနူးသည် ၎င်း၏လင့်ခ်မှ ပွင့်သည်။';
+
+  @override
+  String get menuBadInput => 'အမည်နှင့် ဈေးနှုန်း ထည့်ပါ။';
+
+  @override
+  String menuSaveFail(String reason) {
+    return 'မသိမ်းနိုင်ပါ။ $reason';
+  }
+
+  @override
+  String get menuDelete => 'ဖျက်ရန်';
+
+  @override
+  String get menuDone => 'ပြီးပါပြီ';
+
+  @override
+  String get qrMake => 'QR ပြုလုပ်ရန်';
+
+  @override
+  String get qrMakeIntro =>
+      'တံခါးအတွက် သို့မဟုတ် စားပွဲတစ်လုံးစီအတွက် QR ပြုလုပ်ပြီး ကိုယ်တိုင် ပုံနှိပ်ပါ။ ဧည့်သည်များက စကင်ဖတ်၍ မီနူးကို မိမိတို့ဘာသာစကားဖြင့် ဖတ်နိုင်သည်။';
+
+  @override
+  String qrMakeButton(String where) {
+    return '$where အတွက် QR ပြုလုပ်ရန်';
+  }
+
+  @override
+  String get qrMadeNone => 'QR မရှိသေးပါ။';
+
+  @override
+  String get qrOpenImage => 'QR ပုံဖွင့်ရန်';
+
+  @override
+  String get qrCopy => 'လင့်ခ်ကူးရန်';
+
+  @override
+  String get qrCopied => 'ကူးပြီးပါပြီ။';
+
+  @override
+  String get qrMakeFail => 'QR မပြုလုပ်နိုင်ပါ။ ထပ်စမ်းကြည့်ပါ။';
 }

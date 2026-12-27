@@ -990,4 +990,116 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get ownerAlsoGuest =>
       'บัญชีเจ้าของร้านใช้เป็นบัญชีลูกค้าได้ด้วย ลองดูแท็บค้นหา แนะนำ และบันทึกของฉัน';
+
+  @override
+  String get menuManage => 'เมนูและคำแปล';
+
+  @override
+  String get menuIntro =>
+      'เพิ่มเมนูและราคา เราจะค้นชื่อแต่ละเมนูในพจนานุกรมอาหารและแสดงให้ลูกค้าเห็นใน 30 ภาษา';
+
+  @override
+  String get menuAdd => 'เพิ่มเมนู';
+
+  @override
+  String get menuEdit => 'แก้ไขเมนู';
+
+  @override
+  String get menuName => 'ชื่อเมนู (ภาษาเกาหลี)';
+
+  @override
+  String get menuPrice => 'ราคา (วอน)';
+
+  @override
+  String get menuEnName => 'ชื่อภาษาอังกฤษ (ไม่บังคับ)';
+
+  @override
+  String get menuEnHint => 'กรอกหากคำแปลไม่ถูกต้องหรือไม่มีคำแปล';
+
+  @override
+  String get menuSolo => 'สั่งคนเดียวได้';
+
+  @override
+  String get menuSide => 'เครื่องเคียงหรือเครื่องดื่ม';
+
+  @override
+  String get menuSave => 'บันทึกและแปล';
+
+  @override
+  String get menuSaved => 'บันทึกแล้ว';
+
+  @override
+  String get menuUnsaved => 'คุณมีการเปลี่ยนแปลงที่ยังไม่ได้บันทึก';
+
+  @override
+  String get menuEmpty => 'ยังไม่มีเมนู เพิ่มเมนูแรกของคุณเลย';
+
+  @override
+  String get menuPreviewLang => 'ภาษาที่ดูตัวอย่าง';
+
+  @override
+  String get menuHowDict => 'พจนานุกรม';
+
+  @override
+  String get menuHowPart => 'โปรดตรวจสอบ';
+
+  @override
+  String get menuHowOwner => 'คุณกรอกเอง';
+
+  @override
+  String get menuHowRoman => 'ทับศัพท์เท่านั้น';
+
+  @override
+  String get menuHowHelp =>
+      'เมนูที่มีป้าย “โปรดตรวจสอบ” หรือ “ทับศัพท์เท่านั้น” คือเมนูที่ไม่พบตรงกันในพจนานุกรม แตะเมนูนั้นแล้วเพิ่มชื่อภาษาอังกฤษ';
+
+  @override
+  String get menuOpenGuest => 'เมนูสำหรับลูกค้า';
+
+  @override
+  String get menuOpenPrint => 'พิมพ์เมนู (PDF)';
+
+  @override
+  String get menuNeedQr => 'สร้าง QR ก่อน เพราะเมนูจะเปิดจากลิงก์ของ QR';
+
+  @override
+  String get menuBadInput => 'กรอกชื่อและราคา';
+
+  @override
+  String menuSaveFail(String reason) {
+    return 'บันทึกไม่สำเร็จ $reason';
+  }
+
+  @override
+  String get menuDelete => 'ลบ';
+
+  @override
+  String get menuDone => 'เสร็จสิ้น';
+
+  @override
+  String get qrMake => 'สร้าง QR';
+
+  @override
+  String get qrMakeIntro =>
+      'สร้าง QR สำหรับประตูหรือแต่ละโต๊ะแล้วพิมพ์เอง ลูกค้าสแกนเพื่ออ่านเมนูในภาษาของตัวเอง';
+
+  @override
+  String qrMakeButton(String where) {
+    return 'สร้าง QR สำหรับ$where';
+  }
+
+  @override
+  String get qrMadeNone => 'ยังไม่มี QR';
+
+  @override
+  String get qrOpenImage => 'เปิดรูป QR';
+
+  @override
+  String get qrCopy => 'คัดลอกลิงก์';
+
+  @override
+  String get qrCopied => 'คัดลอกแล้ว';
+
+  @override
+  String get qrMakeFail => 'สร้าง QR ไม่สำเร็จ โปรดลองอีกครั้ง';
 }

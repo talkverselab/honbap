@@ -997,4 +997,116 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get ownerAlsoGuest =>
       'आपका मालिक खाता ग्राहक खाते की तरह भी चलता है। खोजें, सुझाव और मेरा लॉग टैब ग्राहक की तरह देखें।';
+
+  @override
+  String get menuManage => 'मेन्यू और अनुवाद';
+
+  @override
+  String get menuIntro =>
+      'अपने व्यंजन और दाम जोड़ें। हम हर नाम को अपने भोजन शब्दकोश में खोजते हैं और मेहमानों को 30 भाषाओं में दिखाते हैं।';
+
+  @override
+  String get menuAdd => 'आइटम जोड़ें';
+
+  @override
+  String get menuEdit => 'आइटम बदलें';
+
+  @override
+  String get menuName => 'नाम (कोरियाई में)';
+
+  @override
+  String get menuPrice => 'दाम (वॉन)';
+
+  @override
+  String get menuEnName => 'अंग्रेज़ी नाम (वैकल्पिक)';
+
+  @override
+  String get menuEnHint => 'अनुवाद गलत लगे या न हो तो इसे भरें।';
+
+  @override
+  String get menuSolo => 'अकेले के लिए ठीक';
+
+  @override
+  String get menuSide => 'साइड या पेय';
+
+  @override
+  String get menuSave => 'सहेजें और अनुवाद करें';
+
+  @override
+  String get menuSaved => 'सहेज लिया।';
+
+  @override
+  String get menuUnsaved => 'कुछ बदलाव अभी सहेजे नहीं गए हैं।';
+
+  @override
+  String get menuEmpty => 'अभी कोई आइटम नहीं है। अपना पहला व्यंजन जोड़ें।';
+
+  @override
+  String get menuPreviewLang => 'पूर्वावलोकन की भाषा';
+
+  @override
+  String get menuHowDict => 'शब्दकोश';
+
+  @override
+  String get menuHowPart => 'कृपया जाँचें';
+
+  @override
+  String get menuHowOwner => 'आपके शब्द';
+
+  @override
+  String get menuHowRoman => 'केवल उच्चारण';
+
+  @override
+  String get menuHowHelp =>
+      '“कृपया जाँचें” या “केवल उच्चारण” वाले आइटम शब्दकोश में ठीक-ठीक नहीं मिले। आइटम पर टैप करके अंग्रेज़ी नाम जोड़ें।';
+
+  @override
+  String get menuOpenGuest => 'मेहमान मेन्यू';
+
+  @override
+  String get menuOpenPrint => 'मेन्यू प्रिंट करें (PDF)';
+
+  @override
+  String get menuNeedQr => 'पहले QR बनाएँ — मेन्यू उसके लिंक से खुलता है।';
+
+  @override
+  String get menuBadInput => 'नाम और दाम डालें।';
+
+  @override
+  String menuSaveFail(String reason) {
+    return 'सहेजा नहीं जा सका। $reason';
+  }
+
+  @override
+  String get menuDelete => 'हटाएँ';
+
+  @override
+  String get menuDone => 'हो गया';
+
+  @override
+  String get qrMake => 'QR बनाएँ';
+
+  @override
+  String get qrMakeIntro =>
+      'दरवाज़े या हर टेबल के लिए QR बनाएँ और खुद प्रिंट करें। मेहमान इसे स्कैन करके मेन्यू अपनी भाषा में पढ़ते हैं।';
+
+  @override
+  String qrMakeButton(String where) {
+    return '$where के लिए QR बनाएँ';
+  }
+
+  @override
+  String get qrMadeNone => 'अभी कोई QR नहीं है।';
+
+  @override
+  String get qrOpenImage => 'QR चित्र खोलें';
+
+  @override
+  String get qrCopy => 'लिंक कॉपी करें';
+
+  @override
+  String get qrCopied => 'कॉपी हो गया।';
+
+  @override
+  String get qrMakeFail => 'QR नहीं बन सका। कृपया फिर कोशिश करें।';
 }

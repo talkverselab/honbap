@@ -990,4 +990,117 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get ownerAlsoGuest =>
       'حساب صاحب المطعم يعمل أيضًا كحساب زبون، فتصفح تبويبات البحث والاقتراحات وسجلي كأي زبون.';
+
+  @override
+  String get menuManage => 'القائمة والترجمة';
+
+  @override
+  String get menuIntro =>
+      'أضف أطباقك وأسعارها. نبحث عن كل اسم في قاموس الطعام ونعرضه للضيوف بـ 30 لغة.';
+
+  @override
+  String get menuAdd => 'إضافة صنف';
+
+  @override
+  String get menuEdit => 'تعديل الصنف';
+
+  @override
+  String get menuName => 'الاسم (بالكورية)';
+
+  @override
+  String get menuPrice => 'السعر (وون)';
+
+  @override
+  String get menuEnName => 'الاسم بالإنجليزية (اختياري)';
+
+  @override
+  String get menuEnHint =>
+      'املأ هذا الحقل إذا كانت الترجمة خاطئة أو غير موجودة.';
+
+  @override
+  String get menuSolo => 'يصلح لشخص واحد';
+
+  @override
+  String get menuSide => 'طبق جانبي أو مشروب';
+
+  @override
+  String get menuSave => 'حفظ وترجمة';
+
+  @override
+  String get menuSaved => 'تم الحفظ.';
+
+  @override
+  String get menuUnsaved => 'لديك تغييرات لم تُحفظ بعد.';
+
+  @override
+  String get menuEmpty => 'لا توجد أصناف بعد. أضف طبقك الأول.';
+
+  @override
+  String get menuPreviewLang => 'لغة المعاينة';
+
+  @override
+  String get menuHowDict => 'القاموس';
+
+  @override
+  String get menuHowPart => 'يُرجى التحقق';
+
+  @override
+  String get menuHowOwner => 'صياغتك';
+
+  @override
+  String get menuHowRoman => 'النطق فقط';
+
+  @override
+  String get menuHowHelp =>
+      'الأصناف التي عليها «يُرجى التحقق» أو «النطق فقط» لم يُعثر عليها بدقة في القاموس. اضغط على الصنف وأضف اسمًا بالإنجليزية.';
+
+  @override
+  String get menuOpenGuest => 'قائمة الضيوف';
+
+  @override
+  String get menuOpenPrint => 'طباعة القائمة (PDF)';
+
+  @override
+  String get menuNeedQr => 'أنشئ QR أولًا، فالقائمة تُفتح من رابطه.';
+
+  @override
+  String get menuBadInput => 'أدخل الاسم والسعر.';
+
+  @override
+  String menuSaveFail(String reason) {
+    return 'تعذّر الحفظ. $reason';
+  }
+
+  @override
+  String get menuDelete => 'حذف';
+
+  @override
+  String get menuDone => 'تم';
+
+  @override
+  String get qrMake => 'إنشاء QR';
+
+  @override
+  String get qrMakeIntro =>
+      'أنشئ QR للباب أو لكل طاولة واطبعه بنفسك. يمسحه الضيوف لقراءة قائمتك بلغتهم.';
+
+  @override
+  String qrMakeButton(String where) {
+    return 'إنشاء QR لـ $where';
+  }
+
+  @override
+  String get qrMadeNone => 'لا يوجد QR بعد.';
+
+  @override
+  String get qrOpenImage => 'فتح صورة QR';
+
+  @override
+  String get qrCopy => 'نسخ الرابط';
+
+  @override
+  String get qrCopied => 'تم النسخ.';
+
+  @override
+  String get qrMakeFail => 'تعذّر إنشاء QR. حاول مرة أخرى.';
 }

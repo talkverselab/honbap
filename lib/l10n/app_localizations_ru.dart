@@ -1000,4 +1000,117 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get ownerAlsoGuest =>
       'Аккаунт владельца работает и как гостевой: вкладки «Поиск», «Подборка» и «Мой дневник» доступны вам.';
+
+  @override
+  String get menuManage => 'Меню и перевод';
+
+  @override
+  String get menuIntro =>
+      'Добавьте блюда и цены. Мы найдём каждое название в словаре блюд и покажем гостям на 30 языках.';
+
+  @override
+  String get menuAdd => 'Добавить блюдо';
+
+  @override
+  String get menuEdit => 'Изменить блюдо';
+
+  @override
+  String get menuName => 'Название (на корейском)';
+
+  @override
+  String get menuPrice => 'Цена (воны)';
+
+  @override
+  String get menuEnName => 'Название на английском (необязательно)';
+
+  @override
+  String get menuEnHint => 'Заполните, если перевод неверный или его нет.';
+
+  @override
+  String get menuSolo => 'Можно на одного';
+
+  @override
+  String get menuSide => 'Гарнир или напиток';
+
+  @override
+  String get menuSave => 'Сохранить и перевести';
+
+  @override
+  String get menuSaved => 'Сохранено.';
+
+  @override
+  String get menuUnsaved => 'Есть несохранённые изменения.';
+
+  @override
+  String get menuEmpty => 'Блюд пока нет. Добавьте первое.';
+
+  @override
+  String get menuPreviewLang => 'Язык предпросмотра';
+
+  @override
+  String get menuHowDict => 'Словарь';
+
+  @override
+  String get menuHowPart => 'Проверьте';
+
+  @override
+  String get menuHowOwner => 'Ваш вариант';
+
+  @override
+  String get menuHowRoman => 'Только звучание';
+
+  @override
+  String get menuHowHelp =>
+      'Блюда с пометкой «Проверьте» или «Только звучание» не найдены в словаре точно. Нажмите на блюдо и добавьте название на английском.';
+
+  @override
+  String get menuOpenGuest => 'Меню для гостей';
+
+  @override
+  String get menuOpenPrint => 'Печать меню (PDF)';
+
+  @override
+  String get menuNeedQr =>
+      'Сначала создайте QR — меню открывается по его ссылке.';
+
+  @override
+  String get menuBadInput => 'Введите название и цену.';
+
+  @override
+  String menuSaveFail(String reason) {
+    return 'Не удалось сохранить. $reason';
+  }
+
+  @override
+  String get menuDelete => 'Удалить';
+
+  @override
+  String get menuDone => 'Готово';
+
+  @override
+  String get qrMake => 'Создать QR';
+
+  @override
+  String get qrMakeIntro =>
+      'Создайте QR для двери или для каждого стола и распечатайте сами. Гости сканируют его и читают меню на своём языке.';
+
+  @override
+  String qrMakeButton(String where) {
+    return 'Создать QR: $where';
+  }
+
+  @override
+  String get qrMadeNone => 'QR пока нет.';
+
+  @override
+  String get qrOpenImage => 'Открыть изображение QR';
+
+  @override
+  String get qrCopy => 'Копировать ссылку';
+
+  @override
+  String get qrCopied => 'Скопировано.';
+
+  @override
+  String get qrMakeFail => 'Не удалось создать QR. Попробуйте ещё раз.';
 }

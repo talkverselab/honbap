@@ -1008,4 +1008,117 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get ownerAlsoGuest =>
       'A tulajdonosi fiókod vendégfiókként is működik: böngészd a Keresés, Ajánlók és Naplóm fület vendégként.';
+
+  @override
+  String get menuManage => 'Étlap és fordítás';
+
+  @override
+  String get menuIntro =>
+      'Adja meg ételeit és azok árát. Minden nevet megkeresünk az ételszótárunkban, és 30 nyelven mutatjuk meg a vendégeknek.';
+
+  @override
+  String get menuAdd => 'Tétel hozzáadása';
+
+  @override
+  String get menuEdit => 'Tétel szerkesztése';
+
+  @override
+  String get menuName => 'Név (koreaiul)';
+
+  @override
+  String get menuPrice => 'Ár (von)';
+
+  @override
+  String get menuEnName => 'Angol név (nem kötelező)';
+
+  @override
+  String get menuEnHint => 'Töltse ki, ha a fordítás hibás vagy hiányzik.';
+
+  @override
+  String get menuSolo => 'Egy főre is jó';
+
+  @override
+  String get menuSide => 'Köret vagy ital';
+
+  @override
+  String get menuSave => 'Mentés és fordítás';
+
+  @override
+  String get menuSaved => 'Mentve.';
+
+  @override
+  String get menuUnsaved => 'Vannak még nem mentett módosításai.';
+
+  @override
+  String get menuEmpty => 'Még nincs tétel. Adja hozzá az első ételt.';
+
+  @override
+  String get menuPreviewLang => 'Előnézet nyelve';
+
+  @override
+  String get menuHowDict => 'Szótár';
+
+  @override
+  String get menuHowPart => 'Ellenőrizze';
+
+  @override
+  String get menuHowOwner => 'Saját szöveg';
+
+  @override
+  String get menuHowRoman => 'Csak hangzás';
+
+  @override
+  String get menuHowHelp =>
+      'Az „Ellenőrizze” vagy „Csak hangzás” jelölésű tételeket nem találtuk meg pontosan a szótárban. Koppintson a tételre, és adjon meg angol nevet.';
+
+  @override
+  String get menuOpenGuest => 'Vendégétlap';
+
+  @override
+  String get menuOpenPrint => 'Étlap nyomtatása (PDF)';
+
+  @override
+  String get menuNeedQr =>
+      'Előbb készítsen QR-t – az étlap annak a linkjéről nyílik meg.';
+
+  @override
+  String get menuBadInput => 'Adjon meg egy nevet és egy árat.';
+
+  @override
+  String menuSaveFail(String reason) {
+    return 'Nem sikerült menteni. $reason';
+  }
+
+  @override
+  String get menuDelete => 'Törlés';
+
+  @override
+  String get menuDone => 'Kész';
+
+  @override
+  String get qrMake => 'QR készítése';
+
+  @override
+  String get qrMakeIntro =>
+      'Készítsen QR-t az ajtóra vagy minden asztalra, és nyomtassa ki saját maga. A vendégek beolvassák, és a saját nyelvükön olvassák az étlapot.';
+
+  @override
+  String qrMakeButton(String where) {
+    return 'QR készítése ide: $where';
+  }
+
+  @override
+  String get qrMadeNone => 'Még nincs QR.';
+
+  @override
+  String get qrOpenImage => 'QR-kép megnyitása';
+
+  @override
+  String get qrCopy => 'Link másolása';
+
+  @override
+  String get qrCopied => 'Másolva.';
+
+  @override
+  String get qrMakeFail => 'Nem sikerült QR-t készíteni. Próbálja újra.';
 }

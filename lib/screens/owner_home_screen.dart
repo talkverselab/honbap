@@ -1,5 +1,7 @@
 import 'partner_request_screen.dart';
+import 'menu_edit_screen.dart';
 import 'qr_link_screen.dart';
+import 'qr_make_screen.dart';
 import 'store_detail_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
@@ -339,6 +341,22 @@ class _OwnerHomeScreenState extends State<OwnerHomeScreen> {
                 onPressed: () => _push(StoreDetailScreen(store: s, repository: widget.repository)),
                 icon: const Icon(Icons.visibility_outlined, size: 18),
                 label: Text(l.viewAsGuest),
+              ),
+            ),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton.icon(
+                onPressed: () => _push(MenuEditScreen(repository: widget.repository, store: s)),
+                icon: const Icon(Icons.restaurant_menu, size: 18),
+                label: Text(l.menuManage),
+              ),
+            ),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton.icon(
+                onPressed: () => _push(QrMakeScreen(repository: widget.repository, store: s)),
+                icon: const Icon(Icons.qr_code_2, size: 18),
+                label: Text(l.qrMake),
               ),
             ),
             Align(

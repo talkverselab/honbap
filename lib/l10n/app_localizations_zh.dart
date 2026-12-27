@@ -949,6 +949,115 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get ownerAlsoGuest => '你的店主账号也可以当顾客账号使用，“查找”“推荐”“我的记录”标签都可以逛。';
+
+  @override
+  String get menuManage => '菜单与翻译';
+
+  @override
+  String get menuIntro => '添加菜品和价格后，我们会在美食词典中查找菜名，并用 30 种语言展示给客人。';
+
+  @override
+  String get menuAdd => '添加菜品';
+
+  @override
+  String get menuEdit => '编辑菜品';
+
+  @override
+  String get menuName => '菜名（韩语）';
+
+  @override
+  String get menuPrice => '价格（韩元）';
+
+  @override
+  String get menuEnName => '英文名（选填）';
+
+  @override
+  String get menuEnHint => '翻译有误或缺失时请填写。';
+
+  @override
+  String get menuSolo => '可一人点';
+
+  @override
+  String get menuSide => '小菜或饮品';
+
+  @override
+  String get menuSave => '保存并翻译';
+
+  @override
+  String get menuSaved => '已保存。';
+
+  @override
+  String get menuUnsaved => '有尚未保存的更改。';
+
+  @override
+  String get menuEmpty => '还没有菜品。添加第一道菜吧。';
+
+  @override
+  String get menuPreviewLang => '预览语言';
+
+  @override
+  String get menuHowDict => '词典';
+
+  @override
+  String get menuHowPart => '请确认';
+
+  @override
+  String get menuHowOwner => '自行填写';
+
+  @override
+  String get menuHowRoman => '仅音译';
+
+  @override
+  String get menuHowHelp => '标有“请确认”或“仅音译”的菜品未能在词典中准确找到。请点击该菜品并填写英文名。';
+
+  @override
+  String get menuOpenGuest => '客人菜单';
+
+  @override
+  String get menuOpenPrint => '打印菜单（PDF）';
+
+  @override
+  String get menuNeedQr => '请先生成 QR，菜单通过它的链接打开。';
+
+  @override
+  String get menuBadInput => '请输入菜名和价格。';
+
+  @override
+  String menuSaveFail(String reason) {
+    return '保存失败。$reason';
+  }
+
+  @override
+  String get menuDelete => '删除';
+
+  @override
+  String get menuDone => '完成';
+
+  @override
+  String get qrMake => '生成 QR';
+
+  @override
+  String get qrMakeIntro => '为门口或每张餐桌生成 QR 并自行打印。客人扫码即可用自己的语言查看菜单。';
+
+  @override
+  String qrMakeButton(String where) {
+    return '生成$where QR';
+  }
+
+  @override
+  String get qrMadeNone => '还没有 QR。';
+
+  @override
+  String get qrOpenImage => '打开 QR 图片';
+
+  @override
+  String get qrCopy => '复制链接';
+
+  @override
+  String get qrCopied => '已复制。';
+
+  @override
+  String get qrMakeFail => '无法生成 QR，请重试。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -1895,4 +2004,113 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get ownerAlsoGuest => '你的店主帳號也能當作顧客帳號使用，「尋找」「推薦」「我的紀錄」分頁都可以逛。';
+
+  @override
+  String get menuManage => '菜單與翻譯';
+
+  @override
+  String get menuIntro => '新增餐點和價格後，我們會在美食辭典中查詢名稱，並以 30 種語言顯示給客人。';
+
+  @override
+  String get menuAdd => '新增餐點';
+
+  @override
+  String get menuEdit => '編輯餐點';
+
+  @override
+  String get menuName => '餐點名稱（韓文）';
+
+  @override
+  String get menuPrice => '價格（韓元）';
+
+  @override
+  String get menuEnName => '英文名稱（選填）';
+
+  @override
+  String get menuEnHint => '翻譯有誤或缺漏時請填寫。';
+
+  @override
+  String get menuSolo => '可一人點';
+
+  @override
+  String get menuSide => '小菜或飲料';
+
+  @override
+  String get menuSave => '儲存並翻譯';
+
+  @override
+  String get menuSaved => '已儲存。';
+
+  @override
+  String get menuUnsaved => '有尚未儲存的變更。';
+
+  @override
+  String get menuEmpty => '還沒有餐點。新增第一道菜吧。';
+
+  @override
+  String get menuPreviewLang => '預覽語言';
+
+  @override
+  String get menuHowDict => '辭典';
+
+  @override
+  String get menuHowPart => '請確認';
+
+  @override
+  String get menuHowOwner => '自行填寫';
+
+  @override
+  String get menuHowRoman => '僅音譯';
+
+  @override
+  String get menuHowHelp => '標示「請確認」或「僅音譯」的餐點未能在辭典中準確找到。請點選該餐點並填寫英文名稱。';
+
+  @override
+  String get menuOpenGuest => '客人菜單';
+
+  @override
+  String get menuOpenPrint => '列印菜單（PDF）';
+
+  @override
+  String get menuNeedQr => '請先製作 QR，菜單會透過它的連結開啟。';
+
+  @override
+  String get menuBadInput => '請輸入名稱和價格。';
+
+  @override
+  String menuSaveFail(String reason) {
+    return '無法儲存。$reason';
+  }
+
+  @override
+  String get menuDelete => '刪除';
+
+  @override
+  String get menuDone => '完成';
+
+  @override
+  String get qrMake => '製作 QR';
+
+  @override
+  String get qrMakeIntro => '為門口或每張餐桌製作 QR 並自行列印。客人掃描後即可用自己的語言看菜單。';
+
+  @override
+  String qrMakeButton(String where) {
+    return '製作$where QR';
+  }
+
+  @override
+  String get qrMadeNone => '還沒有 QR。';
+
+  @override
+  String get qrOpenImage => '開啟 QR 圖片';
+
+  @override
+  String get qrCopy => '複製連結';
+
+  @override
+  String get qrCopied => '已複製。';
+
+  @override
+  String get qrMakeFail => '無法製作 QR，請再試一次。';
 }

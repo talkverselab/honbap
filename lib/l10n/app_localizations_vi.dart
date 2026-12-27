@@ -999,4 +999,116 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get ownerAlsoGuest =>
       'Tài khoản chủ quán cũng dùng được như tài khoản khách — các tab Tìm kiếm, Gợi ý và Nhật ký của tôi đều dùng được.';
+
+  @override
+  String get menuManage => 'Thực đơn & bản dịch';
+
+  @override
+  String get menuIntro =>
+      'Thêm món và giá. Chúng tôi tra tên từng món trong từ điển món ăn và hiển thị cho khách bằng 30 ngôn ngữ.';
+
+  @override
+  String get menuAdd => 'Thêm món';
+
+  @override
+  String get menuEdit => 'Sửa món';
+
+  @override
+  String get menuName => 'Tên món (tiếng Hàn)';
+
+  @override
+  String get menuPrice => 'Giá (won)';
+
+  @override
+  String get menuEnName => 'Tên tiếng Anh (không bắt buộc)';
+
+  @override
+  String get menuEnHint => 'Điền vào nếu bản dịch sai hoặc còn thiếu.';
+
+  @override
+  String get menuSolo => 'Gọi 1 người được';
+
+  @override
+  String get menuSide => 'Món phụ hoặc đồ uống';
+
+  @override
+  String get menuSave => 'Lưu và dịch';
+
+  @override
+  String get menuSaved => 'Đã lưu.';
+
+  @override
+  String get menuUnsaved => 'Bạn có thay đổi chưa lưu.';
+
+  @override
+  String get menuEmpty => 'Chưa có món nào. Hãy thêm món đầu tiên.';
+
+  @override
+  String get menuPreviewLang => 'Ngôn ngữ xem trước';
+
+  @override
+  String get menuHowDict => 'Từ điển';
+
+  @override
+  String get menuHowPart => 'Cần kiểm tra';
+
+  @override
+  String get menuHowOwner => 'Bạn tự nhập';
+
+  @override
+  String get menuHowRoman => 'Chỉ phiên âm';
+
+  @override
+  String get menuHowHelp =>
+      'Các món có nhãn “Cần kiểm tra” hoặc “Chỉ phiên âm” không tìm thấy chính xác trong từ điển. Hãy chạm vào món và thêm tên tiếng Anh.';
+
+  @override
+  String get menuOpenGuest => 'Thực đơn cho khách';
+
+  @override
+  String get menuOpenPrint => 'In thực đơn (PDF)';
+
+  @override
+  String get menuNeedQr => 'Hãy tạo QR trước — thực đơn mở từ liên kết của QR.';
+
+  @override
+  String get menuBadInput => 'Hãy nhập tên và giá.';
+
+  @override
+  String menuSaveFail(String reason) {
+    return 'Không lưu được. $reason';
+  }
+
+  @override
+  String get menuDelete => 'Xóa';
+
+  @override
+  String get menuDone => 'Xong';
+
+  @override
+  String get qrMake => 'Tạo QR';
+
+  @override
+  String get qrMakeIntro =>
+      'Tạo QR cho cửa hoặc cho từng bàn rồi tự in. Khách quét mã để đọc thực đơn bằng ngôn ngữ của họ.';
+
+  @override
+  String qrMakeButton(String where) {
+    return 'Tạo QR cho $where';
+  }
+
+  @override
+  String get qrMadeNone => 'Chưa có QR nào.';
+
+  @override
+  String get qrOpenImage => 'Mở ảnh QR';
+
+  @override
+  String get qrCopy => 'Sao chép liên kết';
+
+  @override
+  String get qrCopied => 'Đã sao chép.';
+
+  @override
+  String get qrMakeFail => 'Không tạo được QR. Vui lòng thử lại.';
 }

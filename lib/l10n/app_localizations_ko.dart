@@ -966,4 +966,115 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get ownerAlsoGuest =>
       '사장님 계정으로 손님 기능도 그대로 써요. 찾기·추천·내 기록장 탭에서 손님처럼 둘러보세요.';
+
+  @override
+  String get menuManage => '메뉴·외국어 메뉴판';
+
+  @override
+  String get menuIntro => '메뉴와 가격을 넣으면 음식 사전에서 이름을 찾아 손님에게 30개 언어로 보여 줍니다.';
+
+  @override
+  String get menuAdd => '메뉴 추가';
+
+  @override
+  String get menuEdit => '메뉴 고치기';
+
+  @override
+  String get menuName => '메뉴 이름';
+
+  @override
+  String get menuPrice => '가격(원)';
+
+  @override
+  String get menuEnName => '영어 이름(선택)';
+
+  @override
+  String get menuEnHint => '번역이 맞지 않거나 없으면 직접 넣어 주세요.';
+
+  @override
+  String get menuSolo => '1인 주문 가능';
+
+  @override
+  String get menuSide => '사이드·음료';
+
+  @override
+  String get menuSave => '저장하고 번역하기';
+
+  @override
+  String get menuSaved => '저장했습니다.';
+
+  @override
+  String get menuUnsaved => '아직 저장하지 않은 변경이 있습니다.';
+
+  @override
+  String get menuEmpty => '아직 메뉴가 없습니다. 첫 메뉴를 넣어 보세요.';
+
+  @override
+  String get menuPreviewLang => '미리 볼 언어';
+
+  @override
+  String get menuHowDict => '사전';
+
+  @override
+  String get menuHowPart => '확인 필요';
+
+  @override
+  String get menuHowOwner => '직접 입력';
+
+  @override
+  String get menuHowRoman => '소리대로';
+
+  @override
+  String get menuHowHelp =>
+      '“확인 필요”나 “소리대로”로 나온 메뉴는 사전에서 정확히 찾지 못한 것입니다. 메뉴를 눌러 영어 이름을 넣어 주세요.';
+
+  @override
+  String get menuOpenGuest => '손님 메뉴판';
+
+  @override
+  String get menuOpenPrint => '인쇄용 메뉴판(PDF)';
+
+  @override
+  String get menuNeedQr => '먼저 QR 을 만들어 주세요. 메뉴판은 QR 주소로 열립니다.';
+
+  @override
+  String get menuBadInput => '이름과 가격을 넣어 주세요.';
+
+  @override
+  String menuSaveFail(String reason) {
+    return '저장하지 못했습니다. $reason';
+  }
+
+  @override
+  String get menuDelete => '삭제';
+
+  @override
+  String get menuDone => '확인';
+
+  @override
+  String get qrMake => 'QR 만들기';
+
+  @override
+  String get qrMakeIntro =>
+      '문이나 테이블마다 QR 을 만들어 직접 인쇄하세요. 손님이 찍으면 자기 언어로 메뉴판을 봅니다.';
+
+  @override
+  String qrMakeButton(String where) {
+    return '$where QR 만들기';
+  }
+
+  @override
+  String get qrMadeNone => '아직 만든 QR 이 없습니다.';
+
+  @override
+  String get qrOpenImage => 'QR 그림 열기';
+
+  @override
+  String get qrCopy => '주소 복사';
+
+  @override
+  String get qrCopied => '복사했습니다.';
+
+  @override
+  String get qrMakeFail => 'QR 을 만들지 못했습니다. 다시 해 주세요.';
 }

@@ -96,3 +96,25 @@ class RegistrationRow {
   final String? rejectReason;
   final String createdAt;
 }
+
+/// 사장님 메뉴(상품) 한 줄. [how] = 외국어 이름이 어디서 왔는지: dict(사전) · part(이름 일부만 사전) · owner(직접 넣은 이름) · roman(소리대로).
+class OwnerMenu {
+  const OwnerMenu({required this.name, required this.price, this.isSoloMain = false, this.isSide = false, this.en = '', this.how = '', this.local = '', this.summary});
+  final String name;
+  final int price;
+  final bool isSoloMain;
+  final bool isSide;
+  final String en; // 사장님이 직접 넣은 영어 이름(없으면 빈 글)
+  final String how;
+  final String local; // 고른 언어로 손님에게 보이는 이름
+  final String? summary;
+
+  Map<String, Object?> toJson() => {'name': name, 'price': price, 'is_solo_main': isSoloMain, 'is_side': isSide, if (en.trim().isNotEmpty) 'names': {'en': en.trim()}};
+}
+
+/// 내 가게 메뉴 + 그 가게의 QR 번호.
+class OwnerMenuSheet {
+  const OwnerMenuSheet({required this.items, required this.codes});
+  final List<OwnerMenu> items;
+  final List<QrRow> codes;
+}

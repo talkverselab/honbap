@@ -532,5 +532,54 @@
   "socialAgree": "By continuing you agree to the Terms of Use and Privacy Policy.",
   "loginCancelled": "Sign-in was cancelled.",
   "viewAsGuest": "See how guests see it",
-  "ownerAlsoGuest": "Your owner account works as a guest account too — the Find, Picks and My Log tabs are all yours."
+  "ownerAlsoGuest": "Your owner account works as a guest account too — the Find, Picks and My Log tabs are all yours.",
+  "menuManage": "Menu & translation",
+  "menuIntro": "Add your dishes and prices. We look each name up in our food dictionary and show it to guests in 30 languages.",
+  "menuAdd": "Add item",
+  "menuEdit": "Edit item",
+  "menuName": "Name (in Korean)",
+  "menuPrice": "Price (won)",
+  "menuEnName": "English name (optional)",
+  "menuEnHint": "Fill this in if the translation looks wrong or is missing.",
+  "menuSolo": "OK for one",
+  "menuSide": "Side or drink",
+  "menuSave": "Save and translate",
+  "menuSaved": "Saved.",
+  "menuUnsaved": "You have changes that are not saved yet.",
+  "menuEmpty": "No items yet. Add your first dish.",
+  "menuPreviewLang": "Preview language",
+  "menuHowDict": "Dictionary",
+  "menuHowPart": "Please check",
+  "menuHowOwner": "Your wording",
+  "menuHowRoman": "Sound only",
+  "menuHowHelp": "Items marked “Please check” or “Sound only” were not found exactly in the dictionary. Tap the item and add an English name.",
+  "menuOpenGuest": "Guest menu",
+  "menuOpenPrint": "Print menu (PDF)",
+  "menuNeedQr": "Make a QR first — the menu opens from its link.",
+  "menuBadInput": "Enter a name and a price.",
+  "menuSaveFail": "Could not save. {reason}",
+  "@menuSaveFail": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "menuDelete": "Delete",
+  "menuDone": "Done",
+  "qrMake": "Make a QR",
+  "qrMakeIntro": "Make a QR for the door or for each table and print it yourself. Guests scan it to read your menu in their own language.",
+  "qrMakeButton": "Make a QR for {where}",
+  "@qrMakeButton": {
+    "placeholders": {
+      "where": {
+        "type": "String"
+      }
+    }
+  },
+  "qrMadeNone": "No QR yet.",
+  "qrOpenImage": "Open QR image",
+  "qrCopy": "Copy link",
+  "qrCopied": "Copied.",
+  "qrMakeFail": "Could not make a QR. Please try again."
 }

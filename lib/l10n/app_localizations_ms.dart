@@ -1003,4 +1003,116 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get ownerAlsoGuest =>
       'Akaun pemilik anda juga boleh digunakan sebagai akaun pelanggan — tab Cari, Cadangan dan Log Saya ada untuk anda.';
+
+  @override
+  String get menuManage => 'Menu & terjemahan';
+
+  @override
+  String get menuIntro =>
+      'Tambah hidangan dan harga anda. Kami mencari setiap nama dalam kamus makanan dan memaparkannya kepada tetamu dalam 30 bahasa.';
+
+  @override
+  String get menuAdd => 'Tambah item';
+
+  @override
+  String get menuEdit => 'Edit item';
+
+  @override
+  String get menuName => 'Nama (bahasa Korea)';
+
+  @override
+  String get menuPrice => 'Harga (won)';
+
+  @override
+  String get menuEnName => 'Nama Inggeris (pilihan)';
+
+  @override
+  String get menuEnHint => 'Isi jika terjemahan salah atau tiada.';
+
+  @override
+  String get menuSolo => 'Boleh untuk seorang';
+
+  @override
+  String get menuSide => 'Hidangan sampingan atau minuman';
+
+  @override
+  String get menuSave => 'Simpan dan terjemah';
+
+  @override
+  String get menuSaved => 'Disimpan.';
+
+  @override
+  String get menuUnsaved => 'Ada perubahan yang belum disimpan.';
+
+  @override
+  String get menuEmpty => 'Belum ada item. Tambah hidangan pertama anda.';
+
+  @override
+  String get menuPreviewLang => 'Bahasa pratonton';
+
+  @override
+  String get menuHowDict => 'Kamus';
+
+  @override
+  String get menuHowPart => 'Sila semak';
+
+  @override
+  String get menuHowOwner => 'Tulisan anda';
+
+  @override
+  String get menuHowRoman => 'Bunyi sahaja';
+
+  @override
+  String get menuHowHelp =>
+      'Item bertanda “Sila semak” atau “Bunyi sahaja” tidak ditemui dengan tepat dalam kamus. Ketik item itu dan tambah nama Inggeris.';
+
+  @override
+  String get menuOpenGuest => 'Menu tetamu';
+
+  @override
+  String get menuOpenPrint => 'Cetak menu (PDF)';
+
+  @override
+  String get menuNeedQr => 'Buat QR dahulu — menu dibuka daripada pautannya.';
+
+  @override
+  String get menuBadInput => 'Masukkan nama dan harga.';
+
+  @override
+  String menuSaveFail(String reason) {
+    return 'Tidak dapat menyimpan. $reason';
+  }
+
+  @override
+  String get menuDelete => 'Padam';
+
+  @override
+  String get menuDone => 'Selesai';
+
+  @override
+  String get qrMake => 'Buat QR';
+
+  @override
+  String get qrMakeIntro =>
+      'Buat QR untuk pintu atau setiap meja dan cetak sendiri. Tetamu mengimbasnya untuk membaca menu dalam bahasa mereka.';
+
+  @override
+  String qrMakeButton(String where) {
+    return 'Buat QR untuk $where';
+  }
+
+  @override
+  String get qrMadeNone => 'Belum ada QR.';
+
+  @override
+  String get qrOpenImage => 'Buka imej QR';
+
+  @override
+  String get qrCopy => 'Salin pautan';
+
+  @override
+  String get qrCopied => 'Disalin.';
+
+  @override
+  String get qrMakeFail => 'Tidak dapat membuat QR. Sila cuba lagi.';
 }

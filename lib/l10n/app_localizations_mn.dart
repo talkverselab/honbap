@@ -1006,4 +1006,117 @@ class AppLocalizationsMn extends AppLocalizations {
   @override
   String get ownerAlsoGuest =>
       'Эзэмшигчийн бүртгэл үйлчлүүлэгчийн бүртгэл болж ч ажиллана — Хайх, Санал болгох, Миний тэмдэглэл табуудыг ашиглаарай.';
+
+  @override
+  String get menuManage => 'Цэс ба орчуулга';
+
+  @override
+  String get menuIntro =>
+      'Хоол, үнээ нэмнэ үү. Бид нэр бүрийг хоолны толь бичгээс хайж, зочдод 30 хэлээр харуулна.';
+
+  @override
+  String get menuAdd => 'Хоол нэмэх';
+
+  @override
+  String get menuEdit => 'Хоол засах';
+
+  @override
+  String get menuName => 'Нэр (солонгосоор)';
+
+  @override
+  String get menuPrice => 'Үнэ (вон)';
+
+  @override
+  String get menuEnName => 'Англи нэр (заавал биш)';
+
+  @override
+  String get menuEnHint => 'Орчуулга буруу эсвэл байхгүй бол бөглөнө үү.';
+
+  @override
+  String get menuSolo => 'Ганцаараа захиалж болно';
+
+  @override
+  String get menuSide => 'Хачир эсвэл ундаа';
+
+  @override
+  String get menuSave => 'Хадгалаад орчуулах';
+
+  @override
+  String get menuSaved => 'Хадгаллаа.';
+
+  @override
+  String get menuUnsaved => 'Хадгалаагүй өөрчлөлт байна.';
+
+  @override
+  String get menuEmpty => 'Одоогоор хоол алга. Эхний хоолоо нэмнэ үү.';
+
+  @override
+  String get menuPreviewLang => 'Урьдчилан харах хэл';
+
+  @override
+  String get menuHowDict => 'Толь бичиг';
+
+  @override
+  String get menuHowPart => 'Шалгана уу';
+
+  @override
+  String get menuHowOwner => 'Таны бичсэн';
+
+  @override
+  String get menuHowRoman => 'Зөвхөн дуудлага';
+
+  @override
+  String get menuHowHelp =>
+      '«Шалгана уу» эсвэл «Зөвхөн дуудлага» гэсэн тэмдэгтэй хоол толь бичгээс яг таг олдоогүй. Хоол дээр дарж англи нэрийг нь нэмнэ үү.';
+
+  @override
+  String get menuOpenGuest => 'Зочны цэс';
+
+  @override
+  String get menuOpenPrint => 'Цэс хэвлэх (PDF)';
+
+  @override
+  String get menuNeedQr =>
+      'Эхлээд QR үүсгэнэ үү — цэс түүний холбоосоор нээгдэнэ.';
+
+  @override
+  String get menuBadInput => 'Нэр, үнээ оруулна уу.';
+
+  @override
+  String menuSaveFail(String reason) {
+    return 'Хадгалж чадсангүй. $reason';
+  }
+
+  @override
+  String get menuDelete => 'Устгах';
+
+  @override
+  String get menuDone => 'Болсон';
+
+  @override
+  String get qrMake => 'QR үүсгэх';
+
+  @override
+  String get qrMakeIntro =>
+      'Хаалга эсвэл ширээ бүрд QR үүсгээд өөрөө хэвлээрэй. Зочид уншуулаад цэсийг өөрийн хэлээр уншина.';
+
+  @override
+  String qrMakeButton(String where) {
+    return '$where-д QR үүсгэх';
+  }
+
+  @override
+  String get qrMadeNone => 'Одоогоор QR алга.';
+
+  @override
+  String get qrOpenImage => 'QR зургийг нээх';
+
+  @override
+  String get qrCopy => 'Холбоос хуулах';
+
+  @override
+  String get qrCopied => 'Хууллаа.';
+
+  @override
+  String get qrMakeFail => 'QR үүсгэж чадсангүй. Дахин оролдоно уу.';
 }

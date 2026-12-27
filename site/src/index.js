@@ -2,7 +2,7 @@
 export default {
   async fetch(req, env) {
     const u = new URL(req.url);
-    if (/^\/q\//i.test(u.pathname)) return env.API.fetch(new Request('https://honbap-api' + u.pathname, req));
+    if (/^\/q\//i.test(u.pathname)) return env.API.fetch(new Request('https://honbap-api' + u.pathname + u.search, req));
     return env.ASSETS.fetch(req);
   },
 };

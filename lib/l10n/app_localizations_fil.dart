@@ -1008,4 +1008,117 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get ownerAlsoGuest =>
       'Gumagana rin bilang guest account ang owner account mo. Libutin ang mga tab na Hanapin, Mungkahi, at Aking Log.';
+
+  @override
+  String get menuManage => 'Menu at salin';
+
+  @override
+  String get menuIntro =>
+      'Idagdag ang mga putahe at presyo mo. Hinahanap namin ang bawat pangalan sa aming diksyunaryo ng pagkain at ipinapakita ito sa mga bisita sa 30 wika.';
+
+  @override
+  String get menuAdd => 'Magdagdag ng item';
+
+  @override
+  String get menuEdit => 'I-edit ang item';
+
+  @override
+  String get menuName => 'Pangalan (sa Korean)';
+
+  @override
+  String get menuPrice => 'Presyo (won)';
+
+  @override
+  String get menuEnName => 'Pangalan sa Ingles (opsyonal)';
+
+  @override
+  String get menuEnHint => 'Punan ito kung mali o wala ang salin.';
+
+  @override
+  String get menuSolo => 'Puwede sa isa';
+
+  @override
+  String get menuSide => 'Side o inumin';
+
+  @override
+  String get menuSave => 'I-save at isalin';
+
+  @override
+  String get menuSaved => 'Na-save.';
+
+  @override
+  String get menuUnsaved => 'May mga pagbabago kang hindi pa nase-save.';
+
+  @override
+  String get menuEmpty => 'Wala pang item. Idagdag ang una mong putahe.';
+
+  @override
+  String get menuPreviewLang => 'Wika ng preview';
+
+  @override
+  String get menuHowDict => 'Diksyunaryo';
+
+  @override
+  String get menuHowPart => 'Pakisuri';
+
+  @override
+  String get menuHowOwner => 'Sarili mong salita';
+
+  @override
+  String get menuHowRoman => 'Tunog lang';
+
+  @override
+  String get menuHowHelp =>
+      'Ang mga item na may markang “Pakisuri” o “Tunog lang” ay hindi eksaktong nahanap sa diksyunaryo. I-tap ang item at maglagay ng pangalan sa Ingles.';
+
+  @override
+  String get menuOpenGuest => 'Menu ng bisita';
+
+  @override
+  String get menuOpenPrint => 'I-print ang menu (PDF)';
+
+  @override
+  String get menuNeedQr =>
+      'Gumawa muna ng QR — nabubuksan ang menu mula sa link nito.';
+
+  @override
+  String get menuBadInput => 'Maglagay ng pangalan at presyo.';
+
+  @override
+  String menuSaveFail(String reason) {
+    return 'Hindi ma-save. $reason';
+  }
+
+  @override
+  String get menuDelete => 'Burahin';
+
+  @override
+  String get menuDone => 'Tapos na';
+
+  @override
+  String get qrMake => 'Gumawa ng QR';
+
+  @override
+  String get qrMakeIntro =>
+      'Gumawa ng QR para sa pinto o sa bawat mesa at ikaw mismo ang mag-print. Ini-scan ito ng mga bisita para mabasa ang menu mo sa sarili nilang wika.';
+
+  @override
+  String qrMakeButton(String where) {
+    return 'Gumawa ng QR para sa $where';
+  }
+
+  @override
+  String get qrMadeNone => 'Wala pang QR.';
+
+  @override
+  String get qrOpenImage => 'Buksan ang larawan ng QR';
+
+  @override
+  String get qrCopy => 'Kopyahin ang link';
+
+  @override
+  String get qrCopied => 'Nakopya.';
+
+  @override
+  String get qrMakeFail => 'Hindi magawa ang QR. Pakisubukan muli.';
 }

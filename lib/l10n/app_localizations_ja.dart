@@ -962,4 +962,115 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get ownerAlsoGuest =>
       'オーナーアカウントはお客様としても使えます。探す・おすすめ・マイ記録タブをお客様のように見てみましょう。';
+
+  @override
+  String get menuManage => 'メニュー・外国語メニュー';
+
+  @override
+  String get menuIntro => 'メニューと価格を入力すると、料理辞典で名前を調べ、お客様に30言語で表示します。';
+
+  @override
+  String get menuAdd => 'メニューを追加';
+
+  @override
+  String get menuEdit => 'メニューを編集';
+
+  @override
+  String get menuName => 'メニュー名（韓国語）';
+
+  @override
+  String get menuPrice => '価格（ウォン）';
+
+  @override
+  String get menuEnName => '英語名（任意）';
+
+  @override
+  String get menuEnHint => '翻訳が違う、または無い場合に入力してください。';
+
+  @override
+  String get menuSolo => '1人注文OK';
+
+  @override
+  String get menuSide => 'サイド・ドリンク';
+
+  @override
+  String get menuSave => '保存して翻訳';
+
+  @override
+  String get menuSaved => '保存しました。';
+
+  @override
+  String get menuUnsaved => '保存していない変更があります。';
+
+  @override
+  String get menuEmpty => 'メニューがまだありません。最初の一品を追加しましょう。';
+
+  @override
+  String get menuPreviewLang => 'プレビュー言語';
+
+  @override
+  String get menuHowDict => '辞典';
+
+  @override
+  String get menuHowPart => '要確認';
+
+  @override
+  String get menuHowOwner => '自分で入力';
+
+  @override
+  String get menuHowRoman => '音のみ';
+
+  @override
+  String get menuHowHelp =>
+      '「要確認」や「音のみ」の付いたメニューは、辞典で正確に見つからなかったものです。メニューをタップして英語名を入力してください。';
+
+  @override
+  String get menuOpenGuest => 'お客様用メニュー';
+
+  @override
+  String get menuOpenPrint => '印刷用メニュー（PDF）';
+
+  @override
+  String get menuNeedQr => '先にQRを作成してください。メニューはQRのリンクから開きます。';
+
+  @override
+  String get menuBadInput => '名前と価格を入力してください。';
+
+  @override
+  String menuSaveFail(String reason) {
+    return '保存できませんでした。$reason';
+  }
+
+  @override
+  String get menuDelete => '削除';
+
+  @override
+  String get menuDone => '完了';
+
+  @override
+  String get qrMake => 'QRを作成';
+
+  @override
+  String get qrMakeIntro =>
+      '入口用やテーブルごとのQRを作って、ご自身で印刷できます。お客様が読み取ると、自分の言語でメニューを見られます。';
+
+  @override
+  String qrMakeButton(String where) {
+    return '$whereのQRを作成';
+  }
+
+  @override
+  String get qrMadeNone => 'QRはまだありません。';
+
+  @override
+  String get qrOpenImage => 'QR画像を開く';
+
+  @override
+  String get qrCopy => 'リンクをコピー';
+
+  @override
+  String get qrCopied => 'コピーしました。';
+
+  @override
+  String get qrMakeFail => 'QRを作成できませんでした。もう一度お試しください。';
 }

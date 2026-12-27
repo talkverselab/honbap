@@ -1,3 +1,16 @@
+# ▶ 2026-12-27 18:40 멈춤(계정 이동) — 재개하면 여기부터
+**하던 일**: 사용자 지시 「사업자를 위한 QR 만들기·상품 만들기·메뉴판 번역하기 등등 다 빌드해서 리뷰받아」 + 「한자 세션 리뷰 크롬 공유받아 채널 하나 받아 앱 리뷰, 깃허브 잠깐 공개 가능」.
+**끝난 것**
+- 빌드 48(보조 서버 전환 포함): 안드로이드 Zealot(https://apps.talkverse.uk/oLd9Y/1566)·PC 백업·TestFlight 업로드 완료, 커밋 f27acdd 푸시(저장소는 이미 공개).
+- 보조 서버: https://talkverse-m6.taile78775.ts.net 정상(그림 1,735장 전부). M6 에서 nohup 으로 도는 중(wrangler dev 8793 + front.mjs 8794 + Tailscale Funnel) — 멈추지 않았음. launchd 등록은 사용자 몫.
+- 사장님 기능 서버 쪽 **코드만 작성(미배포·미커밋)**: `worker/src/index.js` 의 "사장님 메뉴(상품)·외국어 메뉴판" 블록 — `GET/POST /owner/menus`, `POST /qr/create`, `/q/<번호>` 메뉴판(30개 언어 고르기), `/q/<번호>/print`(A4 인쇄·PDF 저장), `/q/<번호>/qr.svg`. QR 생성기 `worker/src/vendor/qrcode.js`(MIT). `site/src/index.js` 는 ?l= 이 넘어가게 고침. 마이그레이션 `worker/migrations/0012_owner_menu.sql` 은 **본 D1 에 적용함**(menus 에 names·dish·how·sort·note 칸 추가). `wrangler deploy --dry-run` 통과.
+**다음 순서**
+1. `cd worker && npx wrangler deploy`, `cd site && npx wrangler deploy` → 시험 가게로 /owner/menus 저장·/q/<번호>·print·qr.svg 확인(사장님 계정 토큰 필요 — 시험 계정으로).
+2. 앱: `pubspec.yaml` 에 `qr_flutter` 추가, 화면 3개 — 메뉴·상품 관리(`menu_edit_screen.dart`: 이름·가격·1인 대표·사이드·영어 이름, 저장하면 번역 결과 how=dict/part/owner/roman 표시), 외국어 메뉴판 미리보기(언어 고르기 + 인쇄 페이지 열기), QR 만들기(`qr_make_screen.dart`: 문/테이블 → `/qr/create` → QR 표시). `owner_home_screen.dart` 가게 카드에 단추, `api_store_repository.dart`·`store_repository.dart` 에 `ownerMenus`·`saveOwnerMenus`·`createQr`. 새 문구는 en·ko + 나머지 28개 언어(하위 에이전트 fable).
+3. 빌드 49(안드로이드 split-per-abi → 에뮬레이터 확인 → Zealot·PC 백업, iOS `tools/ios_release.sh`), 커밋·푸시.
+4. 리뷰: 한자 세션 답 — M6 크롬 CDP 9222(프로필 ~/chrome-grok-hanja2), Claude Duet. 새 채널 "혼밥-앱리뷰" 를 만들고 자기 탭을 따로 열어(`curl -X PUT "http://127.0.0.1:9222/json/new?<채널URL>"`) `~/Hanja/tools/grok_cdp.py send/read <chan_id>` 로 요청. 한자리뷰 탭(chan_01UzzBQNhCV9NbP8yJM8w2Qu)·grok.com 탭은 건드리지 말 것, 크롬은 끄지 말 것. 요청문: 저장소 talkverselab/honbap(main), 빌드 49, 파일·행 근거, 확인/추정 구분, 채널에 표로.
+**메모할 해석**: 「상품 만들기」= 가게 메뉴(상품) 등록으로 봄 → QUESTIONS.md 36 에 적을 것(아직 안 적음). 인쇄용 메뉴판은 PDF 파일 생성이 아니라 인쇄 페이지(브라우저에서 PDF 저장).
+
 # 혼술혼밥 — 세션 인계 (2026-10-21 밤, Claude 자율 작업)
 
 규칙·구조·결정은 `CLAUDE.md`, 사용자에게 물을 것은 `QUESTIONS.md`. 이 파일은 "지금 어디까지 왔고 다음에 뭘 하면 되는지".

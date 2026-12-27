@@ -51,6 +51,15 @@ abstract class StoreRepository {
   /// QR 스티커를 내 가게에 연결. label = 'door' 또는 테이블 번호.
   Future<void> linkQr({required String code, required String storeId, required String label});
 
+  /// 스티커 없이 내 가게 QR 번호를 새로 만든다. 번호(6자)를 돌려준다.
+  Future<String> createQr({required String storeId, required String label});
+
+  /// 내 가게 메뉴(상품)와 [lang] 언어로 번역된 모습.
+  Future<OwnerMenuSheet> ownerMenus(String storeId, {required String lang});
+
+  /// 가게 메뉴를 이 목록으로 바꾸고 번역 결과를 돌려준다.
+  Future<OwnerMenuSheet> saveOwnerMenus(String storeId, List<OwnerMenu> items, {required String lang});
+
   /// 제휴 요청(상품·결제 없음, 서류는 사업자등록증 사진 하나). 요청 번호를 돌려준다. 운영자가 직접 승인한다.
   Future<String> requestPartner({Uint8List? bizDoc, required String storeName, required String phone, required String contactName, required String kind, required String note});
 
@@ -185,6 +194,15 @@ class SampleStoreRepository implements StoreRepository {
 
   @override
   Future<void> linkQr({required String code, required String storeId, required String label}) async {}
+
+  @override
+  Future<String> createQr({required String storeId, required String label}) async => 'ABCDEF';
+
+  @override
+  Future<OwnerMenuSheet> ownerMenus(String storeId, {required String lang}) async => const OwnerMenuSheet(items: [], codes: []);
+
+  @override
+  Future<OwnerMenuSheet> saveOwnerMenus(String storeId, List<OwnerMenu> items, {required String lang}) async => OwnerMenuSheet(items: items, codes: const []);
 
   @override
   Future<String> requestPartner({Uint8List? bizDoc, required String storeName, required String phone, required String contactName, required String kind, required String note}) async =>

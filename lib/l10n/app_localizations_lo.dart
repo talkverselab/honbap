@@ -993,4 +993,116 @@ class AppLocalizationsLo extends AppLocalizations {
   @override
   String get ownerAlsoGuest =>
       'ບັນຊີເຈົ້າຂອງຮ້ານໃຊ້ເປັນບັນຊີລູກຄ້າໄດ້ຄືກັນ ລອງເບິ່ງແຖບຄົ້ນຫາ, ແນະນຳ ແລະ ບັນທຶກຂອງຂ້ອຍ';
+
+  @override
+  String get menuManage => 'ເມນູ ແລະ ຄຳແປ';
+
+  @override
+  String get menuIntro =>
+      'ເພີ່ມອາຫານ ແລະ ລາຄາຂອງທ່ານ. ພວກເຮົາຊອກຫາແຕ່ລະຊື່ໃນວັດຈະນານຸກົມອາຫານ ແລະ ສະແດງໃຫ້ແຂກເຫັນໃນ 30 ພາສາ.';
+
+  @override
+  String get menuAdd => 'ເພີ່ມເມນູ';
+
+  @override
+  String get menuEdit => 'ແກ້ໄຂເມນູ';
+
+  @override
+  String get menuName => 'ຊື່ (ພາສາເກົາຫຼີ)';
+
+  @override
+  String get menuPrice => 'ລາຄາ (ວອນ)';
+
+  @override
+  String get menuEnName => 'ຊື່ພາສາອັງກິດ (ບໍ່ບັງຄັບ)';
+
+  @override
+  String get menuEnHint => 'ຕື່ມໃສ່ຖ້າຄຳແປບໍ່ຖືກ ຫຼື ບໍ່ມີ.';
+
+  @override
+  String get menuSolo => 'ສັ່ງຄົນດຽວໄດ້';
+
+  @override
+  String get menuSide => 'ເຄື່ອງຄຽງ ຫຼື ເຄື່ອງດື່ມ';
+
+  @override
+  String get menuSave => 'ບັນທຶກ ແລະ ແປ';
+
+  @override
+  String get menuSaved => 'ບັນທຶກແລ້ວ.';
+
+  @override
+  String get menuUnsaved => 'ທ່ານມີການປ່ຽນແປງທີ່ຍັງບໍ່ໄດ້ບັນທຶກ.';
+
+  @override
+  String get menuEmpty => 'ຍັງບໍ່ມີເມນູ. ເພີ່ມອາຫານຈານທຳອິດຂອງທ່ານ.';
+
+  @override
+  String get menuPreviewLang => 'ພາສາເບິ່ງຕົວຢ່າງ';
+
+  @override
+  String get menuHowDict => 'ວັດຈະນານຸກົມ';
+
+  @override
+  String get menuHowPart => 'ກະລຸນາກວດ';
+
+  @override
+  String get menuHowOwner => 'ທ່ານຂຽນເອງ';
+
+  @override
+  String get menuHowRoman => 'ສຽງເທົ່ານັ້ນ';
+
+  @override
+  String get menuHowHelp =>
+      'ເມນູທີ່ມີປ້າຍ “ກະລຸນາກວດ” ຫຼື “ສຽງເທົ່ານັ້ນ” ແມ່ນບໍ່ພົບຢ່າງຖືກຕ້ອງໃນວັດຈະນານຸກົມ. ແຕະເມນູນັ້ນ ແລ້ວເພີ່ມຊື່ພາສາອັງກິດ.';
+
+  @override
+  String get menuOpenGuest => 'ເມນູສຳລັບແຂກ';
+
+  @override
+  String get menuOpenPrint => 'ພິມເມນູ (PDF)';
+
+  @override
+  String get menuNeedQr => 'ສ້າງ QR ກ່ອນ — ເມນູເປີດຈາກລິ້ງຂອງມັນ.';
+
+  @override
+  String get menuBadInput => 'ໃສ່ຊື່ ແລະ ລາຄາ.';
+
+  @override
+  String menuSaveFail(String reason) {
+    return 'ບັນທຶກບໍ່ໄດ້. $reason';
+  }
+
+  @override
+  String get menuDelete => 'ລຶບ';
+
+  @override
+  String get menuDone => 'ສຳເລັດ';
+
+  @override
+  String get qrMake => 'ສ້າງ QR';
+
+  @override
+  String get qrMakeIntro =>
+      'ສ້າງ QR ສຳລັບປະຕູ ຫຼື ແຕ່ລະໂຕະ ແລ້ວພິມເອງ. ແຂກສະແກນເພື່ອອ່ານເມນູໃນພາສາຂອງຕົນເອງ.';
+
+  @override
+  String qrMakeButton(String where) {
+    return 'ສ້າງ QR ສຳລັບ$where';
+  }
+
+  @override
+  String get qrMadeNone => 'ຍັງບໍ່ມີ QR.';
+
+  @override
+  String get qrOpenImage => 'ເປີດຮູບ QR';
+
+  @override
+  String get qrCopy => 'ສຳເນົາລິ້ງ';
+
+  @override
+  String get qrCopied => 'ສຳເນົາແລ້ວ.';
+
+  @override
+  String get qrMakeFail => 'ສ້າງ QR ບໍ່ໄດ້. ກະລຸນາລອງໃໝ່.';
 }

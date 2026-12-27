@@ -996,4 +996,116 @@ class AppLocalizationsKm extends AppLocalizations {
   @override
   String get ownerAlsoGuest =>
       'គណនីម្ចាស់ហាងក៏ប្រើជាគណនីភ្ញៀវបានដែរ។ សូមមើលផ្ទាំងស្វែងរក ការណែនាំ និងកំណត់ត្រារបស់ខ្ញុំ ដូចភ្ញៀវ។';
+
+  @override
+  String get menuManage => 'ម៉ឺនុយ និងការបកប្រែ';
+
+  @override
+  String get menuIntro =>
+      'បញ្ចូលមុខម្ហូប និងតម្លៃរបស់អ្នក។ យើងរកឈ្មោះនីមួយៗក្នុងវចនានុក្រមម្ហូប ហើយបង្ហាញដល់ភ្ញៀវជា 30 ភាសា។';
+
+  @override
+  String get menuAdd => 'បន្ថែមមុខម្ហូប';
+
+  @override
+  String get menuEdit => 'កែមុខម្ហូប';
+
+  @override
+  String get menuName => 'ឈ្មោះ (ជាភាសាកូរ៉េ)';
+
+  @override
+  String get menuPrice => 'តម្លៃ (វ៉ុន)';
+
+  @override
+  String get menuEnName => 'ឈ្មោះអង់គ្លេស (ស្រេចចិត្ត)';
+
+  @override
+  String get menuEnHint => 'បំពេញ បើការបកប្រែខុស ឬគ្មាន។';
+
+  @override
+  String get menuSolo => 'កុម្ម៉ង់ម្នាក់បាន';
+
+  @override
+  String get menuSide => 'ម្ហូបបន្ថែម ឬភេសជ្ជៈ';
+
+  @override
+  String get menuSave => 'រក្សាទុក និងបកប្រែ';
+
+  @override
+  String get menuSaved => 'បានរក្សាទុក។';
+
+  @override
+  String get menuUnsaved => 'អ្នកមានការផ្លាស់ប្ដូរដែលមិនទាន់រក្សាទុក។';
+
+  @override
+  String get menuEmpty => 'មិនទាន់មានមុខម្ហូបទេ។ សូមបន្ថែមមុខម្ហូបដំបូង។';
+
+  @override
+  String get menuPreviewLang => 'ភាសាមើលសាកល្បង';
+
+  @override
+  String get menuHowDict => 'វចនានុក្រម';
+
+  @override
+  String get menuHowPart => 'សូមពិនិត្យ';
+
+  @override
+  String get menuHowOwner => 'អ្នកសរសេរផ្ទាល់';
+
+  @override
+  String get menuHowRoman => 'តាមសំឡេងប៉ុណ្ណោះ';
+
+  @override
+  String get menuHowHelp =>
+      'មុខម្ហូបដែលមានស្លាក “សូមពិនិត្យ” ឬ “តាមសំឡេងប៉ុណ្ណោះ” គឺរកមិនឃើញច្បាស់ក្នុងវចនានុក្រមទេ។ សូមចុចមុខម្ហូបនោះ ហើយបញ្ចូលឈ្មោះអង់គ្លេស។';
+
+  @override
+  String get menuOpenGuest => 'ម៉ឺនុយភ្ញៀវ';
+
+  @override
+  String get menuOpenPrint => 'បោះពុម្ពម៉ឺនុយ (PDF)';
+
+  @override
+  String get menuNeedQr => 'សូមបង្កើត QR ជាមុនសិន — ម៉ឺនុយបើកពីតំណរបស់វា។';
+
+  @override
+  String get menuBadInput => 'សូមបញ្ចូលឈ្មោះ និងតម្លៃ។';
+
+  @override
+  String menuSaveFail(String reason) {
+    return 'រក្សាទុកមិនបាន។ $reason';
+  }
+
+  @override
+  String get menuDelete => 'លុប';
+
+  @override
+  String get menuDone => 'រួចរាល់';
+
+  @override
+  String get qrMake => 'បង្កើត QR';
+
+  @override
+  String get qrMakeIntro =>
+      'បង្កើត QR សម្រាប់ទ្វារ ឬសម្រាប់តុនីមួយៗ ហើយបោះពុម្ពដោយខ្លួនឯង។ ភ្ញៀវស្កេនវាដើម្បីអានម៉ឺនុយជាភាសារបស់ពួកគេ។';
+
+  @override
+  String qrMakeButton(String where) {
+    return 'បង្កើត QR សម្រាប់$where';
+  }
+
+  @override
+  String get qrMadeNone => 'មិនទាន់មាន QR ទេ។';
+
+  @override
+  String get qrOpenImage => 'បើករូប QR';
+
+  @override
+  String get qrCopy => 'ចម្លងតំណ';
+
+  @override
+  String get qrCopied => 'បានចម្លង។';
+
+  @override
+  String get qrMakeFail => 'បង្កើត QR មិនបាន។ សូមព្យាយាមម្ដងទៀត។';
 }

@@ -1005,4 +1005,117 @@ class AppLocalizationsKk extends AppLocalizations {
   @override
   String get ownerAlsoGuest =>
       'Иесі аккаунты қонақ аккаунты ретінде де жұмыс істейді. Іздеу, Ұсыныстар және Менің жазбам беттерін қонақ секілді қараңыз.';
+
+  @override
+  String get menuManage => 'Мәзір және аударма';
+
+  @override
+  String get menuIntro =>
+      'Тағамдар мен бағаларды қосыңыз. Әр атауды тағам сөздігінен іздеп, қонақтарға 30 тілде көрсетеміз.';
+
+  @override
+  String get menuAdd => 'Тағам қосу';
+
+  @override
+  String get menuEdit => 'Тағамды өңдеу';
+
+  @override
+  String get menuName => 'Атауы (корей тілінде)';
+
+  @override
+  String get menuPrice => 'Бағасы (вон)';
+
+  @override
+  String get menuEnName => 'Ағылшынша атауы (міндетті емес)';
+
+  @override
+  String get menuEnHint => 'Аударма қате немесе жоқ болса, толтырыңыз.';
+
+  @override
+  String get menuSolo => '1 адамға болады';
+
+  @override
+  String get menuSide => 'Гарнир немесе сусын';
+
+  @override
+  String get menuSave => 'Сақтау және аудару';
+
+  @override
+  String get menuSaved => 'Сақталды.';
+
+  @override
+  String get menuUnsaved => 'Әлі сақталмаған өзгерістер бар.';
+
+  @override
+  String get menuEmpty => 'Әзірге тағам жоқ. Алғашқы тағамды қосыңыз.';
+
+  @override
+  String get menuPreviewLang => 'Алдын ала қарау тілі';
+
+  @override
+  String get menuHowDict => 'Сөздік';
+
+  @override
+  String get menuHowPart => 'Тексеріңіз';
+
+  @override
+  String get menuHowOwner => 'Өзіңіз жазған';
+
+  @override
+  String get menuHowRoman => 'Тек дыбысталуы';
+
+  @override
+  String get menuHowHelp =>
+      '«Тексеріңіз» немесе «Тек дыбысталуы» белгісі бар тағамдар сөздіктен дәл табылмады. Тағамды басып, ағылшынша атауын қосыңыз.';
+
+  @override
+  String get menuOpenGuest => 'Қонақ мәзірі';
+
+  @override
+  String get menuOpenPrint => 'Мәзірді басып шығару (PDF)';
+
+  @override
+  String get menuNeedQr =>
+      'Алдымен QR жасаңыз — мәзір оның сілтемесінен ашылады.';
+
+  @override
+  String get menuBadInput => 'Атауы мен бағасын енгізіңіз.';
+
+  @override
+  String menuSaveFail(String reason) {
+    return 'Сақталмады. $reason';
+  }
+
+  @override
+  String get menuDelete => 'Жою';
+
+  @override
+  String get menuDone => 'Дайын';
+
+  @override
+  String get qrMake => 'QR жасау';
+
+  @override
+  String get qrMakeIntro =>
+      'Есікке немесе әр үстелге QR жасап, өзіңіз басып шығарыңыз. Қонақтар оны сканерлеп, мәзірді өз тілінде оқиды.';
+
+  @override
+  String qrMakeButton(String where) {
+    return '$where үшін QR жасау';
+  }
+
+  @override
+  String get qrMadeNone => 'Әзірге QR жоқ.';
+
+  @override
+  String get qrOpenImage => 'QR суретін ашу';
+
+  @override
+  String get qrCopy => 'Сілтемені көшіру';
+
+  @override
+  String get qrCopied => 'Көшірілді.';
+
+  @override
+  String get qrMakeFail => 'QR жасалмады. Қайталап көріңіз.';
 }

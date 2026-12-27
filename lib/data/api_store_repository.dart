@@ -184,6 +184,35 @@ class ApiStoreRepository implements StoreRepository {
   }
 
   @override
+  Future<String> createQr({required String storeId, required String label}) async =>
+      (await _post('/qr/create', {'store_id': storeId, 'label': label}) as Map<String, dynamic>)['code'] as String;
+
+  OwnerMenuSheet _menuSheet(dynamic j, String lang) {
+    final m = j as Map<String, dynamic>;
+    final l = (m['lang'] ?? lang) as String;
+    return OwnerMenuSheet(
+      items: [
+        for (final r in ((m['items'] ?? const []) as List).cast<Map<String, dynamic>>())
+          OwnerMenu(
+            name: r['name'] as String, price: ((r['price'] ?? 0) as num).toInt(), isSoloMain: r['is_solo_main'] == true, isSide: r['is_side'] == true,
+            en: ((r['names'] as Map?)?['en'] ?? '') as String, how: (r['how'] ?? '') as String,
+            local: ((r['local'] as Map?)?[l] ?? '') as String, summary: r['summary'] as String?),
+      ],
+      codes: [
+        for (final r in ((m['codes'] ?? const []) as List).cast<Map<String, dynamic>>())
+          QrRow(code: r['code'] as String, storeId: (m['store_id'] ?? '') as String, label: (r['label'] ?? 'door') as String, scans: ((r['scans'] ?? 0) as num).toInt(), scans30: 0),
+      ],
+    );
+  }
+
+  @override
+  Future<OwnerMenuSheet> ownerMenus(String storeId, {required String lang}) async => _menuSheet(await _get('/owner/menus', {'store': storeId, 'dl': lang}), lang);
+
+  @override
+  Future<OwnerMenuSheet> saveOwnerMenus(String storeId, List<OwnerMenu> items, {required String lang}) async =>
+      _menuSheet(await _post('/owner/menus', {'store_id': storeId, 'dl': lang, 'items': [for (final i in items) i.toJson()]}), lang);
+
+  @override
   Future<String> requestPartner({Uint8List? bizDoc, required String storeName, required String phone, required String contactName, required String kind, required String note}) async {
     final req = http.MultipartRequest('POST', _u('/partner/request'))
       ..headers.addAll(_auth)

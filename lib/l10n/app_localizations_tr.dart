@@ -1007,4 +1007,117 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get ownerAlsoGuest =>
       'İşletme hesabınız müşteri hesabı olarak da çalışır; Bul, Öneriler ve Günlüğüm sekmeleri sizin.';
+
+  @override
+  String get menuManage => 'Menü ve çeviri';
+
+  @override
+  String get menuIntro =>
+      'Yemeklerinizi ve fiyatlarını ekleyin. Her adı yemek sözlüğümüzde arar, misafirlere 30 dilde gösteririz.';
+
+  @override
+  String get menuAdd => 'Ürün ekle';
+
+  @override
+  String get menuEdit => 'Ürünü düzenle';
+
+  @override
+  String get menuName => 'Ad (Korece)';
+
+  @override
+  String get menuPrice => 'Fiyat (won)';
+
+  @override
+  String get menuEnName => 'İngilizce ad (isteğe bağlı)';
+
+  @override
+  String get menuEnHint => 'Çeviri yanlış görünüyorsa veya yoksa doldurun.';
+
+  @override
+  String get menuSolo => 'Tek kişiye uygun';
+
+  @override
+  String get menuSide => 'Yan ürün veya içecek';
+
+  @override
+  String get menuSave => 'Kaydet ve çevir';
+
+  @override
+  String get menuSaved => 'Kaydedildi.';
+
+  @override
+  String get menuUnsaved => 'Henüz kaydedilmemiş değişiklikleriniz var.';
+
+  @override
+  String get menuEmpty => 'Henüz ürün yok. İlk yemeğinizi ekleyin.';
+
+  @override
+  String get menuPreviewLang => 'Önizleme dili';
+
+  @override
+  String get menuHowDict => 'Sözlük';
+
+  @override
+  String get menuHowPart => 'Kontrol edin';
+
+  @override
+  String get menuHowOwner => 'Sizin yazdığınız';
+
+  @override
+  String get menuHowRoman => 'Yalnızca okunuş';
+
+  @override
+  String get menuHowHelp =>
+      '“Kontrol edin” veya “Yalnızca okunuş” işaretli ürünler sözlükte tam olarak bulunamadı. Ürüne dokunup İngilizce ad ekleyin.';
+
+  @override
+  String get menuOpenGuest => 'Misafir menüsü';
+
+  @override
+  String get menuOpenPrint => 'Menüyü yazdır (PDF)';
+
+  @override
+  String get menuNeedQr =>
+      'Önce bir QR oluşturun; menü onun bağlantısından açılır.';
+
+  @override
+  String get menuBadInput => 'Bir ad ve fiyat girin.';
+
+  @override
+  String menuSaveFail(String reason) {
+    return 'Kaydedilemedi. $reason';
+  }
+
+  @override
+  String get menuDelete => 'Sil';
+
+  @override
+  String get menuDone => 'Bitti';
+
+  @override
+  String get qrMake => 'QR oluştur';
+
+  @override
+  String get qrMakeIntro =>
+      'Kapı veya her masa için QR oluşturup kendiniz yazdırın. Misafirler okutarak menünüzü kendi dillerinde okur.';
+
+  @override
+  String qrMakeButton(String where) {
+    return '$where için QR oluştur';
+  }
+
+  @override
+  String get qrMadeNone => 'Henüz QR yok.';
+
+  @override
+  String get qrOpenImage => 'QR görselini aç';
+
+  @override
+  String get qrCopy => 'Bağlantıyı kopyala';
+
+  @override
+  String get qrCopied => 'Kopyalandı.';
+
+  @override
+  String get qrMakeFail => 'QR oluşturulamadı. Lütfen tekrar deneyin.';
 }

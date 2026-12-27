@@ -1006,4 +1006,117 @@ class AppLocalizationsUz extends AppLocalizations {
   @override
   String get ownerAlsoGuest =>
       'Egasi hisobingiz mijoz hisobi sifatida ham ishlaydi — Qidiruv, Tavsiyalar va Mening daftarim bo\'limlari sizniki.';
+
+  @override
+  String get menuManage => 'Menyu va tarjima';
+
+  @override
+  String get menuIntro =>
+      'Taomlar va narxlarni kiriting. Har bir nomni taomlar lug‘atidan topib, mehmonlarga 30 tilda ko‘rsatamiz.';
+
+  @override
+  String get menuAdd => 'Taom qo‘shish';
+
+  @override
+  String get menuEdit => 'Taomni tahrirlash';
+
+  @override
+  String get menuName => 'Nomi (koreys tilida)';
+
+  @override
+  String get menuPrice => 'Narxi (von)';
+
+  @override
+  String get menuEnName => 'Inglizcha nomi (ixtiyoriy)';
+
+  @override
+  String get menuEnHint => 'Tarjima noto‘g‘ri yoki yo‘q bo‘lsa, to‘ldiring.';
+
+  @override
+  String get menuSolo => '1 kishiga mumkin';
+
+  @override
+  String get menuSide => 'Garnir yoki ichimlik';
+
+  @override
+  String get menuSave => 'Saqlash va tarjima qilish';
+
+  @override
+  String get menuSaved => 'Saqlandi.';
+
+  @override
+  String get menuUnsaved => 'Hali saqlanmagan o‘zgarishlar bor.';
+
+  @override
+  String get menuEmpty => 'Hali taom yo‘q. Birinchi taomni qo‘shing.';
+
+  @override
+  String get menuPreviewLang => 'Ko‘rib chiqish tili';
+
+  @override
+  String get menuHowDict => 'Lug‘at';
+
+  @override
+  String get menuHowPart => 'Tekshiring';
+
+  @override
+  String get menuHowOwner => 'O‘zingiz yozgan';
+
+  @override
+  String get menuHowRoman => 'Faqat talaffuz';
+
+  @override
+  String get menuHowHelp =>
+      '“Tekshiring” yoki “Faqat talaffuz” belgili taomlar lug‘atda aniq topilmadi. Taomni bosib, inglizcha nomini kiriting.';
+
+  @override
+  String get menuOpenGuest => 'Mehmon menyusi';
+
+  @override
+  String get menuOpenPrint => 'Menyuni chop etish (PDF)';
+
+  @override
+  String get menuNeedQr =>
+      'Avval QR yarating — menyu uning havolasidan ochiladi.';
+
+  @override
+  String get menuBadInput => 'Nom va narxni kiriting.';
+
+  @override
+  String menuSaveFail(String reason) {
+    return 'Saqlab bo‘lmadi. $reason';
+  }
+
+  @override
+  String get menuDelete => 'O‘chirish';
+
+  @override
+  String get menuDone => 'Tayyor';
+
+  @override
+  String get qrMake => 'QR yaratish';
+
+  @override
+  String get qrMakeIntro =>
+      'Eshik yoki har bir stol uchun QR yarating va o‘zingiz chop eting. Mehmonlar uni skanerlab, menyuni o‘z tilida o‘qiydi.';
+
+  @override
+  String qrMakeButton(String where) {
+    return '$where uchun QR yaratish';
+  }
+
+  @override
+  String get qrMadeNone => 'Hali QR yo‘q.';
+
+  @override
+  String get qrOpenImage => 'QR rasmini ochish';
+
+  @override
+  String get qrCopy => 'Havolani nusxalash';
+
+  @override
+  String get qrCopied => 'Nusxalandi.';
+
+  @override
+  String get qrMakeFail => 'QR yaratib bo‘lmadi. Qayta urinib ko‘ring.';
 }
