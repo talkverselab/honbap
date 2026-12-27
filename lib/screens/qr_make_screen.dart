@@ -91,7 +91,8 @@ class _QrMakeScreenState extends State<QrMakeScreen> {
                 const SizedBox(height: 4),
                 Text(l.qrMakeIntro, style: theme.textTheme.bodySmall),
                 const SizedBox(height: 12),
-                Row(
+                Wrap(
+                  crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
                     ChoiceChip(label: Text(l.qrDoor), selected: _door, onSelected: (_) => setState(() => _door = true)),
                     const SizedBox(width: 8),
