@@ -132,4 +132,4 @@
 **코드(12-27, 빌드는 아직 안 해 봄)**: `lib/edition.dart`, 빌드에 `--dart-define=HONBAP_EDITION=travel` 을 붙이면 여행자용 — 한국어를 뺀 29개 언어, 역할 고르기·사장님 입구 없음, 트래블러 모드 고정, 안드로이드 패키지 `com.talkverse.bapkorea`·앱 이름 "Bap". 안 붙이면 한국인용(한국어·영어만).
 **제가 정하고 진행한 것(바꾸려면 말씀해 주세요)**: ① 지금 번들 ID(com.talkverse.honbap, 심사 중)는 한국인용으로 둠 ② 한국인용에는 한국어·영어만 ③ 새 번들 ID 는 `com.talkverse.bapkorea`.
 **남은 것**: iOS 쪽 번들 ID·이름 가르기(`tools/ios_release.sh`), 여행자용 아이콘(같은 고양이, 청보라 바탕 안), 화면 문구 속 "Honbap" 낱말을 여행자용에서 바꾸기, 길찾기 순서(구글 지도 먼저), 스토어 등록 정보, 처리방침·홈페이지에 앱 두 개 반영, 심사 중인 1.0 의 영어 이름·판매 국가 정리.
-**사용자가 할 일**: App Store Connect 에 새 앱 레코드(번들 ID com.talkverse.bapkorea), 네이버 클라우드 지도 콘솔에 새 번들 ID·패키지 이름 등록(안 하면 여행자용에서 지도가 안 뜸). 상표·스토어 이름 중복은 공개 검색으로만 봤음(Bap Korea 는 미국·한국 앱스토어에 같은 이름 없음).
+**등록 끝(12-27, 사용자 "니가 직접해")**: App Store Connect apple id 6852722048(name Bap Korea, en-US, SKU bapkorea), bundle id com.talkverse.bapkorea, NCP Maps Application honbap 에 Android package / iOS Bundle ID 추가.
