@@ -35,6 +35,12 @@ def wait_up(sec=90):
 def replay():
     """보조 서버가 받은 쓰기를 본 서버로. 다 보내면 True, 본 서버가 안 되면 False."""
     if not up(): return True
+    while True:
+        r = replay_once()
+        if r is not None: return r
+
+def replay_once():
+    """한 번에 500건. 더 남았으면 None, 끝났으면 True, 본 서버 사정으로 멈췄으면 False."""
     try: rows = json.loads(local('/backup/journal')[1])
     except urllib.error.HTTPError: return True   # 표가 아직 없음 = 받은 것 없음
     if not rows: return True
@@ -50,17 +56,31 @@ def replay():
         done = r['id']
     if done: local('/backup/journal/done', 'POST', json.dumps({'upto': done}).encode(), 'application/json')
     print(f'다시 보냄: {sum(1 for r in rows if r["id"] <= done)}/{len(rows)}')
-    return done == rows[-1]['id']
+    if done != rows[-1]['id']: return False
+    return None if len(rows) >= 500 else True
 
 def run(*a):
     r = subprocess.run(a, cwd=W, env=ENV, capture_output=True, text=True)
     if r.returncode: sys.exit('실패: ' + ' '.join(a[:6]) + '\n' + (r.stderr or r.stdout)[-1500:])
     return r.stdout
 
+# 보조 서버는 손님 화면 읽기와 평가·방문만 받는다 → 계정·로그인·키·신청서·결제·제한 기록은 사본에 넣지 않는다(표는 빈 채로 둠)
+SECRET_TABLES = ('owners', 'sessions', 'config', 'admin_key', 'oauth_flow', 'registrations', 'partner_requests', 'ad_requests', 'orders', 'rate_limits', 'reports', 'devices')
+def scrub(dump):
+    pat = re.compile(r'^INSERT INTO "?(' + '|'.join(SECRET_TABLES) + r')"?[ (]', re.I)
+    tmp = dump + '.tmp'; cut = 0
+    with open(dump, encoding='utf-8') as f, open(tmp, 'w', encoding='utf-8') as o:
+        for line in f:
+            if pat.match(line): cut += 1
+            else: o.write(line)
+    os.replace(tmp, dump)
+    print('사본에서 뺀 줄(계정·키·신청서 등):', cut)
+
 def sync_db():
     dump = os.path.join(ST, 'dump.sql'); new = os.path.join(ST, 'state.new'); cur = os.path.join(ST, 'state')
     if os.path.exists(dump): os.remove(dump)
     run('npx', 'wrangler', 'd1', 'export', 'honbap-db', '--remote', '--output', dump)
+    scrub(dump)
     shutil.rmtree(new, ignore_errors=True)
     run('npx', 'wrangler', 'd1', 'execute', 'honbap-db', '-c', 'wrangler.backup.toml', '--local', '--persist-to', new, '--file', dump, '--yes')
     was_up = up(); pid = None

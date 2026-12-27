@@ -91,7 +91,7 @@ def main():
     if '--push' in sys.argv:
         sys.path.insert(0, os.path.join(ROOT, 'tools')); import d1
         q = lambda s: "'" + str(s).replace("'", "''") + "'" if s is not None else 'NULL'
-        rows = [f"({q(e['name'])},{q(norm(e['name']))},{q(e['main'])},{q(e['img'])},{q(json.dumps({'names': e['names'], 'sums': e['sums'], 'unsure': e['unsure'], **({'country': e['country']} if e.get('country') else {})}, ensure_ascii=False))})" for e in d.values()]
+        rows = [f"({q(e['name'])},{q(norm(e['name']))},{q(e['main'])},{q(e['img'])},{q(json.dumps({'names': e['names'], 'sums': e['sums'], 'unsure': e['unsure'], **({'gloss': e['gloss_en']} if e.get('gloss_en') else {}), **({'country': e['country']} if e.get('country') else {})}, ensure_ascii=False))})" for e in d.values()]
         rows += [f"({q('~' + a)},{q(a)},{q(m)},NULL,NULL)" for a, m in alias.items()]
         sql = ['DELETE FROM foods;'] + ['INSERT INTO foods (name, key, main, img, data) VALUES ' + ','.join(rows[i:i + 6]) + ';' for i in range(0, len(rows), 6)]
         d1.execute(sql); print('D1 foods', len(rows), '줄')

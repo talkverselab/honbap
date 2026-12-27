@@ -580,7 +580,7 @@ async function verifyIdToken(env, provider, token) {
   let head, pay;
   try { head = JSON.parse(new TextDecoder().decode(b64u(parts[0]))); pay = JSON.parse(new TextDecoder().decode(b64u(parts[1]))); } catch { return null; }
   if (head.alg !== 'RS256') return null;
-  const auds = (provider === 'google' ? env.GOOGLE_CLIENT_IDS : env.APPLE_AUDIENCES || 'com.talkverse.honbap').split(',').map((x) => x.trim()).filter(Boolean);
+  const auds = ((provider === 'google' ? env.GOOGLE_CLIENT_IDS : env.APPLE_AUDIENCES || 'com.talkverse.honbap') || '').split(',').map((x) => x.trim()).filter(Boolean);
   if (!auds.length || !auds.includes(pay.aud) || !cfg.iss.includes(pay.iss)) return null;
   if (!pay.sub || !(pay.exp * 1000 > Date.now())) return null;
   let c = jwksCache[provider];
@@ -604,7 +604,15 @@ async function ownerFromIdentity(env, req, provider, who) {
   let own = await env.DB.prepare(`SELECT * FROM owners WHERE ${col} = ?`).bind(sub).first();
   if (!own && email && who.verified) {
     own = await env.DB.prepare('SELECT * FROM owners WHERE email = ?').bind(email).first();
-    if (own) await env.DB.prepare(`UPDATE owners SET ${col} = ? WHERE id = ?`).bind(sub, own.id).run();
+    if (own) {
+      // 이메일 가입은 주소 확인이 없다 → 확인된 이메일로 처음 붙는 순간 옛 비밀번호와 열려 있던 로그인을 모두 없앤다
+      // (누군가 남의 주소로 먼저 가입해 두었더라도 그 사람은 더 들어오지 못한다)
+      const fresh = !own.apple_sub && !own.google_sub && !own.kakao_sub && !own.naver_sub;
+      await env.DB.batch([
+        env.DB.prepare(`UPDATE owners SET ${col} = ?${fresh ? ", pw_hash = '-'" : ''} WHERE id = ?`).bind(sub, own.id),
+        ...(fresh ? [env.DB.prepare('DELETE FROM sessions WHERE owner_id = ?').bind(own.id)] : []),
+      ]);
+    }
   }
   if (!own) {
     const id = crypto.randomUUID(), name = String(who.name || '').slice(0, 40) || null;
@@ -871,6 +879,7 @@ async function qrLink(env, own, b) {
 // 재료·알레르기·할랄 같은 말은 만들어 내지 않는다(사전 설명만 그대로).
 const MENU_LANG_NAMES = { ko: '한국어', en: 'English', zh: '简体中文', zh_tw: '繁體中文', ja: '日本語', vi: 'Tiếng Việt', th: 'ไทย', id: 'Bahasa Indonesia', es: 'Español', fr: 'Français', ru: 'Русский', ar: 'العربية', ms: 'Bahasa Melayu', fil: 'Filipino', my: 'မြန်မာ', km: 'ខ្មែរ', lo: 'ລາວ', hi: 'हिन्दी', uz: 'Oʻzbekcha', kk: 'Қазақша', mn: 'Монгол', tr: 'Türkçe', fa: 'فارسی', pt: 'Português', it: 'Italiano', de: 'Deutsch', nl: 'Nederlands', pl: 'Polski', hu: 'Magyar', el: 'Ελληνικά' };
 const MENU_WORD = { ko: '메뉴', en: 'Menu', zh: '菜单', zh_tw: '菜單', ja: 'メニュー', vi: 'Thực đơn', th: 'เมนู', id: 'Menu', es: 'Menú', fr: 'Menu', ru: 'Меню', ar: 'قائمة الطعام', ms: 'Menu', fil: 'Menu', my: 'မီနူး', km: 'ម៉ឺនុយ', lo: 'ເມນູ', hi: 'मेन्यू', uz: 'Menyu', kk: 'Мәзір', mn: 'Цэс', tr: 'Menü', fa: 'منو', pt: 'Menu', it: 'Menù', de: 'Speisekarte', nl: 'Menu', pl: 'Menu', hu: 'Étlap', el: 'Μενού' };
+const MENU_SOLO = { ko: '1인 OK', ja: '1名様OK', zh: '可1人份', zh_tw: '可1人份' };   // 그 밖의 언어는 'Solo OK'
 const MENU_BAN = /보신탕|개고기|영양탕|사철탕|개소주|멍멍탕/;   // 앱에 올리지 않는 음식
 const MENU_MAX = 150, QR_PER_STORE = 60;
 const RR_L = ['g', 'kk', 'n', 'd', 'tt', 'r', 'm', 'b', 'pp', 's', 'ss', '', 'j', 'jj', 'ch', 'k', 't', 'p', 'h'];
@@ -887,23 +896,24 @@ function menuRoman(s) {
 }
 const menuKey = (s) => String(s || '').replace(/\s+/g, '').slice(0, 40);
 const menuLangOf = (v) => {
-  const l = String(v || '').replace('-', '_').toLowerCase();
-  if (l === 'zh_hant' || l === 'zh_tw' || l === 'zh_hk' || l === 'zh_mo') return 'zh_tw';
+  const l = String(v || '').replace(/-/g, '_').toLowerCase();
+  if (/^zh_(hant|tw|hk|mo)(_|$)/.test(l)) return 'zh_tw';
   const b = l.split('_')[0];
   return b === 'ko' ? 'ko' : (DISH_LANGS.includes(b) ? b : null);
 };
 // 메뉴 이름들 → {이름: [사전 음식, 'dict'|'part']}
 async function menuMatch(env, names) {
-  const keys = [...new Set(names.map(menuKey).filter(Boolean))], exact = {};
+  const keys = [...new Set(names.map(menuKey).filter(Boolean))], exact = Object.create(null);
   for (let i = 0; i < keys.length; i += 80) {
     const part = keys.slice(i, i + 80);
     const { results } = await env.DB.prepare(`SELECT key, main FROM foods WHERE key IN (${part.map(() => '?').join(',')})`).bind(...part).all();
     for (const r of results) exact[r.key] = r.main;
   }
-  const out = {};
+  const out = Object.create(null);
   for (const n of names) {
     const k = menuKey(n);
-    if (exact[k]) out[n] = [exact[k], 'dict'];
+    // 같은 음식으로 묶어 둔 다른 이름(해물파전 → 파전)은 뜻이 빠질 수 있다 → 사장님이 확인하도록 'part'
+    if (exact[k]) out[n] = [exact[k], menuKey(exact[k]) === k ? 'dict' : 'part'];
     else { const f = findDishes(k, 1)[0]; out[n] = f ? [f, 'part'] : [null, null]; }
   }
   return out;
@@ -920,7 +930,7 @@ async function menuView(env, origin, storeId, langs) {
   return results.map((r) => {
     let own = {};
     try { own = JSON.parse(r.names || '{}') || {}; } catch {}
-    const f = r.dish ? food[r.dish] : null, local = {};
+    const f = r.dish ? food[r.dish] : null, local = {}, hows = {};
     let how = 'roman';
     langs.forEach((l, i) => {
       let v, h;
@@ -930,13 +940,13 @@ async function menuView(env, origin, storeId, langs) {
       else if (own.en) { v = own.en; h = 'owner'; }
       else if (f) { v = f.d.names[l] || f.d.names.en; h = 'part'; }
       else { v = menuRoman(r.name); h = 'roman'; }
-      local[l] = v;
+      local[l] = v; hows[l] = h;
       if (!i) how = h;
     });
     const l0 = langs[0];
     return {
       id: r.id, name: r.name, price: r.price, is_solo_main: !!r.is_solo_main, is_side: !!r.is_side, source: r.source, names: own, note: r.note || null,
-      dish: r.dish || null, how, local,
+      dish: r.dish || null, how, local, hows, gloss: f && f.d.gloss ? f.d.gloss : null,
       summary: f && l0 !== 'ko' && (r.how === 'dict' || how === 'part') ? (f.d.sums[l0] || f.d.sums.en || null) : null,
       img: f && f.img ? `${origin}/foods/img/${f.img}.jpg` : null,
     };
@@ -978,7 +988,7 @@ async function ownerMenusSave(env, own, b, u) {
   items.forEach((it, i) => stmts.push(env.DB.prepare(`INSERT INTO menus (store_id, name, price, is_solo_main, is_side, source, names, dish, how, sort, note) VALUES (?, ?, ?, ?, ?, 'owner', ?, ?, ?, ?, ?)`)
     .bind(st.id, it.name, it.price, it.solo, it.side, Object.keys(it.names).length ? JSON.stringify(it.names) : null, match[it.name][0], match[it.name][1], i, it.note)));
   const mains = items.filter((i) => i.solo && !i.side).map((i) => i.price).sort((a, c) => a - c);
-  if (mains.length) stmts.push(env.DB.prepare('UPDATE stores SET solo_price = ? WHERE id = ?').bind(mains[Math.floor((mains.length - 1) / 2)], st.id));
+  stmts.push(env.DB.prepare('UPDATE stores SET solo_price = ? WHERE id = ?').bind(mains.length ? mains[Math.floor((mains.length - 1) / 2)] : null, st.id));
   await env.DB.batch(stmts);
   u.searchParams.set('store', st.id);
   if (b.dl) u.searchParams.set('dl', String(b.dl));
@@ -1002,7 +1012,7 @@ async function qrCreate(env, own, b) {
 function qrSvg(text) {
   const q = qrcode(0, 'M');
   q.addData(text); q.make();
-  return q.createSvgTag({ cellSize: 8, margin: 16, scalable: true });
+  return q.createSvgTag({ cellSize: 8, margin: 32, scalable: true });
 }
 const menuWon = (n) => `₩${Number(n || 0).toLocaleString('en-US')}`;
 // 요청 언어: ?l= → Accept-Language → 영어
@@ -1018,7 +1028,7 @@ function menuReqLangs(req, u) {
 // 손님 화면: 외국어 메뉴판
 function menuPage(code, st, label, items, lang) {
   const rtl = lang === 'ar' || lang === 'fa';
-  const row = (m) => `<div class="m">${m.img ? `<img src="${esc(m.img)}" alt="" loading="lazy">` : ''}<div class="t"><div class="l">${esc(m.local[lang])}${m.is_solo_main ? ' <span class="so">1인 OK</span>' : ''}</div>
+  const row = (m) => `<div class="m">${m.img ? `<img src="${esc(m.img)}" alt="" loading="lazy">` : ''}<div class="t"><div class="l">${esc(m.local[lang])}${m.is_solo_main ? ` <span class="so">${MENU_SOLO[lang] || 'Solo OK'}</span>` : ''}</div>
 ${lang === 'ko' ? '' : `<div class="ko">${esc(m.name)}</div>`}${m.summary ? `<div class="d">${esc(m.summary)}</div>` : (lang === 'ko' && m.note ? `<div class="d">${esc(m.note)}</div>` : '')}</div><div class="p">${m.price ? menuWon(m.price) : ''}</div></div>`;
   const mains = items.filter((m) => !m.is_side), sides = items.filter((m) => m.is_side);
   const map = `https://map.naver.com/p/search/${encodeURIComponent(st.name)}?c=${st.lng},${st.lat},17,0,0,0,dh`;
@@ -1034,8 +1044,8 @@ h2{font-size:15px;color:#6B7280;margin:22px 4px 8px}.k{background:#fff;border:1p
 .ko{font-size:13px;color:#6B7280;margin-top:2px}.d{font-size:13px;color:#4B5563;margin-top:5px;line-height:1.45}.p{font-weight:800;white-space:nowrap;font-size:15px}
 .so{display:inline-block;font-size:11px;font-weight:700;color:#C25E00;border:1px solid #F4801C;border-radius:999px;padding:0 7px;vertical-align:middle}
 .n{font-size:12px;color:#6B7280;margin-top:18px;line-height:1.6}.a{display:flex;gap:8px;margin-top:14px}.a a{flex:1;text-align:center;text-decoration:none;font-weight:800;border-radius:12px;padding:11px;font-size:14px;background:#fff;color:#C25E00;border:2px solid #F4801C}
-</style><div class="c"><div class="h">${st.tier === 'certified' ? '<span class="b">1인 손님 환영 · Solo diners welcome</span>' : ''}<h1>${esc(st.name)}</h1>
-${label && label !== 'door' ? `<p class="s"><b>테이블 ${esc(label)} · Table ${esc(label)}</b></p>` : ''}<p class="s">${esc(st.address || '')}</p>
+</style><div class="c"><div class="h">${st.tier === 'certified' ? '<span class="b">1인 손님 환영 · Solo diners welcome</span>' : ''}<h1>${esc(st.name)}</h1>${lang !== 'ko' && /[가-힣]/.test(st.name) ? `<p class="s">${esc(menuRoman(st.name))}</p>` : ''}
+${label && label !== 'door' ? `<p class="s"><b>${lang === 'ko' ? '테이블' : 'Table'} ${esc(label)}</b></p>` : ''}<p class="s">${esc(st.address || '')}</p>
 <form method="get"><select name="l" onchange="this.form.submit()" aria-label="Language">${Object.entries(MENU_LANG_NAMES).map(([k, v]) => `<option value="${k}"${k === lang ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select></form></div>
 <h2>${esc(MENU_WORD[lang])}</h2><div class="k">${mains.map(row).join('')}</div>
 ${sides.length ? `<h2>+</h2><div class="k">${sides.map(row).join('')}</div>` : ''}
@@ -1045,7 +1055,7 @@ ${sides.length ? `<h2>+</h2><div class="k">${sides.map(row).join('')}</div>` : '
 // 인쇄용 메뉴판(A4, 한국어 + 고른 언어 3개까지) — 브라우저 인쇄에서 PDF 로 저장한다
 function menuPrintPage(code, st, items, langs) {
   const ls = langs.filter((l) => l !== 'ko').slice(0, 3);
-  const row = (m) => `<tr><td><div class="ko">${esc(m.name)}${m.is_solo_main ? ' <span class="so">1인 OK</span>' : ''}</div>${ls.filter((l, i) => ls.findIndex((x) => m.local[x] === m.local[l]) === i).map((l) => `<div class="f"${l === 'ar' || l === 'fa' ? ' dir="rtl"' : ''}>${esc(m.local[l])}</div>`).join('')}</td><td class="p">${m.price ? menuWon(m.price) : ''}</td></tr>`;
+  const row = (m) => `<tr><td><div class="ko">${esc(m.name)}${m.is_solo_main ? ' <span class="so">1인 OK · Solo OK</span>' : ''}</div>${ls.filter((l, i) => ls.findIndex((x) => m.local[x] === m.local[l]) === i).map((l) => `<div class="f"${l === 'ar' || l === 'fa' ? ' dir="rtl"' : ''}>${esc(m.local[l])}${l === 'en' && m.gloss && (m.hows.en === 'dict' || m.hows.en === 'part') && m.gloss.toLowerCase() !== String(m.local.en).toLowerCase() ? ` <span class="g">— ${esc(m.gloss)}</span>` : ''}</div>`).join('')}</td><td class="p">${m.price ? menuWon(m.price) : ''}</td></tr>`;
   const mains = items.filter((m) => !m.is_side), sides = items.filter((m) => m.is_side);
   return html(`<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>${esc(st.name)} 메뉴판</title><style>
@@ -1053,7 +1063,7 @@ function menuPrintPage(code, st, items, langs) {
 .w{max-width:182mm;margin:0 auto;padding:12px}.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-bottom:3px solid #F4801C;padding-bottom:10px}
 h1{font-size:30px;margin:0}.sub{color:#555;font-size:13px;margin-top:6px}.qr{width:30mm;text-align:center;font-size:10px;color:#555;flex:none}.qr svg{width:30mm;height:30mm}
 table{width:100%;border-collapse:collapse;margin-top:8px}td{padding:9px 2px;border-bottom:1px solid #ddd;vertical-align:top}tr{break-inside:avoid}
-.ko{font-size:18px;font-weight:800}.f{font-size:13px;color:#333;margin-top:2px}.p{text-align:right;font-size:17px;font-weight:800;white-space:nowrap;width:28mm}
+.ko{font-size:18px;font-weight:800}.f{font-size:13px;color:#333;margin-top:2px}.g{color:#666}.p{text-align:right;font-size:17px;font-weight:800;white-space:nowrap;width:28mm}
 .so{font-size:10px;font-weight:700;color:#C25E00;border:1px solid #F4801C;border-radius:999px;padding:0 6px;vertical-align:middle}h2{font-size:13px;color:#777;margin:16px 0 0}
 .foot{font-size:10px;color:#777;margin-top:12px}.bar{background:#1F2937;color:#fff;padding:10px 14px;display:flex;gap:10px;align-items:center;font-size:14px}
 .bar button{font-size:15px;font-weight:800;border:0;border-radius:10px;padding:9px 16px;background:#F4801C;color:#fff}@media print{.bar{display:none}.w{padding:0}}
@@ -1558,7 +1568,8 @@ export default {
       }
       return err('not found', 404);
     } catch (e) {
-      return err(String(e && e.message || e), 500);
+      console.error(p, e && e.stack || e);
+      return err('server error', 500);
     }
   },
 };

@@ -13,7 +13,10 @@ http.createServer((req, res) => {
     res.writeHead(404, { 'content-type': 'application/json' }); res.end('{"error":"not found"}'); return;
   }
   const headers = { ...req.headers, host: `localhost:${UP.port}` };
-  delete headers['x-backup-key'];
+  delete headers['x-backup-key']; delete headers['cf-connecting-ip'];
+  const fwd = String(req.headers['x-forwarded-for'] || '').split(',').pop().trim();
+  if (/^[0-9a-f.:]{3,45}$/i.test(fwd)) headers['cf-connecting-ip'] = fwd;
+  delete headers['authorization'];   // 보조 서버는 로그인이 필요한 일을 하지 않는다
   const up = http.request({ ...UP, method: req.method, path: req.url, headers }, (r) => { res.writeHead(r.statusCode, r.headers); r.pipe(res); });
   up.setTimeout(30000, () => up.destroy());
   up.on('error', () => { if (!res.headersSent) res.writeHead(502, { 'content-type': 'application/json' }); res.end('{"error":"backup down"}'); });

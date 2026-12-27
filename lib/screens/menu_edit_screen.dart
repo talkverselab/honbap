@@ -107,9 +107,10 @@ class _MenuEditScreenState extends State<MenuEditScreen> {
       await _makeQr();
       if (_codes.isEmpty) return;
     }
-    final code = _codes.first.code;
+    final code = _codes.firstWhere((q) => q.label == 'door', orElse: () => _codes.first).code;
     final lang = _lang.replaceAll('_', '-');
-    await launchUrl(Uri.parse(print ? 'https://honbob.app/q/$code/print?l=$lang' : 'https://honbob.app/q/$code?l=$lang'), mode: LaunchMode.externalApplication);
+    final three = <String>{if (_lang != 'ko') lang, 'en', 'zh', 'ja'}.take(3).join(',');
+    await launchUrl(Uri.parse(print ? 'https://honbob.app/q/$code/print?l=$three' : 'https://honbob.app/q/$code?l=$lang'), mode: LaunchMode.externalApplication);
   }
 
   Future<void> _makeQr() async {
@@ -136,6 +137,36 @@ class _MenuEditScreenState extends State<MenuEditScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
+    return PopScope(
+      canPop: !_dirty,
+      onPopInvokedWithResult: (didPop, _) async {
+        if (didPop) return;
+        final nav = Navigator.of(context);
+        final r = await showDialog<String>(
+          context: context,
+          builder: (c) => AlertDialog(
+            content: Text(l.menuUnsaved),
+            actions: [
+              TextButton(onPressed: () => Navigator.pop(c, 'leave'), child: Text(MaterialLocalizations.of(c).closeButtonLabel)),
+              FilledButton(onPressed: () => Navigator.pop(c, 'save'), child: Text(l.menuSave)),
+            ],
+          ),
+        );
+        if (r == 'save') {
+          await _save();
+          if (_dirty) return; // 저장 실패 — 화면에 남는다
+        } else if (r != 'leave') {
+          return;
+        }
+        if (mounted) setState(() => _dirty = false);
+        nav.pop();
+      },
+      child: _body(context),
+    );
+  }
+
+  Widget _body(BuildContext context) {
     final l = context.l10n;
     final theme = Theme.of(context);
     final needsHelp = _items.any((i) => i.how == 'part' || i.how == 'roman');

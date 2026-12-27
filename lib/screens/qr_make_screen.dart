@@ -21,7 +21,7 @@ class QrMakeScreen extends StatefulWidget {
 
 class _QrMakeScreenState extends State<QrMakeScreen> {
   List<QrRow> _codes = [];
-  bool _loading = true, _busy = false, _door = true;
+  bool _loading = true, _busy = false, _door = true, _failed = false;
   int _table = 1;
   String? _show;
 
@@ -32,13 +32,16 @@ class _QrMakeScreenState extends State<QrMakeScreen> {
   }
 
   Future<void> _load() async {
+    _failed = false;
     try {
       final s = await widget.repository.ownerMenus(widget.store.id, lang: 'en');
       if (!mounted) return;
       _codes = s.codes;
       _next();
       if (_codes.isNotEmpty) _show ??= _codes.first.code;
-    } catch (_) {}
+    } catch (_) {
+      _failed = true; // 목록을 못 불러왔는데 "없다"고 보이면 같은 QR 을 또 만들게 된다
+    }
     if (mounted) setState(() => _loading = false);
   }
 
@@ -100,7 +103,7 @@ class _QrMakeScreenState extends State<QrMakeScreen> {
                 ),
                 const SizedBox(height: 8),
                 FilledButton.icon(
-                  onPressed: _busy ? null : _make,
+                  onPressed: _busy || _failed ? null : _make,
                   icon: const Icon(Icons.qr_code_2),
                   label: Text(l.qrMakeButton(_where(_door ? 'door' : '$_table'))),
                 ),
@@ -139,7 +142,14 @@ class _QrMakeScreenState extends State<QrMakeScreen> {
                   ),
                 ],
                 const SizedBox(height: 16),
-                if (_codes.isEmpty) Text(l.qrMadeNone, style: theme.textTheme.bodySmall),
+                if (_failed) ...[
+                  Text(l.loadFailed, style: theme.textTheme.bodySmall),
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: TextButton(onPressed: () { setState(() => _loading = true); _load(); }, child: Text(l.retry)),
+                  ),
+                ] else if (_codes.isEmpty)
+                  Text(l.qrMadeNone, style: theme.textTheme.bodySmall),
                 for (final q in _codes)
                   ListTile(
                     dense: true,
